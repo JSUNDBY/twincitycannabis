@@ -48,6 +48,10 @@ KNOWN_SHOPS = [
     # Just-opened Minneapolis shop (Hiawatha Ave), added 2026-08-28:
     ("levitated-cannabis", "levitateddispensary.dispensary.shop"),
     ("voyager-cannabis-co", "voyager-mankato.dispensary.shop"),
+    # Owner claimed the listing with menu consent ticked, 2026-11-14. His
+    # Weedmaps menu has been unreadable since the 406 block began that day;
+    # this is the shop's own storefront (linked from docdabs.com).
+    ("dabney-s-cannabis-co", "dabneys.dispensary.shop"),
 ]
 
 # dispensary.shop categories that are never cannabis products and should
