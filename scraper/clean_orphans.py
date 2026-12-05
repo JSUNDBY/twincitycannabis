@@ -34,7 +34,13 @@ def main():
         return
 
     products_block = products_match.group(2)
-    product_entries = re.split(r"(?=\{\s*id:\s*'p\d+)", products_block)
+    # Split at EVERY product, whatever its id prefix. This used to split only at
+    # Weedmaps ids ('p123'), which was safe while this step ran straight after
+    # the Weedmaps rewrite. Since 2026-11-15 a Weedmaps outage leaves last
+    # cycle's rows from every platform in place; once the last 'p' row expired
+    # (2026-12-02) the whole catalog parsed as ONE entry, its first price was an
+    # orphan, and the entire array was dropped. Eleven cycles died on it.
+    product_entries = re.split(r"(?=\{\s*id:\s*'[a-z]+\d)", products_block)
     product_entries = [e.strip() for e in product_entries if e.strip()]
     print(f"Parsed {len(product_entries)} product entries")
 
@@ -43,6 +49,11 @@ def main():
     cleaned_refs = 0
 
     for entry in product_entries:
+        # Only Weedmaps rows are cleaned here. Other platforms' rows are owned
+        # by their merge scripts and the publish gate; pass them through.
+        if not re.match(r"\{\s*id:\s*'p\d", entry):
+            cleaned_products.append(entry)
+            continue
         # Find prices: { 'a': 1.0, 'b': 2.0 }
         prices_match = re.search(r"prices:\s*\{([^}]*)\}", entry)
         if not prices_match:
@@ -72,6 +83,10 @@ def main():
     print(f"Removed {cleaned_refs} orphaned price refs")
     print(f"Dropped {dropped_products} products with no valid prices")
     print(f"Kept {len(cleaned_products)} products")
+
+    if product_entries and not cleaned_products:
+        print("REFUSING to write an empty products array; data.js left as it was")
+        return
 
     new_products_block = ",\n".join(e.rstrip().rstrip(',') for e in cleaned_products)
 
