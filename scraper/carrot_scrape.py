@@ -84,6 +84,10 @@ CARROT_STORES = {
     "high-fidelity":           {"name": "High Fidelity (Luverne)", "region": "nevada", "space_id": "330", "loc_id": "1"},
     "cannajoymn":              {"name": "CannaJoy (Minneapolis)", "region": "nevada", "space_id": "359", "loc_id": "1"},
     "healing-harvest":         {"name": "Healing Harvest (St. Peter)", "region": "nevada", "space_key": "sp_1uYYKWb45De5tMplWTnhFR", "loc_id": "1"},
+    # 2026-12-05: shops that lost their menu to the Weedmaps block (2026-11-14).
+    # Read from each shop's own public storefront on notice with opt-out.
+    "feelin-mn":               {"name": "Feelin' MN (Little Canada)", "region": "nevada", "space_id": "369", "loc_id": "1"},
+    "highrx":                  {"name": "HighRx (Fridley)", "region": "nevada", "space_id": "364", "loc_id": "1"},
 }
 
 # Category slugs that are never cannabis products.

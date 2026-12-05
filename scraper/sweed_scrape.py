@@ -14,6 +14,11 @@ To add a new Sweed-powered dispensary:
 
 Currently: Legit Cannabis (Rosemount / "South Metro"), My Dealer (Bayport)
 
+Sweede (sweede.io) is the same company's marketplace storefront, also served
+on a shop's own subdomain. It has no /_api; it answers a GraphQL POST at
+/graphql keyed by the office slug in the menu URL. Those shops go in
+SWEEDE_STORES and land in the same output file.
+
 Output: scraper/data/sweed_products.json
 """
 
@@ -44,7 +49,33 @@ SWEED_STORES = {
         "base": "https://web-ui-prime.sweedpos.com",
         "store_id": 931,
     },
+    # 2026-12-05: shops that lost their menu to the Weedmaps block (2026-11-14).
+    # Read from each shop's own public storefront on notice with opt-out.
+    "dinky-dope-dispensary": {
+        "name": "Dinky Dope (Minneapolis)",
+        "base": "https://shop.dinkydope.com",
+        "store_id": 609,
+    },
 }
+
+# Sweede storefronts. office_slug is the path segment after /dispensary/ in
+# the shop's menu URL.
+SWEEDE_STORES = {
+    # Owner ticked menu consent on the claim form 2026-10-31. His Weedmaps
+    # menu has been unreadable since the 406 block began 2026-11-14.
+    "unanimous-cannabis": {
+        "name": "Unanimous Cannabis (Minneapolis)",
+        "base": "https://shop.unanimouscannabis.com",
+        "office_slug": "minneapolis-mn-55408-unanimous-cannabis",
+    },
+}
+
+SWEEDE_QUERY = (
+    "query GetOfficeProducts($officeSlug:String!,$offset:Int,$limit:Int){"
+    "getProducts(officeSlug:$officeSlug,offset:$offset,limit:$limit){count list{"
+    "id name label positions{price specialPrice isSpecial rangeFrom} "
+    "labResult{thc cbd measurement} category{name} brand{name} logo{x1}}}}"
+)
 
 HEADERS = {
     "Content-Type": "application/json",
@@ -187,9 +218,102 @@ def scrape_store(slug, config):
     return all_products
 
 
+def sweede_category(name):
+    """Map a Sweede store category name to a TCC category."""
+    c = (name or "").lower()
+    if c == "bud":
+        return "flower"
+    if "treat" in c:
+        return "edible"
+    return category_map(c)
+
+
+def scrape_sweede_store(slug, config):
+    url = f"{config['base']}/graphql"
+    all_products = []
+    raw_items = []
+    offset = 0
+    total = None
+
+    while offset < 6000:
+        body = {
+            "operationName": "GetOfficeProducts",
+            "query": SWEEDE_QUERY,
+            "variables": {"officeSlug": config["office_slug"],
+                          "offset": offset, "limit": 100},
+        }
+        resp = requests.post(url, json=body, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+        data = ((resp.json().get("data") or {}).get("getProducts")) or {}
+        items = data.get("list") or []
+        total = data.get("count") or len(items)
+        raw_items.extend(items)
+
+        for p in items:
+            category = sweede_category((p.get("category") or {}).get("name"))
+            if not category:
+                continue
+            # Stores prefix names with "^" to pin them to the top of a list.
+            name = (p.get("name") or "").lstrip("^ ").strip()
+            if not name:
+                continue
+
+            # The single-unit price: a position with no quantity range, or
+            # the one that starts at 1. Higher ranges are multi-buy totals.
+            price = None
+            for pos in p.get("positions") or []:
+                if pos.get("rangeFrom") in (None, 1):
+                    special = pos.get("specialPrice")
+                    price = special if pos.get("isSpecial") and special else pos.get("price")
+                    break
+            if not price or float(price) <= 0:
+                continue
+
+            # Sweede has no size field; the store writes it in the name.
+            weight = ""
+            m = re.search(r"(\d*\.?\d+)\s*(?:grams?|g)\b", name, re.IGNORECASE)
+            if m and float(m.group(1)) > 0:
+                weight = f"{float(m.group(1)):g}g"
+
+            lab = p.get("labResult") or {}
+            unit = "mg" if lab.get("measurement") == 2 else "%"
+            thc = f"{lab['thc']:g}{unit}" if lab.get("thc") else ""
+            cbd = f"{lab['cbd']:g}{unit}" if lab.get("cbd") else ""
+            label = (p.get("label") or "").lower()
+
+            all_products.append({
+                "dispensary_id": slug,
+                "name": name,
+                "brand": ((p.get("brand") or {}).get("name") or "").strip() or "House",
+                "category": category,
+                "menu_type": "rec",
+                "thc": thc,
+                "cbd": cbd,
+                "price": float(price),
+                "weight": weight,
+                "image": ((p.get("logo") or {}).get("x1") or ""),
+                "strain_type": label if label in ("sativa", "indica", "hybrid") else "",
+                "source": "sweed",
+            })
+
+        offset += 100
+        if offset >= (total or 0) or not items:
+            break
+
+    print(f"  {config['name']}: {total} listed -> {len(all_products)} cannabis products")
+    raw_archive.record("sweed", slug, raw_items, expected=total)
+    return all_products
+
+
 def main():
     print("Sweed scraper: Legit Cannabis")
     all_products = []
+    for slug, config in SWEEDE_STORES.items():
+        try:
+            all_products.extend(scrape_sweede_store(slug, config))
+        except Exception as e:
+            print(f"  ERROR scraping {config['name']}: {e}")
+            raw_archive.record("sweed", slug, [], status="failed")
     for slug, config in SWEED_STORES.items():
         try:
             all_products.extend(scrape_store(slug, config))

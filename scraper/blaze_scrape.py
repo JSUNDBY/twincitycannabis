@@ -41,6 +41,12 @@ BLAZE_STORES = {
     "mn-thc-co-1": {"name": "MN THC Co (Dundas)", "site_id": "1aadcb43-d036-45a8-ba0c-408640d69795", "origin": "https://shop.mnthc.co"},
     "mn-thc-co-2": {"name": "MN THC Co (Lakeville)", "site_id": "e2868766-459d-4019-9264-8baa2a9888b9", "origin": "https://shop.mnthc.co"},
     "winona-dispensary": {"name": "The Winona Dispensary", "site_id": "f28c7fe9-6271-4853-b5a8-498667c3348d", "origin": "https://shop.thewinonadispensary.com"},
+    # 2026-12-05: shops that lost their menu to the Weedmaps block (2026-11-14).
+    # Read from each shop's own public storefront on notice with opt-out.
+    "frostbite-dispensary": {"name": "Frostbite (Roseville)", "site_id": "ebdc1958-5b6d-44b3-a047-7df1cb048438", "origin": "https://frostbitedispensary.com"},
+    "marawanna": {"name": "marawanna (Mounds View)", "site_id": "85ffcebf-68a1-48e5-9671-63c126127b14", "origin": "https://marawanna.com"},
+    "potshotz-1": {"name": "Potshotz (St. Paul)", "site_id": "de50d64a-14c9-4ed8-aeea-9af4dd2957ae", "origin": "https://potshotzmn.com"},
+    "lucky-strains-cannabis-dispensary": {"name": "Lucky Strains (New Brighton)", "site_id": "e68e6949-cdbb-43be-9821-1c0a75745b50", "origin": "https://shop.luckystrains.gives"},
 }
 
 # store_url category segment -> TCC category (None = skip)
@@ -49,6 +55,15 @@ CATEGORY_MAP = {
     "pre-rolls": "pre-roll",
     "prerolls": "pre-roll",
     "pre-roll": "pre-roll",
+    "preroll": "pre-roll",
+    "infused-prerolls": "pre-roll",
+    "deli-style-flower": "flower",
+    "pre-pack-flower": "flower",
+    "vapes": "cartridge",
+    "cartridge": "cartridge",
+    "hemp-edibles": "edible",
+    "low-dose-gummies": "edible",
+    "low-dose-drinks": "beverage",
     "vaporizers": "cartridge",
     "cartridges": "cartridge",
     "vape": "cartridge",
@@ -70,10 +85,13 @@ CATEGORY_MAP = {
 
 
 def _category(store_url):
-    # .../menu/products/<brand-slug>/<category>/<product-slug>
+    # .../products/<brand-slug>/<category>/<product-slug>, and sometimes
+    # .../products/<category>/<product-slug> with no brand. The store path
+    # before /products/ varies by shop (/menu, /shop), so the category is
+    # read as the segment just before the product slug.
     try:
-        parts = store_url.split("/menu/products/", 1)[1].split("/")
-        return parts[1].lower() if len(parts) >= 3 else ""
+        parts = store_url.split("/products/", 1)[1].strip("/").split("/")
+        return parts[-2].lower() if len(parts) >= 2 else ""
     except (IndexError, AttributeError):
         return ""
 

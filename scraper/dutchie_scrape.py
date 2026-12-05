@@ -57,6 +57,14 @@ DUTCHIE_STORES = {
     "great-cannabis-llc": {"name": "Great Cannabis (Becker)", "dispensary_id": "69e78e26089fe02a3ec832cf"},
     # Owner claimed the listing with menu consent ticked, 2026-11-14.
     "terrace-high-dispensary": {"name": "Terrace High (Oakdale)", "dispensary_id": "6a1a3a1565690a3289d23d81"},
+    # 2026-12-05: shops that lost their menu to the Weedmaps block (2026-11-14).
+    # Read from each shop's own public storefront on notice with opt-out.
+    "hopkis-dispensary": {"name": "Hopkins Dispensary", "dispensary_id": "68506ce3837564292aa84aec"},
+    "jens-consulting-llc-dba-fridley-dispensary": {"name": "Fridley Dispensary", "dispensary_id": "68506d441e456fb7be822dd3"},
+    "holy-smokes-cannabis": {"name": "Holy Smokes (Minneapolis)", "dispensary_id": "693a1c051d6e2963c7f5ec1a"},
+    "sweet-leaves": {"name": "Sweetleaves (North Loop)", "dispensary_id": "65ae80f7dbecc7000934725c"},
+    "mnloon": {"name": "MnLooN (Minneapolis)", "dispensary_id": "68470a6d571599775956407e"},
+    "mnloon-1": {"name": "MnLooN (St. Paul)", "dispensary_id": "68470b032dd359943b17cb7c"},
 }
 
 SKIP_TYPES = {"accessories", "apparel", "merch", "gear", "n/a"}

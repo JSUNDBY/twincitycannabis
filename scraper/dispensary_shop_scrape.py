@@ -52,6 +52,11 @@ KNOWN_SHOPS = [
     # Weedmaps menu has been unreadable since the 406 block began that day;
     # this is the shop's own storefront (linked from docdabs.com).
     ("dabney-s-cannabis-co", "dabneys.dispensary.shop"),
+    # 2026-12-05: shops that lost their menu to the Weedmaps block (2026-11-14).
+    # Read from each shop's own public storefront on notice with opt-out.
+    ("green-canopy-inc", "greencanopymn.dispensary.shop"),
+    ("urban-green-dispensary", "urbangreen.dispensary.shop"),
+    ("bloomn", "bloomncannabis.dispensary.shop"),
 ]
 
 # dispensary.shop categories that are never cannabis products and should
