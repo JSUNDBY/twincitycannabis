@@ -149,7 +149,10 @@ def main():
 
     if nc_entries:
         nc_block = ",\n".join(nc_entries)
-        new_products = products_text.rstrip().rstrip(",") + ",\n" + nc_block + "\n"
+        # No leading comma when the array is empty (a total platform outage
+        # can leave nothing ahead of this block), or data.js stops parsing.
+        kept = products_text.rstrip().rstrip(",")
+        new_products = (kept + ",\n" if kept.strip() else "\n") + nc_block + "\n"
         content = content[:start] + new_products + content[end:]
 
     DATA_JS.write_text(content)

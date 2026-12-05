@@ -157,7 +157,10 @@ def main():
 
     if dutchie_entries:
         dutchie_block = ",\n".join(dutchie_entries)
-        new_products = products_text.rstrip().rstrip(",") + ",\n" + dutchie_block + "\n"
+        # No leading comma when the array is empty (a total platform outage
+        # can leave nothing ahead of this block), or data.js stops parsing.
+        kept = products_text.rstrip().rstrip(",")
+        new_products = (kept + ",\n" if kept.strip() else "\n") + dutchie_block + "\n"
         content = content[:start] + new_products + content[end:]
 
     DATA_JS.write_text(content)

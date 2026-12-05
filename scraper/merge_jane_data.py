@@ -259,7 +259,10 @@ def merge_into_data_js(jane_grouped, jane_dispensaries):
     if jane_entries:
         jane_block = ",\n".join(jane_entries)
         # Insert before the closing bracket
-        new_products = products_text.rstrip().rstrip(",") + ",\n" + jane_block + "\n"
+        # No leading comma when the array is empty (a total platform outage
+        # can leave nothing ahead of this block), or data.js stops parsing.
+        kept = products_text.rstrip().rstrip(",")
+        new_products = (kept + ",\n" if kept.strip() else "\n") + jane_block + "\n"
         content = content[:start] + new_products + content[end:]
 
     DATA_JS.write_text(content)
