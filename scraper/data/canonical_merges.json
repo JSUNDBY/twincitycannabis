@@ -1,6 +1,6 @@
 {
- "merged_groups": 387,
- "absorbed": 748,
+ "merged_groups": 385,
+ "absorbed": 772,
  "groups": [
   {
    "key": "tasty gems|cartridge|0.5g|maui wowie",
@@ -54,6 +54,12 @@
    },
    "absorbed": [
     {
+     "name": "Pineapple Burst 3.5G",
+     "shops": [
+      "twin-cities-cannabis-richfield"
+     ]
+    },
+    {
      "name": "Pineapple Burst 3.5g (S)",
      "shops": [
       "highrx"
@@ -69,6 +75,12 @@
     "shops_before": 1
    },
    "absorbed": [
+    {
+     "name": "Hiza Kyte Groovy Pebbles Gummy 5mg THC (10 pack)",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
     {
      "name": "HIZA KYTE GUMMIES GROOVY PEBBLES 50MG",
      "shops": [
@@ -179,28 +191,6 @@
    "shops_after": 2
   },
   {
-   "key": "redwood county weed management|pre-roll|1g|cap junky",
-   "kept": {
-    "name": "Cap Junky Preroll 1g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Cap Junky Preroll 1g",
-     "shops": [
-      "twin-cities-cannabis-richfield"
-     ]
-    },
-    {
-     "name": "Redwood County Weed Management Cap Junky Preroll | 1g",
-     "shops": [
-      "holy-smokes-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "stigma|beverage|10mg|relax tonic",
    "kept": {
     "name": "Stigma RELAX Tonic 10 MG THC + 5 MG CBD",
@@ -289,12 +279,6 @@
      "name": "Mochi Melon | 3.5g",
      "shops": [
       "higher-place"
-     ]
-    },
-    {
-     "name": "Emerald Fire Farms | Mochi Melon | 3.5g Flower | Hybrid",
-     "shops": [
-      "green-canopy-inc"
      ]
     },
     {
@@ -395,28 +379,6 @@
      "name": "Interstellar Kiwi 10mg LIVE ROSIN Gummies - Moonlight Cannabis",
      "shops": [
       "healing-harvest"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "voyageur edibles|edible|100mg|watermelon",
-   "kept": {
-    "name": "Voyageur | Watermelon Gummies | 100mg",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Voyageur | Watermelon Gummies | 100mg",
-     "shops": [
-      "higher-place"
-     ]
-    },
-    {
-     "name": "Watermelon I Gummies | (10pk) 100mg",
-     "shops": [
-      "lake-leaf-dispensary"
      ]
     }
    ],
@@ -664,12 +626,6 @@
    },
    "absorbed": [
     {
-     "name": "AK-47 - 1g AIO Vape Cart",
-     "shops": [
-      "fort-road-cannabis-llc"
-     ]
-    },
-    {
      "name": "AK-47 | AIO | 1g",
      "shops": [
       "sweet-leaves"
@@ -695,32 +651,354 @@
    "shops_after": 2
   },
   {
-   "key": "northpark|cartridge|1g|1 all ct express in ix mixed one pineapple",
+   "key": "campfire cannabis|flower|3.5g|20 32 club fight",
    "kept": {
-    "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
+    "name": "Fight Club | 3.5g | 20.32%",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Fight Club | 3.5g | 20.32%",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Fight Club | 3.5g | 20.32%",
+     "shops": [
+      "feelin-mn"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "northpark|cartridge|1g|kush og",
+   "kept": {
+    "name": "OG Kush | 1g | Cartridge",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "OG Kush | 1g | Cartridge",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "NorthPark | OG Kush | Cartridge | 1G",
+     "shops": [
+      "urban-green-dispensary"
+     ]
+    },
+    {
+     "name": "OG Kush | 1.0g Cartridge (Distillate)",
+     "shops": [
+      "the-cannabis-co"
+     ]
+    },
+    {
+     "name": "OG KUSH (Cartridge) | 1g",
+     "shops": [
+      "the-flower-shop-mn-llc"
+     ]
+    },
+    {
+     "name": "NorthPark OG Kush Vape Cartridge | 1g",
+     "shops": [
+      "holy-smokes-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 5
+  },
+  {
+   "key": "float cannabis co.|flower|3.5g|blue dream",
+   "kept": {
+    "name": "Blue Dream | 3.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Blue Dream | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Float | Blue Dream | 3.5g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "campfire cannabis|flower|3.5g|lit og",
+   "kept": {
+    "name": "Lit OG | 3.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Lit OG | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "LIT OG | 3.5g",
+     "shops": [
+      "dinky-dope-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "sappy pappy|concentrate|1g|luxx sour",
+   "kept": {
+    "name": "Sour Luxx | 1g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Sour Luxx | 1g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Sour Luxx",
+     "shops": [
+      "leafline-labs-st-paul"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "northpark|cartridge|1g|disposable maui wowie",
+   "kept": {
+    "name": "Maui Wowie | 1g | Disposable",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Maui Wowie | 1g | Disposable",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Maui Wowie | 1g Disposable (Distillate)",
+     "shops": [
+      "the-cannabis-co"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "northpark|cartridge|1g|lights northern",
+   "kept": {
+    "name": "Northern Lights | 1g | Cartridge",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Northern Lights | 1g | Cartridge",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Northern Lights | 1.0g Cartridge (Distillate)",
+     "shops": [
+      "the-cannabis-co"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "campfire cannabis|flower|3.5g|burger donny",
+   "kept": {
+    "name": "Donny Burger | 3.5g",
     "shops_before": 2
    },
    "absorbed": [
     {
-     "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
+     "name": "Donny Burger | 3.5g |",
      "shops": [
-      "coastless"
+      "voyager-cannabis-co"
      ]
     },
     {
-     "name": "All In One Vape-IX | Northpark | Mixed | 1g | Pineapple Express | 1 ct",
+     "name": "Donny Burger | 3.5g |",
      "shops": [
-      "coastless"
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Donny Burger - 3.5g",
+     "shops": [
+      "wildflower-north-loop-1"
+     ]
+    }
+   ],
+   "shops_after": 4
+  },
+  {
+   "key": "marawanna|concentrate|0.5g|fresa tropic",
+   "kept": {
+    "name": "Tropic Fresa | 0.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Tropic Fresa | 0.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Tropic Fresa | 0.5g",
+     "shops": [
+      "legit-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "verist fields|flower|3.5g|og uffda",
+   "kept": {
+    "name": "Uffda OG | 3.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Uffda OG | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Uffda OG - Flower - Verist Fields-3.5g",
+     "shops": [
+      "verist-fields"
+     ]
+    },
+    {
+     "name": "Uffda OG | 3.5g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
      ]
     }
    ],
    "shops_after": 3
   },
   {
+   "key": "float cannabis co.|flower|3.5g|crasher hippie",
+   "kept": {
+    "name": "Hippie Crasher | 3.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Hippie Crasher | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Hippie Crasher - 3.5g",
+     "shops": [
+      "lake-daze"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "verist fields|flower|3.5g|goat stoned",
+   "kept": {
+    "name": "Stoned Goat | 3.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Stoned Goat | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Stoned Goat - 3.5g",
+     "shops": [
+      "lake-daze"
+     ]
+    },
+    {
+     "name": "Stoned Goat - Flower - Verist Fields-3.5g",
+     "shops": [
+      "verist-fields"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
+   "key": "marawanna|concentrate|0.5g|mintz octane",
+   "kept": {
+    "name": "Octane Mintz | 0.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Octane Mintz | 0.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Octane Mintz | 0.5g",
+     "shops": [
+      "legit-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "marawanna|concentrate|0.5g|de dulce fresa",
+   "kept": {
+    "name": "Dulce De Fresa | 0.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Dulce De Fresa | 0.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Dulce De Fresa | 0.5g",
+     "shops": [
+      "legit-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "(inc)ensored|edible|100mg|peach summer",
    "kept": {
     "name": "Summer Peach [10pk] (100mg)",
-    "shops_before": 6
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -730,7 +1008,7 @@
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 6
   },
   {
    "key": "unbound|cartridge|1g|daddy grand purple",
@@ -764,7 +1042,7 @@
    "key": "minny grown|edible|200mg|bluebeary boundary waters",
    "kept": {
     "name": "Boundary Waters Bluebeary [20pk] (200mg)",
-    "shops_before": 4
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -792,13 +1070,13 @@
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 9
   },
   {
    "key": "minny grown|edible|200mg|high sky watermelon",
    "kept": {
     "name": "Sky High Watermelon [20pk] (200mg)",
-    "shops_before": 4
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -826,13 +1104,13 @@
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 9
   },
   {
    "key": "minny grown|edible|200mg|croix st sunrise tropical",
    "kept": {
     "name": "St Croix Tropical Sunrise [20pk] (200mg)",
-    "shops_before": 4
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -866,13 +1144,13 @@
      ]
     }
    ],
-   "shops_after": 9
+   "shops_after": 10
   },
   {
    "key": "minny grown|edible|200mg|aurora beary bliss borealis",
    "kept": {
     "name": "Aurora Borealis Beary Bliss [20pk] (200mg)",
-    "shops_before": 4
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -900,13 +1178,13 @@
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 9
   },
   {
    "key": "unbound|cartridge|1g|kush watermelon",
    "kept": {
     "name": "Watermelon Kush",
-    "shops_before": 7
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -916,19 +1194,13 @@
      ]
     },
     {
-     "name": "Unbound | Watermelon Kush | Indica | 1g Cartridge",
-     "shops": [
-      "green-canopy-inc"
-     ]
-    },
-    {
      "name": "Unbound | Watermelon Kush | Cartridge | 1G",
      "shops": [
       "urban-green-dispensary"
      ]
     }
    ],
-   "shops_after": 10
+   "shops_after": 8
   },
   {
    "key": "unbound|cartridge|1g|berry velvet",
@@ -1026,7 +1298,7 @@
    "key": "minny grown|flower|3.5g|scotch soda",
    "kept": {
     "name": "Scotch & Soda",
-    "shops_before": 4
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -1054,7 +1326,7 @@
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 9
   },
   {
    "key": "float|flower|3.5g|cap jar junky",
@@ -1067,22 +1339,6 @@
      "name": "3.5g Jar Cap Junky",
      "shops": [
       "twin-cities-cannabis-richfield"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "unbound|cartridge|1g|1 510 ct distillate ix maui mixed wowie",
-   "kept": {
-    "name": "Distillate 510 Vape-IX | Unbound | Mixed | 1g | Maui Wowie | 1 ct",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Distillate 510 Vape-IX | Unbound | Mixed | 1g | Maui Wowie | 1 ct",
-     "shops": [
-      "bloomn"
      ]
     }
    ],
@@ -1127,6 +1383,22 @@
     }
    ],
    "shops_after": 13
+  },
+  {
+   "key": "unbound|cartridge|1g|1 510 ct distillate ix maui mixed wowie",
+   "kept": {
+    "name": "Distillate 510 Vape-IX | Unbound | Mixed | 1g | Maui Wowie | 1 ct",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Distillate 510 Vape-IX | Unbound | Mixed | 1g | Maui Wowie | 1 ct",
+     "shops": [
+      "bloomn"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "unbound|cartridge|1g|1 510 ct distillate ix mixed zelato",
@@ -1238,7 +1510,7 @@
    "key": "minny grown|flower|3.5g|tamarindo",
    "kept": {
     "name": "Tamarindo",
-    "shops_before": 5
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -1297,7 +1569,7 @@
      ]
     }
    ],
-   "shops_after": 15
+   "shops_after": 16
   },
   {
    "key": "minny grown|flower|3.5g|franken pine",
@@ -1325,7 +1597,7 @@
    "key": "minny grown|flower|3.5g|lemons sour",
    "kept": {
     "name": "Sour Lemons",
-    "shops_before": 4
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -1372,7 +1644,7 @@
      ]
     }
    ],
-   "shops_after": 12
+   "shops_after": 13
   },
   {
    "key": "minny grown|flower|3.5g|purple starfruit",
@@ -1421,80 +1693,10 @@
    "shops_after": 8
   },
   {
-   "key": "minny grown|flower|3.5g|bumper og",
-   "kept": {
-    "name": "Bumper OG",
-    "shops_before": 4
-   },
-   "absorbed": [
-    {
-     "name": "Bumper OG 3.5g",
-     "shops": [
-      "twin-cities-cannabis-richfield"
-     ]
-    },
-    {
-     "name": "Bumper OG | 3.5g | Minny Grown",
-     "shops": [
-      "higher-place"
-     ]
-    },
-    {
-     "name": "Bumper OG 1/8",
-     "shops": [
-      "twin-cities-high-llc"
-     ]
-    },
-    {
-     "name": "Bumper OG | Prepacked | 3.5g | Minny Grown |",
-     "shops": [
-      "black-bear-weed-dispensary-winona"
-     ]
-    },
-    {
-     "name": "Minny Grown Bumper OG 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Minny Grown | Bumper OG | 3.5g Flower | Hybrid",
-     "shops": [
-      "green-canopy-inc"
-     ]
-    },
-    {
-     "name": "Bumper OG - 3.5g",
-     "shops": [
-      "lake-daze"
-     ]
-    },
-    {
-     "name": "BUMPER OG (Pre-packed) | 3.5g",
-     "shops": [
-      "the-flower-shop-mn-llc"
-     ]
-    },
-    {
-     "name": "Minny Grown Bumper OG | 3.5g",
-     "shops": [
-      "holy-smokes-cannabis"
-     ]
-    },
-    {
-     "name": "Minny Grown | Bumper OG Flower Hybrid | 3.5g",
-     "shops": [
-      "mnloon"
-     ]
-    }
-   ],
-   "shops_after": 14
-  },
-  {
    "key": "minny grown|flower|3.5g|cheddar cheeze",
    "kept": {
     "name": "Cheddar Cheeze",
-    "shops_before": 8
+    "shops_before": 9
    },
    "absorbed": [
     {
@@ -1541,7 +1743,7 @@
      ]
     }
    ],
-   "shops_after": 16
+   "shops_after": 17
   },
   {
    "key": "verist fields|flower|3.5g|double grape sour",
@@ -1550,6 +1752,12 @@
     "shops_before": 1
    },
    "absorbed": [
+    {
+     "name": "Double Sour Grape | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
     {
      "name": "Double Sour Grape - Flower - Verist Fields - 3.5g",
      "shops": [
@@ -1569,7 +1777,7 @@
      ]
     }
    ],
-   "shops_after": 4
+   "shops_after": 5
   },
   {
    "key": "verist fields|flower|3.5g|ice mimosa",
@@ -1657,6 +1865,12 @@
    },
    "absorbed": [
     {
+     "name": "God's Breath | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
      "name": "God's Breath - 3.5g",
      "shops": [
       "wildflower-north-loop-1"
@@ -1675,7 +1889,7 @@
      ]
     }
    ],
-   "shops_after": 4
+   "shops_after": 5
   },
   {
    "key": "campfire cannabis|pre-roll|1g|1 ct octane purple",
@@ -1754,6 +1968,70 @@
      "name": "SUPER LEMON HAZE (Cartridge) | 1g",
      "shops": [
       "the-flower-shop-mn-llc"
+     ]
+    }
+   ],
+   "shops_after": 12
+  },
+  {
+   "key": "minny grown|flower|3.5g|bumper og",
+   "kept": {
+    "name": "Bumper OG",
+    "shops_before": 3
+   },
+   "absorbed": [
+    {
+     "name": "Bumper OG | 3.5g | Minny Grown",
+     "shops": [
+      "higher-place"
+     ]
+    },
+    {
+     "name": "Bumper OG 1/8",
+     "shops": [
+      "twin-cities-high-llc"
+     ]
+    },
+    {
+     "name": "Bumper OG | Prepacked | 3.5g | Minny Grown |",
+     "shops": [
+      "black-bear-weed-dispensary-winona"
+     ]
+    },
+    {
+     "name": "Minny Grown Bumper OG 3.5g",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Minny Grown | Bumper OG | 3.5g Flower | Hybrid",
+     "shops": [
+      "green-canopy-inc"
+     ]
+    },
+    {
+     "name": "Bumper OG - 3.5g",
+     "shops": [
+      "lake-daze"
+     ]
+    },
+    {
+     "name": "BUMPER OG (Pre-packed) | 3.5g",
+     "shops": [
+      "the-flower-shop-mn-llc"
+     ]
+    },
+    {
+     "name": "Minny Grown Bumper OG | 3.5g",
+     "shops": [
+      "holy-smokes-cannabis"
+     ]
+    },
+    {
+     "name": "Minny Grown | Bumper OG Flower Hybrid | 3.5g",
+     "shops": [
+      "mnloon"
      ]
     }
    ],
@@ -2013,7 +2291,6 @@
     {
      "name": "Evercrisp",
      "shops": [
-      "green-goods-burnsville",
       "minnesota-medical-solutions-bloomington",
       "minnesota-medical-solutions-moorhead"
      ]
@@ -2051,269 +2328,6 @@
     }
    ],
    "shops_after": 21
-  },
-  {
-   "key": "moonlight|flower|3.5g|energy fresh lemon vibey",
-   "kept": {
-    "name": "Vibey Energy 1/8 - Lemon Fresh",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Lemon Fresh | 3.5G | Sativa Vibey Energy",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "northpark|cartridge|1g|disposable express pineapple",
-   "kept": {
-    "name": "Pineapple Express | 1G Disposable | Sativa",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Northpark | Pineapple Express | Sativa | 1g Disposable",
-     "shops": [
-      "green-canopy-inc"
-     ]
-    },
-    {
-     "name": "Pineapple Express  | 1g Disposable (Distillate)",
-     "shops": [
-      "the-cannabis-co"
-     ]
-    }
-   ],
-   "shops_after": 3
-  },
-  {
-   "key": "rythm|flower|7g|durban z",
-   "kept": {
-    "name": "Durban Z",
-    "shops_before": 7
-   },
-   "absorbed": [
-    {
-     "name": "FLOWER Durban Z | 7g Popcorn | Sativa",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    },
-    {
-     "name": "Rythm Durban Z Popcorn 7g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Rythm | Durban Z | 7g",
-     "shops": [
-      "dabney-s-cannabis-co"
-     ]
-    },
-    {
-     "name": "Durban Z | Flower | 7g",
-     "shops": [
-      "green-rose"
-     ]
-    },
-    {
-     "name": "Durban Z",
-     "shops": [
-      "leafline-labs-eagan",
-      "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-new-hope",
-      "rise-willmar"
-     ]
-    },
-    {
-     "name": "RYTHM | Durban Z | 7g",
-     "shops": [
-      "terrace-high-dispensary"
-     ]
-    },
-    {
-     "name": "Durban Z | 7g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 13
-  },
-  {
-   "key": "mischief|flower|3.5g|foot froot",
-   "kept": {
-    "name": "Froot by the Foot | 3.5G | Hybrid",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Mischief | Froot By The Foot | 3.5g",
-     "shops": [
-      "urban-green-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "good green|flower|3.5g|chem cookies n",
-   "kept": {
-    "name": "Chem n' Cookies | 3.5g",
-    "shops_before": 6
-   },
-   "absorbed": [
-    {
-     "name": "Chem N\u2019 Cookies | 3.5G | Hybrid",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    },
-    {
-     "name": "Chem n' Cookies",
-     "shops": [
-      "leafline-labs-eagan",
-      "leafline-labs-st-cloud",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-willmar"
-     ]
-    }
-   ],
-   "shops_after": 8
-  },
-  {
-   "key": "rythm|flower|7g|1 runtz",
-   "kept": {
-    "name": "Runtz S1",
-    "shops_before": 8
-   },
-   "absorbed": [
-    {
-     "name": "Runtz S1 | 7G Popcorn | Hybrid",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    },
-    {
-     "name": "Runtz S1",
-     "shops": [
-      "leafline-labs-eagan",
-      "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-new-hope",
-      "rise-willmar"
-     ]
-    },
-    {
-     "name": "Runtz S1 | 7g",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    }
-   ],
-   "shops_after": 11
-  },
-  {
-   "key": "northpark|flower|3.5g|taffy turtle",
-   "kept": {
-    "name": "Turtle Taffy | 3.5G | Indica",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Northpark Turtle Taffy 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "good green|flower|3.5g|delight jack",
-   "kept": {
-    "name": "Jack's Delight | 3.5g",
-    "shops_before": 8
-   },
-   "absorbed": [
-    {
-     "name": "Jack\u2019s Delight | 3.5G | Sativa",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    },
-    {
-     "name": "Jack's Delight 3.5g",
-     "shops": [
-      "dabney-s-cannabis-co"
-     ]
-    },
-    {
-     "name": "Jack's Delight",
-     "shops": [
-      "minnesota-medical-solutions"
-     ]
-    },
-    {
-     "name": "Jack's Delight",
-     "shops": [
-      "green-goods-burnsville",
-      "minnesota-medical-solutions-bloomington"
-     ]
-    },
-    {
-     "name": "Jack's Delight | 3.5g",
-     "shops": [
-      "leafline-labs-eagan",
-      "leafline-labs-st-paul",
-      "minnesota-medical-solutions-moorhead",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-new-hope",
-      "rise-willmar"
-     ]
-    },
-    {
-     "name": "Jack's Delight | 3.5g",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    },
-    {
-     "name": "Jack's Delight | 3.5g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 16
-  },
-  {
-   "key": "unbound|cartridge|1g|granddaddy purple",
-   "kept": {
-    "name": "Granddaddy Purple 1g Cart",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "GRANDDADDY PURPLE (Cartridge) | 1g",
-     "shops": [
-      "the-flower-shop-mn-llc"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "grasslandz|cartridge|1g|disposable dream peaches",
@@ -2436,28 +2450,6 @@
    "shops_after": 5
   },
   {
-   "key": "unbound|cartridge|1g|distillate haze lemon super",
-   "kept": {
-    "name": "Super Lemon Haze | Distillate Cartridge | 1g | Unbound |",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Unbound Super Lemon Haze 1g Distillate Cartridge",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Unbound | Super Lemon Haze | Distillate Vape Cart | 1g",
-     "shops": [
-      "bloom-wellness-dispensary-st-paul"
-     ]
-    }
-   ],
-   "shops_after": 3
-  },
-  {
    "key": "unbound|cartridge|1g|daddy distillate grand purple",
    "kept": {
     "name": "Grand Daddy Purple | Distillate Cartridge | 1g | Unbound |",
@@ -2474,6 +2466,28 @@
      "name": "Grand Daddy Purple 1g Distillate",
      "shops": [
       "dinky-dope-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
+   "key": "unbound|cartridge|1g|distillate haze lemon super",
+   "kept": {
+    "name": "Super Lemon Haze | Distillate Cartridge | 1g | Unbound |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Unbound Super Lemon Haze 1g Distillate Cartridge",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Unbound | Super Lemon Haze | Distillate Vape Cart | 1g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
      ]
     }
    ],
@@ -2677,7 +2691,7 @@
    "key": "good green|flower|3.5g|beaver cookies",
    "kept": {
     "name": "Beaver Cookies | 3.5g",
-    "shops_before": 8
+    "shops_before": 7
    },
    "absorbed": [
     {
@@ -2757,6 +2771,22 @@
     }
    ],
    "shops_after": 8
+  },
+  {
+   "key": "northpark|cartridge|1g|1 all ct express in ix mixed one pineapple",
+   "kept": {
+    "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "All In One Vape-IX | Northpark | Mixed | 1g | Pineapple Express | 1 ct",
+     "shops": [
+      "coastless"
+     ]
+    }
+   ],
+   "shops_after": 3
   },
   {
    "key": "unbound|cartridge|1g|blue distillate dream",
@@ -2839,6 +2869,12 @@
    },
    "absorbed": [
     {
+     "name": "Cap Junky | 7G |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
      "name": "Cap Junky | 7g",
      "shops": [
       "legit-cannabis"
@@ -2851,7 +2887,7 @@
      ]
     }
    ],
-   "shops_after": 3
+   "shops_after": 4
   },
   {
    "key": "unbound|flower|3.5g|wilfunk",
@@ -2941,7 +2977,6 @@
      "shops": [
       "green-goods-woodbury",
       "minnesota-medical-solutions",
-      "minnesota-medical-solutions-rochester",
       "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
@@ -2973,7 +3008,7 @@
      ]
     }
    ],
-   "shops_after": 15
+   "shops_after": 14
   },
   {
    "key": "unbound|cartridge|1g|distillate haze strawberry",
@@ -2995,13 +3030,19 @@
      ]
     },
     {
+     "name": "STRAWBERRY HAZE DISTILLATE CARTRIDGE - UNBOUND | 1g",
+     "shops": [
+      "altitude-dispensary"
+     ]
+    },
+    {
      "name": "Unbound | Strawberry Haze | Distillate Vape Cart | 1g",
      "shops": [
       "bloom-wellness-dispensary-st-paul"
      ]
     }
    ],
-   "shops_after": 4
+   "shops_after": 5
   },
   {
    "key": "campfire cannabis|flower|3.5g|soap",
@@ -3038,9 +3079,15 @@
      "shops": [
       "legit-cannabis"
      ]
+    },
+    {
+     "name": "BERRY VELVET DISTILLATE CARTRIDGE - UNBOUND | 1g",
+     "shops": [
+      "altitude-dispensary"
+     ]
     }
    ],
-   "shops_after": 2
+   "shops_after": 3
   },
   {
    "key": "unbound|flower|3.5g|fanta hawaiian",
@@ -3106,21 +3153,33 @@
      "shops": [
       "dinky-dope-dispensary"
      ]
+    },
+    {
+     "name": "WATERMELON KUSH DISTILLATE CARTRIDGE - UNBOUND | 1g",
+     "shops": [
+      "altitude-dispensary"
+     ]
     }
    ],
-   "shops_after": 3
+   "shops_after": 4
   },
   {
    "key": "good green|flower|7g|beaver cookies",
    "kept": {
     "name": "Beaver Cookies | 7g",
-    "shops_before": 8
+    "shops_before": 7
    },
    "absorbed": [
     {
      "name": "Good Green Beaver Cookies 7g",
      "shops": [
       "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Beaver Cookies",
+     "shops": [
+      "rise-new-hope"
      ]
     },
     {
@@ -3170,6 +3229,12 @@
    },
    "absorbed": [
     {
+     "name": "Sunset Sherbert | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
      "name": "SUNSET SHERBERT (Pre-packed) | 3.5g",
      "shops": [
       "the-flower-shop-mn-llc"
@@ -3182,7 +3247,7 @@
      ]
     }
    ],
-   "shops_after": 3
+   "shops_after": 4
   },
   {
    "key": "tasty gems|edible|100mg|berry blue sapphire",
@@ -3250,6 +3315,74 @@
    "shops_after": 13
   },
   {
+   "key": "rythm|flower|7g|durban z",
+   "kept": {
+    "name": "Durban Z",
+    "shops_before": 7
+   },
+   "absorbed": [
+    {
+     "name": "Rythm Durban Z Popcorn 7g",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Rythm | Durban Z | 7g",
+     "shops": [
+      "dabney-s-cannabis-co"
+     ]
+    },
+    {
+     "name": "Durban Z | Flower | 7g",
+     "shops": [
+      "green-rose"
+     ]
+    },
+    {
+     "name": "Durban Z",
+     "shops": [
+      "leafline-labs-eagan",
+      "leafline-labs-st-cloud",
+      "leafline-labs-st-paul",
+      "rise-baxter",
+      "rise-mankato",
+      "rise-new-hope",
+      "rise-willmar"
+     ]
+    },
+    {
+     "name": "RYTHM | Durban Z | 7g",
+     "shops": [
+      "terrace-high-dispensary"
+     ]
+    },
+    {
+     "name": "Durban Z | 7g",
+     "shops": [
+      "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 12
+  },
+  {
+   "key": "tasty gems|edible|100mg|amethyst double grape",
+   "kept": {
+    "name": "Tasty Gems Double Grape Amethyst Gummy 10mg THC (10 pack)",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Tasty Gems Gummies- Double Grape Amethyst 100mg",
+     "shops": [
+      "northern-crown-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "tasty gems|edible|100mg|lemonade pink tourmaline",
    "kept": {
     "name": "Tasty Gems Pink Tourmaline Lemonade Gummy 10mg THC (10 pack)",
@@ -3304,22 +3437,6 @@
     }
    ],
    "shops_after": 11
-  },
-  {
-   "key": "tasty gems|edible|100mg|amethyst double grape",
-   "kept": {
-    "name": "Tasty Gems Double Grape Amethyst Gummy 10mg THC (10 pack)",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Tasty Gems Gummies- Double Grape Amethyst 100mg",
-     "shops": [
-      "northern-crown-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "minneleaf|edible|50mg|bar chocolate dark",
@@ -3564,7 +3681,7 @@
    "key": "rythm|flower|7g|animal scout",
    "kept": {
     "name": "Animal Scout",
-    "shops_before": 9
+    "shops_before": 8
    },
    "absorbed": [
     {
@@ -3596,7 +3713,7 @@
      ]
     }
    ],
-   "shops_after": 14
+   "shops_after": 13
   },
   {
    "key": "rythm|flower|7g|gogurtz",
@@ -3615,7 +3732,6 @@
      "name": "Gogurtz | 7g",
      "shops": [
       "green-goods-blaine",
-      "green-goods-duluth",
       "minnesota-medical-solutions-rochester"
      ]
     },
@@ -3649,28 +3765,6 @@
      "name": "Killer Cupcake 3.5g (H)",
      "shops": [
       "highrx"
-     ]
-    }
-   ],
-   "shops_after": 3
-  },
-  {
-   "key": "verist fields|concentrate|1g|cured glacier pappy resin sappy sour valley",
-   "kept": {
-    "name": "Sappy Pappy Glacier Valley Sour 1g Cured Resin",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Sappy Pappy Cured Resin - Glacier Valley Sour - 1g",
-     "shops": [
-      "lake-daze"
-     ]
-    },
-    {
-     "name": "Glacier Valley Sour - Cured Resin - Sappy Pappy - 1g",
-     "shops": [
-      "verist-fields"
      ]
     }
    ],
@@ -3731,6 +3825,28 @@
     }
    ],
    "shops_after": 8
+  },
+  {
+   "key": "verist fields|concentrate|1g|cured glacier pappy resin sappy sour valley",
+   "kept": {
+    "name": "Sappy Pappy Glacier Valley Sour 1g Cured Resin",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Sappy Pappy Cured Resin - Glacier Valley Sour - 1g",
+     "shops": [
+      "lake-daze"
+     ]
+    },
+    {
+     "name": "Glacier Valley Sour - Cured Resin - Sappy Pappy - 1g",
+     "shops": [
+      "verist-fields"
+     ]
+    }
+   ],
+   "shops_after": 3
   },
   {
    "key": "rythm|flower|3.5g|glove velvet",
@@ -3831,6 +3947,28 @@
    "shops_after": 2
   },
   {
+   "key": "granny's|edible|50mg|mores pretzels",
+   "kept": {
+    "name": "Granny's Pretzels - S'mores [50pk] (50mg)",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Granny's S'mores Pretzels 1mg THC (50 pack)",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "S'mores Pretzels 50mg - Granny's",
+     "shops": [
+      "flame-flora"
+     ]
+    }
+   ],
+   "shops_after": 4
+  },
+  {
    "key": "rythm|flower|28g|gogurtz",
    "kept": {
     "name": "Gogurtz | 28g",
@@ -3864,20 +4002,293 @@
    "shops_after": 9
   },
   {
-   "key": "flor|flower|3.5g|breath mendo",
+   "key": "northpark|cartridge|1g|disposable express pineapple",
    "kept": {
-    "name": "Flor | Mendo Breath | 3.5g Flower | Indica",
+    "name": "Pineapple Express | 1g | Disposable",
     "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "MENDO BREATH (Bulk) | 3.5g",
+     "name": "Northpark | Pineapple Express | Sativa | 1g Disposable",
      "shops": [
-      "the-flower-shop-mn-llc"
+      "green-canopy-inc"
+     ]
+    },
+    {
+     "name": "Pineapple Express  | 1g Disposable (Distillate)",
+     "shops": [
+      "the-cannabis-co"
      ]
     }
    ],
-   "shops_after": 2
+   "shops_after": 3
+  },
+  {
+   "key": "campfire cannabis|flower|3.5g|guava",
+   "kept": {
+    "name": "Guava - 3.5g",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Guava | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Guava | 3.5g Flower",
+     "shops": [
+      "lake-leaf-cultivation-1",
+      "lake-leaf-dispensary"
+     ]
+    },
+    {
+     "name": "Guava | 3.5g",
+     "shops": [
+      "dinky-dope-dispensary",
+      "legit-cannabis"
+     ]
+    },
+    {
+     "name": "Guava 3.5g - Campfire Cannabis",
+     "shops": [
+      "flame-flora"
+     ]
+    }
+   ],
+   "shops_after": 8
+  },
+  {
+   "key": "campfire cannabis|flower|7g|octane purple",
+   "kept": {
+    "name": "Purple Octane | 7g",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Purple Octane | 7g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Campfire Cannabis | Purple Octane | 7g",
+     "shops": [
+      "terrace-high-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 4
+  },
+  {
+   "key": "campfire cannabis|flower|3.5g|mac stomper",
+   "kept": {
+    "name": "Mac Stomper | 3.5g Flower",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Mac Stomper | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Mac Stomper - 3.5g",
+     "shops": [
+      "wildflower-north-loop-1"
+     ]
+    }
+   ],
+   "shops_after": 4
+  },
+  {
+   "key": "float cannabis co.|flower|3.5g|purple starfruit",
+   "kept": {
+    "name": "Purple Starfruit",
+    "shops_before": 7
+   },
+   "absorbed": [
+    {
+     "name": "Purple Starfruit | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Purple Starfruit - 3.5g",
+     "shops": [
+      "lake-daze"
+     ]
+    }
+   ],
+   "shops_after": 9
+  },
+  {
+   "key": "verist fields|flower|3.5g|frost valley",
+   "kept": {
+    "name": "Verist Fields | Valley Frost Hybrid Flower | 3.5g",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Valley Frost | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Valley Frost - 3.5g",
+     "shops": [
+      "lake-daze"
+     ]
+    },
+    {
+     "name": "Valley Frost - Flower - Verist Fields - 3.5g",
+     "shops": [
+      "verist-fields"
+     ]
+    },
+    {
+     "name": "Valley Frost | 3.5g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
+     ]
+    },
+    {
+     "name": "Verist Fields | Valley Frost | 3.5g",
+     "shops": [
+      "terrace-high-dispensary"
+     ]
+    },
+    {
+     "name": "Valley Frost | 3.5g",
+     "shops": [
+      "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 8
+  },
+  {
+   "key": "sappy pappy|concentrate|1g|glacier sour valley",
+   "kept": {
+    "name": "Glacier Valley Sour",
+    "shops_before": 5
+   },
+   "absorbed": [
+    {
+     "name": "Glacier Valley Sour | 1g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Glacier Valley Sour | 1g",
+     "shops": [
+      "legit-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 7
+  },
+  {
+   "key": "float cannabis co.|flower|3.5g|donut pineapple",
+   "kept": {
+    "name": "Pineapple Donut",
+    "shops_before": 8
+   },
+   "absorbed": [
+    {
+     "name": "Pineapple Donut | 3.5g  |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    }
+   ],
+   "shops_after": 9
+  },
+  {
+   "key": "verist fields|flower|3.5g|jesus platinum",
+   "kept": {
+    "name": "Platinum Jesus",
+    "shops_before": 4
+   },
+   "absorbed": [
+    {
+     "name": "Platinum Jesus | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Platinum Jesus - 3.5g",
+     "shops": [
+      "lake-daze"
+     ]
+    },
+    {
+     "name": "Platinum Jesus - Flower - Verist Fields - 3.5g",
+     "shops": [
+      "verist-fields"
+     ]
+    }
+   ],
+   "shops_after": 7
+  },
+  {
+   "key": "good green|flower|3.5g|delight jack",
+   "kept": {
+    "name": "Jack's Delight | 3.5g",
+    "shops_before": 8
+   },
+   "absorbed": [
+    {
+     "name": "Jack's Delight 3.5g",
+     "shops": [
+      "dabney-s-cannabis-co"
+     ]
+    },
+    {
+     "name": "Jack's Delight",
+     "shops": [
+      "minnesota-medical-solutions"
+     ]
+    },
+    {
+     "name": "Jack's Delight",
+     "shops": [
+      "green-goods-burnsville",
+      "minnesota-medical-solutions-bloomington"
+     ]
+    },
+    {
+     "name": "Jack's Delight | 3.5g",
+     "shops": [
+      "leafline-labs-eagan",
+      "leafline-labs-st-paul",
+      "minnesota-medical-solutions-moorhead",
+      "rise-baxter",
+      "rise-mankato",
+      "rise-new-hope",
+      "rise-willmar"
+     ]
+    },
+    {
+     "name": "Jack's Delight | 3.5g",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    },
+    {
+     "name": "Jack's Delight | 3.5g",
+     "shops": [
+      "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 15
   },
   {
    "key": "unbound|cartridge|1g|haze strawberry",
@@ -4269,34 +4680,6 @@
    "shops_after": 2
   },
   {
-   "key": "northpark|cartridge|1g|kush og",
-   "kept": {
-    "name": "NorthPark | OG Kush | Cartridge | 1G",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "OG Kush | 1.0g Cartridge (Distillate)",
-     "shops": [
-      "the-cannabis-co"
-     ]
-    },
-    {
-     "name": "OG KUSH (Cartridge) | 1g",
-     "shops": [
-      "the-flower-shop-mn-llc"
-     ]
-    },
-    {
-     "name": "NorthPark OG Kush Vape Cartridge | 1g",
-     "shops": [
-      "holy-smokes-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 4
-  },
-  {
    "key": "northpark|cartridge|1g|trainwreck",
    "kept": {
     "name": "NorthPark | Trainwreck | Vape | 1G",
@@ -4545,44 +4928,6 @@
    "shops_after": 3
   },
   {
-   "key": "verist fields|flower|3.5g|jesus platinum",
-   "kept": {
-    "name": "Platinum Jesus",
-    "shops_before": 4
-   },
-   "absorbed": [
-    {
-     "name": "Platinum Jesus - 3.5g",
-     "shops": [
-      "lake-daze"
-     ]
-    },
-    {
-     "name": "Platinum Jesus - Flower - Verist Fields - 3.5g",
-     "shops": [
-      "verist-fields"
-     ]
-    }
-   ],
-   "shops_after": 6
-  },
-  {
-   "key": "float cannabis co.|flower|3.5g|purple starfruit",
-   "kept": {
-    "name": "Purple Starfruit",
-    "shops_before": 7
-   },
-   "absorbed": [
-    {
-     "name": "Purple Starfruit - 3.5g",
-     "shops": [
-      "lake-daze"
-     ]
-    }
-   ],
-   "shops_after": 8
-  },
-  {
    "key": "minny grown|edible|200mg|20 croix pk st sunrise tropical",
    "kept": {
     "name": "St. Croix Tropical Sunrise - 10mg Cannabis THC Gummies - 20pk",
@@ -4593,22 +4938,6 @@
      "name": "Minny Grown St. Croix Tropical Sunrise Gummies 20pk 200mg | .2g",
      "shops": [
       "holy-smokes-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "verist fields|flower|3.5g|goat stoned",
-   "kept": {
-    "name": "Stoned Goat - 3.5g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Stoned Goat - Flower - Verist Fields-3.5g",
-     "shops": [
-      "verist-fields"
      ]
     }
    ],
@@ -4651,46 +4980,6 @@
     }
    ],
    "shops_after": 2
-  },
-  {
-   "key": "verist fields|flower|3.5g|frost valley",
-   "kept": {
-    "name": "Verist Fields | Valley Frost Hybrid Flower | 3.5g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Valley Frost - 3.5g",
-     "shops": [
-      "lake-daze"
-     ]
-    },
-    {
-     "name": "Valley Frost - Flower - Verist Fields - 3.5g",
-     "shops": [
-      "verist-fields"
-     ]
-    },
-    {
-     "name": "Valley Frost | 3.5g",
-     "shops": [
-      "bloom-wellness-dispensary-st-paul"
-     ]
-    },
-    {
-     "name": "Verist Fields | Valley Frost | 3.5g",
-     "shops": [
-      "terrace-high-dispensary"
-     ]
-    },
-    {
-     "name": "Valley Frost | 3.5g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 7
   },
   {
    "key": "fl\u00f6r|flower|3.5g|02 z",
@@ -4783,70 +5072,6 @@
    "shops_after": 5
   },
   {
-   "key": "campfire cannabis|flower|3.5g|guava",
-   "kept": {
-    "name": "Guava - 3.5g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Guava | 3.5g Flower",
-     "shops": [
-      "lake-leaf-cultivation-1",
-      "lake-leaf-dispensary"
-     ]
-    },
-    {
-     "name": "Guava | 3.5g",
-     "shops": [
-      "dinky-dope-dispensary",
-      "legit-cannabis"
-     ]
-    },
-    {
-     "name": "Guava 3.5g - Campfire Cannabis",
-     "shops": [
-      "flame-flora"
-     ]
-    }
-   ],
-   "shops_after": 7
-  },
-  {
-   "key": "campfire cannabis|flower|3.5g|mac stomper",
-   "kept": {
-    "name": "Mac Stomper - 3.5g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Mac Stomper | 3.5g Flower",
-     "shops": [
-      "lake-leaf-cultivation-1",
-      "lake-leaf-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 4
-  },
-  {
-   "key": "granny's|edible|50mg|10 creamsicle ct live orange resin",
-   "kept": {
-    "name": "Granny's Live Resin Gummies 5mg - Orange Creamsicle - 10ct",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Granny's - Live Resin Gummies 5mg - Orange Creamsicle - 10ct",
-     "shops": [
-      "mn-thc-co-1",
-      "mn-thc-co-2"
-     ]
-    }
-   ],
-   "shops_after": 4
-  },
-  {
    "key": "blncd|beverage|5mg|adaptogen boost brain elixir",
    "kept": {
     "name": "BLNCD Adaptogen Elixir 5mg - Brain Boost - 12oz",
@@ -4885,16 +5110,16 @@
    "shops_after": 3
   },
   {
-   "key": "campfire cannabis|flower|3.5g|burger donny",
+   "key": "granny's|edible|50mg|10 creamsicle ct live orange resin",
    "kept": {
-    "name": "Donny Burger - 3.5g",
+    "name": "Granny's Live Resin Gummies 5mg - Orange Creamsicle - 10ct",
     "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Donny Burger | 3.5g",
+     "name": "Granny's - Live Resin Gummies 5mg - Orange Creamsicle - 10ct",
      "shops": [
-      "legit-cannabis"
+      "mn-thc-co-1"
      ]
     }
    ],
@@ -4917,22 +5142,6 @@
    "shops_after": 2
   },
   {
-   "key": "verist fields|flower|3.5g|og uffda",
-   "kept": {
-    "name": "Uffda OG - Flower - Verist Fields-3.5g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Uffda OG | 3.5g",
-     "shops": [
-      "bloom-wellness-dispensary-st-paul"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "float|flower|3.5g|canyon grape zkittlez",
    "kept": {
     "name": "Float | Grape Canyon Zkittlez | 3.5g",
@@ -4943,22 +5152,6 @@
      "name": "Float Cannabis Flower- Grape Canyon Zkittlez 3.5g",
      "shops": [
       "northern-crown-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "trailhead|concentrate|0.5g|live rosin sunset trailside",
-   "kept": {
-    "name": "Trailside Sunset | Live Rosin | Vape",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Trailside Sunset 0.5g Live Rosin",
-     "shops": [
-      "dinky-dope-dispensary"
      ]
     }
    ],
@@ -5242,7 +5435,7 @@
    "key": "rythm|flower|3.5g|gogurtz",
    "kept": {
     "name": "Gogurtz",
-    "shops_before": 12
+    "shops_before": 13
    },
    "absorbed": [
     {
@@ -5270,7 +5463,6 @@
      "name": "Gogurtz | 3.5g",
      "shops": [
       "green-goods-blaine",
-      "green-goods-duluth",
       "minnesota-medical-solutions-rochester"
      ]
     },
@@ -5795,7 +5987,7 @@
    "key": "lifted north|flower|3.5g|angel cake",
    "kept": {
     "name": "Angel Cake",
-    "shops_before": 5
+    "shops_before": 4
    },
    "absorbed": [
     {
@@ -5811,7 +6003,7 @@
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 6
   },
   {
    "key": "matchbox farms|flower|3.5g|mclaren",
@@ -5844,22 +6036,6 @@
     }
    ],
    "shops_after": 3
-  },
-  {
-   "key": "native care|flower|3.5g|cherry gelato lemon",
-   "kept": {
-    "name": "Native Care Flower- Lemon Cherry Gelato 3.5g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Lemon Cherry Gelato 3.5G Pre-Pack Flower by Native Care",
-     "shops": [
-      "flame-flora"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "purple prince|flower|3.5g|blueprint forbidden",
@@ -6207,7 +6383,8 @@
      "shops": [
       "leafline-labs-eagan",
       "leafline-labs-st-paul",
-      "rise-baxter"
+      "rise-baxter",
+      "rise-mankato"
      ]
     },
     {
@@ -6232,7 +6409,8 @@
       "green-goods-blaine",
       "green-goods-burnsville",
       "green-goods-duluth",
-      "green-goods-woodbury"
+      "green-goods-woodbury",
+      "minnesota-medical-solutions-rochester"
      ]
     },
     {
@@ -6242,7 +6420,6 @@
       "leafline-labs-st-cloud",
       "leafline-labs-st-paul",
       "minnesota-medical-solutions-bloomington",
-      "minnesota-medical-solutions-rochester",
       "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
@@ -6312,8 +6489,7 @@
      "name": "Hellcat #15 | 3.5g",
      "shops": [
       "green-goods-burnsville",
-      "minnesota-medical-solutions-moorhead",
-      "minnesota-medical-solutions-rochester"
+      "minnesota-medical-solutions-moorhead"
      ]
     },
     {
@@ -6323,7 +6499,7 @@
      ]
     }
    ],
-   "shops_after": 9
+   "shops_after": 8
   },
   {
    "key": "(inc)ensored|edible|100mg|acting express fast pineapple",
@@ -6407,7 +6583,7 @@
    "key": "rythm|flower|28g|brownie scout",
    "kept": {
     "name": "Brownie Scout | 28g",
-    "shops_before": 9
+    "shops_before": 8
    },
    "absorbed": [
     {
@@ -6417,7 +6593,7 @@
      ]
     }
    ],
-   "shops_after": 10
+   "shops_after": 9
   },
   {
    "key": "rythm|flower|28g|velcroz",
@@ -6571,14 +6747,13 @@
    "key": "simple|flower|28g|1 mac",
    "kept": {
     "name": "MAC1",
-    "shops_before": 4
+    "shops_before": 5
    },
    "absorbed": [
     {
      "name": "MAC1 | 28g",
      "shops": [
-      "green-goods-burnsville",
-      "minnesota-medical-solutions"
+      "green-goods-burnsville"
      ]
     }
    ],
@@ -6777,6 +6952,17 @@
    },
    "absorbed": [
     {
+     "name": "Garlic Death",
+     "shops": [
+      "green-goods-blaine",
+      "green-goods-burnsville",
+      "green-goods-duluth",
+      "green-goods-woodbury",
+      "minnesota-medical-solutions-bloomington",
+      "minnesota-medical-solutions-moorhead"
+     ]
+    },
+    {
      "name": "Garlic Death | 7g",
      "shops": [
       "green-goods-blaine",
@@ -6786,7 +6972,7 @@
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 8
   },
   {
    "key": "vireo|flower|3.5g|drops rain",
@@ -6830,8 +7016,8 @@
   {
    "key": "vireo|concentrate|2g|oil rso",
    "kept": {
-    "name": "RSO Oil - Sativa [2g]",
-    "shops_before": 12
+    "name": "RSO Oil - Indica [2g]",
+    "shops_before": 13
    },
    "absorbed": [
     {
@@ -6850,23 +7036,25 @@
      ]
     },
     {
-     "name": "RSO Oil - Indica [2g]",
+     "name": "RSO Oil - Sativa [2g]",
      "shops": [
       "green-goods-blaine",
       "green-goods-burnsville",
-      "green-goods-duluth",
       "green-goods-woodbury",
       "leafline-labs-eagan",
+      "leafline-labs-st-paul",
       "minnesota-medical-solutions",
       "minnesota-medical-solutions-bloomington",
       "minnesota-medical-solutions-moorhead",
       "minnesota-medical-solutions-rochester",
       "rise-baxter",
+      "rise-mankato",
+      "rise-new-hope",
       "rise-willmar"
      ]
     }
    ],
-   "shops_after": 13
+   "shops_after": 15
   },
   {
    "key": "vireo|flower|7g|blizzard sonic super",
@@ -7110,28 +7298,6 @@
    "shops_after": 5
   },
   {
-   "key": "&shine|edible|100mg|blackberry",
-   "kept": {
-    "name": "Blackberry [10pk] (100mg)",
-    "shops_before": 8
-   },
-   "absorbed": [
-    {
-     "name": "Blackberry [10pk] (100mg)",
-     "shops": [
-      "leafline-labs-eagan",
-      "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-new-hope",
-      "rise-willmar"
-     ]
-    }
-   ],
-   "shops_after": 9
-  },
-  {
    "key": "rythm|flower|3.5g|apex orange",
    "kept": {
     "name": "Apex Orange",
@@ -7163,14 +7329,14 @@
    "key": "vireo|flower|7g|15 hellcat",
    "kept": {
     "name": "Hellcat #15 | 7g",
-    "shops_before": 3
+    "shops_before": 2
    },
    "absorbed": [
     {
      "name": "Hellcat #15 | 7g",
      "shops": [
       "green-goods-burnsville",
-      "green-goods-duluth"
+      "minnesota-medical-solutions-moorhead"
      ]
     },
     {
@@ -7180,7 +7346,7 @@
      ]
     }
    ],
-   "shops_after": 5
+   "shops_after": 4
   },
   {
    "key": "vireo|flower|3.5g|blueberry sugar",
@@ -7213,6 +7379,34 @@
     }
    ],
    "shops_after": 4
+  },
+  {
+   "key": "rythm|flower|7g|1 runtz",
+   "kept": {
+    "name": "Runtz S1",
+    "shops_before": 8
+   },
+   "absorbed": [
+    {
+     "name": "Runtz S1",
+     "shops": [
+      "leafline-labs-eagan",
+      "leafline-labs-st-cloud",
+      "leafline-labs-st-paul",
+      "rise-baxter",
+      "rise-mankato",
+      "rise-new-hope",
+      "rise-willmar"
+     ]
+    },
+    {
+     "name": "Runtz S1 | 7g",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    }
+   ],
+   "shops_after": 10
   },
   {
    "key": "sweetleaves|edible|50mg|fruit passion",
@@ -7360,6 +7554,26 @@
      "name": "Erba | Turtle Taffy | 7g",
      "shops": [
       "terrace-high-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 7
+  },
+  {
+   "key": "good green|flower|3.5g|chem cookies n",
+   "kept": {
+    "name": "Chem n' Cookies | 3.5g",
+    "shops_before": 6
+   },
+   "absorbed": [
+    {
+     "name": "Chem n' Cookies",
+     "shops": [
+      "leafline-labs-eagan",
+      "leafline-labs-st-cloud",
+      "rise-baxter",
+      "rise-mankato",
+      "rise-willmar"
      ]
     }
    ],
@@ -7652,22 +7866,6 @@
    "shops_after": 9
   },
   {
-   "key": "sappy pappy|concentrate|1g|glacier sour valley",
-   "kept": {
-    "name": "Glacier Valley Sour",
-    "shops_before": 5
-   },
-   "absorbed": [
-    {
-     "name": "Glacier Valley Sour | 1g",
-     "shops": [
-      "legit-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 6
-  },
-  {
    "key": "tasty gems|cartridge|0.5g|aquamarine dream",
    "kept": {
     "name": "Aquamarine Dream [500mg]",
@@ -7747,14 +7945,13 @@
    "key": "good green|flower|3.5g|glove velvet",
    "kept": {
     "name": "Velvet Glove",
-    "shops_before": 5
+    "shops_before": 6
    },
    "absorbed": [
     {
      "name": "Velvet Glove | 3.5g",
      "shops": [
-      "rise-baxter",
-      "rise-mankato"
+      "rise-baxter"
      ]
     }
    ],
@@ -7811,38 +8008,6 @@
    "shops_after": 7
   },
   {
-   "key": "good green|flower|28g|delight jack",
-   "kept": {
-    "name": "Jack's Delight",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Jack's Delight | 28g",
-     "shops": [
-      "rise-willmar"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "granny's|edible|50mg|mores pretzels",
-   "kept": {
-    "name": "Granny's Pretzels - S'mores [50pk] (50mg)",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "S'mores Pretzels 50mg - Granny's",
-     "shops": [
-      "flame-flora"
-     ]
-    }
-   ],
-   "shops_after": 3
-  },
-  {
    "key": "rythm|flower|14g|1 runtz",
    "kept": {
     "name": "Runtz S1",
@@ -7889,22 +8054,6 @@
     }
    ],
    "shops_after": 2
-  },
-  {
-   "key": "campfire cannabis|flower|7g|octane purple",
-   "kept": {
-    "name": "Purple Octane | 7g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Campfire Cannabis | Purple Octane | 7g",
-     "shops": [
-      "terrace-high-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 3
   },
   {
    "key": "minny grown cannabis|flower|3.5g|lemons sour",
@@ -8121,22 +8270,6 @@
    "shops_after": 2
   },
   {
-   "key": "granny's|edible|50mg|honey mustard pretzels",
-   "kept": {
-    "name": "Honey Mustard Pretzels 50mg - Granny's",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Granny's Honey Mustard Pretzels - 50mg THC",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "grasslandz|edible|100mg|raspberry",
    "kept": {
     "name": "Raspberry Gummies 100mg - Grasslandz",
@@ -8169,22 +8302,6 @@
    "shops_after": 2
   },
   {
-   "key": "grasslandz|cartridge|1g|berry white",
-   "kept": {
-    "name": "Berry White 1g Cartridge - Grasslandz",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Grasslandz CART - Berry White (Hybrid) | 1g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "grasslandz|cartridge|1g|banana kush",
    "kept": {
     "name": "Banana Kush Cart - Grasslandz",
@@ -8201,6 +8318,22 @@
    "shops_after": 2
   },
   {
+   "key": "granny's|edible|50mg|honey mustard pretzels",
+   "kept": {
+    "name": "Honey Mustard Pretzels 50mg - Granny's",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Granny's Honey Mustard Pretzels - 50mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "nebula|cartridge|1g|disposable pop rocket",
    "kept": {
     "name": "Rocket Pop Disposable by Nebula",
@@ -8209,6 +8342,22 @@
    "absorbed": [
     {
      "name": "Nebula Disposable Vape - Rocket Pop (Indica) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "grasslandz|cartridge|1g|berry white",
+   "kept": {
+    "name": "Berry White 1g Cartridge - Grasslandz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Grasslandz CART - Berry White (Hybrid) | 1g",
      "shops": [
       "island-pezi"
      ]
@@ -8361,22 +8510,6 @@
    "shops_after": 2
   },
   {
-   "key": "lakeside cannabis co.|flower|3.5g|zoap",
-   "kept": {
-    "name": "ZOAP (Pre-packed) | 3.5g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Zoap | 3.5g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "dizgo collective|pre-roll|1g|3 hyperion pk",
    "kept": {
     "name": "HYPERION 0.33g 3pk | 1g",
@@ -8385,22 +8518,6 @@
    "absorbed": [
     {
      "name": "Dizgo Hyperion Preroll 3pk | 1g",
-     "shops": [
-      "holy-smokes-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "float cannabis co.|pre-roll|1g|red velvet",
-   "kept": {
-    "name": "RED VELVET PRE ROLL - FLOAT CANNABIS | 1g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Float Red Velvet Preroll | 1g",
      "shops": [
       "holy-smokes-cannabis"
      ]
