@@ -1,6 +1,6 @@
 {
  "merged_groups": 387,
- "absorbed": 805,
+ "absorbed": 804,
  "groups": [
   {
    "key": "tasty gems|cartridge|0.5g|maui wowie",
@@ -2312,6 +2312,22 @@
    "shops_after": 3
   },
   {
+   "key": "campfire cannabis|pre-roll|1g|1 ct octane purple",
+   "kept": {
+    "name": "Pre-Roll Purple Octane - 1g - 1ct",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Purple Octane | 1g Pre Roll | 1 ct",
+     "shops": [
+      "higher-place"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
    "key": "campfire cannabis|flower|3.5g|breath god",
    "kept": {
     "name": "God's Breath | 3.5g | Campfire",
@@ -2346,20 +2362,20 @@
    "shops_after": 5
   },
   {
-   "key": "campfire cannabis|pre-roll|1g|1 ct octane purple",
+   "key": "voyageur edibles|edible|100mg|blueberry",
    "kept": {
-    "name": "Pre-Roll Purple Octane - 1g - 1ct",
-    "shops_before": 2
+    "name": "Voyageur | Blueberry Gummies | 100mg",
+    "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Purple Octane | 1g Pre Roll | 1 ct",
+     "name": "Blueberry I Gummies | (10pk) 100mg",
      "shops": [
-      "higher-place"
+      "lake-leaf-dispensary"
      ]
     }
    ],
-   "shops_after": 3
+   "shops_after": 2
   },
   {
    "key": "oma|edible|200mg|lemon",
@@ -2376,22 +2392,6 @@
     }
    ],
    "shops_after": 8
-  },
-  {
-   "key": "voyageur edibles|edible|100mg|blueberry",
-   "kept": {
-    "name": "Voyageur | Blueberry Gummies | 100mg",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Blueberry I Gummies | (10pk) 100mg",
-     "shops": [
-      "lake-leaf-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "unbound|cartridge|1g|haze lemon super",
@@ -2491,6 +2491,22 @@
    "shops_after": 10
   },
   {
+   "key": "avio supply co.|pre-roll|1g|gas infused",
+   "kept": {
+    "name": "Gummy Gas | Infused Pre-Roll | 1g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Gummy Gas Infused Pre-Roll (1 x 1g)",
+     "shops": [
+      "twin-cities-high-llc"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "rythm|flower|3.5g|animal scout",
    "kept": {
     "name": "Animal Scout",
@@ -2532,22 +2548,6 @@
     }
    ],
    "shops_after": 18
-  },
-  {
-   "key": "avio supply co.|pre-roll|1g|gas infused",
-   "kept": {
-    "name": "Gummy Gas | Infused Pre-Roll | 1g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Gummy Gas Infused Pre-Roll (1 x 1g)",
-     "shops": [
-      "twin-cities-high-llc"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "avio supply co.|pre-roll|1g|auto infused pilot",
@@ -2768,6 +2768,32 @@
    "shops_after": 9
   },
   {
+   "key": "good green|flower|3.5g|chem cookies n",
+   "kept": {
+    "name": "Chem n' Cookies | 3.5g",
+    "shops_before": 6
+   },
+   "absorbed": [
+    {
+     "name": "Chem N\u2019 Cookies | 3.5G | Hybrid",
+     "shops": [
+      "flipside-dispensary-and-music"
+     ]
+    },
+    {
+     "name": "Chem n' Cookies",
+     "shops": [
+      "leafline-labs-eagan",
+      "leafline-labs-st-cloud",
+      "rise-baxter",
+      "rise-mankato",
+      "rise-willmar"
+     ]
+    }
+   ],
+   "shops_after": 8
+  },
+  {
    "key": "rythm|flower|7g|durban z",
    "kept": {
     "name": "Durban Z",
@@ -2824,32 +2850,6 @@
     }
    ],
    "shops_after": 13
-  },
-  {
-   "key": "good green|flower|3.5g|chem cookies n",
-   "kept": {
-    "name": "Chem n' Cookies | 3.5g",
-    "shops_before": 6
-   },
-   "absorbed": [
-    {
-     "name": "Chem N\u2019 Cookies | 3.5G | Hybrid",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    },
-    {
-     "name": "Chem n' Cookies",
-     "shops": [
-      "leafline-labs-eagan",
-      "leafline-labs-st-cloud",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-willmar"
-     ]
-    }
-   ],
-   "shops_after": 8
   },
   {
    "key": "rythm|flower|7g|1 runtz",
@@ -3633,8 +3633,7 @@
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "leafline-labs-st-paul",
-      "rise-baxter",
-      "rise-brooklyn-park",
+      "minnesota-medical-solutions-moorhead",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -4374,34 +4373,6 @@
     }
    ],
    "shops_after": 4
-  },
-  {
-   "key": "float cannabis co.|flower|3.5g|purple starfruit",
-   "kept": {
-    "name": "Purple Starfruit",
-    "shops_before": 7
-   },
-   "absorbed": [
-    {
-     "name": "Purple Starfruit | 3.5g |",
-     "shops": [
-      "voyager-cannabis-co"
-     ]
-    },
-    {
-     "name": "Purple Starfruit - 3.5g",
-     "shops": [
-      "lake-daze"
-     ]
-    },
-    {
-     "name": "Purple Starfruit | 3.5g",
-     "shops": [
-      "bloom-wellness-dispensary-st-paul"
-     ]
-    }
-   ],
-   "shops_after": 10
   },
   {
    "key": "verist fields|flower|3.5g|frost valley",
@@ -5169,6 +5140,28 @@
     }
    ],
    "shops_after": 3
+  },
+  {
+   "key": "float cannabis co.|flower|3.5g|purple starfruit",
+   "kept": {
+    "name": "Purple Starfruit",
+    "shops_before": 7
+   },
+   "absorbed": [
+    {
+     "name": "Purple Starfruit - 3.5g",
+     "shops": [
+      "lake-daze"
+     ]
+    },
+    {
+     "name": "Purple Starfruit | 3.5g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
+     ]
+    }
+   ],
+   "shops_after": 9
   },
   {
    "key": "minny grown|edible|200mg|20 croix pk st sunrise tropical",
@@ -7480,8 +7473,7 @@
      "name": "OMG | 3.5g",
      "shops": [
       "leafline-labs-st-cloud",
-      "rise-baxter",
-      "rise-willmar"
+      "rise-baxter"
      ]
     },
     {
