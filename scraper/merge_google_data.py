@@ -9,6 +9,7 @@ For each dispensary, updates:
   - google    -> NEW field: rating, review_count, maps_url, reviews[]
 
 Also rewrites TCC.reviews with real Google reviews.
+Reviewed false matches stay pending and use only manual website overrides.
 
 Run: python3 scraper/merge_google_data.py
 """
@@ -20,6 +21,7 @@ from pathlib import Path
 
 DATA_JS = Path(__file__).parent.parent / "js" / "data.js"
 PLACES_CACHE = Path(__file__).parent / "data" / "google_places.json"
+WEBSITE_OVERRIDES = PLACES_CACHE.with_name("website_overrides.json")
 
 
 def _esc(s):
@@ -44,6 +46,26 @@ def format_hours(hours_obj):
     return ""
 
 
+def clear_suppressed_place(entry, website):
+    """Apply the pending state to a generated multi-line dispensary entry."""
+    fields = {
+        "website": f"'{_esc(website)}'",
+        "phone": "''",
+        "hours": "{ weekday: '', weekend: '', note: 'Hours not yet verified' }",
+        "tcc_score": "null",
+        "review_count": "0",
+        "verified": "false",
+    }
+    for field, value in fields.items():
+        entry = re.sub(rf"^        {field}:.*$", lambda _: f"        {field}: {value},",
+                       entry, flags=re.MULTILINE)
+
+    entry = re.sub(r"^        (?:google|place_pending):.*\n", "", entry, flags=re.MULTILINE)
+    entry = entry.replace("        verified: false,\n",
+                          "        verified: false,\n        place_pending: true,\n", 1)
+    return re.sub(r",\n(    \})$", r"\n\1", entry)
+
+
 def merge():
     if not PLACES_CACHE.exists():
         print(f"Google cache not found at {PLACES_CACHE}")
@@ -55,6 +77,7 @@ def merge():
         sys.exit(1)
 
     cache = json.loads(PLACES_CACHE.read_text())
+    overrides = json.loads(WEBSITE_OVERRIDES.read_text()) if WEBSITE_OVERRIDES.exists() else {}
     content = DATA_JS.read_text()
 
     # Find the dispensaries array
@@ -78,6 +101,7 @@ def merge():
 
     updated = 0
     skipped = 0
+    suppressed = 0
     new_entries = []
 
     for entry in entries:
@@ -87,7 +111,13 @@ def merge():
             skipped += 1
             continue
 
-        details = cache[tcc_id].get("details", {})
+        cached_place = cache[tcc_id]
+        if cached_place.get("suppressed"):
+            new_entries.append(clear_suppressed_place(entry, overrides.get(tcc_id, "")))
+            suppressed += 1
+            continue
+
+        details = cached_place.get("details", {})
         if not details:
             new_entries.append(entry)
             skipped += 1
@@ -198,6 +228,8 @@ def merge():
     # Now also generate TCC.reviews from Google data — replaces seeded fakes
     review_lines = []
     for tcc_id, entry in cache.items():
+        if entry.get("suppressed"):
+            continue
         details = entry.get("details") or {}
         for r in details.get("reviews", []):
             review_lines.append(
@@ -222,6 +254,7 @@ def merge():
 
     DATA_JS.write_text(new_content)
     print(f"\nUpdated {updated} dispensaries with Google data")
+    print(f"Marked {suppressed} dispensaries as pending (suppressed Places match)")
     print(f"Skipped {skipped} (no cache entry)")
 
 

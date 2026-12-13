@@ -1,0 +1,128 @@
+.tcc-store-menu {
+    --menu-background: #16271f;
+    --menu-border: #365448;
+    --menu-text: #f0f5e9;
+    --menu-mint: #c3ddcf;
+    --menu-cream: #f5e4a7;
+    margin-block: 1rem;
+    padding: clamp(1rem, 2.8vw, 1.5rem);
+    border: 1px solid var(--menu-border);
+    border-radius: 1.1rem;
+    background: var(--menu-background);
+    color: var(--menu-text);
+}
+
+.tcc-store-menu .tcc-store-menu__action {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.05rem;
+    border-radius: 0.6rem;
+    background: var(--menu-cream);
+    color: #17251b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tcc-store-menu .tcc-store-menu__action:hover {
+    background: #fff0bb;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.tcc-store-menu a:focus-visible {
+    outline: 2px solid var(--menu-mint);
+    outline-offset: 4px;
+}
+
+.tcc-store-menu__prices[hidden] {
+    display: none;
+}
+
+.tcc-store-menu__prices {
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--menu-border);
+}
+
+.tcc-store-menu__heading,
+.tcc-store-menu__detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.7rem;
+    margin: 0;
+}
+
+.tcc-store-menu__heading strong {
+    font-size: 1.1rem;
+}
+
+.tcc-store-menu__heading span,
+.tcc-store-menu__detail,
+.tcc-store-menu__size {
+    color: var(--menu-mint);
+    font-size: 0.875rem;
+}
+
+.tcc-store-menu__detail {
+    margin-top: 0.35rem;
+}
+
+.tcc-store-menu__detail span {
+    padding-inline-start: 0.65rem;
+    border-inline-start: 1px solid var(--menu-border);
+}
+
+.tcc-store-menu .tcc-store-menu__source {
+    color: var(--menu-mint);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.tcc-store-menu__items {
+    margin: 0.65rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tcc-store-menu__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 0.25rem 0.8rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--menu-border);
+    font-size: 0.94rem;
+    overflow-wrap: anywhere;
+}
+
+.tcc-store-menu__size,
+.tcc-store-menu__amount {
+    white-space: nowrap;
+}
+
+.tcc-store-menu__amount {
+    color: var(--menu-cream);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 34rem) {
+    .tcc-store-menu .tcc-store-menu__action {
+        width: 100%;
+    }
+
+    .tcc-store-menu__item {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .tcc-store-menu__size {
+        grid-row: 2;
+    }
+
+    .tcc-store-menu__amount {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}

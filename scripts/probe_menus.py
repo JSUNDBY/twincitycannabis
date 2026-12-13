@@ -8,7 +8,7 @@ shop's website by hand, read the page source, work out which platform it was,
 and dig the identifier out. That is the single most repeated manual task on
 this project (Irie, Great Cannabis, Levitated, Bloom, Legit all went this way).
 
-This does that pass automatically, every cycle, for every shop with no menu:
+This does that pass automatically, rotating through the shops with no menu:
 fetch the site, fingerprint the platform, pull the identifier the scraper
 needs, and report it. It never edits a scraper. It hands over a finding with
 the exact value to paste, because adding a shop to the wrong scraper silently
@@ -16,12 +16,13 @@ publishes wrong prices, and that call stays human.
 
 Output: scraper/data/menu_probe.json  (also alerts via the worker on change)
 Run:    python3 scripts/probe_menus.py [--all] [--limit N]
+        Nightly results are in shops; --all results are in all_shops.
 """
 
 import json
 import os
 import re
-import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -212,50 +213,100 @@ def alert(text):
         print(f"!!! PROBE ALERT POST FAILED — nobody was told: {e}")
 
 
+def load_previous():
+    try:
+        state = json.loads(OUT.read_text())
+    except (OSError, ValueError):
+        return {}
+    return state if isinstance(state, dict) else {}
+
+
+def keep_current(rows, shops):
+    """Keep probe results tied to the current eligibility and website."""
+    return {
+        row["id"]: row for row in rows
+        if row["id"] in shops and row.get("website") == shops[row["id"]]["website"]
+    }
+
+
+def write_report(report):
+    # Publish the report and the next run's rotation together.
+    with tempfile.NamedTemporaryFile("w", dir=OUT.parent, delete=False) as output:
+        temp_path = Path(output.name)
+        try:
+            json.dump(report, output, indent=1)
+            output.close()
+            temp_path.replace(OUT)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="probe every shop, not just menu-less ones")
     ap.add_argument("--limit", type=int, default=25, help="max shops to probe in one run")
     args = ap.parse_args()
+    if args.limit < 0:
+        ap.error("--limit must be nonnegative")
 
     shops = load_site()
     if not shops:
         return
-    targets = [s for s in shops if (args.all or s["count"] == 0) and s.get("website")]
-    targets.sort(key=lambda s: s["name"])
-    targets = targets[: args.limit]
-    print(f"Probing {len(targets)} shop(s) with no menu (of {len(shops)} listed)")
+    with_websites = {s["id"]: s for s in shops if (s.get("website") or "").strip()}
+    no_menu = {shop_id: s for shop_id, s in with_websites.items() if s["count"] == 0}
 
-    prev = {}
-    try:
-        prev = {r["id"]: r for r in json.loads(OUT.read_text()).get("shops", [])}
-    except Exception:
-        pass
+    previous = load_previous()
+    previous_nightly = previous.get("shops", [])
+    nightly_results = keep_current(previous_nightly, no_menu)
+    all_results = keep_current(previous.get("all_shops", []), with_websites)
+    eligible, results = (with_websites, all_results) if args.all else (no_menu, nightly_results)
 
-    results, fresh_finds = [], []
-    for s in targets:
+    # Each report's rows double as its rotation, oldest first. Existing rows in
+    # the legacy nightly report already got a turn, even without rotation metadata.
+    unprobed = sorted(eligible.keys() - results.keys(),
+                      key=lambda shop_id: (eligible[shop_id]["name"], shop_id))
+    target_ids = (unprobed + list(results))[:args.limit]
+    scope = "with websites" if args.all else "with no menu"
+    print(f"Probing {len(target_ids)} shop(s) {scope} (of {len(shops)} listed)")
+
+    prior_matches = previous.get("last_supported_matches")
+    if prior_matches is None:
+        prior_matches = [
+            {key: row[key] for key in ("id", "website", "platform", "identifiers")}
+            for row in previous_nightly if row.get("status") == "found" and row.get("supported")
+        ]
+    last_matches = keep_current(prior_matches, with_websites)
+
+    fresh_finds = []
+    checked = date.today().isoformat()
+    for shop_id in target_ids:
+        s = eligible[shop_id]
         r = probe(s)
-        r.update(id=s["id"], name=s["name"], website=s.get("website", ""),
-                 checked=date.today().isoformat())
-        results.append(r)
+        r.update(id=shop_id, name=s["name"], website=s["website"], checked=checked)
+        results.pop(shop_id, None)
+        results[shop_id] = r
         mark = r.get("platform") or r["status"]
         print(f"  {s['name'][:38]:40} {mark}"
               + (f"  {r.get('identifiers')}" if r.get("identifiers") else ""))
-        # Only shout about a platform we can actually act on, and only the
-        # first time we see it, so this never becomes daily noise.
-        was = prev.get(s["id"], {})
-        if (r["status"] == "found" and r.get("supported")
-                and (was.get("platform") != r.get("platform")
-                     or was.get("identifiers") != r.get("identifiers"))):
-            fresh_finds.append(r)
 
-    OUT.write_text(json.dumps(
-        {"generated_at": datetime.utcnow().isoformat() + "Z", "shops": results}, indent=1))
+        # A failed or unsupported probe leaves the last actionable match intact.
+        if r["status"] == "found" and r.get("supported"):
+            match = {key: r[key] for key in ("id", "website", "platform", "identifiers")}
+            if last_matches.get(shop_id) != match:
+                fresh_finds.append(r)
+            last_matches[shop_id] = match
+
+    write_report({
+        "generated_at": datetime.utcnow().isoformat() + "Z",
+        "shops": list(nightly_results.values()),
+        "all_shops": list(all_results.values()),
+        "last_supported_matches": list(last_matches.values()),
+    })
     print(f"Wrote {OUT}")
 
     if fresh_finds:
-        lines = ["Shops with no menu that look scrapeable — platform found on their own site:", ""]
+        lines = [f"Shops {scope} that look scrapeable — platform found on their own site:", ""]
         for r in fresh_finds:
             ids = ", ".join(f"{k}={v}" for k, v in (r.get("identifiers") or {}).items()) or "(no id extracted)"
             lines += [f"{r['name']} ({r['id']})",

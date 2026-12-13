@@ -145,7 +145,9 @@ def discover_place_ids(force=False):
     print(f"Looking up Place IDs for {len(dispensaries)} dispensaries\n")
     for d in dispensaries:
         tcc_id = d["id"]
-        if not force and tcc_id in cache and cache[tcc_id].get("place_id"):
+        entry = cache.get(tcc_id, {})
+        # A reviewed false match stays suppressed even during a forced lookup.
+        if entry.get("suppressed") or (not force and entry.get("place_id")):
             skipped += 1
             continue
 
@@ -199,7 +201,7 @@ def fetch_all_details(force=False):
     print(f"Fetching details for {len(cache)} dispensaries\n")
     for tcc_id, entry in cache.items():
         place_id = entry.get("place_id")
-        if not place_id:
+        if entry.get("suppressed") or not place_id:
             skipped += 1
             continue
 

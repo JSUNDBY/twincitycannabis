@@ -136,6 +136,10 @@ const ACCESSORY_RE = new RegExp(
     'juicy jay', 'zig.?zag', 'elements\\b', 'ocb\\b',
     // labels / stickers / merch
     'velcro label', 'sticker', 'merch\\b', 't.?shirt', 'hoodie', 'hat\\b', 'beanie',
+    'coloring book', 'color book', 'exit bag', 'koozie', 'magnifier',
+    'screens?\\b', 'root riot', 'cube\\b(?!.*gummy)', 'shears', 'electrolyte', 'probiotic',
+    'pre.?workout', 'sunblaster', 'garden', 'wrapping paper', 'gift wrap',
+    'fanny pack', 'backpack', 'tote bag', 'dugout', 'keychain',
     // food / snacks (NOT edibles)
     'almonds?\\b', 'pretzels?\\b', 'popcorn', 'chips\\b', 'crackers?\\b',
     'beef jerky', 'jerky\\b', 'gum\\b(?!my)',
@@ -162,6 +166,7 @@ const MIN_PRICE_BY_CATEGORY = {
 };
 
 // Category-specific whitelist rules — mirror the SPA filter in js/app.js
+const _NOT_ANYTHING_CANNABIS_RE = /\b(book|handbook|field guide|guide to|coloring|foundation|fertilizer|soil\b|nutrient|rooting|grow tent|tent kit|field\s*guide|textbook|novel|story|bible)\b/i;
 const _NOT_FLOWER_RE = /\b(cart(ridge)?|disposable|vape|shot|seltzer|soda|drink|tonic|lemonade|iced\s*tea|fl\s*oz|gummi|chocolate|candy|brownie|cookie|chew|mint|honey|lotion|balm|salve|bath\s*bomb|dab|wax|shatter|rosin|hash|tincture|dropper|capsule|softgel|book|bible|textbook|blend|deodorant|headband|blanket|guasha|bronners|soap\b|koozie|keychain|jewel|stoop|holiday|ornament|pack\b|box\b|scarf|buddy|pass\b|wash|immunity|mushroom|spirulina|wellness|roller|stik\b)\b/i;
 const _NON_CANNABIS_SIGNAL_RE = /\b(mushroom|immunity|spirulina|wound|scarf|hat\b|shirt|blanket|deodorant|soap\b|tea\b|coffee|salt\b|wellness|bliss|mystery|flavor|magnesium|liver|ashwagandha|multivitamin|immune|organ|castor|canviva|pet\b|crochet|bone\b|mineral|probiotic|complex|supplement|rescue|wash\b|shield|guard|detox|cleanse|holistic|collagen|electrolyte|pre.?workout)\b/i;
 const _FLOWER_WEIGHT_RE = /\b(1\/8|1\/4|1\/2|eighth|quarter|half\s*oz|ounce|oz\b|\d+(?:\.\d+)?\s*g\b|mixed\s*bud|whole\s*flower|pre.?pack)\b/i;
@@ -203,11 +208,14 @@ const looksLikeCart = (p) => {
 
 const isRealCannabisProduct = (p) => {
   if (!p || !p.name) return false;
-  if (ACCESSORY_RE.test(p.name)) return false;
+  if (ACCESSORY_RE.test(p.name) || _NOT_ANYTHING_CANNABIS_RE.test(p.name)) return false;
   const lo = lowestPrice(p);
   if (lo == null) return false;
   const floor = MIN_PRICE_BY_CATEGORY[p.category];
-  if (floor != null && lo < floor) return false;
+  // Verified storefront sodas can cost less than the accessory cutoff.
+  const labeledDrink = p.category === 'beverage' && lo >= 3 && !/^p\d/.test(p.id)
+      && /\b(?:soda|seltzer|drink|beverage)\b/i.test(p.name) && parseFloat(p.thc) > 0 && /mg$/i.test(p.thc);
+  if (floor != null && lo < floor && !labeledDrink) return false;
   // Only re-judge Weedmaps products ('p' ids). Their categories are famously
   // wrong, which is why these heuristics exist. Every other source carries the
   // store's own shelf through normalize.py, and second-guessing it here hid 21
@@ -258,51 +266,42 @@ if (process.env.TCC_BUILD_DATE && !BLOG_PREVIEW_DATE) {
 }
 
 // ---------------------------------------------------------------------------
-// Price-data freshness. `today` above is BUILD time, which is the honest stamp
-// for "when did this page change" but a lie for "how old are these prices".
-// Those diverge the moment the scraper stops shipping: between 2026-08-06 and
-// 2026-08-17 the site rebuilt happily and told every visitor prices were
-// updated daily while serving an 11-day-old feed. Freshness claims below are
-// sourced from the scrape marker instead, and downgrade themselves to a plain
-// "last updated {date}" once the feed is more than 48h behind.
-const SCRAPE_MARKER = path.join(ROOT, 'scraper/data/last_weedmaps_scrape.txt');
-const SCRAPED_AT = (() => {
-  try {
-    const t = new Date(fs.readFileSync(SCRAPE_MARKER, 'utf8').trim());
-    return isNaN(t.getTime()) ? null : t;
-  } catch { return null; }
-})();
-const SCRAPE_AGE_HOURS = SCRAPED_AT ? (Date.now() - SCRAPED_AT.getTime()) / 36e5 : Infinity;
-const DATA_STALE = !(SCRAPE_AGE_HOURS < 48);
-const dataDayHuman = (SCRAPED_AT || new Date()).toLocaleDateString('en-US', {
-  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Chicago',
-});
-const dataDay = (SCRAPED_AT || new Date()).toISOString().slice(0, 10);
+// The publish gate stamps the final catalog with each shop's last good read.
+// Never use the newest commit, build clock or a single upstream provider.
+const { menuCoverage, prepareCatalog } = require('../js/menu_coverage');
+const storeMenus = require('../js/store_menus');
+const storeStyles = '<link rel="stylesheet" href="/css/store_menus.css?v=' + fileHash('css/store_menus.css') + '">';
+const storeCode = '<script defer src="/js/store_menus.js?v=' + fileHash('js/store_menus.js') + '"></script>';
+prepareCatalog(TCC);
+const coverage = menuCoverage(TCC, isRealCannabisProduct);
+const menuCount = coverage.menus.size;
+const market = require('../js/market');
+const { buildHistory } = require('./index_history');
+const displayCatalog = { ...TCC, products: TCC.products.filter(isRealCannabisProduct) };
+const isCurrentRetail = p => (p.menu_type || 'rec') === 'rec' && !/^u\d|\dh\d*$/.test(p.id);
+const evidence = require('./offer_evidence').offerEvidence(displayCatalog);
+displayCatalog.offerEvidence=evidence;
+const indexHistory = buildHistory(displayCatalog);
+indexHistory.verified = evidence;
+indexHistory.changes=indexHistory.changes.filter(r=>evidence[r.id]?.includes(r.shop));
+const changeRows = market.changes(displayCatalog, indexHistory);
+const matchedPackages = market.comparisons(displayCatalog);
+const completeMatch = market.priceMatches(matchedPackages);
+const typicalPrices = market.storeMedians(displayCatalog);
+const currentMenus = market.currentShops(displayCatalog, Date.now());
+TCC.deals = market.asDeals(changeRows);
+console.log(`Price index: ${indexHistory.days} observed days, ${indexHistory.observations} matched observations, ${changeRows.length} changes, ${TCC.deals.length} lower prices`);
 
-// Swap-in phrases. Fresh feed keeps the marketing claim; stale feed states the
-// date and stops promising a cadence the data isn't meeting.
+const dataDayHuman = coverage.day || 'an unknown date';
+const latestCheck = coverage.label ? `Latest menu check ${coverage.label}.` : 'Last menu check unavailable.';
 const FRESH = {
-  updatedDaily:   DATA_STALE ? `last updated ${dataDayHuman}`   : 'updated daily',
-  refreshedDaily: DATA_STALE ? `last refreshed ${dataDayHuman}` : 'refreshed daily',
-  pricesDaily:    DATA_STALE ? `Prices were last updated ${dataDayHuman}.` : 'Prices update daily.',
-  trackedDaily:   DATA_STALE ? `last updated ${dataDayHuman}`   : 'tracked daily',
+  updatedDaily: coverage.day ? `last checked ${coverage.day}` : 'check date unavailable',
+  get refreshedDaily() { return this.updatedDaily; },
+  pricesDaily: latestCheck,
+  get trackedDaily() { return this.updatedDaily; },
 };
-
-// One shop's menu can be older than the rest: when its menu fails to load,
-// scripts/publish_gate.py keeps the last good read for up to 3 days and
-// records when that was in TCC.menuObserved. Say so on that shop's page.
-function heldMenuNote(id) {
-  const t = Date.parse((TCC.menuObserved || {})[id] || '');
-  if (!isFinite(t) || Date.now() - t < 12 * 3600e3) return '';
-  const day = new Date(t).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Chicago' });
-  return `This menu was last read ${day}; the shop's online menu hasn't loaded since, so prices may have changed.`;
-}
-
-if (DATA_STALE) {
-  const age = SCRAPED_AT ? `${Math.floor(SCRAPE_AGE_HOURS)}h old` : 'MISSING';
-  console.warn(`\n  !! STALE PRICE DATA (${age}) — last scrape ${SCRAPED_AT ? SCRAPED_AT.toISOString() : 'unknown'}`);
-  console.warn(`     Freshness claims downgraded to "last updated ${dataDayHuman}".`);
-  console.warn(`     Fix the scraper; the site is only as good as this marker.\n`);
+if (!coverage.latest || Date.now() - coverage.latest.getTime() >= 48 * 3600e3) {
+  console.warn(`STALE PRICE DATA — ${latestCheck}`);
 }
 
 // Parse "11:00am - 8:00pm" style strings into schema.org OpeningHoursSpecification.
@@ -433,10 +432,8 @@ const headOpen = ({ title, description, canonical, ogImage = '/og-image.png', sc
     } catch (e) {}
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/styles.css">${['minneapolis-cannabis-dispensaries','saint-paul-cannabis-dispensaries','minnesota-cannabis-prices'].some(route => canonical === SITE + '/' + route + '/') ? `
+<link rel="stylesheet" href="/css/market.css?v=${fileHash('css/market.css')}">` : ''}
 <script src="/consent.js" data-ga="G-NEZH9HCSSH" data-privacy="/privacy/" defer></script>
 ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <style>
@@ -446,7 +443,14 @@ ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s).replac
      the stylesheet ever fails to load. */
   body{background:var(--bg-primary,#0a1410);color:var(--text-primary,#f5f6f8);font-family:var(--font-body,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif);margin:0;line-height:1.6}
   h1,h2,h3{font-family:var(--font-display,'Outfit',-apple-system,sans-serif)}
+  :root:not([data-theme="light"]){--bg-primary:#071c1b;--bg-secondary:#0a2321;--bg-card:#0e2a27;--bg-input:#11312f;--border:#1f3e39;--border-light:#33544e;--text-primary:#f6f3e6;--text-secondary:#c1d6cd;--text-muted:#a3bcb6;--green-text:#97eac0}
   .seo-wrap{max-width:920px;margin:0 auto;padding:2rem 1.25rem 4rem}
+  .seo-nav,.seo-wrap h1,.seo-wrap h2{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif}
+  .seo-wrap h1{letter-spacing:-.035em}
+  .seo-nav .brand{letter-spacing:-.03em}
+  .seo-nav a.brand .accent{margin-left:-.3rem}
+  .guide-check{padding:1rem 1.25rem;margin:1rem 0;background:var(--bg-card);border:1px solid var(--border-light);border-left:4px solid #edaf51;border-radius:8px}
+  .guide-check a{display:block;color:var(--green-text);font-weight:600}
   .ic{width:1em;height:1em;vertical-align:-0.14em;display:inline-block;flex-shrink:0}
   .meta .ic{color:var(--text-muted,#8b909a)}
   /* Calm arrival — content rises gently on entry, like an exhale. */
@@ -561,7 +565,23 @@ ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s).replac
   .brand-claim-inner{padding:1.25rem 1.4rem}
   .brand-claim-eyebrow{font-family:'SF Mono',Menlo,Monaco,monospace;font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--green-text,#22c55e);margin:0 0 .5rem}
   .brand-claim-line{color:var(--text-secondary,#cdd2d8);font-size:.97rem;margin:0 0 1rem;max-width:62ch}
-  .brand-claim-cta{display:inline-block;background:linear-gradient(135deg,var(--green-dim,#16a34a),var(--green,#22c55e));color:#fff;padding:.7rem 1.4rem;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .brand-claim-cta{display:inline-block;background:linear-gradient(135deg,var(--green-dim,#16a34a),var(--green,#22c55e));color:#fff;padding:.7rem 1.4rem;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem}${canonical.startsWith(SITE + '/dispensaries/') ? `
+  .menu-availability,.shop-owner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.3rem 1.45rem;border:1px solid var(--border);border-radius:16px}
+  .menu-availability{background:var(--bg-card);border-top:3px solid var(--green-text,#22c55e)}
+  .menu-availability p{margin:0}
+  .menu-availability .menu-kicker{font:600 .74rem/1.6 var(--font-body,sans-serif);text-transform:uppercase;letter-spacing:.11em;color:var(--green-text,#22c55e)}
+  .menu-availability .menu-summary{font:700 1.45rem/1.3 var(--font-display,sans-serif);color:var(--text-primary);margin:.2rem 0}
+  .menu-note,.shop-owner,.nearby-menus .price{font-size:.94rem}
+  .menu-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+  .shop-link{display:inline-flex;align-items:center;border:1px solid var(--border-hover,var(--border));border-radius:10px;min-height:44px;padding:.65rem 1rem;text-decoration:none;font-size:.94rem;font-weight:600}
+  .shop-link:first-child{background:#166639;color:white;border-color:transparent}
+  .shop-link:hover,.shop-link:focus-visible{box-shadow:0 0 0 2px var(--green-text,#22c55e)}
+  .nearby-menus{margin:.8rem 0 1.25rem}
+  .nearby-menus .card .title{margin:.25rem 0 .6rem}
+  .shop-owner{border-radius:12px;margin:1.1rem 0 1.6rem;padding:.9rem 1.1rem;color:var(--text-secondary)}
+  .shop-owner a{font-weight:600}
+  .menu-scroll{overflow-x:auto}
+  @media(max-width:600px){.menu-availability{padding:1rem}.menu-actions{width:100%}.shop-link{justify-content:center}.nearby-menus{gap:.5rem;grid-template-columns:minmax(0,1fr)}.nearby-menus .card{padding:.75rem 1rem}.nearby-menus .card .title{margin:.16rem 0}.shop-owner{gap:.4rem}.shop-owner a{padding:.45rem 0}}` : ''}
   /* For-brands offer tiers — calm two-card pricing, Featured leads the eye */
   .brand-tiers{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0 .5rem}
   @media (max-width:680px){.brand-tiers{grid-template-columns:1fr}}
@@ -600,7 +620,7 @@ ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s).replac
     </button>
   </div>
 </nav>
-<div class="seo-announce"><span class="dot" aria-hidden="true"></span><strong>${(Math.floor((TCC.products || []).length / 100) * 100).toLocaleString('en-US')}+</strong> products &middot; <strong>${(TCC.dispensaries || []).length}</strong> dispensaries tracked &middot; every dispensary, every price, one calm place</div>
+<div class="seo-announce"><span class="dot" aria-hidden="true"></span><strong>${coverage.products.toLocaleString('en-US')}</strong> products &middot; <strong>${(TCC.dispensaries || []).length}</strong> dispensaries tracked &middot; <strong>${menuCount}</strong> priced menus</div>
 <main class="seo-wrap">
 `;
 
@@ -708,7 +728,7 @@ const priceVerdict = (d) => {
   const verdict = pct < 5
     ? `right about the $${state} statewide median`
     : `${pct}% ${mine.med < state ? 'under' : 'over'} the $${state} statewide median`;
-  return `<p class="shop-price-verdict" style="font-size:.95rem;margin:.6rem 0 0"><strong>Price check:</strong> eighths at ${esc(d.name)} run a median of $${shown}, ${verdict}, across ${mine.n} listings we track today.</p>`;
+  return `<p class="shop-price-verdict" style="font-size:.95rem;margin:.6rem 0 0"><strong>Price check:</strong> eighths at ${esc(d.name)} run a median of $${shown}, ${verdict}, across ${mine.n} listings on this menu.</p>`;
 };
 
 // Nearest open shops with menus + their eighth medians.
@@ -742,8 +762,16 @@ const specialsBlock = (d) => `
   var labels = { 'bogo': 'BOGO', 'percent-off': 'Percent off', 'dollar-off': 'Dollars off', 'flash': 'Flash sale', 'happy-hour': 'Happy hour', 'loyalty': 'Loyalty', 'veteran': 'Veterans', 'new-customer': 'New customer' };
   var clean = function (s) { return String(s || '').replace(/[<>&"]/g, ''); };
   fetch('https://dashboard.twincitycannabis.com/deals/owner?shop=' + ${JSON.stringify(d.id)}).then(function (r) { return r.json(); }).then(function (rows) {
-    if (!rows || !rows.length) return;
-    document.getElementById('specials-list').innerHTML = rows.map(function (x) {
+    if (!Array.isArray(rows) || !rows.length) return;
+    var day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago' });
+    var refresh = function () {
+      var today = day.format(Date.now());
+      var visible = rows.filter(function (x) {
+        return x && x.shop === ${JSON.stringify(d.id)} && x.ends >= today &&
+          (x.status === undefined || x.status === 'approved');
+      });
+      document.getElementById('specials-section').hidden = !visible.length;
+      document.getElementById('specials-list').innerHTML = visible.map(function (x) {
       var through = x.ends ? new Date(x.ends + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
       return '<div style="padding:.6rem 0;border-bottom:1px solid var(--border,#22302a)">' +
         '<span style="display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green-text,#4ade80);border:1px solid var(--green-dim,#16a34a);border-radius:999px;padding:.1rem .5rem;margin-right:.5rem">' + (labels[x.type] || clean(x.type)) + '</span>' +
@@ -752,7 +780,10 @@ const specialsBlock = (d) => `
         (through ? '<div style="font-size:.78rem;color:var(--text-muted,#8b909a);margin-top:.15rem">Through ' + through + '</div>' : '') +
         '</div>';
     }).join('');
-    document.getElementById('specials-section').hidden = false;
+    };
+    refresh();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+    setInterval(refresh, 60000);
   }).catch(function () {});
 })();
 </script>`;
@@ -785,8 +816,8 @@ const checkinBlock = (d, products) => {
 <div id="checkins-section" data-slug="${esc(d.id)}">
   <h2 id="checkins-title" hidden>What shoppers actually paid here</h2>
   <div id="checkins-list"></div>
-  <p style="margin:1rem 0 .4rem"><button type="button" class="cta" id="checkin-open" style="border:none;cursor:pointer;font:inherit">💵 What did you pay? Help other shoppers</button></p>
-  <p class="text-xs" style="color:var(--text-muted,#8b909a);font-size:.78rem;margin:0 0 1rem">Menu prices are one thing — the register is the truth. Your report helps everyone shop smarter. Reports are reviewed before they appear.</p>
+  <p style="margin:1rem 0 .4rem"><button type="button" class="shop-link" id="checkin-open" style="background:transparent;color:var(--green-text);cursor:pointer">Report a price you paid</button></p>
+  <p class="text-xs" style="color:var(--text-muted,#8b909a);font-size:.78rem;margin:0 0 1rem">We review price reports before publishing them.</p>
   <form id="checkin-form" hidden style="max-width:440px;background:var(--bg-card,rgba(255,255,255,0.03));border:1px solid var(--border,#22302a);border-radius:12px;padding:1rem;margin-bottom:1.2rem">
     <input list="checkin-products" id="checkin-product" placeholder="What did you buy? *" maxlength="120" required style="width:100%;margin-bottom:.6rem;padding:.6rem .75rem;background:var(--bg-secondary,#0b120e);color:var(--text-primary,#f5f6f8);border:1px solid var(--border,#22302a);border-radius:8px;font:inherit">
     <datalist id="checkin-products">${datalist}</datalist>
@@ -804,30 +835,20 @@ const checkinBlock = (d, products) => {
 (function () {
   var slug = ${JSON.stringify(d.id)};
   var W = 'https://dashboard.twincitycannabis.com';
-  // Count this page view for the owner's dashboard. These static pages are
-  // where search traffic actually lands, and until 2026-09-13 they fired no
-  // tracker at all — so owners saw "5 profile views" while Google sent
-  // readers here all day. Fire-and-forget; never blocks rendering.
-  try {
+  // The consent script is deferred. It announces both a saved preference
+  // and a new opt-in. Do not queue or replay actions taken before consent.
+  function record(event) {
+    if (!window.siteConsent?.allowsAnalytics?.()) return;
     fetch(W + '/track', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: slug, event: 'view' }),
-      keepalive: true,
+      method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ id: slug, event: event }), keepalive: true,
     }).catch(function () {});
-  } catch (e) {}
-  // Outbound clicks to the shop's own site are the conversion that matters.
-  document.querySelectorAll('a[rel~="nofollow"][target="_blank"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      try {
-        fetch(W + '/track', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: slug, event: 'outbound' }),
-          keepalive: true,
-        }).catch(function () {});
-      } catch (e) {}
-    });
+  }
+  if (window.siteConsent?.allowsAnalytics?.()) record('view');
+  else window.addEventListener('tcc-analytics-ready', function () { record('view'); }, { once: true });
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[data-action], a.shop-link[target="_blank"]');
+    if (link) record(link.dataset.action || 'outbound');
   });
   fetch(W + '/checkins/public?shop=' + slug).then(function (r) { return r.json(); }).then(function (rows) {
     if (!rows || !rows.length) return;
@@ -885,7 +906,7 @@ const checkinBlock = (d, products) => {
 
 const buildDispensaryPage = (d) => {
   const products = TCC.products
-    .filter(p => p.prices && p.prices[d.id] != null && isRealCannabisProduct(p))
+    .filter(p => p.prices && p.prices[d.id] > 0 && isRealCannabisProduct(p))
     .sort((a, b) => (a.prices[d.id] - b.prices[d.id]));
 
   const byCategory = {};
@@ -897,25 +918,33 @@ const buildDispensaryPage = (d) => {
   const rating = d.google && d.google.rating;
   const reviewCount = (d.google && d.google.review_count) || d.review_count || 0;
 
-  // Title + description tuned for CTR on shop-name queries — GSC (2026-07)
-  // shows these pages ranking pos 5-9 for dispensary names with thousands of
-  // impressions and near-zero clicks. The snippet has to offer what the
-  // shop's own result above us can't: today's full menu, real prices from a
-  // real dollar figure, deal count, and the comparison. Concrete numbers in
-  // the meta description are the CTR lever.
-  const lowestItem = products.length ? products[0] : null;
-  const dealCount = (TCC.deals || []).filter(x => x.dispensaryId === d.id && x.type === 'price-drop').length;
-  const title = `${d.name} — Today's Menu & Prices | ${d.city}, MN`;
-  const descBits = [];
-  if (products.length > 0) {
-    descBits.push(`${products.length} products on today's menu${lowestItem && lowestItem.prices[d.id] > 0 ? ` from $${lowestItem.prices[d.id].toFixed(0)}` : ''}`);
-  } else {
-    descBits.push('Licensed cannabis dispensary');
-  }
-  if (dealCount > 0) descBits.push(`${dealCount} live price drop${dealCount === 1 ? '' : 's'}`);
-  if (rating) descBits.push(`${rating}\u2605 (${reviewCount} Google reviews)`);
-  descBits.push('every price compared with every MN dispensary, updated twice daily');
-  const description = `${d.name}, ${d.city}, MN — ${descBits.join(' · ')}.`;
+  const menu = coverage.menus.get(d.id);
+  const direct = !menu && storeMenus.get(d.id);
+  const checked = TCC.uploadedShops.has(d.id) ? 'Menu on file as of' : 'Last checked';
+  const title = menu
+    ? `${d.name} — Menu, Prices & Reviews | ${d.city}, MN`
+    : direct ? `${d.name} — Store Menu & Location | ${d.city}, MN`
+    : `${d.name} — ${d.hours?.note && !/not yet|check|TBD/i.test(d.hours.note) ? 'Hours, ' : ''}Location & ${rating ? 'Reviews' : 'Nearby Menus'} | ${d.city}, MN`;
+  const description = [
+    `${d.name} in ${d.city || 'Minnesota'}, MN.`,
+    menu ? `${menu.count} products with prices. ${menu.label ? checked + ' ' + menu.label + '.' : 'Check date unavailable.'}`
+         : direct ? 'Open the shop’s menu and compare other nearby dispensaries.'
+         : 'No prices listed here. See location details and compare nearby menus.',
+    rating ? `${rating}★ from ${reviewCount} Google reviews.` : '',
+  ].filter(Boolean).join(' ');
+  const phone = (d.phone || '').replace(/[^0-9+]/g, '');
+  const website = /^https?:\/\//i.test(d.website || '') ? d.website : '';
+  const siteLabel = /weedmaps\.com|wm\.store/i.test(website) ? 'View on Weedmaps' : 'Visit shop website';
+  const shopLink = website ? `<a class="shop-link" href="${esc(website)}" rel="nofollow noopener" target="_blank">${siteLabel} ↗</a>` : '';
+  const nearby = !menu && d.lat && d.lng ? TCC.dispensaries
+    .filter(o => o.id !== d.id && o.lat && o.lng && coverage.menus.has(o.id) && !coverage.menus.get(o.id).stale)
+    .map(o => {
+      const rad = Math.PI / 180;
+      const a = Math.sin((o.lat - d.lat) * rad / 2) ** 2
+        + Math.cos(d.lat * rad) * Math.cos(o.lat * rad) * Math.sin((o.lng - d.lng) * rad / 2) ** 2;
+      return { o, miles: 2 * 3959 * Math.asin(Math.sqrt(a)) };
+    })
+    .sort((a, b) => a.miles - b.miles).slice(0, 3) : [];
   const canonical = `${SITE}/dispensaries/${d.id}/`;
 
   // Schema.org LocalBusiness — the big SEO unlock.
@@ -965,20 +994,17 @@ const buildDispensaryPage = (d) => {
     return `
 <h3>${esc(catName)} (${byCategory[catId].length})</h3>
 <table>
-<thead><tr><th>Product</th><th>Brand</th><th style="text-align:right">Price at ${esc(d.name)}</th><th style="text-align:right">Lowest in metro</th></tr></thead>
+<thead><tr><th>Product</th><th>Brand</th><th style="text-align:right">Price at ${esc(d.name)}</th></tr></thead>
 <tbody>
 ${items.map(p => {
   const here = p.prices[d.id];
-  const lo = lowestPrice(p);
-  const isBest = here === lo;
   const thumb = p.image && p.image.length > 10
     ? `<img src="${esc(p.image)}" alt="" width="40" height="40" loading="lazy" style="border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:.6rem;background:rgba(255,255,255,0.04)">`
     : '';
   return `<tr>
     <td style="display:flex;align-items:center">${thumb}<a href="${productHref(p)}">${esc(p.name)}</a>${strainTagHtml(p)}</td>
     <td>${esc(p.brand || '—')}</td>
-    <td style="text-align:right" class="price">$${here.toFixed(2)}${isBest ? ' ✓' : ''}</td>
-    <td style="text-align:right">$${lo.toFixed(2)}</td>
+    <td style="text-align:right" class="price">$${here.toFixed(2)}</td>
   </tr>`;
 }).join('\n')}
 </tbody>
@@ -995,26 +1021,45 @@ ${reviews.slice(0, 5).map(r => `
 ${d.google && d.google.maps_url ? `<p><a href="${esc(d.google.maps_url)}" rel="nofollow noopener" target="_blank">See all reviews on Google →</a></p>` : ''}
 ` : '';
 
-  return headOpen({ title, description, canonical, schema }) + `
+  const header = headOpen({ title, description, canonical, schema });
+  return (direct ? header.replace('</head>', storeStyles + storeCode + '</head>') : header) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/dispensaries/">Dispensaries</a> / ${esc(d.name)}</div>
 <h1>${esc(d.name)}</h1>
 <div class="meta">
-  ${starRow ? `<span>${starRow}</span>` : ''}
-  ${d.address ? `<span>${icon('pin')} ${esc(d.address)}</span>` : ''}
-  ${d.phone ? `<span>${icon('phone')} ${esc(d.phone)}</span>` : ''}
-  ${d.hours && d.hours.note ? `<span>${icon('clock')} ${esc(d.hours.note)}</span>` : ''}
-  ${d.website ? `<span>${icon('globe')} <a href="${esc(d.website)}" rel="nofollow noopener" target="_blank">${d.website.includes('weedmaps.com') ? 'View on Weedmaps' : 'Visit website'} →</a></span>` : ''}
+${starRow ? `<span>${starRow}</span>` : ''}
+${d.address ? `<span>${icon('pin')} ${esc(d.address)}</span>` : ''}
+${phone ? `<a href="tel:${phone}">${icon('phone')} ${esc(d.phone)}</a>` : ''}
+${d.hours?.note && !/check|not yet listed|TBD/i.test(d.hours.note) ? `<span>${icon('clock')} ${esc(d.hours.note)}</span>` : ''}
 </div>
-
-<div class="brand-claim">
-  <div class="brand-claim-inner">
-    <p class="brand-claim-eyebrow">Run ${esc(d.name)}?</p>
-    <p class="brand-claim-line">${rating ? `Your ${rating}★ from ${reviewCount} Google reviews is already shining here, and shoppers across the metro can find you.` : `You're already listed here, and shoppers across the metro can find you.`} This page is yours, free. Confirm your details, add your deals, and shape what people see when they're deciding where to go.</p>
-    <a class="brand-claim-cta" href="/#for-dispensaries">Claim ${esc(d.name)} →</a>
+${direct ? storeMenus.html(d.id) : `<section class="menu-availability" aria-label="Menu availability">
+  <div>
+    <p class="menu-kicker">${menu ? (menu.stale || menu.previous ? 'Last known menu' : 'Menu &amp; prices') : 'Menu status'}</p>
+    <p class="menu-summary">${menu ? `${menu.count.toLocaleString('en-US')} ${menu.count === 1 ? 'product' : 'products'} with prices` : 'No prices listed here yet'}</p>
+    <p class="menu-note">${menu
+      ? (menu.label ? checked + ' ' + menu.label + '.' : 'Last check unavailable.') + (menu.previous || menu.stale ? ' Prices may have changed.' : '')
+      : (website || phone ? 'Check with the shop for current availability.' : 'We haven’t confirmed this shop’s hours or menu.')}</p>
   </div>
-</div>
-
-<p>${esc(d.name)} is a ${products.length > 0 ? '' : 'licensed '}cannabis dispensary in ${esc(d.city || 'the Twin Cities')}, Minnesota. ${products.length > 0 ? `Below is the current menu (${products.length} products), with each price compared against every other dispensary in the metro. ${heldMenuNote(d.id) || FRESH.pricesDaily}` : `${d.name}'s online menu isn't published in a form we can track yet, so live prices aren't shown here — call ahead${d.phone ? ` at ${esc(d.phone)}` : ''} or check their website for today's selection. Everything else on this page is current: location, hours, and real Google reviews below.`}</p>
+  <div class="menu-actions">
+${menu ? `<a class="shop-link" data-action="menu_open" href="/#dispensary/${esc(d.id)}">Explore full menu →</a>` : ''}
+${shopLink}
+${!menu && phone ? `<a class="shop-link" href="tel:${phone}">Call shop</a>` : ''}
+${!menu && !website && !phone ? '<a class="shop-link" href="/#dispensaries">Browse the map →</a>' : ''}
+  </div>
+</section>`}
+${d.id === 'green-grass-llc' ? '<p>Green Grass LLC operates <a href="/dispensaries/high-fidelity/">High Fidelity</a> at this address. See that listing for menu history.</p>' : ''}
+${!menu && nearby.length ? `
+<h2 class="nearby-title">Closest shops with prices</h2>
+<div class="grid nearby-menus">
+${nearby.map(({ o, miles }) => `<a class="card" data-action="nearby_menu" href="/dispensaries/${esc(o.id)}/">
+  <p class="sub">${esc(o.city)} · ${miles.toFixed(1)} mi</p>
+  <p class="title">${esc(o.name)}</p>
+  <span class="price">${coverage.menus.get(o.id).count} products →</span>
+</a>`).join('')}
+</div>` : !menu ? '<p><a href="/dispensaries/">Browse Minnesota dispensaries and available menus →</a></p>' : ''}
+<aside class="shop-owner">
+  <span><strong>Run ${esc(d.name)}?</strong> Confirm your details or share a menu.</span>
+  <a data-action="claim_start" href="/#dashboard/${esc(d.id)}">Claim or manage listing →</a>
+</aside>
 
 ${(() => {
   // ── Hook 1: savings teaser / cheapest badge ──
@@ -1037,58 +1082,28 @@ ${(() => {
   // ── Hook 2: live price drops at this shop, pulled to the top ──
   const drops = (TCC.deals || []).filter(x => x.dispensaryId === d.id && x.type === 'price-drop' && x.salePrice && x.originalPrice).slice(0, 3);
   const dropsHtml = drops.length ? `<div class="card" style="padding:.9rem 1.2rem;margin:1rem 0">
-  <strong class="text-green">Price drops at ${esc(d.name)} right now:</strong>
+  <strong class="text-green">Observed price drops at ${esc(d.name)} · ${esc(dataDayHuman)}</strong>
   <ul style="margin:.4rem 0 0;padding-left:1.2rem">
-    ${drops.map(x => `<li>${esc(x.title)} — <s>$${x.originalPrice}</s> <strong>$${x.salePrice}</strong> (${x.discount}% off)</li>`).join('\n    ')}
+    ${drops.map(x => `<li>${esc(x.title)} · ${esc(market.date.format(new Date(x.changedAt)))} — <s>$${x.originalPrice}</s> <strong>$${x.salePrice}</strong> (${x.discount || '&lt;1'}% lower)</li>`).join('\n    ')}
   </ul>
+  <a href="/#dispensary/${esc(d.id)}/deals">Check shop specials and price changes →</a>
 </div>` : '';
   // ── Hook 3: nearby shops row ──
   const nearbyHtml = near.length ? `<p style="font-size:.92rem;color:var(--text-muted,#8b909a);margin:.6rem 0 1.2rem">Also nearby: ${near.map(x => `<a href="/dispensaries/${esc(x.n.id)}/">${esc(x.n.name)}</a> (${x.miles.toFixed(0)} mi · eighths ~$${x.e.med.toFixed(0)})`).join(' · ')}</p>` : '';
   return priceVerdict(d) + teaser + dropsHtml + nearbyHtml;
 })()}
 
-${products.length === 0 ? (() => {
-  // No-menu pages still earn their place: real alternatives + city context
-  // instead of a "being indexed" stub (which Google reads as a soft 404).
-  const near = (d.lat && d.lng) ? TCC.dispensaries
-    .filter(o => o.id !== d.id && o.lat && o.lng && isOperationalDispensary(o) &&
-      TCC.products.some(p => p.prices && p.prices[o.id] > 0))
-    .map(o => {
-      const R = 3959, toRad = (x) => x * Math.PI / 180;
-      const dLat = toRad(o.lat - d.lat), dLng = toRad(o.lng - d.lng);
-      const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(d.lat)) * Math.cos(toRad(o.lat)) * Math.sin(dLng / 2) ** 2;
-      return { o, mi: Math.round(R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h)) * 10) / 10 };
-    })
-    .sort((a, b) => a.mi - b.mi).slice(0, 3) : [];
-  const cityShops = TCC.dispensaries.filter(o => o.city === d.city && isOperationalDispensary(o)).length;
-  return `
-<h2>Nearby dispensaries with live menus</h2>
-<p>While ${esc(d.name)}'s menu comes online, these are the closest open shops we track full prices for:</p>
-<div class="grid">
-${near.map(({ o, mi }) => `<a class="card" href="/dispensaries/${esc(o.id)}/">
-  <p class="title">${esc(o.name)}</p>
-  <p class="sub">${mi} mi away · ${esc(o.city || '')}${o.google && o.google.rating ? ` · <span class="stars">★</span> ${o.google.rating}` : ''}</p>
-</a>`).join('\n')}
-</div>
-${d.city ? `<p>${cityShops > 1 ? `${esc(d.city)} has ${cityShops} open dispensaries — see <a href="/${slugify(d.city)}-cannabis-dispensaries/">every ${esc(d.city)} dispensary</a> with menus and prices.` : `See <a href="/dispensaries/">every open Minnesota dispensary</a> with live menus and prices.`}</p>` : ''}`;
-})() : ''}
-
-<a class="cta" href="/#dashboard/${esc(d.id)}">View interactive menu &amp; price compare →</a>
-${d.website && !d.website.includes('weedmaps.com') ? `<a class="cta" href="${esc(d.website)}" rel="nofollow noopener" target="_blank" style="margin-left:.5rem;background:transparent;border:1px solid currentColor">Visit ${esc(d.name)}'s website →</a>` : ''}
-
 ${specialsBlock(d)}
 ${hiringBlock(d)}
 
 ${checkinBlock(d, products)}
 
-${products.length > 0 ? `<h2>Full menu &amp; live prices</h2>${menuHtml}
+${products.length > 0 ? `<h2>Menu highlights by category</h2><div class="menu-scroll" role="region" tabindex="0" aria-label="Product prices">${menuHtml}</div>
 <p style="font-size:.9rem;margin:.8rem 0 0"><a href="#checkins-section" id="checkin-jump">Shopped here? Tell other people what you actually paid →</a></p>` : ''}
 
 ${reviewsHtml}
 
-<h2>Compare ${esc(d.name)} prices with every other Twin Cities dispensary</h2>
-<p>Twin City Cannabis tracks prices daily across 33 dispensaries in the Minneapolis-Saint Paul metro. Use the interactive comparison to see if ${esc(d.name)} has the best deal on the products you want.</p>
-<p><a class="cta" href="/#compare">Open price comparison tool →</a></p>
+<p><a class="cta" href="/#compare">Compare prices across Minnesota →</a></p>
 
 <h2>More ways to shop the Twin Cities</h2>
 <ul>
@@ -1107,7 +1122,7 @@ ${reviewsHtml}
 const buildNearMePage = () => {
   const title = 'Dispensary Near Me — Find Open Minnesota Dispensaries With Live Prices';
   const canonical = `${SITE}/dispensary-near-me/`;
-  const description = `Find the closest open cannabis dispensary in Minnesota: ${openDispCount} open shops with live menus, real prices, and Google ratings. One tap sorts every dispensary by distance from you.`;
+  const description = `Find the closest open cannabis dispensary in Minnesota: ${openDispCount} shop listings with signs of operation and ${menuCount} menus with prices. One tap sorts every dispensary by distance from you.`;
   const rated = TCC.dispensaries.filter(d => isOperationalDispensary(d) && d.google && d.google.rating && (d.google.review_count || 0) >= 25)
     .sort((a, b) => (b.google.rating - a.google.rating) || (b.google.review_count - a.google.review_count)).slice(0, 6);
   const bigCities = ['Minneapolis', 'Saint Paul', 'Bloomington', 'Edina', 'Roseville', 'Brooklyn Park', 'Blaine', 'Woodbury', 'Hopkins', 'Burnsville'];
@@ -1149,8 +1164,8 @@ ${faqHtml}
 
 // ---------- DISPENSARIES INDEX ----------
 const buildDispensariesIndex = () => {
-  const title = `Minnesota Dispensaries Near Me — ${openDispCount} Open Shops, Menus & Prices`;
-  const description = `Every licensed cannabis dispensary in Minnesota — Twin Cities metro and beyond. ${TCC.dispensaries.length} tracked, ${openDispCount} open now, with real Google ratings, live menus, and daily price comparisons.`;
+  const title = `Minnesota Dispensaries — ${TCC.dispensaries.length} Listings & ${menuCount} Priced Menus`;
+  const description = `Find hours, reviews and locations for Minnesota dispensaries. ${TCC.dispensaries.length} shops listed, ${menuCount} with prices. ${latestCheck}`;
   const canonical = `${SITE}/dispensaries/`;
 
   const schema = [{
@@ -1182,13 +1197,14 @@ const buildDispensariesIndex = () => {
       return `<a class="card" href="/dispensaries/${esc(d.id)}/">
   <p class="title">${esc(d.name)}</p>
   <p class="sub">${esc(d.city || 'Twin Cities')}${rating ? ` &middot; <span class="stars">★</span> ${rating} (${rc})` : ''}</p>
+  <p class="sub">${coverage.menus.has(d.id) ? `<span class="price">${coverage.menus.get(d.id).count} products with prices</span>` : storeMenus.get(d.id) ? '<span class="price">Store menu ↗</span>' : 'Location &amp; contact details'}</p>
 </a>`;
     }).join('\n');
 
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Dispensaries</div>
-<h1>Every Twin Cities Cannabis Dispensary</h1>
-<p>Real menus, real Google reviews, real prices — every licensed recreational dispensary in Minnesota, Twin Cities metro and beyond, all in one place. ${TCC.dispensaries.length} tracked &middot; ${openDispCount} open now &middot; the rest licensed and opening soon. ${FRESH.pricesDaily}</p>
+<h1>Minnesota dispensaries</h1>
+<p>${TCC.dispensaries.length} listings · ${menuCount} menus with prices. ${latestCheck} Each listing shows when we last checked its menu.</p>
 <a class="cta" href="/#dispensaries">Open interactive map &amp; filters →</a>
 <div class="grid">
 ${cards}
@@ -1257,7 +1273,7 @@ const buildCategoryPage = (cat) => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / ${esc(cat.name)}</div>
 <h1>${esc(cat.name)} in the Twin Cities</h1>
-<p>${products.length} ${esc(cat.name.toLowerCase())} products tracked across 33 Minneapolis-Saint Paul dispensaries. Sorted by lowest price first.</p>
+<p>${products.length} ${esc(cat.name.toLowerCase())} products tracked on Minnesota menus. Sorted by lowest price first.</p>
 <a class="cta" href="/#compare">Open interactive comparison →</a>
 <h2>Top ${top.length} cheapest ${esc(cat.name.toLowerCase())}</h2>
 <table>
@@ -1287,7 +1303,7 @@ const buildProductsHub = () => {
   return headOpen({ title, description, canonical }) + `
 <div class="crumbs"><a href="/">Home</a> / Products</div>
 <h1>Browse Cannabis Products by Category</h1>
-<p>Every cannabis product tracked at Twin Cities dispensaries, organized by category. Click any category to see live prices across all 33 dispensaries.</p>
+<p>Every cannabis product tracked at Twin Cities dispensaries, organized by category. Click any category to compare available prices.</p>
 <div class="grid">
 ${cards}
 </div>
@@ -1491,7 +1507,7 @@ const buildBrandsIndex = (brands) => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Brands</div>
 <h1>Cannabis Brands in the Twin Cities</h1>
-<p>${brands.length} brands carried across 33 Minneapolis-Saint Paul dispensaries, ranked by how many distinct products we track. Click any brand to see prices and which stores carry it.</p>
+<p>${brands.length} brands on Minnesota menus, ranked by how many distinct products we track. Click any brand to see prices and which stores carry it.</p>
 <p style="font-size:.92rem">Run one of these brands? <a href="/for-brands/">Claim your page free →</a></p>
 <div id="featured-brand-rail" style="display:none;margin:0 0 1.75rem">
   <div style="font-size:.66rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-text,#22c55e);margin:0 0 .6rem" id="fb-eyebrow">Featured Brand</div>
@@ -1537,22 +1553,54 @@ const buildBrandsIndex = (brands) => {
 // data so they stay fresh on every Pi rebuild.
 const FLAGSHIP_CITIES = new Set(['minneapolis', 'saint paul']);
 
+// A crawlable comparison on the established city and state URLs. No duplicate city pages.
+function marketPanel(place, cityId, ids) {
+  const pairs = market.pairs(matchedPackages,ids);
+  const differences = pairs.filter(p=>p.diff>0);
+  const changes = changeRows.filter(r=>!ids || ids.has(r.shop));
+  const money = market.format;
+  const store = id=>TCC.dispensaries.find(d=>d.id===id);
+  const offer = row => `<a href="/dispensaries/${esc(row.shop)}/"><strong>${money(row.price)}</strong>${esc(store(row.shop).name)}</a>`;
+  const examples = [];
+  for (const pair of differences) {
+    if (!examples.some(r=>r.p.brand===pair.p.brand)) examples.push(pair);
+    if (examples.length===3) break;
+  }
+  const known = ids ? [...ids].filter(id=>currentMenus.has(id)).length : currentMenus.size;
+  const typical=typicalPrices.filter(r=>!ids||ids.has(r.shop));
+  const medians = !examples.length && typical.length>=2;
+  const subtitle = medians ? 'Compare median prices for 3.5g flower' : 'Compare the same product at different shops';
+  return `<section class="mx-static" aria-label="${esc(place)} price comparisons">
+<p class="mx-eyebrow">${esc(place)} · Price index</p>
+<h2>${subtitle}</h2>
+<p>${medians ? `Each median covers a different selection of products. ${typical.length} shops have at least three current listings. ${pairs.length?`All ${pairs.length} matching items had the same listed price across shops.`:'No exact package matches across shops at the last check.'}` : `${known} menus from the latest check. ${pairs.length} matching items across shops, ${differences.length} with different prices.`} ${changes.length?`${changes.length} confirmed price changes across categories this week.`:''}</p>
+${medians?typical.slice(0,4).map(o=>`<a class="mx-typical" href="/dispensaries/${esc(o.shop)}/"><span>${esc(store(o.shop).name)}</span><small>${o.count} listings</small><strong>${money(o.price)}</strong></a>`).join(''):''}
+${examples.map(r=>`<div class="mx-sample"><span><b>${esc(r.p.name)}</b><small>${esc(r.p.brand)} · ${esc(r.p.weight)}</small></span>${offer(r.low)}${offer(r.high)}</div>`).join('')}
+<p>Tax treatment varies by shop. ${medians?'Menu selections vary.':'We match the brand, name, size, category and reported strength.'} Only repeated checks of the same item at the same shop count as price changes.</p>
+<nav aria-label="Explore ${esc(place)} prices"><a href="/#home/${cityId}?view=compare">Compare ${esc(place)} shops →</a><a href="/#home/${cityId}?view=specials">Shop specials →</a>${changes.length?`<a href="/#home/${cityId}?view=changes">See price changes →</a>`:''}</nav>
+</section>`;
+}
+
 const buildCityPage = (cityName, slug) => {
   const dispensaries = TCC.dispensaries.filter(d =>
     (d.city || '').toLowerCase() === cityName.toLowerCase());
   if (dispensaries.length === 0) return null;
 
+  const localMenus = dispensaries.map(d => coverage.menus.get(d.id)).filter(Boolean);
+  const localLatest = localMenus.filter(m => m.at).sort((a, b) => b.at - a.at)[0];
+  const localStamp = localLatest ? `Latest local menu check ${localLatest.label}.` : '';
   const flagship = FLAGSHIP_CITIES.has(cityName.toLowerCase());
   // People type "St. Paul" far more than "Saint Paul" — make sure the page
   // carries both forms for the head terms.
   const stPaul = cityName.toLowerCase() === 'saint paul';
 
+  const cityDisplay = stPaul ? 'St. Paul' : cityName;
   const title = flagship
-    ? (stPaul
-      ? `Cannabis in Saint Paul, MN — St. Paul Dispensaries, Live Prices & Deals`
-      : `Cannabis in ${cityName}, MN — Every Dispensary, Live Prices & Deals`)
+    ? `Compare ${cityDisplay} Dispensaries | Cannabis Prices & Menus`
     : `Cannabis Dispensaries in ${cityName}, MN — Menus, Prices & Reviews`;
-  const description = `Every recreational cannabis dispensary in ${cityName}, Minnesota. ${dispensaries.length} stores with real Google ratings, live menus, and side-by-side price comparison. Updated daily.`;
+  const description = flagship
+    ? `Compare cannabis prices in ${cityDisplay} across ${localMenus.length} priced menus. Compare flower prices by shop, find dispensary hours and check for specials.`
+    : `Browse ${dispensaries.length} dispensary listings in ${cityName}, Minnesota. ${localMenus.length} menus with prices. ${localStamp}`;
   const canonical = `${SITE}/${slug}/`;
 
   const schema = [{
@@ -1578,30 +1626,30 @@ const buildCityPage = (cityName, slug) => {
     return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/dispensaries/">Dispensaries</a> / ${esc(cityName)}</div>
 <h1>Cannabis Dispensaries in ${esc(cityName)}, Minnesota</h1>
-<p>${dispensaries.length} recreational cannabis ${dispensaries.length === 1 ? 'dispensary' : 'dispensaries'} in ${esc(cityName)}. We track every menu, every price, every Google review — ${FRESH.updatedDaily} — so you can compare before you drive.</p>
+<p>${dispensaries.length} recreational cannabis ${dispensaries.length === 1 ? 'dispensary' : 'dispensaries'} in ${esc(cityName)}. ${localMenus.length} menus with prices. ${localStamp}</p>
 <a class="cta" href="/#dispensaries">Open interactive map →</a>
 <h2>All ${esc(cityName)} dispensaries</h2>
 <div class="grid">${cards}</div>
 <h2>Compare prices across ${esc(cityName)} stores</h2>
-<p>Twin City Cannabis is the only place that shows real-time prices side-by-side across every recreational cannabis store in ${esc(cityName)} and the broader Minneapolis-Saint Paul metro. No affiliate links, no pay-to-play rankings.</p>
+<p>Compare prices from the menus we track throughout Minnesota.</p>
 <p><a class="cta" href="/#compare">Compare ${esc(cityName)} prices →</a></p>
 ` + footer;
   }
 
   // ── Flagship extras, all computed from live data ──
   const open = dispensaries.filter(isOperationalDispensary);
-  const cityIds = new Set(open.map(d => d.id));
+  const cityIds = new Set(dispensaries.filter(d=>currentMenus.has(d.id)).map(d => d.id));
   const shopNameById = (id) => (TCC.dispensaries.find(d => d.id === id) || {}).name || id;
   const cityLow = (p) => {
     let lo = Infinity, id = null;
     for (const [k, v] of Object.entries(p.prices || {})) {
-      if (v > 0 && cityIds.has(k) && v < lo) { lo = v; id = k; }
+      if (v > 0 && cityIds.has(k) && evidence[p.id]?.includes(k) && v < lo) { lo = v; id = k; }
     }
     return id ? { lo, id } : null;
   };
-  const inCity = TCC.products.filter(isRealCannabisProduct)
+  const inCity = TCC.products.filter(isRealCannabisProduct).filter(isCurrentRetail)
     .map(p => ({ p, c: cityLow(p) })).filter(x => x.c);
-  const eighths = inCity.filter(x => x.p.category === 'flower' && x.p.weight === '1/8 oz')
+  const eighths = inCity.filter(x => x.p.category === 'flower' && eighthGrams(x.p) === 3.5)
     .sort((a, b) => a.c.lo - b.c.lo);
   const cheapEighth = eighths[0] || null;
   const rated = open.filter(d => d.google && d.google.rating && (d.google.review_count || 0) >= 10);
@@ -1624,9 +1672,9 @@ const buildCityPage = (cityName, slug) => {
   // to this city's open shops. Targets "[city] cannabis prices" queries.
   const cityPts = (f) => {
     const out = [];
-    TCC.products.filter(isRealCannabisProduct).filter(f).forEach(p => {
+    TCC.products.filter(isRealCannabisProduct).filter(isCurrentRetail).filter(f).forEach(p => {
       for (const [id, v] of Object.entries(p.prices || {})) {
-        if (v > 0 && cityIds.has(id)) out.push(v);
+        if (v > 0 && cityIds.has(id) && evidence[p.id]?.includes(id)) out.push(v);
       }
     });
     return out.sort((a, b) => a - b);
@@ -1634,21 +1682,22 @@ const buildCityPage = (cityName, slug) => {
   const cityStat = (points) => {
     if (points.length < 5) return null;
     const q = (f) => points[Math.min(points.length - 1, Math.floor(points.length * f))];
-    return { n: points.length, med: Math.round(q(0.5)), lo: Math.round(q(0.1)), hi: Math.round(q(0.9)) };
+    return { n: points.length, med: market.median(points), lo: Math.round(q(0.1)), hi: Math.round(q(0.9)) };
   };
   const CITY_CATS = [
-    ['Flower — eighth (3.5g)', (p) => p.category === 'flower' && (p.weight === '1/8 oz' || p.weight === '3.5 g')],
+    ['Flower — eighth (3.5g)', (p) => p.category === 'flower' && eighthGrams(p) === 3.5],
     ['Pre-rolls', (p) => p.category === 'pre-roll'],
     ['Edibles (per package)', (p) => p.category === 'edible'],
     ['THC beverages (per can)', (p) => p.category === 'beverage'],
     ['Vape cartridges', (p) => p.category === 'cartridge'],
   ].map(([label, f]) => ({ label, s: cityStat(cityPts(f)) })).filter(x => x.s);
   const e8c = CITY_CATS.find(c => c.label.includes('eighth')) || null;
-  const cityToday = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
 
   const hoodMap = {};
   open.forEach(d => {
-    const assigned = assignNeighborhood(d);
+    // A nearby guide across a city boundary is not a neighborhood of this city.
+    const assigned = assignNeighborhood(d,cityName);
     // "St. Paul" / "Saint Paul" style variants of the city name aren't real
     // neighborhoods — fold them into the catch-all group.
     const norm = (s) => String(s || '').toLowerCase().replace(/\bst\.?\b/, 'saint').replace(/[^a-z]/g, '');
@@ -1670,8 +1719,8 @@ const buildCityPage = (cityName, slug) => {
   </tr>`).join('\n');
 
   const FAQ_CITY = [
-    { q: `How many dispensaries are in ${cityName}?`, a: `${open.length} recreational cannabis dispensaries are open in ${cityName} right now, out of ${dispensaries.length} licensed locations we track there. New shops keep opening — this page updates daily as menus come online.` },
-    { q: `What is the cheapest eighth in ${cityName} right now?`, a: cheapEighth ? `As of today, the cheapest eighth of flower in ${cityName} is $${cheapEighth.c.lo.toFixed(2)} (${cheapEighth.p.name} at ${shopNameById(cheapEighth.c.id)}). Prices move daily, so check the live comparison before you drive.` : `Prices move daily — check the live comparison on this page before you drive.` },
+    { q: `How many dispensaries are in ${cityName}?`, a: `We list ${dispensaries.length} shops in ${cityName}. ${localMenus.length} have menu prices here. Check each shop’s hours before visiting.` },
+    { q: `What is the lowest listed eighth price in ${cityName}?`, a: cheapEighth ? `${localStamp} The lowest matched listing was $${cheapEighth.c.lo.toFixed(2)} for ${cheapEighth.p.name} at ${shopNameById(cheapEighth.c.id)}. Check availability with the shop.` : 'We could not verify an eighth price at the last check.' },
     { q: `Is recreational cannabis legal in ${cityName}?`, a: `Yes. Minnesota legalized recreational cannabis for adults 21 and over on August 1, 2023, and licensed dispensaries operate across ${cityName}. Bring a government ID; most shops are cash-preferred.` },
     { q: `Which ${cityName} dispensary is the best?`, a: best.length ? `By Google rating, the current leader is ${best[0].name} (${best[0].google.rating}★ across ${best[0].google.review_count} reviews). "Best" depends on what you want — the best price on your product often lives at a different shop, which is what this site is for.` : `It depends what you value — ratings, price, or selection. Compare all three here before you go.` },
   ];
@@ -1680,31 +1729,24 @@ const buildCityPage = (cityName, slug) => {
 
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/dispensaries/">Dispensaries</a> / ${esc(cityName)}</div>
-<h1>Cannabis in ${esc(cityName)}, Minnesota</h1>
-<p>Every recreational dispensary in ${stPaul ? 'Saint Paul (St.&nbsp;Paul)' : esc(cityName)}, every menu, every price — ${FRESH.trackedDaily}. ${open.length} shops are open right now${avgRating ? `, averaging ${avgRating}★ on Google` : ''}${cheapEighth ? `, and today's cheapest eighth in the city is $${cheapEighth.c.lo.toFixed(0)}` : ''}. Compare before you drive; the same product routinely costs 20% more a few blocks away.</p>
-
-<div class="seo-strip">
-  <div class="seo-strip-cell"><div class="seo-strip-value">${open.length}</div><div class="seo-strip-label">Open dispensaries</div><div class="seo-strip-sub">${dispensaries.length} licensed locations tracked</div></div>
-  <div class="seo-strip-cell"><div class="seo-strip-value">${inCity.length.toLocaleString('en-US')}</div><div class="seo-strip-label">Products on ${esc(cityName)} menus</div><div class="seo-strip-sub">live prices, ${FRESH.refreshedDaily}</div></div>
-  <div class="seo-strip-cell"><div class="seo-strip-value">${cheapEighth ? '$' + cheapEighth.c.lo.toFixed(0) : '—'}</div><div class="seo-strip-label">Cheapest eighth today</div><div class="seo-strip-sub">${cheapEighth ? esc(shopNameById(cheapEighth.c.id)) : 'see live list'}</div></div>
-  <div class="seo-strip-cell"><div class="seo-strip-value">${avgRating || '—'}★</div><div class="seo-strip-label">Average Google rating</div><div class="seo-strip-sub">across rated ${esc(cityName)} shops</div></div>
-</div>
-
-${CITY_CATS.length ? `<h2>Average cannabis prices in ${esc(cityName)} right now</h2>
-<p><strong>Updated ${cityToday}.</strong> Computed from live menus at ${open.length} open ${esc(cityName)} dispensaries.${e8c ? ` The median eighth of flower in ${esc(cityName)} costs <strong>$${e8c.s.med}</strong> today, with most eighths selling between $${e8c.s.lo} and $${e8c.s.hi}.` : ''} Minnesota adds a 10% cannabis gross receipts tax plus regular sales taxes at the register.</p>
+<h1>Compare ${esc(cityDisplay)} dispensaries</h1>
+<p>Explore ${dispensaries.length} listings in ${esc(cityName)}, Minnesota. ${localMenus.length} shops have menus with prices. ${localStamp}</p>
+${marketPanel(cityDisplay,cityKey,new Set(dispensaries.map(d=>d.id)))}
+${CITY_CATS.length ? `<h2>Typical cannabis prices in ${esc(cityName)}</h2>
+<p><strong>${localStamp}</strong> Based on matched menu records from ${new Set(inCity.flatMap(x=>evidence[x.p.id]?.filter(id=>cityIds.has(id))||[])).size} ${esc(cityName)} shops.${e8c ? ` The median eighth of flower in ${esc(cityName)} costs <strong>$${e8c.s.med}</strong> at the last check, with most listed between $${e8c.s.lo} and $${e8c.s.hi}.` : ''} Check which taxes the shop includes in its menu.</p>
 <ul>
-${CITY_CATS.map(c => `<li><strong>${esc(c.label)}:</strong> typically $${c.s.lo}–$${c.s.hi}, median $${c.s.med} <span style="color:var(--text-muted,#8b909a)">(${c.s.n.toLocaleString('en-US')} live price points)</span></li>`).join('\n')}
+${CITY_CATS.map(c => `<li><strong>${esc(c.label)}:</strong> typically $${c.s.lo}–$${c.s.hi}, median $${c.s.med} <span style="color:var(--text-muted,#8b909a)">(${c.s.n.toLocaleString('en-US')} listed prices)</span></li>`).join('\n')}
 </ul>
 <p>Statewide context on our <a href="/minnesota-cannabis-prices/">Minnesota cannabis prices page</a>, ${FRESH.updatedDaily}.</p>
 ` : ''}
-<span class="seo-section-label">Cheapest in ${esc(cityName)} right now</span>
-<h2>Cheapest flower in ${esc(cityName)} today</h2>
+<span class="seo-section-label">Lowest listed prices at the last check</span>
+<h2>Lowest listed flower prices in ${esc(cityName)}</h2>
 <table><thead><tr><th>Product</th><th class="n">Price</th><th>Where</th></tr></thead><tbody>
 ${priceRows(catTop('flower', 5))}
 </tbody></table>
 <p><a href="/cheapest-flower-${cityKey}/">Full cheapest-flower list for ${esc(cityName)} →</a></p>
 
-<h2>Cheapest edibles in ${esc(cityName)} today</h2>
+<h2>Lowest listed edible prices in ${esc(cityName)}</h2>
 <table><thead><tr><th>Product</th><th class="n">Price</th><th>Where</th></tr></thead><tbody>
 ${priceRows(catTop('edible', 5))}
 </tbody></table>
@@ -1732,11 +1774,11 @@ ${list.map(d => {
 </div>`).join('\n')}
 
 <h2>New to buying cannabis in ${esc(cityName)}?</h2>
-<p>Start with our plain-English guides: <a href="/blog/first-time-dispensary-guide-minnesota/">your first dispensary visit</a>, <a href="/blog/how-to-save-money-minnesota-dispensaries/">how to actually save money</a>, <a href="/blog/edibles-dosing-guide-minnesota/">edibles dosing</a>, and <a href="/minnesota-cannabis-laws/">what's legal in Minnesota</a>. The <a href="/tax-calculator/">tax calculator</a> shows your real out-the-door total.</p>
+<p>Start with our plain-English guides: <a href="/blog/first-time-dispensary-guide-minnesota/">your first dispensary visit</a>, <a href="/blog/how-to-save-money-minnesota-dispensaries/">how to actually save money</a>, <a href="/blog/edibles-dosing-guide-minnesota/">edibles dosing</a>, and <a href="/minnesota-cannabis-laws/">what's legal in Minnesota</a>. The <a href="/tax-calculator/">tax calculator</a> can estimate the total if the menu excludes tax.</p>
 
 ${cityFaqHtml}
 
-<a class="cta" href="/#compare">Compare every ${esc(cityName)} price live →</a>
+<a class="cta" href="/#home/${cityKey}?view=compare">Compare ${esc(cityDisplay)} menus →</a>
 ` + footer;
 };
 
@@ -1771,7 +1813,7 @@ const FAQ_CHEAPEST = [
   { q: 'Why does the same strain cost different prices at different dispensaries?', a: 'Even with matching strain names, the cultivator, batch, freshness, and packaging size can differ. Two shops listing "Blue Dream" might be carrying entirely different batches at different test results — the price gap reflects those variables.' },
   { q: 'Is there cannabis delivery in the Twin Cities?', a: 'Not yet. As of 2026, Minnesota has not licensed retail cannabis delivery. All recreational purchases must be made in person at licensed retail dispensaries.' },
   { q: 'Are medical-only menus cheaper than recreational menus?', a: 'Sometimes — a few dispensaries offer slightly lower medical pricing on the same products, and registered medical patients are exempt from some taxes. You need a Minnesota Medical Cannabis registration to access medical menus.' },
-  { q: 'How often do prices on Twin City Cannabis update?', a: 'Prices refresh four times a day directly from each dispensary’s live menu. The timestamp on every comparison page shows when it was last updated.' },
+  { q: 'How often do prices on Twin City Cannabis update?', a: 'We check available menus throughout the day. See each listing for the last successful check.' },
   { q: 'What is the best day of the week to buy cannabis in the Twin Cities?', a: 'Many shops run mid-week specials — "Shatterday" on Saturdays, "Cart Wednesday," and similar. Tuesdays and Wednesdays tend to have the deepest discounts; weekends and holidays rarely have promos.' },
 ];
 
@@ -1815,19 +1857,19 @@ ${qas.map(({ q, a }) => `<details class="faq-item"><summary>${esc(q)}</summary><
 const buildPriceDropsPage = () => {
   const deals = (TCC.deals || []).filter(d => d.type === 'price-drop' && d.salePrice && d.originalPrice);
   const dispById = Object.fromEntries(TCC.dispensaries.map(d => [d.id, d]));
-  const title = `Biggest Cannabis Price Drops in the Twin Cities (${today.slice(0, 4)})`;
-  const description = `Live cannabis price drops across Minneapolis-Saint Paul dispensaries — real products that just got cheaper, with the store offering the lowest price. Updated multiple times daily.`;
+  const title = `Minnesota Dispensary Deals & Price Drops (${today.slice(0, 4)})`;
+  const description = deals.length ? 'Compare recorded price drops at Minnesota dispensaries and find reviewed shop specials.' : 'No verified price drops to display. Compare current menu prices in Minnesota.';
   const canonical = `${SITE}/weed-deals-twin-cities/`;
 
   const rows = deals.map((d, i) => {
     const disp = dispById[d.dispensaryId];
     return `<tr>
   <td>${i + 1}</td>
-  <td>${esc(d.title)}</td>
+  <td><a href="/#compare/${encodeURIComponent(d.productId)}">${esc(d.title)}</a><br><small>Lower price seen ${esc(market.date.format(new Date(d.changedAt)))}</small></td>
   <td>${disp ? `<a href="/dispensaries/${esc(disp.id)}/">${esc(disp.name)}</a>` : '—'}</td>
   <td style="text-align:right"><s>$${d.originalPrice.toFixed(2)}</s></td>
   <td style="text-align:right" class="price">$${d.salePrice.toFixed(2)}</td>
-  <td style="text-align:right"><strong>-${d.discount}%</strong></td>
+  <td style="text-align:right"><strong>${d.discount ? `-${d.discount}` : '&lt;1'}%</strong></td>
 </tr>`;
   }).join('\n');
 
@@ -1841,14 +1883,16 @@ const buildPriceDropsPage = () => {
 
   return headOpen({ title, description, canonical, schema: [schema] }) + `
 <div class="crumbs"><a href="/">Home</a> / Weed deals &amp; price drops</div>
-<h1>Biggest Cannabis Price Drops in the Twin Cities</h1>
-<p>Real price drops, not coupons. These are products whose price actually fell across Minneapolis-Saint Paul dispensaries, shown with the store currently offering the lowest price. We track every menu multiple times a day, so this list stays fresh. Last updated ${today}.</p>
-${deals.length ? `<table>
-<thead><tr><th>#</th><th>Product</th><th>Cheapest at</th><th style="text-align:right">Was</th><th style="text-align:right">Now</th><th style="text-align:right">Drop</th></tr></thead>
+<h1>Minnesota dispensary deals &amp; price drops</h1>
+<p><a href="/#deals/specials">Browse reviewed dispensary specials →</a></p>
+<p>${latestCheck} A lower menu price may change without notice. Check the shop for current availability.</p>
+<p>${deals.length ? 'These listings have a recorded price drop.' : 'We need comparable price records over time to confirm a drop.'}</p>
+${deals.length ? `<div style="overflow-x:auto" role="region" aria-label="Recorded price changes" tabindex="0"><table style="min-width:560px">
+<thead><tr><th>#</th><th>Product</th><th>Shop</th><th style="text-align:right">Was</th><th style="text-align:right">Now</th><th style="text-align:right">Drop</th></tr></thead>
 <tbody>${rows}</tbody>
-</table>` : '<p>No significant price drops at this moment — prices move daily, so check back soon.</p>'}
+</table></div>` : '<p>No verified price drops to show.</p>'}
 <h2>How this works</h2>
-<p>Twin City Cannabis compares the same products across every dispensary in the metro and tracks how prices move over time. When a product falls below its recent price, it shows up here automatically. No pay-to-play, no fake markdowns, just the real number.</p>
+<p>We require at least two separate dates at each price for the same item at the same shop. Missing or conflicting records are excluded. These are posted menu prices. Shops may treat taxes differently. Store promotions appear separately.</p>
 <a class="cta" href="/cheapest-cannabis-twin-cities/">See the cheapest cannabis in every category →</a>
 ` + footer;
 };
@@ -1885,7 +1929,7 @@ const buildBestRatedPage = () => {
 <tbody>${rows}</tbody>
 </table>
 <h2>How we rank</h2>
-<p>Every dispensary on Twin City Cannabis is matched against its Google Maps profile so the rating and review count you see are pulled from the source — not from our own opinion or paid placements. Free listings rank exactly the same as Featured listings.</p>
+<p>We show a Google rating and review count when we have a matching Google Maps profile — not from our own opinion or paid placements. Free listings rank exactly the same as Featured listings.</p>
 ${faqHtml}
 <a class="cta" href="/dispensaries/">See full dispensary directory →</a>
 ` + footer;
@@ -1928,7 +1972,7 @@ const buildCheapestPage = () => {
   return headOpen({ title, description, canonical, schema: [faqSchema] }) + `
 <div class="crumbs"><a href="/">Home</a> / Cheapest cannabis</div>
 <h1>Cheapest Cannabis in the Twin Cities</h1>
-<p>The lowest-priced products in every category, pulled from live menus across 33 Minneapolis-Saint Paul dispensaries. ${FRESH.pricesDaily} Last refreshed ${dataDayHuman}.</p>
+<p>The lowest-priced products in every category, from ${menuCount} Minnesota menus. ${latestCheck}</p>
 ${sections}
 <h2>Why prices vary</h2>
 <p>Twin Cities cannabis is brand new — Minnesota only legalized recreational sales in August 2023. With dispensaries still ramping supply chains, the same product can cost $20 more at one store than another a few miles away. Twin City Cannabis is the only site that shows you the spread before you drive.</p>
@@ -1952,9 +1996,9 @@ const buildProductPage = (p) => {
   const cat = TCC.categories.find(c => c.id === p.category) || { id: p.category, name: p.category };
   const slug = productSlug(p);
   const canonical = `${SITE}/products/${cat.id}/${slug}/`;
-  const title = `${p.name} — Compare Prices at ${offerCount} Twin Cities Dispensaries`;
-  const savings = (hi - lo).toFixed(2);
-  const description = `${p.name}${p.brand ? ' by ' + p.brand : ''} at ${offerCount} Minneapolis-Saint Paul dispensaries. Lowest $${lo.toFixed(2)}, highest $${hi.toFixed(2)} — save up to $${savings}. Updated daily.`;
+  const comparable = completeMatch(p);
+  const title = `${p.name} — Menu Prices at ${offerCount} Minnesota Dispensaries`;
+  const description = `${p.name}${p.brand ? ' by ' + p.brand : ''} listed at ${offerCount} Minnesota dispensaries. ${comparable ? `Listed prices range from $${lo.toFixed(2)} to $${hi.toFixed(2)}. ` : ''}${latestCheck}`;
 
   const schema = [{
     '@context': 'https://schema.org',
@@ -1962,9 +2006,9 @@ const buildProductPage = (p) => {
     name: p.name,
     brand: p.brand ? { '@type': 'Brand', name: p.brand } : undefined,
     image: p.image || undefined,
-    description: `${p.name} from ${p.brand || 'a Twin Cities cannabis brand'}, available at ${offerCount} dispensaries in the Minneapolis-Saint Paul metro.`,
+    description,
     category: cat.name,
-    offers: {
+    offers: !comparable ? undefined : {
       '@type': 'AggregateOffer',
       priceCurrency: 'USD',
       lowPrice: lo,
@@ -1992,7 +2036,7 @@ const buildProductPage = (p) => {
   <td>${i + 1}</td>
   <td><a href="/dispensaries/${esc(o.d.id)}/">${esc(o.d.name)}</a></td>
   <td>${esc(o.d.city || '—')}</td>
-  <td style="text-align:right" class="price">$${o.price.toFixed(2)}${o.price === lo ? ' ✓ best' : ''}</td>
+  <td style="text-align:right" class="price">$${o.price.toFixed(2)}${comparable && o.price === lo ? ' · Lowest listed' : ''}</td>
 </tr>`).join('\n');
 
   return headOpen({ title, description, canonical, schema }) + `
@@ -2005,18 +2049,18 @@ const buildProductPage = (p) => {
   ${p.cbd ? `<span>CBD: ${esc(p.cbd)}</span>` : ''}
   ${p.weight ? `<span>Size: ${esc(p.weight)}</span>` : ''}
 </div>
-<p>${esc(p.name)} is currently sold at <strong>${offerCount} Twin Cities dispensaries</strong>. The cheapest store is selling it for <strong class="price">$${lo.toFixed(2)}</strong>, while the most expensive is at <strong>$${hi.toFixed(2)}</strong>. You can save up to <strong>$${savings}</strong> by checking the comparison below before you shop. ${FRESH.pricesDaily}</p>
+<p>${offerCount} Minnesota shops list this product. ${comparable ? `Listed prices range from <strong>$${lo.toFixed(2)}</strong> to <strong>$${hi.toFixed(2)}</strong>.` : 'Check the package size and price with each shop. We couldn’t confirm a match across all listings.'} ${latestCheck}</p>
 
-<a class="cta" href="/#compare">Open interactive price tracker →</a>
+<a class="cta" href="/#compare/${encodeURIComponent(p.id)}">Open interactive price tracker →</a>
 
-<h2>Where to buy ${esc(p.name)} in the Twin Cities</h2>
+<h2>Shop listings for ${esc(p.name)}</h2>
 <table>
 <thead><tr><th>#</th><th>Dispensary</th><th>City</th><th style="text-align:right">Price</th></tr></thead>
 <tbody>${rows}</tbody>
 </table>
 
 <h2>About this product</h2>
-<p>${esc(p.name)} is a ${esc(cat.name.toLowerCase().replace(/s$/, ''))}${p.brand ? ' from ' + esc(p.brand) : ''}${p.thc ? ` testing at ${esc(p.thc)} THC` : ''}. Twin City Cannabis tracks its price daily across every dispensary in the Minneapolis-Saint Paul metro that carries it, so you always know which store has the best deal before you leave home.</p>
+<p>${esc(p.name)} is a ${esc(cat.name.toLowerCase().replace(/s$/, ''))}${p.brand ? ' from ' + esc(p.brand) : ''}${p.thc ? ` testing at ${esc(p.thc)} THC` : ''}. Menus can change between checks. Confirm availability with the shop.</p>
 
 <h2>More ${esc(cat.name.toLowerCase())} to compare</h2>
 <p><a class="cta" href="/products/${esc(cat.id)}/">See all ${esc(cat.name.toLowerCase())} →</a></p>
@@ -2047,10 +2091,11 @@ const haversineMiles = (lat1, lng1, lat2, lng2) => {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 };
 
-const assignNeighborhood = (d) => {
+const assignNeighborhood = (d,cityName) => {
   if (!d.lat || !d.lng) return null;
   let best = null;
   for (const n of NEIGHBORHOODS) {
+    if (cityName && market.cityKey(n.city)!==market.cityKey(cityName)) continue;
     const miles = haversineMiles(d.lat, d.lng, n.lat, n.lng);
     if (miles > 1.5) continue;
     if (!best || miles < best.miles) best = { n, miles };
@@ -3966,13 +4011,17 @@ const buildBlogPost = (post, allPosts) => {
 <article class="post">
   <div class="post-meta"><span class="post-cat">${esc(post.category)}</span> <time datetime="${post.date}">${humanDate(post.date)}</time> · ${post.read} min read</div>
   <h1>${esc(post.title)}</h1>
+${claimFailures.some(item=>item.startsWith(post.slug + ': ')) ? `  <aside class="guide-check">
+    <strong>A note on prices</strong> We couldn’t verify every comparison in this guide against recent menus.
+    <a href="/#home/all?view=compare">Check recent menu prices →</a>
+  </aside>` : ''}
   <p class="post-dek">${esc(post.dek)}</p>
   ${hasImg ? `<img class="post-hero" src="${imgPath}${imgVer(post.slug)}" alt="${esc(post.title)}" width="1200" height="820" loading="eager">` : ''}
   ${post.body}
   ${(post.category === 'Wellness' || HEALTH_NOTE_SLUGS.has(post.slug)) ? healthNote : ''}
   ${related ? `<div class="post-related"><h3>Keep reading</h3><ul>${related}</ul></div>` : ''}
-  <a class="cta" href="/dispensaries/" style="margin-top:2rem">Compare prices at every Twin Cities dispensary →</a>
-  <p style="margin-top:2.5rem;font-size:.85rem;color:var(--text-muted,#8b909a)">Twin City Cannabis is free and independent — one person tracking every menu in Minnesota. If a guide saved you money, you can <a href="https://venmo.com/u/Josh-Sundby" rel="noopener">tip the builder</a>.</p>
+  <a class="cta" href="/dispensaries/" style="margin-top:2rem">Explore Minnesota dispensaries →</a>
+  <p style="margin-top:2.5rem;font-size:.85rem;color:var(--text-muted,#8b909a)">Twin City Cannabis is free and independent — one person tracking Minnesota menus. If a guide saved you money, you can <a href="https://venmo.com/u/Josh-Sundby" rel="noopener">tip the builder</a>.</p>
 </article>
 ` + footer;
 };
@@ -4233,7 +4282,7 @@ const buildVsPage = (a, b) => {
   return headOpen({ title, description, canonical }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/dispensaries/">Dispensaries</a> / ${esc(a.name)} vs ${esc(b.name)}</div>
 <h1>${esc(a.name)} vs ${esc(b.name)}</h1>
-<p>Side-by-side price and score comparison for two Twin Cities dispensaries. Data pulled from live menus and refreshed multiple times daily — last updated ${today}.</p>
+<p>Side-by-side price and score comparison for two Twin Cities dispensaries. See each shop’s page for its last menu check.</p>
 
 <h2>At a glance</h2>
 <table>
@@ -4351,7 +4400,7 @@ const buildCheapestCategoryCity = (catId, catName, city) => {
   return headOpen({ title, description, canonical }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/${citySlug(city)}/">${esc(city)}</a> / Cheapest ${esc(catName.toLowerCase())}</div>
 <h1>Cheapest ${esc(catName)} in ${esc(city)}</h1>
-<p>The lowest-priced ${esc(catName.toLowerCase())} at ${dispensariesHere.length} licensed cannabis ${dispensariesHere.length === 1 ? 'dispensary' : 'dispensaries'} in ${esc(city)}, pulled from live menus. Updated ${today} — prices shift throughout the day as inventory moves.</p>
+<p>The lowest-priced ${esc(catName.toLowerCase())} at ${dispensariesHere.length} licensed cannabis ${dispensariesHere.length === 1 ? 'dispensary' : 'dispensaries'} in ${esc(city)}, pulled from live menus. Latest statewide check ${dataDayHuman} — prices shift throughout the day as inventory moves.</p>
 
 <table>
 <thead><tr><th>#</th><th>Product</th><th>Lowest price</th><th>At dispensary</th></tr></thead>
@@ -4536,7 +4585,7 @@ const buildStrainCityPage = (strain, city) => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/${citySlug(city)}/">${esc(city)}</a> / ${esc(strain)}</div>
 <h1>${esc(strain)} in ${esc(city)}</h1>
-<p>Every listing of ${esc(strain)} at licensed cannabis dispensaries in ${esc(city)}. Includes flower, pre-rolls, and cartridges where available. Real prices, refreshed multiple times a day — last updated ${today}.</p>
+<p>Listings for ${esc(strain)} at licensed cannabis dispensaries in ${esc(city)}. Includes flower, pre-rolls, and cartridges where available. ${latestCheck}</p>
 
 <table>
 <thead><tr><th>Product</th><th>Form</th><th>Price</th><th>Dispensary</th></tr></thead>
@@ -4544,7 +4593,7 @@ const buildStrainCityPage = (strain, city) => {
 </table>
 
 <h2>About this comparison</h2>
-<p>Twin City Cannabis scrapes live menus from every licensed dispensary in Minnesota and matches products by name. Prices shown are the current lowest available at each shop and may change as inventory moves. Always confirm stock with the dispensary before driving.</p>
+<p>Twin City Cannabis checks a selection of publicly available Minnesota menus. Listed prices can change between checks. Always confirm stock with the dispensary before driving.</p>
 
 <a class="cta" href="/${citySlug(city)}/">See all ${esc(city)} dispensaries →</a>
 ` + footer;
@@ -4667,7 +4716,7 @@ const median = (arr) => {
   const m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
-const todayHuman = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const todayHuman = dataDayHuman;
 
 const answerPages = [];
 const writeAnswer = ({ slug, question, answer, bodyHtml, extraFaqs = [] }) => {
@@ -4692,7 +4741,7 @@ const writeAnswer = ({ slug, question, answer, bodyHtml, extraFaqs = [] }) => {
 <h1>${esc(question)}</h1>
 <p style="font-size:1.08rem;max-width:70ch"><strong>${esc(answer)}</strong></p>
 ${bodyHtml}
-<p style="font-size:.85rem;color:var(--text-muted);margin-top:1.5rem">Source: Twin City Cannabis live price index — ${TCC.products.length.toLocaleString()} products across ${openDispCount} open Minnesota dispensaries, refreshed twice daily. Figures as of ${todayHuman}.</p>
+<p style="font-size:.85rem;color:var(--text-muted);margin-top:1.5rem">Twin City Cannabis tracks ${coverage.products.toLocaleString()} products across ${menuCount} Minnesota menus. ${latestCheck}</p>
 ${extraFaqs.length ? `<h2>Related questions</h2><div class="faq">${extraFaqs.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
 <a class="cta" href="/#compare">Compare every price live →</a>
 ` + footer;
@@ -4838,7 +4887,7 @@ bigCities.forEach(city => {
       answer: `The same product can cost dramatically more at one Minnesota dispensary than another — the widest gap we track right now is ${esc((top.name || '').split('|')[0].trim())}, which ranges from $${top.lo.toFixed(2)} to $${top.hi.toFixed(2)} across ${top.shops} shops, a ${Math.round(top.pct)}% difference for the identical item. Prices aren't standardized: each shop sets its own based on sourcing, overhead, taxes, and strategy, so comparing before you buy can cut a purchase nearly in half.`,
       bodyHtml: `
 <h2>The same product, very different prices</h2>
-<p>Twin City Cannabis tracks live prices across ${TCC.dispensaries.length} licensed Minnesota dispensaries. Because ${spreads.length}+ identical products are sold at multiple shops, we can measure exactly how much the same item costs around the state. These are the widest gaps on the same product right now, ${todayHuman}:</p>
+<p>Twin City Cannabis compares prices from ${menuCount} Minnesota menus. Because ${spreads.length}+ identical products are sold at multiple shops, we can measure exactly how much the same item costs around the state. These are the widest gaps on the same product right now, ${todayHuman}:</p>
 <table>
 <thead><tr><th>Product</th><th style="text-align:right">Lowest</th><th style="text-align:right">Highest</th><th style="text-align:right">Spread</th><th style="text-align:right">Shops</th></tr></thead>
 <tbody>${rowsHtml}</tbody>
@@ -5015,13 +5064,13 @@ ${rowsHtml}
   const canonical = `${SITE}/answers/`;
   const hubHtml = headOpen({
     title: `Minnesota Cannabis Prices — Straight Answers (${today.slice(0, 4)})`,
-    description: `Straight, current answers about Minnesota cannabis prices and dispensaries — median prices, cheapest shops, live counts. From live data across ${openDispCount} open dispensaries, updated twice daily.`,
+    description: `Straight, current answers about Minnesota cannabis prices and dispensaries — median prices, cheapest shops, live counts. Prices from ${menuCount} dispensary menus. ${latestCheck}`,
     canonical,
     schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Minnesota cannabis price answers', url: canonical }],
   }) + `
 <div class="crumbs"><a href="/">Home</a> / Answers</div>
 <h1>Straight answers, live numbers.</h1>
-<p style="max-width:64ch">Every answer below is computed from live menu data across ${openDispCount} open Minnesota dispensaries and refreshed twice a day. No estimates, no stale averages from 2023 — the number you see is the market today.</p>
+<p style="max-width:64ch">We use published menus from ${menuCount} shops for price comparisons. ${latestCheck}</p>
 <div class="grid" style="margin-top:1.5rem">
 ${answerPages.map(a => `<a class="card" href="/answers/${esc(a.slug)}/"><p class="title">${esc(a.question)}</p><p class="sub">Updated ${today}</p></a>`).join('\n')}
 </div>
@@ -5114,7 +5163,7 @@ const buildSpreadIndexPage = () => {
   <div class="seo-strip-cell"><div class="seo-strip-value">${rows.length}</div><div class="seo-strip-label">Products at 3+ shops</div><div class="seo-strip-sub">same product, multiple menus</div></div>
   <div class="seo-strip-cell"><div class="seo-strip-value">${medianGap}%</div><div class="seo-strip-label">Median price gap</div><div class="seo-strip-sub">cheapest vs priciest shop</div></div>
   <div class="seo-strip-cell"><div class="seo-strip-value">$${biggestSave.toFixed(0)}</div><div class="seo-strip-label">Biggest save right now</div><div class="seo-strip-sub">on a single product</div></div>
-  <div class="seo-strip-cell"><div class="seo-strip-value">${openDispCount}</div><div class="seo-strip-label">Open dispensaries</div><div class="seo-strip-sub">menus tracked daily</div></div>
+  <div class="seo-strip-cell"><div class="seo-strip-value">${menuCount}</div><div class="seo-strip-label">Priced menus</div><div class="seo-strip-sub">Minnesota</div></div>
 </div>
 
 <span class="seo-section-label">Top ${top.length} by dollars saved</span>
@@ -5149,12 +5198,12 @@ console.log('Wrote price-spread-index page');
 // estimates; we quote today's actual Minnesota menus.
 // ============================================================================
 const buildPricesPage = () => {
-  const openIds = new Set(TCC.dispensaries.filter(isOperationalDispensary).map(d => d.id));
+  const openIds = currentMenus;
   const pts = (filter) => {
     const out = [];
-    TCC.products.filter(isRealCannabisProduct).filter(filter).forEach(p => {
+    TCC.products.filter(isRealCannabisProduct).filter(isCurrentRetail).filter(filter).forEach(p => {
       for (const [id, v] of Object.entries(p.prices || {})) {
-        if (v > 0 && openIds.has(id)) out.push({ v, id, p });
+        if (v > 0 && openIds.has(id) && evidence[p.id]?.includes(id)) out.push({ v, id, p });
       }
     });
     return out.sort((a, b) => a.v - b.v);
@@ -5163,15 +5212,15 @@ const buildPricesPage = () => {
     if (points.length < 5) return null;
     const q = (f) => points[Math.min(points.length - 1, Math.floor(points.length * f))].v;
     const cheap = points[0];
-    return { n: points.length, med: Math.round(q(0.5)), lo: Math.round(q(0.1)), hi: Math.round(q(0.9)), cheap };
+    return { shops: new Set(points.map(x => x.id)), n: points.length, med: market.median(points.map(x=>x.v)), lo: Math.round(q(0.1)), hi: Math.round(q(0.9)), cheap };
   };
   const shopNm = (id) => (TCC.dispensaries.find(d => d.id === id) || {}).name || id;
 
   const CATS = [
-    { key: 'eighth', label: 'Flower — eighth (3.5g)', f: (p) => p.category === 'flower' && (p.weight === '1/8 oz' || p.weight === '3.5 g') },
-    { key: 'quarter', label: 'Flower — quarter (7g)', f: (p) => p.category === 'flower' && (p.weight === '1/4 oz' || p.weight === '7 g') },
-    { key: 'half', label: 'Flower — half ounce (14g)', f: (p) => p.category === 'flower' && (p.weight === '1/2 oz' || p.weight === '14 g') },
-    { key: 'ounce', label: 'Flower — ounce (28g)', f: (p) => p.category === 'flower' && (p.weight === '1 oz' || p.weight === '28 g') },
+    { key: 'eighth', label: 'Flower — eighth (3.5g)', f: (p) => p.category === 'flower' && eighthGrams(p) === 3.5 },
+    { key: 'quarter', label: 'Flower — quarter (7g)', f: (p) => p.category === 'flower' && eighthGrams(p) === 7 },
+    { key: 'half', label: 'Flower — half ounce (14g)', f: (p) => p.category === 'flower' && eighthGrams(p) === 14 },
+    { key: 'ounce', label: 'Flower — ounce (28g)', f: (p) => p.category === 'flower' && eighthGrams(p) === 28 },
     { key: 'preroll', label: 'Pre-rolls', f: (p) => p.category === 'pre-roll' },
     { key: 'edible', label: 'Edibles (per package)', f: (p) => p.category === 'edible' },
     { key: 'beverage', label: 'THC beverages (per can/bottle)', f: (p) => p.category === 'beverage' },
@@ -5180,25 +5229,26 @@ const buildPricesPage = () => {
   ].map(c => ({ ...c, s: stat(pts(c.f)) })).filter(c => c.s);
 
   const e8 = CATS.find(c => c.key === 'eighth');
-  const todayHumanFull = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const todayHumanFull = dataDayHuman;
   const totalPts = CATS.reduce((s, c) => s + c.s.n, 0);
 
-  const title = 'Cannabis Prices in Minnesota — Live Averages, Updated Daily';
-  const description = `Real Minnesota cannabis prices from ${openDispCount} open dispensaries, ${FRESH.updatedDaily}. ${e8 ? `Median eighth: $${e8.s.med} (typical range $${e8.s.lo}–$${e8.s.hi}).` : ''} Flower, edibles, beverages, cartridges, and concentrates — computed from live menus, not estimates.`;
+  const priceShops = new Set(CATS.flatMap(c => [...c.s.shops])).size;
+  const title = 'Minnesota Cannabis Price Index | Compare Dispensary Prices';
+  const description = `Minnesota cannabis prices from ${priceShops} menus, ${FRESH.updatedDaily}. ${e8 ? `Median eighth: $${e8.s.med} (typical range $${e8.s.lo}–$${e8.s.hi}).` : ''} Flower, edibles, beverages, cartridges, and concentrates — computed from live menus, not estimates.`;
   const canonical = `${SITE}/minnesota-cannabis-prices/`;
 
   const FAQ_PRICES = [
-    { q: 'How much does an eighth cost in Minnesota?', a: e8 ? `As of ${todayHumanFull}, the median price of an eighth (3.5g) of flower across ${openDispCount} open Minnesota dispensaries is $${e8.s.med}, with most eighths selling between $${e8.s.lo} and $${e8.s.hi}. Prices refresh daily on this page.` : 'Check the live table on this page — it updates daily from real dispensary menus.' },
-    { q: 'What taxes are added to cannabis in Minnesota?', a: 'Minnesota adds a 10% cannabis gross receipts tax on top of regular state and local sales taxes, so expect roughly 17–19% total added at the register. Our tax calculator shows the exact out-the-door price.' },
-    { q: 'Why do Minnesota cannabis prices vary so much between dispensaries?', a: 'The market is young and shops price independently. The same product routinely costs 20% more at one shop than another a few miles away — our Price Spread Index tracks the products with the biggest gaps.' },
-    { q: 'Where does this price data come from?', a: `Live menus at every open licensed dispensary we track in Minnesota — ${totalPts.toLocaleString('en-US')} current price points across ${openDispCount} shops, recomputed several times a day. These are actual listed prices, not survey estimates.` },
+    { q: 'How much does an eighth cost in Minnesota?', a: e8 ? `As of ${todayHumanFull}, the median price of an eighth (3.5g) of flower across ${e8.s.shops.size} Minnesota menus is $${e8.s.med}, with most eighths selling between $${e8.s.lo} and $${e8.s.hi}. Prices refresh daily on this page.` : 'Check the live table on this page — it updates daily from real dispensary menus.' },
+    { q: 'Do menu prices include taxes?', a: 'Shops may include taxes in their listed prices or add them at checkout. Check the final total with the shop.' },
+    { q: 'How can I compare Minnesota dispensary prices?', a: 'Select a city and compare the same brand and package across shops. Shop medians reflect different menus, so differences in those medians are not savings on a specific product.' },
+    { q: 'Where does this price data come from?', a: `We measured ${totalPts.toLocaleString('en-US')} listed prices from ${priceShops} shops with items in the categories below. ${latestCheck}` },
   ];
   const { html: faqHtml, schema: faqSchema } = renderFAQ(FAQ_PRICES);
 
   const schema = [{
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Cannabis Prices in Minnesota, Updated Daily',
+    headline: 'Minnesota cannabis price index',
     description,
     dateModified: today,
     author: { '@type': 'Organization', name: 'Twin City Cannabis', url: SITE },
@@ -5207,15 +5257,15 @@ const buildPricesPage = () => {
   }, {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: 'Minnesota cannabis retail prices (live)',
-    description: `Current listed prices for cannabis products across ${openDispCount} open Minnesota dispensaries, updated multiple times daily.`,
+    name: 'Minnesota cannabis retail prices',
+    description: `Listed prices for cannabis products across ${priceShops} Minnesota menus. ${latestCheck}`,
     url: canonical,
     creator: { '@type': 'Organization', name: 'Twin City Cannabis' },
-    temporalCoverage: today,
+    temporalCoverage: coverage.isoDay,
   }, faqSchema];
 
   const bullets = CATS.map(c =>
-    `<li><strong>${esc(c.label)}:</strong> typically $${c.s.lo}–$${c.s.hi}, median $${c.s.med} <span style="color:var(--text-muted,#8b909a)">(${c.s.n.toLocaleString('en-US')} live price points)</span></li>`).join('\n');
+    `<li><strong>${esc(c.label)}:</strong> typically $${c.s.lo}–$${c.s.hi}, median $${c.s.med} <span style="color:var(--text-muted,#8b909a)">(${c.s.n.toLocaleString('en-US')} listed prices)</span></li>`).join('\n');
 
   const rows = CATS.map(c => `<tr>
     <td>${esc(c.label)}</td>
@@ -5226,25 +5276,27 @@ const buildPricesPage = () => {
 
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Minnesota cannabis prices</div>
-<h1>Cannabis Prices in Minnesota</h1>
-<p><strong>Updated ${todayHumanFull}.</strong> The numbers below are computed from ${totalPts.toLocaleString('en-US')} live price points on the menus of ${openDispCount} open licensed Minnesota dispensaries — actual listed prices, refreshed several times a day, not survey estimates. ${e8 ? `The median eighth of flower in Minnesota costs <strong>$${e8.s.med}</strong> today, and most eighths sell between $${e8.s.lo} and $${e8.s.hi}.` : ''} Minnesota adds a 10% cannabis gross receipts tax plus regular sales taxes, so expect roughly 17–19% on top at the register.</p>
+<h1>Minnesota cannabis price index</h1>
+<p><strong>${latestCheck}</strong> We compared ${totalPts.toLocaleString('en-US')} prices from ${priceShops} Minnesota shops with items in these categories. ${e8 ? `The median eighth of flower in Minnesota costs <strong>$${e8.s.med}</strong> at the last check, with most listed between $${e8.s.lo} and $${e8.s.hi}.` : ''} Tax treatment varies by shop.</p>
 
-<h2>Average cannabis prices in Minnesota right now</h2>
+${marketPanel('Minnesota','all',null)}
+<p><a href="/minneapolis-cannabis-dispensaries/">Compare Minneapolis dispensaries</a> · <a href="/saint-paul-cannabis-dispensaries/">Compare St. Paul dispensaries</a></p>
+<h2>Typical cannabis prices in Minnesota</h2>
 <ul>
 ${bullets}
 </ul>
 
-<h2>Median, typical range, and today's cheapest</h2>
+<h2>Median, typical range and lowest listed price</h2>
 <table>
-<thead><tr><th>Category</th><th class="n">Median</th><th class="n">Typical range</th><th class="n">Cheapest today</th></tr></thead>
+<thead><tr><th>Category</th><th class="n">Median</th><th class="n">Typical range</th><th class="n">Lowest listed</th></tr></thead>
 <tbody>
 ${rows}
 </tbody>
 </table>
 <p style="font-size:.85rem;color:var(--text-muted,#8b909a)">Typical range = the middle 80% of live listed prices (extreme outliers and probable listing errors excluded). Prices move daily; this page recomputes with every menu refresh.</p>
 
-<h2>What actually drives the price you pay</h2>
-<p><strong>Taxes:</strong> Minnesota's 10% cannabis gross receipts tax stacks on state and local sales tax — the <a href="/tax-calculator/">tax calculator</a> shows your exact out-the-door total. <strong>The shop you pick:</strong> the same product routinely costs 20% more a few miles away; the <a href="/price-spread-index/">Price Spread Index</a> ranks the products where comparing saves the most. <strong>Size:</strong> quarters and ounces almost always beat eighths per gram. <strong>City:</strong> see live lists for <a href="/cheapest-flower-minneapolis/">Minneapolis</a>, <a href="/cheapest-flower-saint-paul/">Saint Paul</a>, and <a href="/cheapest-cannabis-twin-cities/">the whole metro by category</a>.</p>
+<h2>Reading the price index</h2>
+<p>Some shops include taxes in menu prices. Check the shop’s final price and make sure the package sizes match before comparing totals.</p>
 
 ${faqHtml}
 
@@ -5277,7 +5329,7 @@ const buildMinnesotaHub = () => {
   const e8med = e8pts.length >= 5 ? Math.round(e8pts[Math.floor(e8pts.length / 2)]) : null;
   const rated = open.filter(d => d.google && d.google.rating && (d.google.review_count || 0) >= 25);
   const best = rated.sort((a, b) => (b.google.rating - a.google.rating) || (b.google.review_count - a.google.review_count)).slice(0, 6);
-  const hubToday = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const hubToday = dataDayHuman;
   const legacyCupLive = today <= '2026-09-26';
 
   const title = 'Cannabis in Minnesota — Dispensaries, Prices, Laws & Events';
@@ -5445,7 +5497,7 @@ const buildChainComparePage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/minnesota-cannabis/">Minnesota</a> / RISE vs. Green Goods</div>
 <h1>RISE vs. Green Goods: Minnesota's two big chains, compared with live data</h1>
-<p><strong>Updated ${today}.</strong> RISE Dispensaries (Green Thumb Industries) and Green Goods (Vireo) each operate <strong>8 Minnesota stores</strong>. This page compares their live menus — ${(rE.n + gE.n).toLocaleString()} flower eighths and ${Object.values(rCats).concat(Object.values(gCats)).reduce((s, c) => s + c.n, 0).toLocaleString()} priced products — recomputed several times a day from each chain's own menu.</p>
+<p><strong>${latestCheck}</strong> RISE Dispensaries (Green Thumb Industries) and Green Goods (Vireo) each operate <strong>8 Minnesota stores</strong>. This page compares their live menus — ${(rE.n + gE.n).toLocaleString()} flower eighths and ${Object.values(rCats).concat(Object.values(gCats)).reduce((s, c) => s + c.n, 0).toLocaleString()} priced products — recomputed several times a day from each chain's own menu.</p>
 
 <h2>Which is cheaper, RISE or Green Goods?</h2>
 <p>On listed menu prices today, the median 3.5g flower eighth costs <strong>${fmt(rE.med)} at RISE</strong> (${rE.n} eighths tracked) and <strong>${fmt(gE.med)} at Green Goods</strong> (${gE.n} eighths tracked). Neither chain includes Minnesota's roughly 17–18% cannabis and sales taxes in listed prices.</p>
@@ -5499,7 +5551,7 @@ const buildTribalComparePage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/minnesota-cannabis/">Minnesota</a> / Tribal vs. State-Licensed</div>
 <h1>Tribal vs. state-licensed dispensaries: what the price data actually shows</h1>
-<p><strong>Updated ${today}.</strong> The common claim is that tribal dispensaries are 10–17% cheaper because they don't charge state cannabis taxes. Live menu data tells a more interesting story.</p>
+<p><strong>${latestCheck}</strong> The common claim is that tribal dispensaries are 10–17% cheaper because they don't charge state cannabis taxes. Live menu data tells a more interesting story.</p>
 
 <h2>Are tribal dispensaries actually cheaper?</h2>
 <p>On today's menus, the median listed 3.5g flower eighth costs <strong>${fmt(tE.med)} at tribal dispensaries</strong> (${tE.n} eighths tracked) and <strong>${fmt(lE.med)} at state-licensed shops</strong> (${lE.n.toLocaleString()} eighths tracked). But listed prices aren't out-the-door prices: state-licensed shops add roughly <strong>17–18% in taxes</strong> at the register (10% cannabis gross receipts tax plus state and local sales tax), while tribal shops on sovereign land add none.</p>
@@ -5597,7 +5649,7 @@ ${trendChartSvg(S[key].points)}
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/minnesota-cannabis-prices/">Prices</a> / Trends</div>
 <h1>Minnesota cannabis price trends: ${monthsSpan} months of weekly data</h1>
-<p><strong>Updated ${today}.</strong> Twin City Cannabis has recorded listed prices on every menu refresh since <strong>${new Date(T.first_week + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</strong> — ${T.products_used.toLocaleString()} products feed these weekly medians. The headline: Minnesota cannabis prices are <strong>strikingly stable</strong>. The market's growth has shown up as more selection, not lower shelf prices.</p>
+<p><strong>Latest recorded week ${esc(T.last_week)}.</strong> Twin City Cannabis has recorded listed prices since <strong>${new Date(T.first_week + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</strong> — ${T.products_used.toLocaleString()} products feed these weekly medians. The headline: Minnesota cannabis prices are <strong>strikingly stable</strong>. The market's growth has shown up as more selection, not lower shelf prices.</p>
 
 ${chartBlock('flower_eighth', `The median 3.5g eighth has held at <strong>${fmt(fe.l.med)}</strong> essentially every week since ${new Date(T.first_week + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })} — from ${fe.f.n} eighths tracked then to ${fe.l.n} now. Competition so far has widened the range (the cheapest eighths sit well under $30) without moving the middle.`)}
 
@@ -5664,9 +5716,9 @@ const buildStrongestFlowerPage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / Strongest Flower</div>
 <h1>The strongest flower on Minnesota menus right now</h1>
-<p><strong>Updated ${today}.</strong> Ranked by lab-tested THC percentage as listed on live dispensary menus — ${rows.length.toLocaleString()} flower listings carry a THC number today. Today's top: <strong>${champ.thc}% THC</strong> from ${esc(cleanBrand(champ.p.brand))}, starting at $${champ.lo.toFixed(0)}.</p>
+<p><strong>${latestCheck}</strong> Ranked by lab-tested THC percentage as listed on live dispensary menus — ${rows.length.toLocaleString()} flower listings carry a THC number today. Today's top: <strong>${champ.thc}% THC</strong> from ${esc(cleanBrand(champ.p.brand))}, starting at $${champ.lo.toFixed(0)}.</p>
 <table>
-<thead><tr><th>#</th><th>Product</th><th>Brand</th><th style="text-align:right">THC</th><th style="text-align:right">Best price</th><th>Where</th></tr></thead>
+<thead><tr><th>#</th><th>Product</th><th>Brand</th><th style="text-align:right">THC</th><th style="text-align:right">Listed price</th><th>Where</th></tr></thead>
 <tbody>
 ${top.map((r, i) => `<tr><td>${i + 1}</td><td><a href="${productHref(r.p)}">${esc(r.p.name.slice(0, 60))}</a></td><td>${esc(cleanBrand(r.p.brand))}</td><td style="text-align:right"><strong>${r.thc}%</strong></td><td style="text-align:right" class="price">$${r.lo.toFixed(2)}</td><td><a href="/dispensaries/${esc(r.loId)}/">${esc(shopName(r.loId))}</a></td></tr>`).join('\n')}
 </tbody>
@@ -5696,7 +5748,9 @@ const RECENTLY_ONBOARDED = new Set([
 const buildNewArrivalsPage = () => {
   const trendsPath = path.join(ROOT, 'scraper/data/price_trends.json');
   if (!fs.existsSync(trendsPath)) return null;
-  const firstSeen = (JSON.parse(fs.readFileSync(trendsPath, 'utf8')).first_seen) || {};
+  let firstSeen;
+  try { firstSeen=JSON.parse(fs.readFileSync(trendsPath,'utf8')).first_seen || {}; }
+  catch { return null; }
   const cutoff = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
 
   const arrivals = TCC.products
@@ -5747,11 +5801,34 @@ if (_strongestHtml) {
   writePage('strongest-cannabis-minnesota/index.html', _strongestHtml);
   extraSitemap.push({ loc: `${SITE}/strongest-cannabis-minnesota/`, priority: '0.7', changefreq: 'daily' });
 }
-const _arrivalsHtml = buildNewArrivalsPage();
-if (_arrivalsHtml) {
-  writePage('new-cannabis-minnesota/index.html', _arrivalsHtml);
-  extraSitemap.push({ loc: `${SITE}/new-cannabis-minnesota/`, priority: '0.7', changefreq: 'daily' });
-}
+// The shared footer always links here. If first-seen tracking stalls,
+// keep the destination useful without describing a price change as a launch.
+const arrivalsFallback = () => {
+  const shops = new Map();
+  for (const row of [...changeRows].sort((a,b)=>b.changedAt.localeCompare(a.changedAt))) {
+    if (!shops.has(row.shop)) shops.set(row.shop,row);
+  }
+  const list = [...shops.values()].slice(0,12).map(r=>{
+    const store=TCC.dispensaries.find(d=>d.id===r.shop);
+    return `<li><a href="/dispensaries/${esc(r.shop)}/">${esc(store.name)}</a> · ${esc(r.p.name)} · ${market.format(r.previous)} → ${market.format(r.current)} on ${market.date.format(new Date(r.changedAt))}</li>`;
+  }).join('\n');
+  return headOpen({
+    title:'New arrivals and menu changes at Minnesota dispensaries',
+    description:'Check for new products and see recent price changes at Minnesota dispensaries.',
+    canonical:SITE + '/new-cannabis-minnesota/'
+  })+`
+<div class="crumbs"><a href="/">Home</a> / New arrivals</div>
+<h1>New arrivals at Minnesota dispensaries</h1>
+<p>We don’t have enough first-seen dates to publish a new arrivals list. ${latestCheck}</p>
+${list ? `<h2>Recent price changes on existing products</h2>
+<p>One example per shop from this week. Each price was observed on at least two dates at the same shop.</p>
+<ul>${list}</ul>` : ''}
+<a class="cta" href="/#home/all?view=changes">Explore Minnesota price changes →</a>
+<p><a href="/#deals/specials">Check for shop specials</a> · <a href="/dispensaries/">Browse dispensaries</a></p>
+`+footer;
+};
+writePage('new-cannabis-minnesota/index.html',buildNewArrivalsPage() || arrivalsFallback());
+extraSitemap.push({ loc: `${SITE}/new-cannabis-minnesota/`, priority: '0.7', changefreq: 'daily' });
 
 const _trendsHtml = buildPriceTrendsPage();
 if (_trendsHtml) {
@@ -5769,7 +5846,7 @@ extraSitemap.push({ loc: `${SITE}/tribal-vs-state-dispensaries-minnesota/`, prio
 // llms.txt — the emerging convention answer engines check for a site map of
 // meaning. Regenerated every build so counts stay honest.
 fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Twin City Cannabis
-> Live cannabis price comparison for Minnesota: ${TCC.products.length.toLocaleString()} products across ${openDispCount} open dispensaries (${TCC.dispensaries.length} licensed locations tracked), refreshed twice daily. Real prices, real Google reviews, no pay-to-rank.
+> Minnesota cannabis directory with ${TCC.dispensaries.length} listings and ${menuCount} priced menus. ${latestCheck}
 
 ## Answers (current, computed from live data)
 ${answerPages.map(a => `- [${a.question}](${SITE}/answers/${a.slug}/)`).join('\n')}
@@ -5803,16 +5880,9 @@ console.log('Wrote llms.txt');
 // launches, trending strains. Signals freshness to Google, gives consumers a
 // reason to return. Update-friendly — the Pi regenerates it on every cron run.
 const buildMarketInsightsPage = () => {
-  // Biggest price drops — products where priceHistory shows a meaningful decrease
-  const drops = TCC.products
-    .filter(p => p.priceHistory && p.priceHistory.length >= 2 && isRealCannabisProduct(p))
-    .map(p => {
-      const ph = p.priceHistory;
-      return { p, diff: ph[0] - ph[ph.length - 1], start: ph[0], now: ph[ph.length - 1] };
-    })
-    .filter(x => x.diff >= 3)
-    .sort((a, b) => b.diff - a.diff)
-    .slice(0, 10);
+  const drops = changeRows.filter(r=>r.diff<=-3).slice(0,10).map(r=>({
+    p:r.p, shop:r.shop, diff:-r.diff, start:r.previous, now:r.current
+  }));
 
   // Top carried products this week (most widely available)
   const widespread = TCC.products
@@ -5832,8 +5902,7 @@ const buildMarketInsightsPage = () => {
   const canonical = `${SITE}/market-insights/`;
 
   const dropRows = drops.map(d => {
-    const store = Object.entries(d.p.prices).sort((a, b) => a[1] - b[1])[0];
-    const disp = TCC.dispensaries.find(x => x.id === store[0]);
+    const disp = TCC.dispensaries.find(x => x.id === d.shop);
     return `<tr>
   <td>${esc(d.p.name)}</td>
   <td class="price">$${d.start.toFixed(2)}</td>
@@ -5861,7 +5930,7 @@ const buildMarketInsightsPage = () => {
   return headOpen({ title, description, canonical }) + `
 <div class="crumbs"><a href="/">Home</a> / Market Insights</div>
 <h1>Minnesota Cannabis Market Insights</h1>
-<p>Live trends from every licensed dispensary in Minnesota. Pulled from real menu data, refreshed multiple times daily. Last updated ${today}.</p>
+<p>Based on available price history. A missing history does not mean prices stayed the same.</p>
 
 ${drops.length > 0 ? `<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg> This week's biggest price drops</h2>
 <p>Products where the lowest available price dropped the most across tracked dispensaries.</p>
@@ -6017,62 +6086,14 @@ indexHtml = indexHtml.replace(
   `<!-- SEO_LINKS_START — auto-generated by scripts/build_seo.js, do not edit by hand -->${seoFooter}    <!-- SEO_LINKS_END -->`
 );
 
-// ---------- INJECT LIVE FRESHNESS TIMESTAMP ----------
-// Replaces the LAST_UPDATED_HERO and LAST_UPDATED_FOOTER blocks with the
-// current build time. Runs on every cron, so visitors always see "Updated X
-// minutes ago" relative to the most recent scrape. The hero/footer use a
-// data-fresh-ts attribute so a tiny inline script can render relative time
-// on the client side too (e.g., "Updated 12 minutes ago" without reloading).
-const now = new Date();
-const isoUtc = now.toISOString(); // machine-readable UTC for client-side relative time
-const cdtFormatter = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Chicago',
-  month: 'short', day: 'numeric',
-  hour: 'numeric', minute: '2-digit',
-  hour12: true,
-});
-const humanCdt = cdtFormatter.format(now) + ' CDT';
-
-const heroFresh = `<span class="fresh-ts" data-fresh-ts="${isoUtc}">Updated just now · ${humanCdt}</span>`;
-const footerFresh = `<span class="fresh-ts" data-fresh-ts="${isoUtc}">Live data · last refresh ${humanCdt}</span>`;
-
-indexHtml = indexHtml.replace(
-  /<!-- LAST_UPDATED_HERO -->[\s\S]*?<!-- \/LAST_UPDATED_HERO -->/g,
-  `<!-- LAST_UPDATED_HERO -->${heroFresh}<!-- /LAST_UPDATED_HERO -->`
-);
-indexHtml = indexHtml.replace(
-  /<!-- LAST_UPDATED_FOOTER -->[\s\S]*?<!-- \/LAST_UPDATED_FOOTER -->/g,
-  `<!-- LAST_UPDATED_FOOTER -->${footerFresh}<!-- /LAST_UPDATED_FOOTER -->`
-);
-
-// Inline script that turns server-rendered absolute timestamps into rolling
-// "Updated X minutes ago" labels on the client. Idempotent — only injected once
-// thanks to the marker comment.
-if (!indexHtml.includes('/* fresh-ts client */')) {
-  const freshScript = `
-<script>/* fresh-ts client */
-(function(){
-  function fmt(ts){
-    var diff = (Date.now() - new Date(ts).getTime()) / 1000;
-    if (diff < 60)        return 'Updated just now';
-    if (diff < 3600)      return 'Updated ' + Math.floor(diff/60) + ' min ago';
-    if (diff < 7200)      return 'Updated 1 hour ago';
-    if (diff < 86400)     return 'Updated ' + Math.floor(diff/3600) + ' hours ago';
-    if (diff < 86400 * 2) return 'Updated today';
-    return 'Live data';  // cap stale static timestamps — Pi cron refreshes data but doesn't always re-commit this
-  }
-  function tick(){
-    document.querySelectorAll('.fresh-ts[data-fresh-ts]').forEach(function(el){
-      var ts = el.getAttribute('data-fresh-ts');
-      if (ts) el.textContent = fmt(ts);
-    });
-  }
-  tick();
-  setInterval(tick, 60000);
-})();
-</script>
-`;
-  indexHtml = indexHtml.replace('</body>', freshScript + '</body>');
+// Keep the absolute last successful observation visible even if the site
+// stops building. Never turn an old timestamp into "live" on the client.
+const menuStamp = coverage.latest
+  ? `<span class="fresh-ts" data-fresh-ts="${coverage.latest.toISOString()}">${latestCheck}</span>`
+  : '<span class="fresh-ts">Last menu check unavailable.</span>';
+for (const marker of ['LAST_UPDATED_HERO', 'LAST_UPDATED_FOOTER']) {
+  const start = '<!-- ' + marker + ' -->', end = '<!-- /' + marker + ' -->';
+  indexHtml = indexHtml.replace(new RegExp(start + '[^]*?' + end, 'g'), start + menuStamp + end);
 }
 
 // ---------- "Newest first" sort data (2026-09-21) ----------
@@ -6082,6 +6103,9 @@ if (!indexHtml.includes('/* fresh-ts client */')) {
 // the last 30 days, and NOT sold only at a shop we just started reading (that
 // shop's whole menu looks new on day one). Same rule as /new-cannabis-minnesota/.
 (() => {
+  // The generated homepage is also the next build's input. Drop *every*
+  // prior first-seen map, including legacy builds that appended one per run.
+  indexHtml = indexHtml.replace(/<script>window\.TCC_NEW=[^\r\n]*?;<\/script>\r?\n?/g, '');
   const trendsPath = path.join(ROOT, 'scraper/data/price_trends.json');
   if (!fs.existsSync(trendsPath)) {
     console.log('price_trends.json missing — no "newest" sort data injected');
@@ -6101,8 +6125,8 @@ if (!indexHtml.includes('/* fresh-ts client */')) {
     if (shops.every(([id]) => RECENTLY_ONBOARDED.has(id))) continue;
     map[key] = seen;
   }
-  const tag = '<script>window.TCC_NEW=' + JSON.stringify(map) + ';</script>\n';
-  indexHtml = indexHtml.replace('</body>', tag + '</body>');
+  const tag = '<script>window.TCC_NEW=' + JSON.stringify(map).replace(/</g, '\\u003c') + ';</script>\n';
+  indexHtml = indexHtml.replace('</body>', () => tag + '</body>');
   console.log(`Newest-sort data: ${Object.keys(map).length} products first seen since ${cutoff}`);
 })();
 
@@ -6129,7 +6153,7 @@ indexHtml = indexHtml.replace(
 // meta tags, OG tags, schema.org, announce bar, and marketing copy with real
 // values from TCC data. Runs after every scrape so numbers never go stale.
 const liveDispCount = TCC.dispensaries.length;
-const liveProdRaw   = TCC.products.length;
+const liveProdRaw   = coverage.products;
 const liveProdRound = Math.floor(liveProdRaw / 100) * 100;
 const liveProdLabel = liveProdRound.toLocaleString('en-US') + '+';
 
@@ -6143,9 +6167,14 @@ indexHtml = indexHtml.replace(/\b\d{1,4}\s+Twin Cities\s+dispensaries\b/g, `${li
 // Founding Member copy where the number is intentional, not a stale count.
 indexHtml = indexHtml.replace(/(?<!first\s|First\s)\b\d{1,4}\s+dispensaries\b/g, `${liveDispCount} dispensaries`);
 
-// Announce bar gets the OPEN count (app.js hydrates it with the same
-// operational figure), so the shell and the live app never disagree there.
-indexHtml = indexHtml.replace(/(id="announce-disp-count">)[\d,]+(<\/)/g, `$1${openDispCount}$2`);
+// Distinguish a directory listing from an observed, priced menu.
+const homeDescription = `Compare prices on ${menuCount} Minnesota menus. Browse ${liveDispCount} dispensary listings for hours, locations and reviews. ${latestCheck}`;
+indexHtml = indexHtml.replace(/(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")[^"]*"/g,
+  (_, tag) => tag + esc(homeDescription) + '"');
+indexHtml = indexHtml.replace(/(id="(?:announce-disp-count|proof-stat-disps)">)[\d,]+(<\/)/g, `$1${liveDispCount}$2`);
+indexHtml = indexHtml.replace(/(id="(?:announce-tagline|hero-stat-dispensaries)">)[^<]*(<\/)/g,
+  (_, tag, end) => tag + menuCount + (tag.includes('tagline') ? ' priced menus' : '') + end);
+indexHtml = indexHtml.replace(/\b\d+ priced menus\b/g, `${menuCount} priced menus`);
 
 // Any formatted number + "+ products" (e.g. "1,500+ products", "2,000+ products")
 indexHtml = indexHtml.replace(/[\d,]+\+\s*products/g, `${liveProdLabel} products`);
@@ -6210,13 +6239,22 @@ function fileHash(relPath) {
 }
 const dataHash = fileHash('js/data.js');
 const appHash  = fileHash('js/app.js');
+const coverageHash = fileHash('js/menu_coverage.js');
 const cssHash  = fileHash('css/styles.css');
 indexHtml = indexHtml
+  .replace(/(<script[^>]+src=)"js\/menu_coverage\.js(?:\?v=[^"]*)?"/g, `$1"js/menu_coverage.js?v=${coverageHash}"`)
   .replace(/(<script[^>]+src=)"js\/data\.js(?:\?v=[^"]*)?"/g, `$1"js/data.js?v=${dataHash}"`)
   .replace(/(<script[^>]+src=)"js\/app\.js(?:\?v=[^"]*)?"/g,  `$1"js/app.js?v=${appHash}"`)
   .replace(/(<link[^>]+href=)"css\/styles\.css(?:\?v=[^"]*)?"/g, `$1"css/styles.css?v=${cssHash}"`);
 console.log(`Cache-bust: data.js?v=${dataHash}, app.js?v=${appHash}, styles.css?v=${cssHash}`);
 
+indexHistory.catalogVersion=dataHash;
+const pricePayload = JSON.stringify(indexHistory).replace(/</g, '\\u003c');
+indexHtml = indexHtml.replace(/(<script id="tcc-index-history" type="application\/json">)[\s\S]*?(<\/script>)/, (_, head, tail) => head + pricePayload + tail);
+for (const asset of ['js/store_menus.js','css/moon.css','css/store_menus.css','js/saved_identity.js','js/market.js','js/local_market.js','js/owner_insights.js','css/market.css','css/owner_insights.css']) {
+  const re = new RegExp('"' + asset.replaceAll('.', '\\.') + '(?:\\?v=[a-f0-9]+)?"', 'g');
+  indexHtml = indexHtml.replace(re, `"${asset}?v=${fileHash(asset)}"`);
+}
 fs.writeFileSync(indexPath, indexHtml);
 console.log('Injected internal crawl footer + fixed dead legal links into index.html');
 

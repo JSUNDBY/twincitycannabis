@@ -30,12 +30,9 @@
     } catch (e) {}
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 <script src="/consent.js" data-ga="G-NEZH9HCSSH" data-privacy="/privacy/" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it cost anything to claim my brand?","acceptedAnswer":{"@type":"Answer","text":"No. Claiming confirms a page that is already live, lets you fix details and photos, and shows you where your prices stand. Free."}},{"@type":"Question","name":"How is my brand already on here?","acceptedAnswer":{"@type":"Answer","text":"We track live menus from 146 licensed Twin Cities dispensaries. If a shop carries your products, your brand already has a page with current prices. Claiming just puts you in the driver's seat."}},{"@type":"Question","name":"Do you sell my products?","acceptedAnswer":{"@type":"Answer","text":"No. Twin City Cannabis is a price-comparison guide. Shoppers find you here, then go to the dispensary that carries you. We never touch the sale."}},{"@type":"Question","name":"What if my product photos are missing or wrong?","acceptedAnswer":{"@type":"Answer","text":"Right now 356 branded products on the site are missing a photo. Claim your brand and send us the right images — we'll get them up. As a Featured Brand, we do it for you across every listing."}},{"@type":"Question","name":"What does Featured Brand cost?","acceptedAnswer":{"@type":"Answer","text":"Right now, $249 a month, locked for life for the first 10 brands. We're early and honest about it, so founding brands get a believer's rate that never goes up. It includes done-for-you photos, labeled featured placement, and market intel on where you sell and how your prices compare."}},{"@type":"Question","name":"Will paying change my ranking or the prices people see?","acceptedAnswer":{"@type":"Answer","text":"No, and that is non-negotiable. Featured placement is always labeled as featured. Organic rankings and the prices shoppers compare are never influenced by money. The trust is the product."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it cost anything to claim my brand?","acceptedAnswer":{"@type":"Answer","text":"No. Claiming confirms a page that is already live, lets you fix details and photos, and shows you where your prices stand. Free."}},{"@type":"Question","name":"How is my brand already on here?","acceptedAnswer":{"@type":"Answer","text":"We track live menus from 146 licensed Twin Cities dispensaries. If a shop carries your products, your brand already has a page with current prices. Claiming just puts you in the driver's seat."}},{"@type":"Question","name":"Do you sell my products?","acceptedAnswer":{"@type":"Answer","text":"No. Twin City Cannabis is a price-comparison guide. Shoppers find you here, then go to the dispensary that carries you. We never touch the sale."}},{"@type":"Question","name":"What if my product photos are missing or wrong?","acceptedAnswer":{"@type":"Answer","text":"Right now 235 branded products on the site are missing a photo. Claim your brand and send us the right images — we'll get them up. As a Featured Brand, we do it for you across every listing."}},{"@type":"Question","name":"What does Featured Brand cost?","acceptedAnswer":{"@type":"Answer","text":"Right now, $249 a month, locked for life for the first 10 brands. We're early and honest about it, so founding brands get a believer's rate that never goes up. It includes done-for-you photos, labeled featured placement, and market intel on where you sell and how your prices compare."}},{"@type":"Question","name":"Will paying change my ranking or the prices people see?","acceptedAnswer":{"@type":"Answer","text":"No, and that is non-negotiable. Featured placement is always labeled as featured. Organic rankings and the prices shoppers compare are never influenced by money. The trust is the product."}}]}</script>
 <style>
   /* Static pages speak the app's design tokens (css/styles.css :root +
      [data-theme=light]) so light/dark and typography follow the visitor
@@ -43,7 +40,14 @@
      the stylesheet ever fails to load. */
   body{background:var(--bg-primary,#0a1410);color:var(--text-primary,#f5f6f8);font-family:var(--font-body,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif);margin:0;line-height:1.6}
   h1,h2,h3{font-family:var(--font-display,'Outfit',-apple-system,sans-serif)}
+  :root:not([data-theme="light"]){--bg-primary:#071c1b;--bg-secondary:#0a2321;--bg-card:#0e2a27;--bg-input:#11312f;--border:#1f3e39;--border-light:#33544e;--text-primary:#f6f3e6;--text-secondary:#c1d6cd;--text-muted:#a3bcb6;--green-text:#97eac0}
   .seo-wrap{max-width:920px;margin:0 auto;padding:2rem 1.25rem 4rem}
+  .seo-nav,.seo-wrap h1,.seo-wrap h2{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif}
+  .seo-wrap h1{letter-spacing:-.035em}
+  .seo-nav .brand{letter-spacing:-.03em}
+  .seo-nav a.brand .accent{margin-left:-.3rem}
+  .guide-check{padding:1rem 1.25rem;margin:1rem 0;background:var(--bg-card);border:1px solid var(--border-light);border-left:4px solid #edaf51;border-radius:8px}
+  .guide-check a{display:block;color:var(--green-text);font-weight:600}
   .ic{width:1em;height:1em;vertical-align:-0.14em;display:inline-block;flex-shrink:0}
   .meta .ic{color:var(--text-muted,#8b909a)}
   /* Calm arrival — content rises gently on entry, like an exhale. */
@@ -202,7 +206,7 @@
     </button>
   </div>
 </nav>
-<div class="seo-announce"><span class="dot" aria-hidden="true"></span><strong>11,700+</strong> products &middot; <strong>146</strong> dispensaries tracked &middot; every dispensary, every price, one calm place</div>
+<div class="seo-announce"><span class="dot" aria-hidden="true"></span><strong>7,726</strong> products &middot; <strong>146</strong> dispensaries tracked &middot; <strong>76</strong> priced menus</div>
 <main class="seo-wrap">
 
 <div class="crumbs"><a href="/">Home</a> / For brands</div>
@@ -213,12 +217,12 @@
 
 <div class="seo-strip">
   <div class="seo-strip-cell">
-    <div class="seo-strip-value">255</div>
+    <div class="seo-strip-value">204</div>
     <div class="seo-strip-label">Brands tracked</div>
     <div class="seo-strip-sub">Already live on the site</div>
   </div>
   <div class="seo-strip-cell">
-    <div class="seo-strip-value">8,839</div>
+    <div class="seo-strip-value">7,723</div>
     <div class="seo-strip-label">Branded products</div>
     <div class="seo-strip-sub">With live, current prices</div>
   </div>
@@ -228,7 +232,7 @@
     <div class="seo-strip-sub">Twin Cities metro</div>
   </div>
   <div class="seo-strip-cell">
-    <div class="seo-strip-value">356</div>
+    <div class="seo-strip-value">235</div>
     <div class="seo-strip-label">Missing photos</div>
     <div class="seo-strip-sub">A page waiting for yours</div>
   </div>
@@ -278,7 +282,7 @@
 </div>
 <p style="max-width:64ch;margin-top:1rem;font-size:.9rem;color:var(--text-muted)">Featured spots are always marked as featured. Your organic ranking and the prices shoppers see are never for sale, for any amount. Honest numbers, clear mind. That is the whole point of this place.</p>
 
-<div class="faq"><details class="faq-item"><summary>Does it cost anything to claim my brand?</summary><p>No. Claiming confirms a page that is already live, lets you fix details and photos, and shows you where your prices stand. Free.</p></details><details class="faq-item"><summary>How is my brand already on here?</summary><p>We track live menus from 146 licensed Twin Cities dispensaries. If a shop carries your products, your brand already has a page with current prices. Claiming just puts you in the driver&#39;s seat.</p></details><details class="faq-item"><summary>Do you sell my products?</summary><p>No. Twin City Cannabis is a price-comparison guide. Shoppers find you here, then go to the dispensary that carries you. We never touch the sale.</p></details><details class="faq-item"><summary>What if my product photos are missing or wrong?</summary><p>Right now 356 branded products on the site are missing a photo. Claim your brand and send us the right images — we&#39;ll get them up. As a Featured Brand, we do it for you across every listing.</p></details><details class="faq-item"><summary>What does Featured Brand cost?</summary><p>Right now, $249 a month, locked for life for the first 10 brands. We&#39;re early and honest about it, so founding brands get a believer&#39;s rate that never goes up. It includes done-for-you photos, labeled featured placement, and market intel on where you sell and how your prices compare.</p></details><details class="faq-item"><summary>Will paying change my ranking or the prices people see?</summary><p>No, and that is non-negotiable. Featured placement is always labeled as featured. Organic rankings and the prices shoppers compare are never influenced by money. The trust is the product.</p></details></div>
+<div class="faq"><details class="faq-item"><summary>Does it cost anything to claim my brand?</summary><p>No. Claiming confirms a page that is already live, lets you fix details and photos, and shows you where your prices stand. Free.</p></details><details class="faq-item"><summary>How is my brand already on here?</summary><p>We track live menus from 146 licensed Twin Cities dispensaries. If a shop carries your products, your brand already has a page with current prices. Claiming just puts you in the driver&#39;s seat.</p></details><details class="faq-item"><summary>Do you sell my products?</summary><p>No. Twin City Cannabis is a price-comparison guide. Shoppers find you here, then go to the dispensary that carries you. We never touch the sale.</p></details><details class="faq-item"><summary>What if my product photos are missing or wrong?</summary><p>Right now 235 branded products on the site are missing a photo. Claim your brand and send us the right images — we&#39;ll get them up. As a Featured Brand, we do it for you across every listing.</p></details><details class="faq-item"><summary>What does Featured Brand cost?</summary><p>Right now, $249 a month, locked for life for the first 10 brands. We&#39;re early and honest about it, so founding brands get a believer&#39;s rate that never goes up. It includes done-for-you photos, labeled featured placement, and market intel on where you sell and how your prices compare.</p></details><details class="faq-item"><summary>Will paying change my ranking or the prices people see?</summary><p>No, and that is non-negotiable. Featured placement is always labeled as featured. Organic rankings and the prices shoppers compare are never influenced by money. The trust is the product.</p></details></div>
 
 <a class="cta" href="/brands/">Find your brand and claim it →</a>
 

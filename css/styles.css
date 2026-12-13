@@ -433,10 +433,7 @@ ul, ol { list-style: none; }
         font-size: 0.7rem;
         padding: 0.4rem 1rem;
     }
-    .announce-bar span:nth-child(3),
-    .announce-bar span:nth-child(4) {
-        display: none;
-    }
+    .announce-bar .container { padding: 0; }
 }
 
 /* ============ PAGE WRAPPER ============ */
@@ -5946,7 +5943,9 @@ html[data-theme="light"] .kit-form-wrapper .formkit-submit * {
    jump. Cross-document View Transitions: supported browsers get the fade,
    everything else ignores this block entirely. Same-document hash routing
    in the app is unaffected. */
-@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+}
 ::view-transition-old(root) { animation-duration: 0.3s; animation-timing-function: ease-out; }
 ::view-transition-new(root) { animation-duration: 0.3s; animation-timing-function: ease-out; }
 @media (prefers-reduced-motion: reduce) {

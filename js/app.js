@@ -169,7 +169,10 @@
         const lo = _lowestPriceOf(p);
         if (lo == null) return false;
         const floor = MIN_PRICE_BY_CATEGORY[p.category];
-        if (floor != null && lo < floor) return false;
+        // Verified storefront sodas can cost less than the accessory cutoff.
+        const labeledDrink = p.category === 'beverage' && lo >= 3 && !/^p\d/.test(p.id)
+            && /\b(?:soda|seltzer|drink|beverage)\b/i.test(p.name) && parseFloat(p.thc) > 0 && /mg$/i.test(p.thc);
+        if (floor != null && lo < floor && !labeledDrink) return false;
         // Category-specific sanity checks, but only for Weedmaps products
         // ('p' ids). Their categories are famously wrong, which is why these
         // heuristics exist. Every other source carries the store's own shelf
@@ -184,6 +187,7 @@
 
     // Prune TCC.products on load so every renderer sees only real cannabis.
     // Keep the original array count available for any stats that want it.
+    const savedCatalog = typeof TCC !== 'undefined' ? TCC.products : [];
     if (typeof TCC !== 'undefined' && Array.isArray(TCC.products)) {
         const originalLen = TCC.products.length;
         TCC.products = TCC.products.filter(isRealCannabisProduct);
@@ -253,22 +257,26 @@
     // Worker URL deployed from /cloudflare. Returns tier overrides as JSON.
     const TCC_WORKER_URL = 'https://dashboard.twincitycannabis.com';
 
-    // Owner access link: ?owner=<token> (from the emailed link) becomes a
-    // 30-day session for this browser. Stripped from the URL immediately so
-    // it never lands in a shared link or a screenshot.
-    try {
+    let openedOwnerToken = '';
+    function captureOwnerToken() {
         // Preferred form: #dashboard/<shop>/owner/<token> (no "=" for mail
         // clients to mangle). Legacy ?owner=<token> still accepted.
         const hm = location.hash.match(/^#dashboard\/([a-z0-9-]+)\/owner\/([a-z0-9]{20,80})$/i);
         const qp = new URLSearchParams(location.search);
         const ot = (hm && hm[2]) || qp.get('owner');
-        if (ot && /^[a-z0-9]{20,80}$/i.test(ot)) {
-            localStorage.setItem('tcc-owner-token', ot);
-            const cleanHash = hm ? `#dashboard/${hm[1]}` : location.hash;
-            history.replaceState(null, '', location.pathname + cleanHash);
-        }
-    } catch (_) {}
-    const ownerToken = () => { try { return localStorage.getItem('tcc-owner-token') || ''; } catch (_) { return ''; } };
+        if (!ot || !/^[a-z0-9]{20,80}$/i.test(ot)) return;
+        openedOwnerToken = ot;
+        try { localStorage.setItem('tcc-owner-token', ot); } catch (_) {}
+        qp.delete('owner');
+        const search = qp.size ? '?' + qp.toString() : '';
+        const hash = hm ? `#dashboard/${hm[1]}` : location.hash;
+        history.replaceState(null, '', location.pathname + search + hash);
+    }
+    captureOwnerToken();
+    const ownerToken = () => {
+        if (openedOwnerToken) return openedOwnerToken;
+        try { return localStorage.getItem('tcc-owner-token') || ''; } catch (_) { return ''; }
+    };
     // KV is eventually consistent, so an owner clicking the link in their email
     // within a few seconds can read a miss on a session that genuinely exists.
     // Without the retry they're told the dashboard isn't theirs AND the resend
@@ -314,7 +322,6 @@
         currentStrain: null,
         mapInstance: null,
         mapMarkers: [],
-        chartInstance: null,
     };
 
     // ---- ICONS (inline SVG paths) ----
@@ -472,8 +479,49 @@
 
     const catIcons = { flower: Icons.leaf, 'pre-roll': Icons.joint, cartridge: Icons.cart, edible: Icons.cookie, concentrate: Icons.diamond, topical: Icons.drop, tincture: Icons.bottle, beverage: Icons.beverage };
 
+    const optionalAssets = new Map();
+
+    function loadOptionalAsset(url, stylesheet = false) {
+        if (!optionalAssets.has(url)) {
+            const asset = document.createElement(stylesheet ? 'link' : 'script');
+            if (stylesheet) {
+                asset.rel = 'stylesheet';
+                asset.href = url;
+            } else {
+                asset.src = url;
+            }
+            asset.crossOrigin = 'anonymous';
+            const ready = new Promise((resolve, reject) => {
+                const timeout = setTimeout(() => reject(new Error('Optional asset timed out: ' + url)), 8000);
+                asset.onload = () => { clearTimeout(timeout); resolve(); };
+                asset.onerror = () => { clearTimeout(timeout); reject(new Error('Optional asset failed: ' + url)); };
+                document.head.append(asset);
+            }).catch(error => {
+                asset.remove();
+                optionalAssets.delete(url);
+                throw error;
+            });
+            optionalAssets.set(url, ready);
+        }
+        return optionalAssets.get(url);
+    }
+
+    async function loadLeaflet() {
+        const base = 'https://unpkg.com/leaflet@1.9.4/dist/';
+        await Promise.all([
+            loadOptionalAsset(base + 'leaflet.css', true),
+            loadOptionalAsset(base + 'leaflet.js'),
+        ]);
+        return window.L;
+    }
+
+    function showMapStatus(container, message, listLink = '') {
+        container.innerHTML = `<div class="text-sm text-secondary" role="status" style="padding:2rem;text-align:center">${message}${listLink}</div>`;
+    }
+
     // ---- ROUTING ----
     function route() {
+        captureOwnerToken();
         const hashRaw = window.location.hash.slice(1) || 'home';
         // Strip ?query suffix and any trailing #fragment so deep-linked
         // anchors like #menu-upload?slug=foo route correctly.
@@ -499,6 +547,12 @@
             }
         }
 
+        if (App.currentPage === 'dashboard' && page !== 'dashboard') {
+            dashboardRender = null;
+            destroyDashboardChart();
+        }
+        App.currentPage = page;
+
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
 
@@ -509,6 +563,7 @@
                 App.currentDispensary = param;
                 showPage('dispensary-detail');
                 renderDispensaryDetail(param);
+                if (parts[2]==='deals') anchorId='detail-tab-deals';
                 break;
             case 'strain':
                 App.currentStrain = param;
@@ -548,7 +603,7 @@
                         if (input) input.value = Browse.query;
                     }, 0);
                 } else if (parts[1] === 'watchlist') {
-                    // Phase 19: if hash has ?import=, merge incoming IDs first
+                    // Import stable identities before showing the watchlist.
                     maybeImportWatchlist();
                     Browse.watchlistOnly = true;
                     Browse.category = 'all';
@@ -557,12 +612,7 @@
                     renderCompare();
                     // Phase 12: visiting the watchlist resets each item's "last
                     // seen" price so the drop banner only surfaces NEW movement.
-                    Watchlist.all().forEach(id => {
-                        const p = TCC.products.find(x => x.id === id);
-                        if (!p) return;
-                        const low = (TCC.getLowestPrice(p) || {}).price;
-                        if (typeof low === 'number') Watchlist.markSeen(id, low);
-                    });
+                    Watchlist.markSeen(lowestSavedPrice);
                     renderWatchlistBanner();
                 } else if (parts[1]) {
                     Browse.watchlistOnly = false;
@@ -598,12 +648,7 @@
                 Browse.query = '';
                 Browse.page = 1;
                 renderCompare();
-                Watchlist.all().forEach(id => {
-                    const p = TCC.products.find(x => x.id === id);
-                    if (!p) return;
-                    const low = (TCC.getLowestPrice(p) || {}).price;
-                    if (typeof low === 'number') Watchlist.markSeen(id, low);
-                });
+                Watchlist.markSeen(lowestSavedPrice);
                 renderWatchlistBanner();
                 break;
             default:
@@ -614,16 +659,18 @@
                 }
         }
 
-        App.currentPage = page;
-
         // Scroll to anchor if one was specified, otherwise to top
-        if (anchorId) {
-            setTimeout(() => {
-                const el = document.getElementById(anchorId);
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
+        const indexLink = page === 'home' && /^home\/[\w-]+\?view=/.test(hashRaw);
+        const destination = anchorId || (indexLink && 'market-index');
+        if (destination) {
+            requestAnimationFrame(() => {
+                if (window.location.hash.slice(1) !== hashRaw) return;
+                const target = document.getElementById(destination);
+                if (anchorId === 'for-dispensaries-claim') target?.focus({preventScroll:true});
+                target?.scrollIntoView({ behavior:'instant', block:'start' });
+            });
         } else {
-            window.scrollTo(0, 0);
+            window.scrollTo({top:0, behavior:'instant'});
         }
 
         closeSearchDropdown();
@@ -635,16 +682,7 @@
             document.querySelectorAll('.page.active .fade-in, .page.active .stagger').forEach(el => el.classList.add('visible'));
         }, 50);
 
-        // Re-render dispensaries + map when page becomes visible.
-        // Leaflet needs a visible container to position markers correctly,
-        // so the initial render during init() (while page is hidden) produces
-        // an empty map. Re-rendering here guarantees markers appear.
-        if (page === 'dispensaries') {
-            setTimeout(() => {
-                applyDispFilters();
-                if (App.mapInstance) App.mapInstance.invalidateSize();
-            }, 80);
-        }
+        if (page === 'dispensaries') applyDispFilters();
     }
 
     function showPage(id) {
@@ -684,63 +722,24 @@
         if (!container || !TCC.products) return;
 
         // 1. Median flower 1/8 oz price
-        const eighthPrices = [];
-        TCC.products.forEach(p => {
-            if (p.category !== 'flower') return;
-            const w = (p.weight || '').toLowerCase();
-            const isEighth = /1\/8|3\.5\s*g|3\.5g/.test(w) || p.grams === 3.5;
-            if (!isEighth) return;
-            Object.values(p.prices || {}).forEach(v => {
-                if (v > 5 && v <= 100) eighthPrices.push(v);
-            });
-        });
-        eighthPrices.sort((a, b) => a - b);
-        const median = eighthPrices.length
-            ? eighthPrices[Math.floor(eighthPrices.length / 2)]
-            : null;
+        const eighthPrices = [...window.TCCMarket.eighths(TCC).values()].flat();
+        const median = window.TCCMarket.median(eighthPrices);
 
-        // 2. Biggest weekly drop on a retail-priced item. Both ends of the
-        // history must sit in retail range (≤$80) so we're not surfacing a
-        // bulk-ounce reclassification or a unit-of-measure mix-up.
-        let biggestDrop = 0;
-        let biggestDropProduct = null;
-        TCC.products.forEach(p => {
-            if (!p.priceHistory || p.priceHistory.length < 2) return;
-            const ph = p.priceHistory;
-            const oldest = ph[0], newest = ph[ph.length - 1];
-            if (newest <= 0 || newest > 80 || oldest <= 0 || oldest > 80) return;
-            const drop = oldest - newest;
-            if (drop > biggestDrop) {
-                biggestDrop = drop;
-                biggestDropProduct = p;
-            }
-        });
+        // Show only same-shop, confirmed observations from the current index.
+        const drop = window.TCCMarket.moves.find(r=>r.diff<0);
+        const biggestDrop = drop ? -drop.diff : 0;
+        const biggestDropProduct = drop?.p;
 
         // 3. Open dispensary count
         const openCount = operationalDispensaryCount();
 
-        // 4. Last refresh — pull from any existing freshness timestamp on page.
-        // The static timestamp can lag the actual Pi-cron data updates by days
-        // if build_seo.js hasn't re-run, so we cap the label to avoid the
-        // dishonest "9 days ago" when the data is in fact fresher than that.
-        const freshEl = document.querySelector('.fresh-ts[data-fresh-ts]');
-        let freshLabel = 'today';
-        if (freshEl) {
-            const ts = freshEl.getAttribute('data-fresh-ts');
-            const refreshedAt = new Date(ts);
-            const minsAgo = Math.max(0, Math.round((Date.now() - refreshedAt.getTime()) / 60000));
-            if (minsAgo < 1) freshLabel = 'just now';
-            else if (minsAgo < 60) freshLabel = minsAgo + ' min ago';
-            else if (minsAgo < 60 * 12) freshLabel = Math.round(minsAgo / 60) + ' hr ago';
-            else if (minsAgo < 60 * 48) freshLabel = 'today';
-            else freshLabel = 'this week';
-        }
+        const freshLabel = menuTime(document.querySelector('.fresh-ts[data-fresh-ts]')?.dataset.freshTs);
 
         const tiles = [
             {
                 value: median != null ? '$' + Math.round(median) : '—',
                 label: 'Median eighth',
-                sub: median != null ? `Across ${eighthPrices.length.toLocaleString()} flower listings` : 'Sampling…',
+                sub: median != null ? `Across ${eighthPrices.length.toLocaleString()} flower listings` : 'Awaiting current prices',
             },
             {
                 value: biggestDrop >= 1 ? '▼ $' + Math.round(biggestDrop) : '—',
@@ -751,13 +750,13 @@
             {
                 value: openCount.toLocaleString(),
                 label: 'Open dispensaries',
-                sub: 'Statewide · refreshed 4×/day',
+                sub: getOperationalDispIds().size + ' with prices',
             },
             {
                 value: freshLabel,
-                label: 'Last refresh',
-                sub: 'Live menu data',
-                live: true,
+                label: 'Latest menu check',
+                sub: 'Central time',
+                live: freshLabel !== 'Unknown',
             },
         ];
 
@@ -796,20 +795,15 @@
             return;
         }
         let dropCount = 0;
-        let totalDelta = 0;
         savedIds.forEach(id => {
-            const p = TCC.products.find(x => x.id === id);
-            if (!p) return;
             const seen = Watchlist.getSeen(id);
             if (!seen || typeof seen.price !== 'number') return;
-            const currentLow = (TCC.getLowestPrice(p) || {}).price;
+            const currentLow = lowestSavedPrice(id);
             if (typeof currentLow !== 'number') return;
             if (currentLow < seen.price - 0.5) {
                 dropCount++;
-                totalDelta += (seen.price - currentLow);
             }
         });
-        const thresholdSavings = thresholdHits.reduce((s, h) => s + (h.target - h.current), 0);
         const totalSignals = dropCount + thresholdHits.length;
         if (totalSignals === 0) {
             container.style.display = 'none';
@@ -818,16 +812,15 @@
         }
         // Build a single sentence reflecting both signals
         let parts = [];
-        if (dropCount > 0) parts.push(`<strong>${dropCount}</strong> dropped`);
+        if (dropCount > 0) parts.push(`<strong>${dropCount}</strong> with lower listed prices`);
         if (thresholdHits.length > 0) parts.push(`<strong>${thresholdHits.length}</strong> hit your target`);
-        const totalAmt = totalDelta + thresholdSavings;
         container.style.display = '';
         container.innerHTML = `
             <div class="container">
                 <a class="watchlist-banner-inner" href="#watchlist">
                     <span class="watchlist-banner-dot"></span>
                     <span class="watchlist-banner-text">
-                        ${parts.join(' · ')} &mdash; saving you up to <strong>$${totalAmt.toFixed(0)}</strong>.
+                        ${parts.join(' · ')}.
                     </span>
                     <span class="watchlist-banner-cta">See your watchlist &rarr;</span>
                 </a>
@@ -1202,11 +1195,9 @@
 
     function renderTrendingProducts() {
         const container = document.getElementById('trending-products');
-        const trending = TCC.products
-            .filter(p => p.priceHistory && p.priceHistory[0] - p.priceHistory[p.priceHistory.length - 1] > 5)
-            .sort((a, b) => (b.priceHistory[0] - b.priceHistory[b.priceHistory.length - 1]) - (a.priceHistory[0] - a.priceHistory[a.priceHistory.length - 1]))
-            .slice(0, 6);
-        container.innerHTML = trending.map(p => productCard(p)).join('');
+        const recent=TCC.deals.slice(0,6);
+        container.closest('section').hidden=!recent.length;
+        container.innerHTML=recent.map(dealCard).join('');
     }
 
     function renderPopularStrains() {
@@ -1287,8 +1278,6 @@
             // They're a dispensary — send shoppers to their store page, not the
             // brand page. Overrides the default #brand/<slug> link.
             link: '#dispensary/verist-fields',
-            // Live deal promoted in the banner (the Premium-tier perk).
-            deal: '25% off all White Meridian, Sour Luxxe & Platinum Jesus · in-store thru 8/4',
         },
         'levitated-cannabis': {
             name: 'Levitated Dispensaries',
@@ -1445,10 +1434,9 @@
 
         // Toggle filters
         if (filters.toggle && filters.toggle !== 'all') {
-            const hour = new Date().getHours();
             switch (filters.toggle) {
-                case 'open':
-                    results = results.filter(d => hour >= 10 && hour < 20); // approximate
+                case 'store-menus':
+                    results = results.filter(d => window.TCCStoreMenus?.get(d.id) && !TCC.getProductsForDispensary(d.id).length);
                     break;
                 case 'delivery':
                     results = results.filter(d => (d.features || []).some(f => f.toLowerCase().includes('delivery')));
@@ -1457,7 +1445,7 @@
                     results = results.filter(d => (d.features || []).some(f => f.toLowerCase().includes('curbside')));
                     break;
                 case 'deals':
-                    results = results.filter(d => TCC.getDealsForDispensary && TCC.getDealsForDispensary(d.id).length > 0);
+                    results = results.filter(d => activeOffers().some(x=>x.dispensaryId===d.id));
                     break;
                 case 'verified':
                     results = results.filter(d => d.verified);
@@ -1524,6 +1512,7 @@
                     <div class="empty-state-title">No shops match that one</div>
                     <div class="empty-state-desc">Loosen up the filters and give it another go.</div>
                 </div>`;
+            renderMap(results);
             return;
         }
 
@@ -1559,16 +1548,31 @@
         renderMap(results);
     }
 
-    function renderMap(dispensaries) {
-        if (typeof L === 'undefined') return;
+    let dispensaryMapResults = [];
+    let displayedMapResults;
+    let dispensaryMapRender;
 
+    async function renderMap(dispensaries) {
+        dispensaryMapResults = dispensaries;
+        const render = dispensaryMapRender = {};
         const mapEl = document.getElementById('dispensary-map');
-        if (!mapEl) return;
-
-        if (App.mapInstance) {
-            App.mapInstance.remove();
+        if (App.currentPage !== 'dispensaries' || !mapEl?.getClientRects().length) return;
+        if (App.mapInstance && displayedMapResults === dispensaries) {
+            App.mapInstance.invalidateSize();
+            return;
         }
 
+        if (!App.mapInstance) showMapStatus(mapEl, 'Loading map…');
+        const L = await loadLeaflet().catch(() => null);
+        if (dispensaryMapRender !== render || App.currentPage !== 'dispensaries' || !mapEl.getClientRects().length) return;
+        if (!L) {
+            showMapStatus(mapEl, 'The map couldn’t load. Use the List view to browse dispensaries.');
+            return;
+        }
+        if (App.mapInstance) App.mapInstance.remove();
+        mapEl.replaceChildren();
+
+        displayedMapResults = dispensaries;
         App.mapInstance = L.map('dispensary-map', {
             scrollWheelZoom: false,
             attributionControl: true
@@ -1586,7 +1590,7 @@
         dispensaries.forEach(d => {
             if (!d.lat || !d.lng) return;
             bounds.push([d.lat, d.lng]);
-            const color = TCC.getScoreColor(d.tcc_score);
+            const color = d.place_pending ? '#77918a' : TCC.getScoreColor(d.tcc_score);
             const marker = L.circleMarker([d.lat, d.lng], {
                 radius: 8,
                 fillColor: color,
@@ -1628,7 +1632,7 @@
     function renderDispensaryIntelligence(d) {
         const container = document.getElementById('detail-intelligence');
         if (!container) return;
-        if (!isOperationalDispensary(d)) {
+        if (!getOperationalDispIds().has(d.id)) {
             container.style.display = 'none';
             container.innerHTML = '';
             return;
@@ -1638,42 +1642,24 @@
         const productCount = products.length;
 
         // Shop's median flower 1/8 oz price
-        const shopEighths = [];
-        products.forEach(p => {
-            if (p.category !== 'flower') return;
-            const w = (p.weight || '').toLowerCase();
-            const isEighth = /1\/8|3\.5\s*g|3\.5g/.test(w) || p.grams === 3.5;
-            if (!isEighth) return;
-            const v = p.prices && p.prices[d.id];
-            if (v > 5 && v <= 100) shopEighths.push(v);
-        });
-        shopEighths.sort((a, b) => a - b);
-        const shopMedian = shopEighths.length ? shopEighths[Math.floor(shopEighths.length / 2)] : null;
+        const eighths = window.TCCMarket.eighths(TCC);
+        const shopEighths = eighths.get(d.id) || [];
+        const shopMedian = shopEighths.length >= 3 ? window.TCCMarket.median(shopEighths) : null;
+        const stateMedian = window.TCCMarket.median([...eighths.values()].flat());
 
-        // Metro-wide median eighth (same logic as renderLiveMetrics, lighter touch)
-        const allEighths = [];
-        TCC.products.forEach(p => {
-            if (p.category !== 'flower') return;
-            const w = (p.weight || '').toLowerCase();
-            if (!(/1\/8|3\.5\s*g|3\.5g/.test(w) || p.grams === 3.5)) return;
-            Object.values(p.prices || {}).forEach(v => { if (v > 5 && v <= 100) allEighths.push(v); });
-        });
-        allEighths.sort((a, b) => a - b);
-        const metroMedian = allEighths.length ? allEighths[Math.floor(allEighths.length / 2)] : null;
-
-        // Delta vs metro: negative = cheaper, positive = pricier
-        const delta = (shopMedian != null && metroMedian != null) ? shopMedian - metroMedian : null;
+        // Delta vs state: negative = cheaper, positive = pricier
+        const delta = (shopMedian != null && stateMedian != null) ? shopMedian - stateMedian : null;
         let deltaTile;
-        if (shopMedian == null || metroMedian == null) {
-            deltaTile = { value: '—', label: 'vs Metro median', sub: 'Need ≥1 eighth listed' };
+        if (shopMedian == null || stateMedian == null) {
+            deltaTile = { value: '—', label: 'vs state median', sub: 'Needs 3 current listings' };
         } else if (Math.abs(delta) < 0.5) {
-            deltaTile = { value: 'At median', label: 'vs Metro median', sub: 'Matches statewide pace' };
+            deltaTile = { value: 'At median', label: 'vs state median', sub: 'Matches statewide pace' };
         } else {
             const sign = delta < 0 ? '▼' : '▲';
             deltaTile = {
                 value: `${sign} $${Math.abs(Math.round(delta))}`,
-                label: 'vs Metro median',
-                sub: delta < 0 ? 'Below average' : 'Above average',
+                label: 'vs state median',
+                sub: delta < 0 ? 'Below median' : 'Above median',
                 tone: delta < 0 ? 'down' : 'up',
             };
         }
@@ -1682,19 +1668,7 @@
         const cats = new Set();
         products.forEach(p => cats.add(p.category));
 
-        // Last refresh from page-wide freshness timestamp, capped to avoid
-        // a stale static timestamp claiming "9 days ago" when data IS fresh.
-        const freshEl = document.querySelector('.fresh-ts[data-fresh-ts]');
-        let freshLabel = 'today';
-        if (freshEl) {
-            const refreshedAt = new Date(freshEl.getAttribute('data-fresh-ts'));
-            const minsAgo = Math.max(0, Math.round((Date.now() - refreshedAt.getTime()) / 60000));
-            if (minsAgo < 1) freshLabel = 'just now';
-            else if (minsAgo < 60) freshLabel = minsAgo + ' min ago';
-            else if (minsAgo < 60 * 12) freshLabel = Math.round(minsAgo / 60) + ' hr ago';
-            else if (minsAgo < 60 * 48) freshLabel = 'today';
-            else freshLabel = 'this week';
-        }
+        const freshLabel = menuTime(TCC.menuObserved?.[d.id]);
 
         const tiles = [
             {
@@ -1705,14 +1679,14 @@
             {
                 value: shopMedian != null ? '$' + Math.round(shopMedian) : '—',
                 label: 'Median eighth here',
-                sub: shopEighths.length ? `Across ${shopEighths.length} listings` : 'No eighths listed',
+                sub: shopMedian != null ? `Across ${shopEighths.length} listings` : 'Limited current data',
             },
             Object.assign({}, deltaTile),
             {
                 value: freshLabel,
-                label: 'Menu refreshed',
-                sub: 'Live data',
-                live: true,
+                label: TCC.uploadedShops?.has(d.id) ? 'Menu on file' : 'Menu checked',
+                sub: 'Central time',
+                live: freshLabel !== 'Unknown',
             },
         ];
 
@@ -1739,32 +1713,28 @@
     // when "Near Me" is active. Markers use civic tier-shaped pins, not
     // generic circles. Clicking either a marker or a list entry pans and
     // opens the popup; the chosen entry gets an active highlight.
-    function renderMapPage() {
+    let mapPageRender;
+
+    async function renderMapPage() {
         const canvasEl = document.getElementById('map-page-canvas');
         const listEl = document.getElementById('map-page-list');
         const countEl = document.getElementById('map-page-count');
         const filterEl = document.getElementById('map-page-filter');
         const nearMeBtn = document.getElementById('map-page-near-me');
         if (!canvasEl || !listEl) return;
-        if (typeof L === 'undefined') {
-            // Leaflet comes from a CDN. If it never arrives (blocked network,
-            // CDN down) this used to re-arm every 200ms for as long as the tab
-            // stayed open, burning CPU behind a blank box. Give it ~8s, then
-            // say so and point at the list instead.
-            App._mapPageTries = (App._mapPageTries || 0) + 1;
-            if (App._mapPageTries <= 40) { setTimeout(renderMapPage, 200); return; }
-            App._mapPageTries = 0;
-            canvasEl.innerHTML = '<div style="padding:2rem;text-align:center" class="text-sm text-secondary">'
-                + 'The map couldn\u2019t load \u2014 your network may be blocking it. '
-                + '<a href="#dispensaries" style="color:var(--green-text,#4ade80)">Browse the list instead</a>.</div>';
+        const render = mapPageRender = {};
+
+        if (!App.mapPageInstance) showMapStatus(canvasEl, 'Loading map…');
+        const L = await loadLeaflet().catch(() => null);
+        if (mapPageRender !== render || App.currentPage !== 'map') return;
+        if (!L) {
+            showMapStatus(canvasEl, 'The map couldn’t load. ',
+                '<a href="#dispensaries" style="color:var(--green-text,#4ade80)">Browse dispensaries in the list</a>.');
             return;
         }
-        App._mapPageTries = 0;
 
-        if (App.mapPageInstance) {
-            try { App.mapPageInstance.remove(); } catch (e) {}
-            App.mapPageInstance = null;
-        }
+        if (App.mapPageInstance) App.mapPageInstance.remove();
+        canvasEl.replaceChildren();
 
         const dispensaries = TCC.dispensaries.filter(d => d.lat && d.lng && isOperationalDispensary(d));
         const preopening = TCC.dispensaries.filter(d => !isOperationalDispensary(d)).length;
@@ -1841,19 +1811,7 @@
             }).addTo(heatLayer);
         });
 
-        // ── Phase 8b: "recently active" detection. A dispensary is flagged
-        // when any of its products' priceHistory shows a change at the most
-        // recent step. Visual: a soft green pulse on the pin. ──────────────
-        const recentlyActive = new Set();
-        TCC.products.forEach(p => {
-            if (!p.priceHistory || p.priceHistory.length < 2) return;
-            const last = p.priceHistory[p.priceHistory.length - 1];
-            const prev = p.priceHistory[p.priceHistory.length - 2];
-            if (last === prev || last === 0) return;
-            Object.entries(p.prices || {}).forEach(([dispId, price]) => {
-                if (price === last) recentlyActive.add(dispId);
-            });
-        });
+        const recentlyActive = new Set(window.TCCMarket.moves.map(row=>row.shop));
 
         const markers = new Map();
         const bounds = [];
@@ -1994,6 +1952,10 @@
                 nearMeBtn.textContent = 'Locating…';
                 const ok = await _requestLocation();
                 nearMeBtn.disabled = false;
+                if (App.mapPageInstance !== map) {
+                    nearMeBtn.textContent = 'Near me';
+                    return;
+                }
                 if (!ok) {
                     nearMeBtn.textContent = 'Location unavailable';
                     setTimeout(() => { nearMeBtn.textContent = 'Near me'; }, 1800);
@@ -2030,19 +1992,24 @@
             renderList(filterEl ? filterEl.value : '');
         });
 
-        setTimeout(() => map.invalidateSize(), 100);
+        setTimeout(() => {
+            if (App.currentPage === 'map' && App.mapPageInstance === map) map.invalidateSize();
+        }, 100);
     }
 
     // ---- RENDER: DISPENSARY DETAIL ----
-    // When a shop's menu failed to load, the publish gate keeps its last good
-    // read for up to 3 days and records when that read happened. Say so,
-    // rather than letting old prices pass as today's.
+    function menuTime(stamp) {
+        const t = Date.parse(stamp || '');
+        if (!Number.isFinite(t) || t <= 0 || t > Date.now()) return 'Unknown';
+        return new Date(t).toLocaleString('en-US', {
+            timeZone: 'America/Chicago', month: 'short', day: 'numeric',
+            year: 'numeric', hour: 'numeric', minute: '2-digit',
+        });
+    }
+
     function menuAsOf(id) {
-        const seen = TCC.menuObserved && TCC.menuObserved[id];
-        const t = seen ? Date.parse(seen) : NaN;
-        if (!isFinite(t) || Date.now() - t < 12 * 3600e3) return '';
-        const when = new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric' });
-        return ` · menu as of ${when}`;
+        const when = menuTime(TCC.menuObserved?.[id]);
+        return when === 'Unknown' ? ' · check date unavailable' : ` · menu as of ${when} CT`;
     }
 
     function renderDispensaryDetail(id) {
@@ -2070,19 +2037,32 @@
             bannerEl.appendChild(tag);
         }
         const initialEl = document.getElementById('detail-banner-initial');
+        const storeLink = !TCC.getProductsForDispensary(id).length && window.TCCStoreMenus?.get(id);
+        const menuShortcut = document.getElementById('detail-menu-link');
+        menuShortcut.innerHTML = storeLink
+            ? `<a href="${esc(storeLink.url)}" rel="noopener nofollow">${esc(storeLink.label)} ↗</a>` : '';
+        document.getElementById('page-dispensary-detail').classList.toggle('direct-shop', !!storeLink);
         const hasImg = d.img && d.img.length > 10 && !d.img.includes('placeholder');
+        const fallback = () => {
+            bannerEl.classList.add('night-fallback');
+            initialEl.textContent = '';
+        };
+        bannerEl.classList.remove('night-fallback');
         if (hasImg) {
-            initialEl.innerHTML = `<img src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy">`;
-        } else {
-            initialEl.textContent = d.initial;
-        }
+            const logo = new Image();
+            logo.alt = d.name;
+            logo.addEventListener('error', () => { if (initialEl.contains(logo)) fallback(); }, {once:true});
+            initialEl.replaceChildren(logo);
+            logo.src = d.img;
+        } else fallback();
 
         // Info
         document.getElementById('detail-name').textContent = d.name;
-        document.getElementById('detail-tagline').textContent = d.tagline;
+        document.getElementById('detail-tagline').textContent = d.place_pending && !storeLink
+            ? 'Listing details under review' : d.tagline;
         document.getElementById('detail-address').innerHTML = `${Icons.pin} ${esc(d.address)}`;
         document.getElementById('detail-hours').innerHTML = `${Icons.clock} ${esc(d.hours.note || d.hours.weekday)}`;
-        document.getElementById('detail-phone').innerHTML = `${Icons.phone} ${esc(d.phone)}`;
+        document.getElementById('detail-phone').innerHTML = d.phone ? `${Icons.phone} ${esc(d.phone)}` : '';
         // Website link — always shown when the shop has a real (non-Weedmaps)
         // site, not just in the empty-menu state. This is the link visitors
         // (and owners checking their listing) expect to find.
@@ -2132,17 +2112,13 @@
         // from the review-count "Verified" above; means the shop manages it.
         const ownerEl = document.getElementById('detail-owner-verified');
         if (ownerEl) ownerEl.style.display = d.claimed ? 'inline-flex' : 'none';
-        // Specials are owner-only: the card exists only on claimed listings
-        // (and the worker enforces it again server-side).
-        const specialSection = document.getElementById('dash-special-section');
-        if (specialSection) specialSection.style.display = d.claimed ? '' : 'none';
-
         // Founding Partner — early verified shops (see /founding-partners/).
         const fpEl = document.getElementById('detail-founding-partner');
         if (fpEl) fpEl.style.display = FOUNDING_PARTNER_IDS.has(d.id) ? 'inline-flex' : 'none';
 
-        // Features
-        document.getElementById('detail-features').innerHTML = d.features.map(f =>
+        // Don't infer a large inventory or ordering options from an off-site link.
+        document.querySelector('.detail-tab[data-tab="products"]').textContent = storeLink ? 'Store menu' : 'Products';
+        document.getElementById('detail-features').innerHTML = (d.place_pending || storeLink ? [] : d.features).map(f =>
             `<span class="tag tag-sm">${Icons.check} ${esc(f)}</span>`
         ).join('');
 
@@ -2151,9 +2127,10 @@
         // manages their listing, so relabel rather than hide it.
         const dashLink = document.getElementById('detail-dashboard-link');
         dashLink.href = `#dashboard/${d.id}`;
+        dashLink.onclick = () => trackServerEvent(d.id, 'claim_start', { dedupe: false });
         dashLink.innerHTML = d.claimed
             ? 'Manage your listing &rarr;'
-            : 'Own this dispensary? View Dashboard &rarr;';
+            : 'Own this shop? Claim your listing &rarr;';
 
         // Score sub-bars removed — they were rendering hash-jittered noise,
         // not real measurements. Re-introduce only when we have honest data
@@ -2174,48 +2151,36 @@
         const catContainer = document.getElementById('detail-product-cats');
 
         if (allProducts.length === 0) {
-            // Phase 7a: preopening (licensed but not yet selling) gets a clear,
-            // honest banner — distinct from "menu data not yet on TCC" which
-            // implies the shop is open and we just haven't scraped them yet.
-            if (!isOperationalDispensary(d)) {
-                countEl.textContent = 'Not yet open';
-                catContainer.innerHTML = '';
-                productsContainer.innerHTML = `
-                    <div class="empty-menu-state preopening-state">
-                        <div class="empty-menu-icon" style="color:var(--amber)">${Icons.clock || Icons.leafLine}</div>
-                        <div class="empty-menu-title">Not yet open</div>
-                        <div class="empty-menu-desc">${esc(d.name)} holds a Minnesota OCM cannabis license but has not yet published a menu, hours, or a website. We'll surface them in the main directory once they start selling.</div>
-                        <div class="empty-menu-actions">
-                            <a href="#dispensaries" class="btn btn-primary btn-sm">See open dispensaries &rarr;</a>
-                        </div>
-                    </div>`;
-            } else {
-                countEl.textContent = 'Menu coming soon';
-                catContainer.innerHTML = '';
-                const platform = detectMenuPlatform(d);
-                const platformLabel = {
-                    dutchie: 'Shop menu on Dutchie',
-                    leafly:  'Shop menu on Leafly',
-                    weedmaps:'Shop menu on Weedmaps',
-                }[platform] || (isOfficialWebsite(d) ? 'Visit Website' : 'Find on Google Maps');
-                const menuToTcc = d.claimed
-                    ? 'share your menu to bring it directly into TCC for price comparison.'
-                    : 'claim this listing to bring the menu directly into TCC for price comparison.';
-                const ctaCopy = platform
-                    ? `${esc(d.name)} publishes their menu on ${platform[0].toUpperCase()+platform.slice(1)}. Tap through to see prices and order — or ${menuToTcc}`
-                    : `We're working on getting ${esc(d.name)}'s full menu into TCC. In the meantime, you can visit their site or call ahead.`;
-                productsContainer.innerHTML = `
-                    <div class="empty-menu-state">
-                        <div class="empty-menu-icon">${Icons.leafLine}</div>
-                        <div class="empty-menu-title">Menu data not yet on TCC</div>
-                        <div class="empty-menu-desc">${ctaCopy}</div>
-                        <div class="empty-menu-actions">
-                            <a href="${getDispensaryWebsite(d)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${platformLabel} &rarr;</a>
-                            <a href="tel:${(d.phone||'').replace(/[^0-9+]/g,'')}" class="btn btn-secondary btn-sm">${Icons.phone} Call</a>
-                            ${platform ? `<a href="#menu-upload?slug=${encodeURIComponent(d.id)}" class="btn btn-secondary btn-sm">${Icons.verified || ''} Share your menu with TCC</a>` : ''}
-                        </div>
-                    </div>`;
-            }
+            const direct = window.TCCStoreMenus?.html(id);
+            countEl.textContent = direct ? '' : 'No prices listed';
+            catContainer.innerHTML = '';
+            const phone = (d.phone || '').replace(/[^0-9+]/g, '');
+            const website = /^https?:\/\//i.test(d.website || '') ? d.website : '';
+            const label = /weedmaps\.com|wm\.store/i.test(website) ? 'View on Weedmaps' : 'Visit shop website';
+            const aliases = id === 'green-grass-llc'
+                ? '<p>See <a href="#dispensary/high-fidelity">High Fidelity</a> for the menu at this address.</p>' : '';
+            productsContainer.innerHTML = direct ? `
+                <div class="store-detail">
+                    ${direct}
+                    <div class="empty-menu-actions">
+                        <a href="/dispensaries/${esc(id)}/" data-other-menus class="btn btn-secondary btn-sm">Nearby menus →</a>
+                        <a href="#dashboard/${esc(id)}" data-shop-claim class="btn btn-secondary btn-sm">Manage listing →</a>
+                    </div>
+                </div>` : `
+                <div class="empty-menu-state">
+                    <div class="empty-menu-title">No prices listed here yet</div>
+                    ${aliases}
+                    <div class="empty-menu-desc">${website || phone ? 'Check with the shop for current availability.' : 'We haven’t confirmed this shop’s hours or menu.'}</div>
+                    <div class="empty-menu-actions">
+                        ${website ? `<a href="${esc(website)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${label} ↗</a>` : ''}
+                        ${phone ? `<a href="tel:${phone}" class="btn btn-secondary btn-sm">${Icons.phone} Call shop</a>` : ''}
+                        <a href="/dispensaries/${esc(d.id)}/" data-other-menus class="btn btn-secondary btn-sm">Find nearby menus →</a>
+                        <a href="#dashboard/${esc(d.id)}" data-shop-claim class="btn btn-secondary btn-sm">Claim or manage listing →</a>
+                    </div>
+                </div>`;
+            if (direct) window.TCCStoreMenus.refresh();
+            productsContainer.querySelector('[data-other-menus]').onclick = () => trackServerEvent(id, 'nearby_menu', { dedupe: false });
+            productsContainer.querySelector('[data-shop-claim]').onclick = () => trackServerEvent(id, 'claim_start', { dedupe: false });
             // Skip the rest of product rendering
             // (still continue to reviews/deals below)
         } else {
@@ -2334,7 +2299,7 @@
         const totalCount = (d.google && d.google.review_count) || d.review_count || reviews.length;
 
         document.getElementById('detail-review-count').textContent =
-            `${totalCount.toLocaleString()} Google review${totalCount === 1 ? '' : 's'}`;
+            totalCount ? `(${totalCount.toLocaleString()})` : '';
 
         document.getElementById('detail-reviews').innerHTML = reviews.length ? `
             <div class="reviews-google-header">
@@ -2358,12 +2323,11 @@
         ` : '<div class="empty-state"><div class="empty-state-desc">No reviews yet</div></div>';
 
         // Deals
-        const deals = TCC.getDealsForDispensary(id);
-        document.getElementById('detail-deals').innerHTML = deals.length ? deals.map(dl => dealCard(dl)).join('') :
-            '<div class="empty-state"><div class="empty-state-desc">No live price drops this second. They move daily, so swing back soon.</div></div>';
+        activeDealsShop=id;
+        renderShopDeals();
 
-        // Reset tabs
-        switchDetailTab('products');
+        const tab = location.hash.split('?')[0].split('/')[2];
+        switchDetailTab(['deals','reviews'].includes(tab) ? tab : 'products');
 
         // Cross-link to other shops at the bottom of the page
         renderMoreShops(d.id, d.city);
@@ -2655,41 +2619,93 @@
         return html;
     }
 
-    function renderDeals(filter = 'all') {
-        const container = document.getElementById('deals-list');
-        const todayStr = new Date().toISOString().slice(0, 10);
-        // Owner-posted specials (BOGO, happy hour...) live in the worker, not
-        // in data.js — fetch once, then re-render with them merged in.
-        if (window.__ownerDeals === undefined) {
+    // Shop specials have their own source, review workflow and Central end date.
+    let activeDealsShop = null, dealFilter = 'all', specialRequest, specialsChecked = 0;
+    function activeOffers() {
+        const today=window.TCCMarket.day.format(Date.now());
+        return (window.__ownerDeals || []).filter(d=>d.expires>=today).concat(TCC.deals);
+    }
+    function renderShopDeals() {
+        if (!activeDealsShop) return;
+        const deals = activeOffers().filter(d=>d.dispensaryId===activeDealsShop);
+        document.getElementById('detail-deals').innerHTML = deals.length ? deals.map(dealCard).join('') :
+            '<div class="empty-state"><div class="empty-state-desc">No confirmed drops or specials to show. <a href="#deals">See all deals →</a></div></div>';
+    }
+    function refreshSpecials() {
+        if (specialRequest || Date.now() - specialsChecked < 300000) return;
+        specialRequest = fetch(`${TCC_WORKER_URL}/deals/owner`).then(async r=>{
+            if(!r.ok)throw Error('Unable to load specials');
+            window.__ownerDeals = window.TCCMarket.specials(await r.json(),TCC.dispensaries);
+            window.__ownerDealsFailed = false;
+        }).catch(()=>{
             window.__ownerDeals = [];
-            fetch(`${TCC_WORKER_URL}/deals/owner`).then(r => r.json()).then(rows => {
-                window.__ownerDeals = (rows || []).map(x => ({
-                    id: 'od-' + x.id, dispensaryId: x.shop, type: x.type,
-                    title: x.title, details: x.details, expires: x.ends, ownerPosted: true,
-                    // Paid owner content. The pitch says these pin to the top
-                    // of Deals, so they sort above the automatic price drops.
-                    featured: true,
-                }));
-                if (window.__ownerDeals.length) renderDeals(filter);
-            }).catch(() => {});
-        }
-        let deals = TCC.deals.concat(window.__ownerDeals || []).filter(d => !d.expires || d.expires >= todayStr);
-
-        if (filter !== 'all') {
-            deals = deals.filter(d => d.type === filter);
-        }
-
-        // Owner-posted specials first, then featured shops' drops, then the rest.
-        const rank = (d) => (d.ownerPosted ? 0 : d.featured ? 1 : 2);
-        deals.sort((a, b) => rank(a) - rank(b));
-
-        container.innerHTML = deals.length ? deals.map(d => dealCard(d)).join('') :
+            window.__ownerDealsFailed = true;
+        }).finally(()=>{
+            specialsChecked = Date.now();
+            specialRequest = null;
+            if (App.currentPage==='dispensaries') applyDispFilters();
+            updateDeals();
+            renderShopDeals();
+            window.dispatchEvent(new Event('tcc-specials'));
+        });
+    }
+    function updateDeals() {
+        const city = document.getElementById('deals-city').value || 'all';
+        const type = document.getElementById('deals-type');
+        type.hidden = dealFilter === 'price-drop';
+        const deals = activeOffers().filter(d=>{
+            const store=TCC.getDispensary(d.dispensaryId);
+            if (!store || (city!=='all' && window.TCCMarket.cityKey(store.city)!==city))return false;
+            if (!type.hidden && type.value && d.type!==type.value) return false;
+            return dealFilter==='all'|| (dealFilter==='specials' ? d.ownerPosted : d.type===dealFilter);
+        });
+        const n=deals.filter(d=>d.ownerPosted).length;
+        const note=[];
+        if (dealFilter!=='price-drop') note.push(window.__ownerDealsFailed ? 'Shop specials unavailable' :
+                window.__ownerDeals===undefined ? 'Checking shop specials…' : n+' shop special'+(n===1?'':'s'));
+        if (dealFilter!=='specials' && (type.hidden||!type.value)) note.push((deals.length-n)+' observed price drop'+(deals.length-n===1?'':'s'));
+        document.getElementById('deals-note').textContent = note.join(' · ');
+        document.getElementById('deals-list').innerHTML = deals.length ? deals.map(dealCard).join('') :
             `<div class="empty-state" style="grid-column:1/-1">
-                <div class="empty-state-icon">${Icons.deal}</div>
-                <div class="empty-state-title">No drops here yet</div>
-                <div class="empty-state-desc">Prices move daily. Swing back and something will be cheaper.</div>
+                <div class="empty-state-title">${window.__ownerDeals===undefined?'Checking listings…':window.__ownerDealsFailed?'Couldn’t load specials':'No matching offers right now'}</div>
+                <div class="empty-state-desc"><a href="#compare">Compare current menu prices →</a></div>
             </div>`;
     }
+    function renderDeals(filter = 'all') {
+        dealFilter=filter;
+        const city=document.getElementById('deals-city'), type=document.getElementById('deals-type');
+        city.onchange=updateDeals;
+        type.onchange=updateDeals;
+        type.value='';
+        refreshSpecials();
+        updateDeals();
+    }
+    document.addEventListener('visibilitychange',()=>{
+        if (!document.hidden && specialsChecked) {
+            renderShopDeals();updateDeals();refreshSpecials();
+            window.dispatchEvent(new Event('tcc-specials'));
+        }
+    });
+    let specialsDay=window.TCCMarket.day.format(Date.now());
+    setInterval(()=>{
+        if (document.hidden || !specialsChecked) return;
+        const day=window.TCCMarket.day.format(Date.now());
+        if (specialsDay!==day) {
+            specialsDay=day;
+            renderShopDeals();updateDeals();
+            window.dispatchEvent(new Event('tcc-specials'));
+        }
+        refreshSpecials();
+    },60000);
+    window.addEventListener('tcc-index-expired',()=>{
+        tableMatches = null;
+        renderTrendingProducts(); renderLiveMetrics(); renderShopDeals(); updateDeals(); renderWatchlistBanner();
+        if (document.getElementById('page-compare')?.classList.contains('active')) {
+            const id = location.hash.split('/')[1];
+            if (id && TCC.getProduct(id)) renderCompareProduct(TCC.getProduct(id));
+            else renderCompareDefault();
+        }
+    });
 
     // ---- RENDER: STRAINS ----
     function renderStrains(filters = {}) {
@@ -3076,9 +3092,118 @@
         })();
     }
 
+    let dashboardShop;
+    let dashboardRender;
+    let dashboardChart;
+
+    function destroyDashboardChart() {
+        dashboardChart?.destroy();
+        dashboardChart = null;
+    }
+
     function renderDashboard(dispensaryId) {
         const d = dispensaryId ? TCC.getDispensary(dispensaryId) : TCC.dispensaries[0];
         if (!d) { navigate('dispensaries'); return; }
+        const changedShop = dashboardShop?.id !== d.id;
+        if (changedShop) dashboardShop = { id: d.id };
+        const shop = dashboardShop;
+        const render = dashboardRender = {};
+        const claimed = !!d.claimed;
+
+        const contactForm = document.getElementById('dash-contact-form');
+        document.getElementById('dash-submit-special').onclick = () => {
+            if (!claimed) return;
+            document.getElementById('dash-special-section').scrollIntoView({block:'center'});
+            document.getElementById('dash-special-form').elements.title.focus({preventScroll:true});
+        };
+        const claimError = document.getElementById('dash-contact-error');
+        const claimSuccess = document.getElementById('dash-contact-success');
+        const submitClaim = document.getElementById('dash-contact-submit');
+        const specialForm = document.getElementById('dash-special-form');
+        const specialError = document.getElementById('dash-special-error');
+        const specialSuccess = document.getElementById('dash-special-success');
+        const submitSpecial = specialForm.querySelector('button[type="submit"]');
+        const ownerAccess = document.getElementById('dash-owner-access');
+        const ownerDescription = document.getElementById('dash-owner-access-description');
+        document.getElementById('dash-private-menu')?.remove();
+        const linkButton = document.getElementById('dash-owner-link-btn');
+        const linkMessage = document.getElementById('dash-owner-link-msg');
+        const linkLabel = 'Email me my access link';
+        if (changedShop) {
+            contactForm.reset();
+            contactForm.style.display = 'grid';
+            claimError.hidden = true;
+            claimSuccess.style.display = 'none';
+            submitClaim.disabled = false;
+            submitClaim.textContent = 'Send request';
+            specialForm.reset();
+            specialForm.style.display = 'grid';
+            specialError.hidden = true;
+            specialSuccess.style.display = 'none';
+            submitSpecial.disabled = false;
+            submitSpecial.textContent = 'Post special';
+            linkButton.disabled = false;
+            linkButton.textContent = linkLabel;
+            linkMessage.textContent = '';
+        }
+        ownerAccess.hidden = !claimed;
+        linkButton.hidden = false;
+        document.getElementById('dash-menu-upload-link').href = `#menu-upload?slug=${encodeURIComponent(d.id)}`;
+        ownerDescription.textContent = 'Request a private link at the owner email address on file. Open it in this browser to manage your specials.';
+        document.getElementById('dash-special-section').hidden = !claimed;
+        const focusContact = () => {
+            document.getElementById('dash-claim-section').scrollIntoView({ block: 'start' });
+            if (contactForm.style.display !== 'none') contactForm.elements.name.focus({ preventScroll: true });
+        };
+        document.querySelectorAll('#page-dashboard [data-dashboard-contact]').forEach(button => {
+            button.onclick = focusContact;
+        });
+
+        let reportStats = null, reportVerified = false, reportLoading = true;
+        function refreshOwnerReport() {
+            if (dashboardRender !== render) return;
+            window.renderOwnerInsights?.({shop:d, catalog:TCC, stats:reportStats, verified:reportVerified, loading:reportLoading});
+        }
+        refreshOwnerReport();
+        const access = claimed || d.tier === 'premium' ? verifyOwner(d.id) : Promise.resolve(null);
+        access.then(verification => {
+            if (dashboardRender !== render || !claimed || !verification?.ok) return;
+            reportVerified = true;
+            refreshOwnerReport();
+            ownerDescription.textContent = 'Owner access is active in this browser.';
+            if (verification.pilot === true && verification.shop === d.id) {
+                const launch = document.createElement('a');
+                launch.id = 'dash-private-menu';
+                launch.className = 'btn btn-secondary btn-sm';
+                launch.href = '/owner-menu/?shop=' + encodeURIComponent(d.id);
+                launch.textContent = 'Connect your menu · Private pilot';
+                ownerAccess.appendChild(launch);
+            }
+            linkButton.hidden = true;
+        });
+        linkButton.onclick = async () => {
+            linkButton.disabled = true;
+            linkButton.textContent = 'Requesting…';
+            linkMessage.textContent = '';
+            let response;
+            let result;
+            try {
+                response = await fetch(`${TCC_WORKER_URL}/owner/link`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ shop: d.id }),
+                });
+                result = await response.json();
+            } catch (_) {}
+            const accepted = response?.ok && result?.ok && result.sent_to;
+            if (accepted) trackServerEvent(d.id, 'owner_access_request', { dedupe: false });
+            if (dashboardShop !== shop) return;
+            linkButton.disabled = false;
+            linkButton.textContent = linkLabel;
+            linkMessage.textContent = accepted
+                ? `Access link requested for ${result.sent_to}. Check that inbox and open the link in this browser.`
+                : result?.message || 'We couldn’t request an access link. Try again or email hello@twincitycannabis.com.';
+        };
 
         // Header
         document.getElementById('dash-name').textContent = d.name;
@@ -3095,19 +3220,19 @@
         // Preview / "Claim this listing" banner — this is the unclaimed view.
         // Once the shop is a verified owner, hide it (they've already claimed).
         const previewBanner = document.getElementById('dash-preview-banner');
-        if (previewBanner) previewBanner.style.display = d.claimed ? 'none' : '';
+        if (previewBanner) previewBanner.style.display = claimed ? 'none' : '';
 
         // Contact/claim form — keep it for claimed shops (it's how a verified
         // owner sends info-update requests) but drop the "verify you own this"
         // claim framing in favor of update-oriented copy.
         const claimTitle = document.getElementById('dash-claim-title');
         const claimSubtitle = document.getElementById('dash-claim-subtitle');
-        if (claimTitle) claimTitle.textContent = d.claimed
-            ? 'Update Your Listing'
-            : 'Claim or Contact Us About This Listing';
-        if (claimSubtitle) claimSubtitle.textContent = d.claimed
-            ? "You're verified as the owner. Use this form to send listing updates or any questions — a real human replies within 24 hours."
-            : 'Verify you own this dispensary to update your info, respond to reviews, and access analytics. Or ask us anything.';
+        if (claimTitle) claimTitle.textContent = claimed
+            ? `Request an update for ${d.name}`
+            : `Claim ${d.name}`;
+        if (claimSubtitle) claimSubtitle.textContent = claimed
+            ? 'This listing has a verified owner. Use this form to request a correction or ask a question.'
+            : 'Send a claim request if you represent this dispensary, or ask us a question about the listing.';
 
         // Tier badge
         const tierBadge = document.getElementById('dash-tier-badge');
@@ -3118,27 +3243,12 @@
             tierBadge.style.borderColor = TCC.getTierColor(d.tier);
         } else {
             tierBadge.textContent = 'Free Tier';
+            tierBadge.style.background = '';
+            tierBadge.style.borderColor = '';
         }
 
-        // Real analytics loaded asynchronously below; show a hyphen while
-        // fetching and fall back to zero on error rather than fabricating.
-        document.getElementById('dash-views').textContent = '—';
-        document.getElementById('dash-clicks').textContent = '—';
-
-        // Score
-        const scoreEl = document.getElementById('dash-score');
-        scoreEl.textContent = d.tcc_score;
-        scoreEl.style.color = TCC.getScoreColor(d.tcc_score);
-        document.getElementById('dash-score-label').textContent = TCC.getScoreLabel(d.tcc_score);
-
-        // Rank
-        const sorted = [...TCC.dispensaries].sort((a, b) => b.tcc_score - a.tcc_score);
-        const rank = sorted.findIndex(x => x.id === d.id) + 1;
-        document.getElementById('dash-rank').textContent = '#' + rank;
-
-        // Score sub-bars + improvement tip removed — they were derived from
-        // hash-jittered scores, not real measurements, and the tip pretended
-        // to be actionable advice based on that fake signal.
+        const metrics = { views: 'view', clicks: 'outbound', 'menu-opens': 'menu_open', nearby: 'nearby_menu' };
+        for (const id of Object.keys(metrics)) document.getElementById('dash-' + id).textContent = '—';
 
         // Reviews
         // Reviews on TCC are the shop's Google reviews; there is no TCC review form.
@@ -3160,6 +3270,7 @@
         // Competitor Intel (real data, blurred for demo)
         const compContainer = document.getElementById('dash-competitors');
         if (compContainer) {
+            compContainer.onclick = null;
             // Nearby competitors that carry overlapping products, ranked by real
             // distance (lat/lng). Exact same-city matching broke for the ~56
             // cities that have only one dispensary, so use proximity across the
@@ -3188,12 +3299,10 @@
                 });
 
                 if (d.tier === 'premium') {
-                    // Market Intel is the paid deliverable — and #dashboard/<shop>
-                    // is a public URL. The unblurred report renders only for a
-                    // verified owner session (emailed access link); everyone
-                    // else gets the teaser plus a way for the owner to get in.
+                    // Require a verified session for paid reports in the public dashboard.
                     compContainer.innerHTML = '<p class="text-sm text-muted">Checking access…</p>';
-                    verifyOwner(d.id).then(v => {
+                    access.then(v => {
+                        if (dashboardRender !== render) return;
                         if (v && v.ok && v.tier === 'premium') {
                             compContainer.innerHTML = buildCompetitorReport(d);
                             compContainer.onclick = (e) => {
@@ -3204,28 +3313,7 @@
                             };
                             return;
                         }
-                        compContainer.innerHTML = `
-                            <div style="filter:blur(4px);pointer-events:none;user-select:none">
-                                ${compRows.map(c => `<div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border)"><div class="text-sm font-semibold">${esc(c.name)}</div><div class="text-sm">${c.shared} shared products</div></div>`).join('')}
-                            </div>
-                            <div style="text-align:center;margin-top:1rem">
-                                <p class="text-sm text-secondary">This shop's Market Intel is private to its owner.</p>
-                                <button type="button" class="btn btn-sm btn-secondary" id="dash-owner-link-btn" style="margin-top:0.5rem">Owner? Email me my access link</button>
-                                <p class="text-xs text-muted" id="dash-owner-link-msg" style="margin-top:0.5rem"></p>
-                            </div>`;
-                        const btn = document.getElementById('dash-owner-link-btn');
-                        if (btn) btn.onclick = async () => {
-                            btn.disabled = true; btn.textContent = 'Sending…';
-                            let j = {};
-                            try {
-                                const r = await fetch(`${TCC_WORKER_URL}/owner/link`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shop: d.id }) });
-                                j = await r.json();
-                            } catch (_) {}
-                            const msg = document.getElementById('dash-owner-link-msg');
-                            if (j.ok && j.sent_to) { btn.style.display = 'none'; msg.textContent = `Sent to ${j.sent_to}. Open the link in this browser and the report unlocks.`; }
-                            else if (j.throttled) { btn.style.display = 'none'; msg.textContent = 'A link was sent in the last few minutes. Check the owner inbox.'; }
-                            else { btn.disabled = false; btn.textContent = 'Owner? Email me my access link'; msg.textContent = j.message || 'That did not go through. Email hello@twincitycannabis.com.'; }
-                        };
+                        compContainer.innerHTML = '<p class="text-sm text-secondary">Open the private owner link to see this shop’s Market Intel report.</p>';
                     });
                 } else compContainer.innerHTML = `
                     <div style="filter:blur(4px);pointer-events:none;user-select:none">
@@ -3245,21 +3333,30 @@
                     </div>
                     <div style="text-align:center;margin-top:1rem">
                         <p class="text-sm text-secondary">See full competitor breakdown: product-by-product pricing, market position, and weekly trends.</p>
-                        <a href="#for-dispensaries-claim" class="btn btn-sm btn-primary" style="margin-top:0.5rem">Unlock with Market Intel ($125/mo founding)</a>
+                        <button type="button" class="btn btn-sm btn-primary" data-dashboard-contact style="margin-top:0.5rem">Ask about Market Intel</button>
                     </div>
                 `;
             } else {
-                compContainer.innerHTML = '<p class="text-sm text-muted">Your competitor pricing will appear here once your menu is live and shoppers can compare it against nearby shops.</p>';
+                compContainer.innerHTML = myProducts.length
+                    ? '<p class="text-sm text-muted">Your menu is listed. We haven’t matched any of its products to other shops yet.</p>'
+                    : '<p class="text-sm text-muted">Share a menu for review so we can look for matching products at other shops.</p>';
             }
+            const intelContact = compContainer.querySelector('[data-dashboard-contact]');
+            if (intelContact) intelContact.onclick = focusContact;
         }
 
         // Owner's own specials (needs the owner access link): list + remove.
+        const listBox = document.getElementById('dash-my-specials');
+        const listEl = document.getElementById('dash-my-specials-list');
+        listBox.style.display = 'none';
+        listEl.replaceChildren();
+        shop.refreshSpecials = null;
         (async () => {
-            const box = document.getElementById('dash-my-specials');
-            const listEl = document.getElementById('dash-my-specials-list');
-            if (!box || !listEl) return;
+            if (!claimed) return;
             const tok = ownerToken();
             if (!tok) return;
+            const verification = await access;
+            if (dashboardRender !== render || !verification?.ok) return;
             const load = async () => {
                 let rows = [];
                 try {
@@ -3267,6 +3364,7 @@
                     if (!r.ok) return false;
                     rows = await r.json();
                 } catch (_) { return false; }
+                if (dashboardRender !== render) return false;
                 const labels = { bogo: 'BOGO', 'percent-off': 'Percent off', 'dollar-off': 'Dollars off', flash: 'Flash sale', 'happy-hour': 'Happy hour', loyalty: 'Loyalty', veteran: 'Veterans', 'new-customer': 'New customer' };
                 const status = { unconfirmed: ['Waiting for your email click', 'var(--amber, #eab308)'], pending: ['Waiting for review', 'var(--text-muted)'], approved: ['Live', 'var(--green)'] };
                 listEl.innerHTML = rows.length ? rows.map(x => `
@@ -3285,107 +3383,108 @@
                     } catch (_) {}
                     load();
                 });
-                box.style.display = '';
+                listBox.style.display = '';
                 return true;
             };
-            if (await load()) {
-                // Refresh the list after a new post lands.
-                const sf = document.getElementById('dash-special-form');
-                if (sf) sf.addEventListener('submit', () => setTimeout(load, 1500));
-            }
+            shop.refreshSpecials = load;
+            await load();
         })();
 
         // Post-a-special form -> worker /deal (pending until approved)
-        const specialForm = document.getElementById('dash-special-form');
-        if (specialForm) {
-            specialForm.onsubmit = async (e) => {
-                e.preventDefault();
-                const data = Object.fromEntries(new FormData(specialForm));
-                data.shop = d.id;
-                const btn = specialForm.querySelector('button[type="submit"]');
-                btn.disabled = true; btn.textContent = 'Posting…';
-                let ok = false, payload = {};
-                try {
-                    const res = await fetch(`${TCC_WORKER_URL}/deal`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(data),
-                    });
-                    ok = res.ok;
-                    try { payload = await res.json(); } catch (_) {}
-                } catch (_) { ok = false; }
-                if (ok) {
-                    specialForm.style.display = 'none';
-                    const msg = document.getElementById('dash-special-success-msg');
-                    if (msg && payload.confirm_sent_to) msg.textContent = `We sent a confirmation link to ${payload.confirm_sent_to}. Click it and we'll review the special and put it on your page.`;
-                    const success = document.getElementById('dash-special-success');
-                    success.style.display = 'block';
-                    const another = document.getElementById('dash-special-another');
-                    if (another) another.onclick = () => {
-                        // Keep type + end date (owners usually post a batch of the
-                        // same shape); clear the text so nothing gets double-posted.
-                        specialForm.querySelector('[name="title"]').value = '';
-                        specialForm.querySelector('[name="details"]').value = '';
-                        btn.disabled = false; btn.textContent = 'Post special';
-                        success.style.display = 'none';
-                        specialForm.style.display = '';
-                        specialForm.querySelector('[name="title"]').focus();
-                    };
-                } else {
-                    btn.disabled = false; btn.textContent = 'Post special';
-                    alert(payload.message || 'That didn\u2019t go through. Email it to hello@twincitycannabis.com and we\u2019ll post it for you.');
-                }
-            };
-        }
+        specialForm.onsubmit = claimed ? async (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(specialForm));
+            data.shop = d.id;
+            specialError.hidden = true;
+            submitSpecial.disabled = true;
+            submitSpecial.textContent = 'Posting…';
+            let ok = false, payload = {};
+            try {
+                const res = await fetch(`${TCC_WORKER_URL}/deal`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+                ok = res.ok;
+                try { payload = await res.json(); } catch (_) {}
+            } catch (_) { ok = false; }
+            if (dashboardShop !== shop) return;
+            if (ok && payload.ok && payload.confirm_sent_to) {
+                specialForm.style.display = 'none';
+                document.getElementById('dash-special-success-msg').textContent =
+                    `Confirmation requested for ${payload.confirm_sent_to}. Open the link in that inbox to send the special for review.`;
+                specialSuccess.style.display = 'block';
+                shop.refreshSpecials?.();
+                const another = document.getElementById('dash-special-another');
+                if (another) another.onclick = () => {
+                    // Keep type + end date (owners usually post a batch of the
+                    // same shape); clear the text so nothing gets double-posted.
+                    specialForm.querySelector('[name="title"]').value = '';
+                    specialForm.querySelector('[name="details"]').value = '';
+                    submitSpecial.disabled = false;
+                    submitSpecial.textContent = 'Post special';
+                    specialSuccess.style.display = 'none';
+                    specialForm.style.display = 'grid';
+                    specialForm.querySelector('[name="title"]').focus();
+                };
+            } else {
+                submitSpecial.disabled = false;
+                submitSpecial.textContent = 'Post special';
+                specialError.textContent = payload.message || 'We couldn’t request confirmation. Try again or email hello@twincitycannabis.com.';
+                specialError.hidden = false;
+            }
+        } : (e) => e.preventDefault();
 
         // Contact form handler
-        const contactForm = document.getElementById('dash-contact-form');
-        if (contactForm) {
-            contactForm.onsubmit = async (e) => {
-                e.preventDefault();
-                const formData = new FormData(contactForm);
-                const data = Object.fromEntries(formData);
-                data.dispensary = d.name;
-                data.dispensary_id = d.id;
+        contactForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+            data.dispensary = d.name;
+            data.dispensary_id = d.id;
+            if (data.menu_url) data.message = ['Public menu URL',data.menu_url,data.message].filter(Boolean).join('\n');
+            delete data.menu_url;
+            data.menu_consent = contactForm.elements.menu_consent.checked;
 
-                const submitBtn = contactForm.querySelector('button[type="submit"]');
-                if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+            claimError.hidden = true;
+            submitClaim.disabled = true;
+            submitClaim.textContent = 'Sending…';
 
-                // This is an owner writing to us from their own dashboard.
-                // Don't show a thank-you unless the worker took it.
-                let sent = false;
-                try {
-                    const res = await fetch(`${TCC_WORKER_URL}/contact`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(data),
-                    });
-                    sent = res.ok;
-                } catch (_) { sent = false; }
-                if (!sent) {
-                    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send'; }
-                    let err = document.getElementById('dash-contact-error');
-                    if (!err) {
-                        err = document.createElement('p');
-                        err.id = 'dash-contact-error';
-                        err.className = 'text-xs text-danger';
-                        err.style.marginTop = '.6rem';
-                        contactForm.appendChild(err);
-                    }
-                    err.innerHTML = 'That didn\u2019t go through \u2014 email us at <a href="mailto:hello@twincitycannabis.com" style="color:var(--green-text,#4ade80)">hello@twincitycannabis.com</a>.';
-                    err.hidden = false;
-                    return;
-                }
-
+            let response;
+            let result;
+            try {
+                response = await fetch(`${TCC_WORKER_URL}/contact`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+                result = await response.json();
+            } catch (_) {}
+            const accepted = response?.ok && result?.ok;
+            if (accepted && !claimed) {
+                trackServerEvent(d.id, 'claim_submit', { dedupe: false });
                 trackEvent('generate_lead', { event_category: 'dispensary', event_label: 'claim_form', dispensary_id: d.id });
-                contactForm.style.display = 'none';
-                document.getElementById('dash-contact-success').style.display = 'block';
-            };
-        }
+            }
+            if (dashboardShop !== shop) return;
+            if (!accepted) {
+                submitClaim.disabled = false;
+                submitClaim.textContent = 'Send request';
+                claimError.textContent = result?.message || 'We couldn’t send your request. Try again or email hello@twincitycannabis.com.';
+                claimError.hidden = false;
+                return;
+            }
+            contactForm.style.display = 'none';
+            claimSuccess.style.display = 'block';
+        };
 
         // Real analytics fetch: totals populate the Views / Clicks cards and
         // the 30-day series renders into the chart. Fails softly to zero
         // rather than inventing numbers.
+        const chartEmpty = document.getElementById('dash-traffic-empty');
+        const chartPlot = document.getElementById('dash-traffic-plot');
+        chartEmpty.hidden = true;
+        chartPlot.hidden = true;
+        destroyDashboardChart();
         (async () => {
             let stats = null;
             try {
@@ -3393,38 +3492,38 @@
                 if (res.ok) stats = await res.json();
             } catch (_) {}
 
-            const totals = (stats && stats.totals) || { view: 0, outbound: 0 };
-            document.getElementById('dash-views').textContent = (totals.view || 0).toLocaleString();
-            // Show a dash rather than a stark "0" for metrics that have no data yet.
-            document.getElementById('dash-clicks').textContent = totals.outbound ? totals.outbound.toLocaleString() : '—';
+            if (dashboardRender !== render) return;
+            reportStats = stats;
+            reportLoading = false;
+            refreshOwnerReport();
+            for (const [id, key] of Object.entries(metrics)) {
+                const n = stats?.last_7_days?.[key];
+                document.getElementById('dash-' + id).textContent = Number.isFinite(n) ? n.toLocaleString() : '—';
+            }
 
             const canvas = document.getElementById('dash-traffic-chart');
-            if (!canvas || typeof Chart === 'undefined') return;
+            if (!canvas) return;
 
             // A near-empty 30-day chart (one or two lonely bars) reads as broken,
             // not new. Hide the chart until there's enough traffic to show a real
             // trend; surface a short, honest note in its place.
-            const chartCard = canvas.closest('.card') || canvas.parentElement;
-            const seriesTotal = (stats && Array.isArray(stats.series_30d))
-                ? stats.series_30d.reduce((s, r) => s + (r.view || 0), 0) : 0;
-            if (seriesTotal < 8 && chartCard) {
-                chartCard.innerHTML = '<div class="card-body">'
-                    + '<div class="font-display font-semibold" style="margin-bottom:.5rem">Profile Views (30 days)</div>'
-                    + '<p class="text-sm text-muted" style="margin:0">Your view trend will chart here as shoppers visit your listing. Tracking is live and counting now.</p>'
-                    + '</div>';
+            const series = Array.isArray(stats?.series_30d) ? stats.series_30d : [];
+            const seriesTotal = series.reduce((sum, row) => sum + (row.view || 0), 0);
+            if (seriesTotal < 8) {
+                chartEmpty.textContent = 'Your view trend will chart here as shoppers visit your listing.';
+                chartEmpty.hidden = false;
                 return;
             }
-            if (App.chartInstance) App.chartInstance.destroy();
 
-            const series = (stats && Array.isArray(stats.series_30d)) ? stats.series_30d : (() => {
-                // Empty 30-day frame if the API was unreachable — shows all zeros, honest.
-                const today = new Date();
-                return Array.from({ length: 30 }, (_, i) => {
-                    const dt = new Date(today);
-                    dt.setUTCDate(today.getUTCDate() - (29 - i));
-                    return { date: dt.toISOString().slice(0, 10), view: 0, outbound: 0 };
-                });
-            })();
+            const Chart = await loadOptionalAsset('https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js')
+                .then(() => window.Chart, () => null);
+            if (dashboardRender !== render) return;
+            if (!Chart) {
+                chartEmpty.textContent = 'The chart couldn’t load. Your traffic totals are shown above.';
+                chartEmpty.hidden = false;
+                return;
+            }
+            chartPlot.hidden = false;
 
             const labels = series.map(row => {
                 const dt = new Date(row.date + 'T00:00:00Z');
@@ -3432,7 +3531,7 @@
             });
             const viewData = series.map(row => row.view || 0);
 
-            App.chartInstance = new Chart(canvas, {
+            dashboardChart = new Chart(canvas, {
                 type: 'bar',
                 data: {
                     labels,
@@ -3475,13 +3574,7 @@
                 if (titleEl) titleEl.textContent = product.name;
                 if (subEl) {
                     const numDisps = Object.keys(product.prices || {}).length;
-                    const lowest = TCC.getLowestPrice(product);
-                    const highest = TCC.getHighestPrice ? TCC.getHighestPrice(product) : null;
-                    const savings = (highest && lowest) ? highest.price - lowest.price : 0;
-                    let sub = `${esc(product.brand || 'Unknown brand')}${product.weight ? ' &middot; ' + esc(product.weight) : ''} &middot; Available at ${numDisps} dispensar${numDisps === 1 ? 'y' : 'ies'}`;
-                    if (savings > 1) {
-                        sub += ` &middot; <span style="color:var(--green-text);font-weight:600">Save up to $${savings.toFixed(0)}</span>`;
-                    }
+                    const sub = `${esc(product.brand || 'Unknown brand')}${product.weight ? ' &middot; ' + esc(product.weight) : ''} &middot; Listed at ${numDisps} dispensar${numDisps === 1 ? 'y' : 'ies'}`;
                     subEl.innerHTML = sub;
                 }
             }
@@ -3624,58 +3717,19 @@
         return list;
     }
 
-    // Phase 21b: auth panel on the watchlist page. Three states:
-    //   1. Not configured (Supabase missing): show same "Coming soon" copy
-    //      so the watchlist still renders cleanly in dev / offline.
-    //   2. Signed out: email + newsletter checkbox + magic-link button.
-    //   3. Signed in: confirmation + sign-out button.
-    function renderAuthPanel() {
-        if (!Sync.isConfigured()) {
-            return `
-                <div class="sync-option">
-                    <div class="sync-option-icon">${'\u{1F464}'}</div>
-                    <div class="sync-option-body">
-                        <div class="sync-option-title">Account sync <span class="sync-option-pill sync-option-pill--soon">Loading</span></div>
-                        <div class="sync-option-sub">Sign-in becomes available once the page finishes loading.</div>
-                    </div>
-                </div>
-            `;
-        }
-        if (Sync.signedIn()) {
-            const email = esc(Sync.userEmail() || 'your account');
-            return `
-                <div class="sync-option sync-option--signed-in">
-                    <div class="sync-option-icon">${'\u{2713}'}</div>
-                    <div class="sync-option-body">
-                        <div class="sync-option-title">Signed in <span class="sync-option-pill sync-option-pill--ok">Synced</span></div>
-                        <div class="sync-option-sub">${email} — watchlist syncs across every browser you sign in on.</div>
-                        <div style="margin-top:.6rem">
-                            <button type="button" class="btn btn-ghost text-sm" id="auth-sign-out">Sign out</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-        // Signed out — show form
+    function renderWatchlistAttention() {
+        const legacy = Watchlist.legacyCount();
+        const unavailable = Watchlist.unavailable();
         return `
-            <div class="sync-option sync-option--signin">
-                <div class="sync-option-icon">${'\u{1F464}'}</div>
-                <div class="sync-option-body">
-                    <div class="sync-option-title">Sync across devices</div>
-                    <div class="sync-option-sub">Sign in to keep your watchlist with you on every browser. We send a magic link — no password.</div>
-                    <form id="auth-signin-form" style="margin-top:.7rem;display:flex;flex-direction:column;gap:.6rem;max-width:24rem">
-                        <input type="email" required name="email" placeholder="you@example.com"
-                               autocomplete="email" inputmode="email"
-                               style="padding:.6rem .8rem;border:1px solid var(--border);border-radius:.4rem;background:var(--bg-input);color:var(--text-primary);font-size:.95rem">
-                        <label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.85rem;color:var(--text-muted);cursor:pointer;line-height:1.4">
-                            <input type="checkbox" name="newsletter" style="margin-top:.18rem;flex-shrink:0">
-                            <span>I'm 21 or older. Email me when new dispensaries open or notable drops hit the metro. Unsubscribe any time.</span>
-                        </label>
-                        <button type="submit" class="btn btn-primary text-sm" style="align-self:flex-start">Send magic link</button>
-                        <div id="auth-signin-status" style="font-size:.85rem;color:var(--text-muted);min-height:1.2em"></div>
-                    </form>
-                </div>
-            </div>
+            ${legacy ? `<p role="status">We kept ${legacy} older watchlist record${legacy === 1 ? '' : 's'} aside. Catalog IDs can change between updates. Return to Browse to save the products you recognize and set their price targets again.</p>` : ''}
+            ${unavailable.length ? `
+                <details>
+                    <summary>${unavailable.length} watchlist record${unavailable.length === 1 ? '' : 's'} waiting for a catalog match</summary>
+                    <p>Your saved products and price targets will be available again when the catalog has one exact match for each product.</p>
+                    <ul>${unavailable.map(([name, brand, category, weight, size, thc, cbd]) =>
+                        `<li>${[name, brand, category, weight, size, thc && `THC ${thc}`, cbd && `CBD ${cbd}`].filter(Boolean).map(esc).join(' · ')}</li>`
+                    ).join('')}</ul>
+                </details>` : ''}
         `;
     }
 
@@ -3691,37 +3745,43 @@
         let modeHeader = '';
         if (Browse.watchlistOnly) {
             const notifyState = notifyOptInState();
-            const notifyBtn = notifyState === 'unsupported' ? ''
-                : notifyState === 'granted' ? `<span class="btn btn-ghost text-sm" style="cursor:default;color:var(--green)">✓ Drop alerts on</span>`
-                : `<button type="button" class="btn btn-ghost text-sm" id="browse-watchlist-notify">Enable drop alerts</button>`;
+            const notifyBtn = notifyState === 'available'
+                ? `<button type="button" class="btn btn-ghost text-sm" id="browse-watchlist-notify">Enable browser alerts</button>`
+                : '';
+            const notifyDescription = {
+                enabled: 'This browser can notify you about price drops or targets when you return.',
+                available: 'Enable notifications to see price drops and targets when you return.',
+                blocked: 'Browser settings currently block notifications. Price updates still appear on the homepage.',
+                unsupported: 'This browser cannot show notifications here. Price updates still appear on the homepage.',
+            }[notifyState];
+            const hasShareableSaves = Watchlist.shareIdentities().length > 0;
             modeHeader = `
                 <div class="browse-watchlist-header">
                     <div class="section-label">Your watchlist</div>
                     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-top:.4rem">
-                        <h2 class="section-title" style="margin:0">${total === 0 ? 'No saved products yet.' : `${total} saved product${total === 1 ? '' : 's'}.`}</h2>
+                        <h2 class="section-title" style="margin:0">${total > 0 ? `${total} saved product${total === 1 ? '' : 's'}` : window.TCCSaved.needsAttention() ? 'No matching saved products' : 'No saved products yet'}</h2>
                         <div style="display:flex;gap:.6rem;flex-wrap:wrap">
                             ${notifyBtn}
-                            <button type="button" class="btn btn-ghost text-sm" id="browse-watchlist-share">Share watchlist</button>
+                            ${hasShareableSaves ? '<button type="button" class="btn btn-ghost text-sm" id="browse-watchlist-share">Share watchlist</button>' : ''}
                             <a href="#compare" class="btn btn-ghost text-sm">Back to Browse &rarr;</a>
                         </div>
                     </div>
-                    <!-- Phase 21: cross-device sync options panel — surfaces what works today + flags what's blocked. -->
+                    ${renderWatchlistAttention()}
                     <div class="sync-options" id="sync-options">
                         <div class="sync-option">
                             <div class="sync-option-icon">${'\u{1F517}'}</div>
                             <div class="sync-option-body">
-                                <div class="sync-option-title">Share URL <span class="sync-option-pill sync-option-pill--ok">Works today</span></div>
-                                <div class="sync-option-sub">Copy a link that imports your saved items on any device — no signup, no server. Tap "Share watchlist" above.</div>
+                                <div class="sync-option-title">Saved in this browser</div>
+                                <div class="sync-option-sub">Account sync is paused. Use Share watchlist to copy your saved products to another browser. Set price targets again there.</div>
                             </div>
                         </div>
                         <div class="sync-option">
                             <div class="sync-option-icon">${'\u{1F514}'}</div>
                             <div class="sync-option-body">
-                                <div class="sync-option-title">Browser alerts <span class="sync-option-pill sync-option-pill--ok">Works today</span></div>
-                                <div class="sync-option-sub">Per-device notifications on return visits when something drops or hits your target. Enable above.</div>
+                                <div class="sync-option-title">Browser alerts</div>
+                                <div class="sync-option-sub">${notifyDescription} Background alerts are paused.</div>
                             </div>
                         </div>
-                        ${renderAuthPanel()}
                     </div>
                 </div>
             `;
@@ -3734,17 +3794,17 @@
         const _flipSnap = window.__tccFlip && window.__tccFlip.snap(document.getElementById('browse-grid'));
         container.innerHTML = `
             ${modeHeader}
-            <div class="browse-result-meta">
+            ${!Browse.watchlistOnly || hasMore ? `<div class="browse-result-meta">
                 <span><strong>${total.toLocaleString()}</strong> ${total === 1 ? 'product' : 'products'}${Browse.query ? ` matching "${esc(Browse.query)}"` : ''}${!Browse.watchlistOnly && Browse.category !== 'all' ? ` in ${esc((TCC.categories.find(c => c.id === Browse.category) || {}).name || Browse.category)}` : ''}</span>
                 ${!Browse.watchlistOnly && (Browse.query || Browse.category !== 'all') ? `<button type="button" class="btn btn-ghost btn-sm" id="browse-clear-filters" style="padding:0.15rem 0.6rem">&#10005; Clear filters</button>` : ''}
                 ${total > 0 ? `<span class="text-muted">Showing ${visible.length} of ${total}</span>` : ''}
-            </div>
-            ${total === 0 ? `
+            </div>` : ''}
+            ${total === 0 ? (Browse.watchlistOnly ? '' : `
                 <div class="empty-state" style="padding:3rem 1rem;text-align:center">
-                    <div class="empty-state-title">${Browse.watchlistOnly ? 'Nothing saved yet' : 'No products found'}</div>
-                    <div class="empty-state-desc">${Browse.watchlistOnly ? 'Tap the star on any product to save it here. We will surface drops since you saved.' : 'Try a different category or search term.'}</div>
+                    <div class="empty-state-title">No products found</div>
+                    <div class="empty-state-desc">Try a different category or search term.</div>
                 </div>
-            ` : `
+            `) : `
                 <div class="home-grid-2" id="browse-grid">
                     ${visible.map(p => productCard(p)).join('')}
                 </div>
@@ -3800,51 +3860,13 @@
             });
         }
 
-        // Phase 21b: sign-in form submit + sign-out button
-        const signinForm = document.getElementById('auth-signin-form');
-        if (signinForm) {
-            signinForm.addEventListener('submit', async (ev) => {
-                ev.preventDefault();
-                const status = document.getElementById('auth-signin-status');
-                const fd = new FormData(signinForm);
-                const email = (fd.get('email') || '').toString().trim();
-                const newsletter = fd.get('newsletter') === 'on';
-                if (!email) return;
-                if (status) status.textContent = 'Sending...';
-                signinForm.querySelector('button[type=submit]').disabled = true;
-                try {
-                    const res = await Sync.signInWithEmail(email, { newsletter });
-                    if (res && res.error) {
-                        if (status) status.textContent = 'Could not send link. Check the email and try again.';
-                        signinForm.querySelector('button[type=submit]').disabled = false;
-                        return;
-                    }
-                    signinForm.innerHTML = `
-                        <div style="padding:.7rem .9rem;background:var(--green-bg);border:1px solid var(--green);border-radius:.4rem;color:var(--green-text);font-size:.9rem">
-                            Check <strong>${esc(email)}</strong> — we sent a sign-in link. Click it to finish.
-                        </div>
-                    `;
-                } catch (e) {
-                    if (status) status.textContent = 'Something went wrong. Try again in a moment.';
-                    signinForm.querySelector('button[type=submit]').disabled = false;
-                }
-            });
-        }
-        const signOutBtn = document.getElementById('auth-sign-out');
-        if (signOutBtn) {
-            signOutBtn.addEventListener('click', async () => {
-                await Sync.signOut();
-                renderCompareDefault();
-            });
-        }
-
         // Phase 19: share watchlist button → copy import URL to clipboard
         const shareBtn = document.getElementById('browse-watchlist-share');
         if (shareBtn) {
             shareBtn.addEventListener('click', () => {
                 const url = buildWatchlistShareURL();
                 if (!url) {
-                    showToast('Watchlist is empty', 'info');
+                    showToast('This watchlist is too large to share in one link', 'info');
                     return;
                 }
                 if (navigator.clipboard) {
@@ -3888,103 +3910,27 @@
     }
     function notifyOptInState() {
         if (!notifyAvailable()) return 'unsupported';
-        if (Notification.permission === 'granted') return 'granted';
-        if (Notification.permission === 'denied') return 'denied';
-        return 'default';
+        if (Notification.permission === 'denied') return 'blocked';
+        try {
+            if (Notification.permission === 'granted' && savedStorage?.getItem(NOTIFY_OPT_IN_KEY) === '1') return 'enabled';
+        } catch (_) {}
+        return 'available';
     }
     function requestNotifyOptIn() {
         if (!notifyAvailable()) return Promise.resolve('unsupported');
-        try { localStorage.setItem(NOTIFY_OPT_IN_KEY, '1'); } catch (e) {}
         return Notification.requestPermission().then(state => {
             if (state === 'granted') {
-                showToast('Drop alerts enabled', 'success');
-                // Phase 24: also subscribe to real Web Push so alerts fire
-                // even when no TCC tab is open. Silent on failure — the
-                // localStorage-based per-visit alerts still work as fallback.
-                subscribeToPush().catch(() => {});
+                savedStorage.setItem(NOTIFY_OPT_IN_KEY, '1');
+                showToast('Browser alerts enabled for return visits', 'success');
             } else if (state === 'denied') {
                 showToast('Alerts blocked in browser settings', 'info');
             }
             return state;
-        });
+        }).catch(() => showToast('This browser could not enable watchlist alerts', 'info'));
     }
-
-    // ─── Phase 24: Web Push subscription ────────────────────────────────
-    // Subscribes the browser via PushManager and uploads the subscription
-    // (plus current watchlist + thresholds) to the Cloudflare Worker. Pi
-    // cron triggers /push/trigger after each scrape; the worker fires the
-    // pushes. Resubscribes whenever the watchlist changes so the server
-    // copy of "what to push about" stays in sync.
-    const PUSH_API = 'https://dashboard.twincitycannabis.com';
-
-    function urlBase64ToUint8Array(b64) {
-        const pad = '='.repeat((4 - (b64.length % 4)) % 4);
-        const std = (b64 + pad).replace(/-/g, '+').replace(/_/g, '/');
-        const bin = atob(std);
-        const arr = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        return arr;
-    }
-
-    async function subscribeToPush() {
-        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return null;
-        const reg = await navigator.serviceWorker.ready;
-        let sub = await reg.pushManager.getSubscription();
-        if (!sub) {
-            const res = await fetch(PUSH_API + '/push/vapid-public-key');
-            if (!res.ok) throw new Error('VAPID key fetch failed');
-            const { publicKey } = await res.json();
-            if (!publicKey) throw new Error('No publicKey returned');
-            sub = await reg.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: urlBase64ToUint8Array(publicKey),
-            });
-        }
-        // Upload subscription + current state so the server knows what to push about
-        await uploadSubscription(sub);
-        return sub;
-    }
-
-    async function uploadSubscription(sub) {
-        const payload = {
-            subscription: sub.toJSON(),
-            watchlist: Watchlist.all(),
-            thresholds: (() => {
-                const t = {};
-                Thresholds.all().forEach(id => { t[id] = Thresholds.get(id); });
-                return t;
-            })(),
-        };
-        try {
-            await fetch(PUSH_API + '/push/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-            });
-        } catch (e) {/* swallow — best-effort */}
-    }
-
-    // Re-upload subscription whenever watchlist or thresholds change so
-    // the server-side "what to push" mirror stays current.
-    let _pushSyncTimer = null;
-    function schedulePushSync() {
-        if (!notifyAvailable() || Notification.permission !== 'granted') return;
-        clearTimeout(_pushSyncTimer);
-        _pushSyncTimer = setTimeout(async () => {
-            try {
-                const reg = await navigator.serviceWorker.ready;
-                const sub = await reg.pushManager.getSubscription();
-                if (sub) uploadSubscription(sub);
-            } catch (e) {}
-        }, 1500);
-    }
-    // Phase 24/21 listener registrations live in init() so they run AFTER
-    // Watchlist + Sync are defined (those modules sit further down in the
-    // file). Calling them at top-level here was a ReferenceError that broke
-    // the entire SPA boot.
 
     function maybeFireDropNotification() {
-        if (!notifyAvailable() || Notification.permission !== 'granted') return;
+        if (notifyOptInState() !== 'enabled') return;
         // Throttle to one notification per 6 hours so we don't spam returning visitors
         try {
             const last = parseInt(localStorage.getItem(NOTIFY_LAST_FIRED_KEY) || '0', 10);
@@ -3994,29 +3940,25 @@
         // Compute drops since last-seen + threshold hits (Phase 22)
         const savedIds = Watchlist.all();
         let dropCount = 0;
-        let totalDelta = 0;
         savedIds.forEach(id => {
-            const p = TCC.products.find(x => x.id === id);
-            if (!p) return;
             const seen = Watchlist.getSeen(id);
             if (!seen || typeof seen.price !== 'number') return;
-            const curLow = (TCC.getLowestPrice(p) || {}).price;
+            const curLow = lowestSavedPrice(id);
             if (typeof curLow !== 'number') return;
             if (curLow < seen.price - 0.5) {
                 dropCount++;
-                totalDelta += seen.price - curLow;
             }
         });
         const thresholdHits = getThresholdHits();
         if (dropCount === 0 && thresholdHits.length === 0) return;
 
         const parts = [];
-        if (dropCount > 0) parts.push(`${dropCount} dropped`);
+        if (dropCount > 0) parts.push(`${dropCount} lower listed prices`);
         if (thresholdHits.length > 0) parts.push(`${thresholdHits.length} at your target`);
 
         try {
             const n = new Notification('Twin City Cannabis — prices moved', {
-                body: `${parts.join(' · ')}. Saving you up to $${(totalDelta + thresholdHits.reduce((s,h) => s + (h.target - h.current), 0)).toFixed(0)}.`,
+                body: `${parts.join(' · ')}. Check the latest menu listings.`,
                 icon: '/img/twin-city-cannabis-logo-192.png',
                 tag: 'tcc-watchlist-drop',
             });
@@ -4028,19 +3970,10 @@
         } catch (e) {}
     }
 
-    // ─── Phase 19: shareable watchlist via URL ──────────────────────────
-    // Base64-encode the saved IDs into the URL hash so users can share or
-    // sync their watchlist across devices without auth. Token format:
-    //   #compare/watchlist?import=<base64(JSON.stringify([id1,id2,...]))>
+    // Stable identities travel in the URL hash, outside the server request.
     function buildWatchlistShareURL() {
-        const ids = Watchlist.all();
-        if (!ids.length) return null;
-        try {
-            const token = btoa(JSON.stringify(ids));
-            return location.origin + location.pathname + '#watchlist?import=' + token;
-        } catch (e) {
-            return null;
-        }
+        const token = SavedIdentity.encodeShare(Watchlist.shareIdentities());
+        return token ? location.origin + location.pathname + '#watchlist?import=' + token : null;
     }
 
     function fallbackCopy(text) {
@@ -4050,41 +3983,36 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast('Share link copied', 'success'); }
-        catch (e) { showToast('Copy failed — link in console', 'info'); console.log(text); }
+        try {
+            if (!document.execCommand('copy')) throw new Error('Copy failed');
+            showToast('Share link copied', 'success');
+        } catch (_) {
+            window.prompt('Copy your watchlist link', text);
+        }
         document.body.removeChild(ta);
     }
 
     function maybeImportWatchlist() {
-        // Look for ?import=<token> in the hash
-        const hash = location.hash || '';
-        const m = hash.match(/[?&]import=([^&]+)/);
-        if (!m) return 0;
-        try {
-            const ids = JSON.parse(atob(decodeURIComponent(m[1])));
-            if (!Array.isArray(ids)) return 0;
-            let added = 0;
-            ids.forEach(id => {
-                if (typeof id !== 'string') return;
-                if (!Watchlist.has(id)) {
-                    const p = TCC.products.find(x => x.id === id);
-                    const low = p ? (TCC.getLowestPrice(p) || {}).price : null;
-                    Watchlist.add(id, typeof low === 'number' ? low : undefined);
-                    added++;
-                }
-            });
-            if (added > 0) {
-                updateWatchlistNav();
-                showToast(`${added} item${added === 1 ? '' : 's'} imported to watchlist`, 'success');
-            } else {
-                showToast('Already in your watchlist', 'info');
-            }
-            // Strip the import param from the hash so refresh doesn't re-import
-            history.replaceState(null, '', location.pathname + '#watchlist');
-            return added;
-        } catch (e) {
-            return 0;
+        const query = location.hash.split('?')[1];
+        if (!query) return;
+        const params = new URLSearchParams(query);
+        if (!params.has('import')) return;
+        // URLSearchParams decodes old base64 links, including unescaped '+'.
+        const share = SavedIdentity.decodeShare(params.get('import').replace(/ /g, '+'));
+        const added = share ? Watchlist.importShare(share, lowestSavedPrice) : null;
+        if (!share) {
+            showToast('This watchlist link could not be read', 'info');
+        } else if (added == null) {
+            showToast('This browser could not import your watchlist', 'info');
+            return;
+        } else if (share.legacy) {
+            showToast('Older watchlist records need your review', 'info');
+        } else if (added > 0) {
+            showToast(`Imported ${added} watchlist record${added === 1 ? '' : 's'}`, 'success');
+        } else {
+            showToast('Already in your watchlist', 'info');
         }
+        history.replaceState(null, '', location.pathname + '#watchlist');
     }
 
     function renderBrowsePills() {
@@ -4148,6 +4076,9 @@
     }
 
     function bindBrowseControls() {
+        if (!Object.keys(window.TCC_NEW || {}).length) {
+            document.querySelector('#browse-sort option[value="newest"]')?.remove();
+        }
         const searchInput = document.getElementById('browse-search-input');
         const catSelect = document.getElementById('browse-category');
         const sortSelect = document.getElementById('browse-sort');
@@ -4209,10 +4140,12 @@
     function renderCompareProduct(product) {
         const container = document.getElementById('compare-content');
         const strain = product.strain ? TCC.getStrain(product.strain) : null;
-        const lowest = TCC.getLowestPrice(product);
-        const highest = TCC.getHighestPrice(product);
+        const comparable = comparablePrices(product);
+        const lowest = comparable ? TCC.getLowestPrice(product) : null;
 
-        // Sort entries by price ASC. When prices tie, use a deterministic but
+        // Put checked offers first. Rank by price only for a complete package match.
+        const checkedShops = new Set(TCC.offerEvidence?.[product.id] || []);
+        // When matched prices tie, use a deterministic but
         // FAIR shuffle that rotates each day so no single dispensary always wins
         // the top spot. The shuffle uses a daily seed + product id so the order
         // is stable within a session but rotates across days.
@@ -4239,6 +4172,10 @@
                 return { dispId, price, score, tiebreaker: -score + dailyJitter };
             })
             .sort((a, b) => {
+                if (!comparable) {
+                    return Number(checkedShops.has(b.dispId)) - Number(checkedShops.has(a.dispId))
+                        || a.dispId.localeCompare(b.dispId);
+                }
                 if (a.price !== b.price) return a.price - b.price;
                 // Same price → use the tiebreaker (negative TCC score so higher score wins,
                 // plus a daily-rotating jitter for fairness when scores also tie)
@@ -4246,49 +4183,87 @@
             })
             .map(e => [e.dispId, e.price]);
 
-        // Detect real price history (not just flat line)
-        const ph = product.priceHistory || [];
-        const hasRealHistory = ph.length >= 2 && new Set(ph).size > 1;
-        const trendLabel = hasRealHistory
-            ? (ph[ph.length-1] < ph[0] ? 'Trending down' : ph[ph.length-1] > ph[0] ? 'Trending up' : 'Stable')
-            : '';
+        // A product can move independently at multiple shops. Never chart
+        // the catalog's name-only series as if it represented one package.
+        const priceMoves = window.TCCMarket.moves.filter(r=>r.id===product.id);
+        const when = iso=>window.TCCMarket.date.format(new Date(iso));
+        const priceChangeList = priceMoves.map(r=>`<div class="mx-change-line">
+            <a href="#dispensary/${encodeURIComponent(r.shop)}">${esc(TCC.getDispensary(r.shop)?.name)}</a>
+            <span>${TCC.formatPrice(r.previous)} on ${when(r.previousAt)} → <b>${TCC.formatPrice(r.current)}</b> on ${when(r.changedAt)}</span>
+        </div>`).join('');
 
         container.innerHTML = `
-            <div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:2rem">
-                ${product.image ? `<div style="width:140px;height:140px;border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-card);border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:8px;cursor:pointer" onclick="openLightbox('${product.image}','${esc(product.name).replace(/'/g,"\\'")}','${esc(product.brand||"").replace(/'/g,"\\'")}','${TCC.formatPrice(lowest.price)}','${esc(product.category)}','${esc(product.thc||"")}')">
+            ${priceChangeList ? `<section class="night-history" aria-label="Price history">
+                <h2>Price changes this week</h2>${priceChangeList}
+            </section>` : ''}
+            <div class="night-package">
+                ${product.image ? `<div style="width:140px;height:140px;border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-card);border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:8px;cursor:pointer" onclick="openLightbox('${product.image}','${esc(product.name).replace(/'/g,"\\'")}','${esc(product.brand||"").replace(/'/g,"\\'")}','${lowest ? TCC.formatPrice(lowest.price) : ''}','${esc(product.category)}','${esc(product.thc||"")}')">
                     <img src="${product.image}" alt="${esc(product.name)}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--radius-sm)" onerror="this.parentElement.style.display='none'">
                 </div>` : ''}
                 <div style="flex:1;min-width:200px">
-                    <h2 class="font-display font-bold text-2xl tracking-tight">${esc(product.name)}</h2>
-                    <div class="text-secondary text-sm" style="margin-top:0.3rem">${esc(product.brand)}${product.weight ? ' &middot; ' + esc(product.weight) : ''} ${strain ? '&bull; ' + esc(strain.name) : ''}</div>
-                    <div style="display:flex;gap:0.4rem;margin-top:0.6rem;flex-wrap:wrap">
+                    <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
                         <span class="tag">${esc(product.category)}</span>
                         ${product.thc ? `<span class="tag">THC ${esc(product.thc)}</span>` : ''}
                         ${product.cbd ? `<span class="tag">CBD ${esc(product.cbd)}</span>` : ''}
                         ${strain ? `<span class="tag strain-tag-${strain.type}">${strain.type}</span>` : ''}
-                        <span class="tag tag-blue">${entries.length} dispensar${entries.length === 1 ? 'y' : 'ies'}</span>
                     </div>
                 </div>
                 <div style="text-align:right;flex-shrink:0">
-                    <div class="text-sm text-muted">Best price</div>
+                    ${lowest ? `<div class="text-sm text-muted">Lowest listed price</div>
                     <div class="font-display font-bold text-3xl text-green">${TCC.formatPrice(lowest.price)}</div>
-                    <div class="text-xs text-secondary">at ${esc(TCC.getDispensary(lowest.dispensaryId)?.name || 'Unknown')}</div>
-                    ${highest.price - lowest.price > 1 ? `<div class="tag tag-sm tag-green" style="margin-top:0.4rem">Save $${(highest.price - lowest.price).toFixed(0)} vs highest</div>` : ''}
+                    <div class="text-xs text-secondary">at ${esc(TCC.getDispensary(lowest.dispensaryId)?.name || 'Unknown')}</div>` :
+                    (entries.length>1 ? '<div class="text-sm text-muted">Check package sizes with each shop</div>' : '')}
                 </div>
             </div>
 
+            <div class="compare-table-wrapper night-listings">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Dispensary</th>
+                            <th>Price</th>
+                            <th>${comparable?"vs. lowest":"Checked"}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${entries.map(([dispId, price]) => {
+                            const disp = TCC.getDispensary(dispId);
+                            if (!disp) return '';
+                            const diff = comparable ? price - lowest.price : null;
+                            const isLowest = comparable && diff === 0;
+                            const stamp = TCC.menuObserved?.[dispId];
+                            const observed = checkedShops.has(dispId) && Number.isFinite(Date.parse(stamp)) && !TCC.uploadedShops?.has(dispId)
+                                ? when(stamp) : 'Ask shop';
+                            return `<tr style="cursor:pointer" onclick="window.location.hash='dispensary/${dispId}'">
+                                <td>
+                                    <a href="#dispensary/${encodeURIComponent(dispId)}">${esc(disp.name)}</a>
+                                    <small>${esc(disp.city || disp.neighborhood)}</small>
+                                    ${disp.tier !== 'free' ? `<span class="tag tag-sm" style="margin-left:0.3rem;background:${TCC.getTierColor(disp.tier)};color:${disp.tier === 'platinum' ? '#0a0a0a' : '#fff'};border:none">${TCC.getTierLabel(disp.tier)}</span>` : ''}
+                                </td>
+                                <td class="${isLowest ? 'compare-lowest' : ''}" style="font-family:var(--font-display);font-weight:600">${TCC.formatPrice(price)}</td>
+                                <td class="text-muted">${!comparable ? observed : isLowest ? '<span class="tag tag-sm tag-green">Lowest listed</span>' : '+$' + diff.toFixed(2)}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="night-table-note">Listed prices may exclude tax. Confirm availability with the shop.</p>
             <!-- Phase 22: per-product alert threshold -->
             <div class="threshold-row" id="threshold-row">
                 ${(() => {
-                    const current = Thresholds.get(product.id);
-                    const low = lowest ? lowest.price : null;
+                    if (!Watchlist.canSave(product.id)) {
+                        return '<p>This listing needs a unique catalog match before you can set a price target.</p>';
+                    }
+                    const current = Watchlist.getTarget(product.id);
+                    const low = lowestSavedPrice(product.id);
                     const suggested = low ? Math.max(1, Math.floor(low * 0.9)) : 30;
                     return `
                     <div class="threshold-icon" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     </div>
                     <div class="threshold-body">
-                        <div class="threshold-label">Alert me when this drops below</div>
+                        <div class="threshold-label">Show me when the price hits my target</div>
                         <div class="threshold-controls">
                             <span class="threshold-dollar">$</span>
                             <input type="number" min="1" step="1" id="threshold-input" value="${current != null ? current : suggested}">
@@ -4298,60 +4273,14 @@
                         <div class="threshold-status">
                             ${current != null
                                 ? (low != null && low <= current
-                                    ? `<span style="color:var(--green);font-weight:600">✓ Below your target right now — best price is $${low.toFixed(2)}</span>`
-                                    : `Watching · current best is $${(low || 0).toFixed(2)}, your target is $${current}`)
-                                : 'Set a target and we’ll surface it on the homepage banner and (if enabled) by browser notification.'}
+                                    ? `<span style="color:var(--green);font-weight:600">✓ Within your target · Checked price $${low.toFixed(2)}</span>`
+                                    : low == null ? `Waiting for a current menu check · Your target is $${current}`
+                                    : `Checked price $${low.toFixed(2)} · Your target is $${current}`)
+                                : 'The homepage shows price targets you’ve reached. Browser alerts can also notify you on return visits.'}
                         </div>
                     </div>
                     `;
                 })()}
-            </div>
-
-            <div class="compare-table-wrapper" style="margin-bottom:2rem">
-                <table class="compare-table">
-                    <thead>
-                        <tr>
-                            <th>Dispensary</th>
-                            <th>Location</th>
-                            <th>TCC Score</th>
-                            <th>Price</th>
-                            <th>vs. Best</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${entries.map(([dispId, price]) => {
-                            const disp = TCC.getDispensary(dispId);
-                            if (!disp) return '';
-                            const diff = price - lowest.price;
-                            const isLowest = diff === 0;
-                            return `<tr style="cursor:pointer" onclick="window.location.hash='dispensary/${dispId}'">
-                                <td>
-                                    <span style="font-weight:600">${esc(disp.name)}</span>
-                                    ${disp.tier !== 'free' ? `<span class="tag tag-sm" style="margin-left:0.3rem;background:${TCC.getTierColor(disp.tier)};color:${disp.tier === 'platinum' ? '#0a0a0a' : '#fff'};border:none">${TCC.getTierLabel(disp.tier)}</span>` : ''}
-                                </td>
-                                <td class="text-secondary">${esc(disp.neighborhood)}</td>
-                                <td><span style="color:${TCC.getScoreColor(disp.tcc_score)};font-weight:600">${disp.tcc_score}</span></td>
-                                <td class="${isLowest ? 'compare-lowest' : ''}" style="font-family:var(--font-display);font-weight:600">${TCC.formatPrice(price)}</td>
-                                <td class="text-muted">${isLowest ? '<span class="tag tag-sm tag-green">Best price</span>' : '+$' + diff.toFixed(2)}</td>
-                            </tr>`;
-                        }).join('')}
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="price-chart-container">
-                <div class="price-chart-header">
-                    <span class="price-chart-title">Price History</span>
-                    ${hasRealHistory ? `<span class="tag tag-sm tag-green">${Icons.trending} ${trendLabel}</span>` : '<span class="tag tag-sm">Tracking started - updates daily</span>'}
-                </div>
-                ${hasRealHistory
-                    ? '<div style="position:relative;height:220px"><canvas id="price-chart"></canvas></div>'
-                    : `<div style="text-align:center;padding:2rem;color:var(--text-muted)">
-                        <div style="font-size:1.5rem;margin-bottom:0.5rem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div>
-                        <div style="font-size:0.9rem">Price tracking just started. Check back in a few days for real trend data.</div>
-                        <div style="font-size:0.8rem;margin-top:0.3rem;color:var(--text-muted)">Current lowest: ${TCC.formatPrice(lowest.price)}</div>
-                       </div>`
-                }
             </div>
 
             <div style="margin-top:2rem">
@@ -4369,86 +4298,25 @@
             tSave.addEventListener('click', () => {
                 const v = parseFloat(tInput.value);
                 if (!isFinite(v) || v <= 0) { showToast('Enter a valid amount', 'info'); return; }
-                Thresholds.set(product.id, v);
-                // Also star the product so it shows up in the watchlist
-                if (!Watchlist.has(product.id)) {
-                    const low = (TCC.getLowestPrice(product) || {}).price;
-                    Watchlist.add(product.id, typeof low === 'number' ? low : undefined);
-                    updateWatchlistNav();
+                if (!Watchlist.setTarget(product.id, v, lowestSavedPrice(product.id))) {
+                    showToast('This browser could not save your price target', 'info');
+                    return;
                 }
-                showToast(`Alert set — we'll watch for $${v}`, 'success');
+                showToast(`Price target set to $${v}`, 'success');
                 renderCompareProduct(product);  // re-render to update button state
             });
         }
         if (tClear) {
             tClear.addEventListener('click', () => {
-                Thresholds.clear(product.id);
-                showToast('Alert cleared', 'info');
+                if (!Watchlist.clearTarget(product.id)) {
+                    showToast('This browser could not clear your price target', 'info');
+                    return;
+                }
+                showToast('Price target cleared', 'info');
                 renderCompareProduct(product);
             });
         }
 
-        // Draw chart
-        setTimeout(() => drawPriceChart(product), 100);
-    }
-
-    function drawPriceChart(product) {
-        const canvas = document.getElementById('price-chart');
-        if (!canvas || typeof Chart === 'undefined') return;
-
-        if (App.chartInstance) {
-            App.chartInstance.destroy();
-        }
-
-        App.chartInstance = new Chart(canvas, {
-            type: 'line',
-            data: {
-                labels: TCC.priceHistoryLabels,
-                datasets: [{
-                    label: 'Lowest Price',
-                    data: product.priceHistory,
-                    borderColor: '#22c55e',
-                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                    fill: true,
-                    tension: 0.4,
-                    pointRadius: 4,
-                    pointBackgroundColor: '#22c55e',
-                    pointBorderColor: '#0a0a0a',
-                    pointBorderWidth: 2,
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: '#1a1a1a',
-                        titleColor: '#f0f0f0',
-                        bodyColor: '#999',
-                        borderColor: '#333',
-                        borderWidth: 1,
-                        callbacks: {
-                            label: (ctx) => `$${ctx.raw}`
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        grid: { color: 'rgba(255,255,255,0.04)' },
-                        ticks: { color: '#555', font: { size: 11 } }
-                    },
-                    y: {
-                        grid: { color: 'rgba(255,255,255,0.04)' },
-                        ticks: {
-                            color: '#555',
-                            font: { size: 11 },
-                            callback: (v) => '$' + v
-                        }
-                    }
-                }
-            }
-        });
     }
 
     // ---- CARD TEMPLATES ----
@@ -4475,12 +4343,9 @@
         const halfStar = (gRating - fullStars) >= 0.5;
         const stars = '&#9733;'.repeat(fullStars) + (halfStar ? '&#189;' : '') + '&#9734;'.repeat(5 - fullStars - (halfStar ? 1 : 0));
 
-        // Open/closed (approximate based on current hour)
-        const hour = new Date().getHours();
-        const isOpen = hour >= 10 && hour < 20;
-        const statusBadge = isOpen
-            ? '<span class="dispensary-card-status open">&#9679; Open</span>'
-            : '<span class="dispensary-card-status closed">&#9679; Closed</span>';
+        // A shared hour-of-day guess cannot tell us whether a store is open.
+        const statusBadge = window.TCCStoreMenus?.get(d.id)
+            ? '<span class="tag tag-sm">Store menu</span>' : '';
 
         // Avatar (real image or gradient fallback)
         const hasImage = d.img && d.img.length > 10 && !d.img.includes('placeholder');
@@ -4489,7 +4354,7 @@
             : `<div class="dispensary-card-avatar-fallback" style="background:${d.gradient}">${esc(d.initial)}</div>`;
 
         // Deals for this dispensary
-        const deals = TCC.getDealsForDispensary ? TCC.getDealsForDispensary(d.id) : [];
+        const deals = activeOffers().filter(x=>x.dispensaryId===d.id);
         const dealHtml = deals.length > 0
             ? `<div style="margin-top:0.4rem"><span class="tag tag-sm tag-green">${Icons.tag} ${deals.length} deal${deals.length > 1 ? 's' : ''}</span></div>`
             : '';
@@ -4499,7 +4364,7 @@
         const productCount = products.length;
 
         // Features badges
-        const featureBadges = (d.features || []).slice(0, 3).map(f =>
+        const featureBadges = (d.place_pending ? [] : d.features || []).slice(0, 3).map(f =>
             `<span class="tag tag-sm">${esc(f)}</span>`
         ).join('');
 
@@ -4611,7 +4476,7 @@
                     ${spotlightHtml}
                     ${quoteHtml}
                     <div class="dispensary-card-actions">
-                        <span class="btn btn-sm btn-primary">View Menu</span>
+                        <span class="btn btn-sm btn-primary">${productCount || window.TCCStoreMenus?.get(d.id) ? 'View menu' : 'View listing'}</span>
                         <span class="btn btn-sm btn-secondary" onclick="event.stopPropagation();window.open('${getDispensaryWebsite(d)}','_blank')">${isOfficialWebsite(d) ? 'Website' : 'Find on Maps'}</span>
                     </div>
                 </div>
@@ -4654,262 +4519,59 @@
         return TCC.dispensaries.filter(isOperationalDispensary).length;
     }
 
-    // ─── Phase 21: Supabase auth + sync (scaffold) ──────────────────────
-    // Reads window.TCC_SUPABASE_CONFIG = { url, anonKey } if present and
-    // initializes a lazy Supabase client. When not configured, all sync
-    // operations no-op and the site continues to use localStorage as
-    // primary storage (same behavior as before). This means we can ship
-    // the wiring now and activate it later by:
-    //   1. Unpausing the Supabase project (kmlwlmrlmuioogbfwcqx)
-    //   2. Running cloudflare/supabase-schema.sql in the SQL editor
-    //   3. Setting window.TCC_SUPABASE_CONFIG in index.html
-    //   4. Including the supabase-js CDN script
-    const Sync = {
-        _client: null,
-        _enabled: false,
-        _userId: null,
+    // Saved products, seen prices and targets use the same catalog identity.
+    const SavedIdentity = window.TCCSavedIdentity;
+    let savedStorage;
+    try { savedStorage = window.localStorage; } catch (_) {}
+    const Watchlist = SavedIdentity.createStore({
+        products: savedCatalog,
+        visibleProducts: TCC.products,
+        storage: savedStorage,
+    });
 
-        config() { return (typeof window !== 'undefined' && window.TCC_SUPABASE_CONFIG) || null; },
-        isConfigured() {
-            const c = this.config();
-            return !!(c && c.url && c.anonKey && typeof window !== 'undefined' && window.supabase);
-        },
-        async client() {
-            if (!this.isConfigured()) return null;
-            if (!this._client) {
-                const c = this.config();
-                this._client = window.supabase.createClient(c.url, c.anonKey, {
-                    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-                });
-                const { data } = await this._client.auth.getSession();
-                this._userId = data?.session?.user?.id || null;
-                this._email = data?.session?.user?.email || null;
-                this._enabled = !!this._userId;
-                this._bindAuthListener();
-            }
-            return this._client;
-        },
-        signedIn() { return this._enabled && !!this._userId; },
+    function lowestSavedPrice(id) {
+        const product = Watchlist.product(id);
+        if (!product || /\dh\d*$/.test(product.id) || /^u\d/.test(product.id)) return null;
+        const latest = window.TCCMarket.currentShops(TCC,Date.now());
+        const offers = Object.entries(product.prices||{}).filter(([shop,v])=>latest.has(shop) && TCC.offerEvidence?.[product.id]?.includes(shop) && v>0);
+        return offers.length ? Math.min(...offers.map(([,v])=>v)) : null;
+    }
 
-        async signInWithEmail(email, { newsletter = false } = {}) {
-            const c = await this.client();
-            if (!c) return { error: 'not_configured' };
-            // Stash newsletter pref + email so we can write them to profiles
-            // AFTER the magic link redirect lands and the session is live.
-            try {
-                localStorage.setItem('tcc.sync.pendingProfile.v1', JSON.stringify({
-                    email, newsletter, ts: Date.now(),
-                }));
-            } catch (e) {}
-            return c.auth.signInWithOtp({
-                email,
-                // emailRedirectTo: bring them back to /#watchlist so the page
-                // they were trying to sync to is the first thing they see.
-                options: { emailRedirectTo: location.origin + '/#watchlist' },
-            });
-        },
-        async signOut() {
-            const c = await this.client();
-            if (!c) return;
-            await c.auth.signOut();
-            this._userId = null;
-            this._enabled = false;
-            this._email = null;
-        },
-        userEmail() { return this._email || null; },
-
-        // Wire after first client() init. Idempotent — guards against double-
-        // binding when the form re-renders. Called from the auth UI render.
-        _bindAuthListener() {
-            if (this._listenerBound) return;
-            const c = this._client;
-            if (!c) return;
-            c.auth.onAuthStateChange(async (event, session) => {
-                if (event === 'SIGNED_IN' && session?.user) {
-                    this._userId = session.user.id;
-                    this._email = session.user.email || null;
-                    this._enabled = true;
-                    // Flush the pending newsletter/email pref to profiles
-                    try {
-                        const raw = localStorage.getItem('tcc.sync.pendingProfile.v1');
-                        if (raw) {
-                            const p = JSON.parse(raw);
-                            await c.from('profiles').upsert({
-                                id: session.user.id,
-                                email: session.user.email,
-                                newsletter_optin: !!p.newsletter,
-                            }, { onConflict: 'id' });
-                            localStorage.removeItem('tcc.sync.pendingProfile.v1');
-                        }
-                    } catch (e) {}
-                    // Pull server-side watchlist + push local additions
-                    await this.pullWatchlist();
-                    await this.pushWatchlist();
-                    // Route to the watchlist page so the user lands on the
-                    // "Signed in — synced" confirmation panel instead of home.
-                    const onTopLevelHome = !location.hash || location.hash === '#' || location.hash === '#home';
-                    if (onTopLevelHome) {
-                        location.hash = 'watchlist';
-                    } else if (typeof window.renderCompareDefault === 'function') {
-                        try { window.renderCompareDefault(); } catch (e) {}
-                    }
-                    try { showToast('Signed in — your watchlist is now synced', 'success'); } catch (e) {}
-                }
-                if (event === 'SIGNED_OUT') {
-                    this._userId = null;
-                    this._email = null;
-                    this._enabled = false;
-                    if (typeof window.renderCompareDefault === 'function') {
-                        try { window.renderCompareDefault(); } catch (e) {}
-                    }
-                }
-            });
-            this._listenerBound = true;
-        },
-
-        // Pull the server-side watchlist + thresholds and merge into local state
-        async pullWatchlist() {
-            const c = await this.client();
-            if (!c || !this._userId) return 0;
-            const { data, error } = await c.from('watchlist').select('product_id, threshold, last_seen_price').eq('user_id', this._userId);
-            if (error || !Array.isArray(data)) return 0;
-            data.forEach(row => {
-                if (!Watchlist.has(row.product_id)) {
-                    Watchlist.add(row.product_id, row.last_seen_price);
-                }
-                if (typeof row.threshold === 'number') Thresholds.set(row.product_id, row.threshold);
-            });
-            return data.length;
-        },
-
-        // Push local state up. Idempotent — uses upsert on (user_id, product_id).
-        async pushWatchlist() {
-            const c = await this.client();
-            if (!c || !this._userId) return 0;
-            const ids = Watchlist.all();
-            if (!ids.length) return 0;
-            const rows = ids.map(id => {
-                const seen = Watchlist.getSeen(id);
-                return {
-                    user_id: this._userId,
-                    product_id: id,
-                    last_seen_price: seen ? seen.price : null,
-                    last_seen_at: seen ? seen.ts : new Date().toISOString(),
-                    threshold: Thresholds.get(id),
-                };
-            });
-            const { error } = await c.from('watchlist').upsert(rows, { onConflict: 'user_id,product_id' });
-            return error ? 0 : rows.length;
-        },
-    };
-    window.TCCSync = Sync;  // expose for console debugging
-
-    // ─── Phase 5: Watchlist (localStorage-backed) ─────────────────────────
-    // Lets visitors star products to revisit later. No accounts, no server —
-    // pure localStorage. Survives page reloads but not device changes.
-    // Phase 12: also tracks per-product "last seen price" so we can surface
-    // drops since the user last looked.
-    const WATCHLIST_KEY = 'tcc.watchlist.v1';
-    const WATCHLIST_SEEN_KEY = 'tcc.watchlist.seen.v1';
-    const Watchlist = (function() {
-        let ids = new Set();
-        let seen = {};  // { productId: { price: number, ts: ISO string } }
-        try {
-            ids = new Set(JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]'));
-        } catch (e) {}
-        try {
-            seen = JSON.parse(localStorage.getItem(WATCHLIST_SEEN_KEY) || '{}');
-        } catch (e) {}
-        const listeners = new Set();
-        function persist() {
-            try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify([...ids])); } catch (e) {}
-            try { localStorage.setItem(WATCHLIST_SEEN_KEY, JSON.stringify(seen)); } catch (e) {}
-            listeners.forEach(fn => { try { fn(); } catch (e) {} });
+    function toggleSaved(id) {
+        if (!Watchlist.canSave(id)) {
+            showToast('This listing needs a unique catalog match to be saved', 'info');
+            return null;
         }
-        return {
-            has: (id) => ids.has(id),
-            count: () => ids.size,
-            all: () => [...ids],
-            add: (id, price) => {
-                ids.add(id);
-                if (typeof price === 'number') seen[id] = { price, ts: new Date().toISOString() };
-                persist();
-            },
-            remove: (id) => { ids.delete(id); delete seen[id]; persist(); },
-            toggle: (id, price) => {
-                if (ids.has(id)) { ids.delete(id); delete seen[id]; }
-                else { ids.add(id); if (typeof price === 'number') seen[id] = { price, ts: new Date().toISOString() }; }
-                persist();
-                return ids.has(id);
-            },
-            getSeen: (id) => seen[id] || null,
-            markSeen: (id, price) => {
-                if (typeof price !== 'number') return;
-                seen[id] = { price, ts: new Date().toISOString() };
-                persist();
-            },
-            onChange: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
-        };
-    })();
+        const saved = Watchlist.toggle(id, lowestSavedPrice(id));
+        if (saved == null) {
+            showToast('This browser could not update your watchlist', 'info');
+        } else {
+            showToast(saved ? 'Saved to watchlist' : 'Removed from watchlist', saved ? 'success' : 'info');
+        }
+        return saved;
+    }
 
-    // Exposed for click-handler use from inline onclick attrs on product cards
-    window.tccToggleWatch = function(id, ev) {
-        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-        // Phase 12: record current price so we can surface future drops
-        const product = TCC.products.find(p => p.id === id);
-        const currentLow = product ? (TCC.getLowestPrice(product) || {}).price : null;
-        const nowOn = Watchlist.toggle(id, currentLow);
-        // Re-render every star button + card border for this product id across the page
-        document.querySelectorAll('[data-watch-id="' + id + '"]').forEach(el => {
-            el.classList.toggle('is-on', nowOn);
-            el.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
-            el.setAttribute('title', nowOn ? 'Saved to your watchlist' : 'Save to watchlist');
-            // Phase 11: card itself picks up an 'is-watched' marker so the
-            // saved state reads at a glance, not just from the corner star.
-            const card = el.closest('.product-card');
-            if (card) card.classList.toggle('is-watched', nowOn);
-        });
-        updateWatchlistNav();
-        showToast(nowOn ? 'Saved to watchlist' : 'Removed from watchlist', nowOn ? 'success' : 'info');
+    window.TCCSaved = {
+        has: Watchlist.has,
+        toggle: toggleSaved,
+        all: Watchlist.all,
+        onChange: Watchlist.onChange,
+        needsAttention: () => Watchlist.legacyCount() > 0 || Watchlist.unavailable().length > 0,
+        canSave: Watchlist.canSave,
     };
 
-    // ─── Phase 22: per-product alert thresholds (localStorage) ──────────
-    // Lets users set a "notify me below $X" target per product. Stored in
-    // localStorage keyed by product id. maybeFireDropNotification + the
-    // homepage banner both honor these — a product crossing its threshold
-    // is treated like a watchlist drop even if the user didn't save it.
-    const THRESHOLD_KEY = 'tcc.thresholds.v1';
-    const Thresholds = (function() {
-        let map = {};
-        try { map = JSON.parse(localStorage.getItem(THRESHOLD_KEY) || '{}'); } catch (e) {}
-        function persist() {
-            try { localStorage.setItem(THRESHOLD_KEY, JSON.stringify(map)); } catch (e) {}
-        }
-        return {
-            get: (id) => (typeof map[id] === 'number' ? map[id] : null),
-            set: (id, price) => {
-                if (typeof price !== 'number' || !isFinite(price) || price <= 0) return;
-                map[id] = price;
-                persist();
-            },
-            clear: (id) => { delete map[id]; persist(); },
-            all: () => Object.keys(map),
-            has: (id) => typeof map[id] === 'number',
-        };
-    })();
+    window.tccToggleWatch = function(id, event) {
+        if (event) { event.preventDefault(); event.stopPropagation(); }
+        return toggleSaved(id);
+    };
 
-    // Used by maybeFireDropNotification + renderWatchlistBanner to detect
-    // products that have crossed their per-user alert threshold even if
-    // not on the watchlist proper.
     function getThresholdHits() {
         const hits = [];
-        Thresholds.all().forEach(id => {
-            const target = Thresholds.get(id);
-            const p = TCC.products.find(x => x.id === id);
-            if (!p) return;
-            const low = (TCC.getLowestPrice(p) || {}).price;
-            if (typeof low !== 'number') return;
-            if (low <= target) hits.push({ product: p, target, current: low });
+        Watchlist.targets().forEach(id => {
+            const target = Watchlist.getTarget(id);
+            const product = Watchlist.product(id);
+            const low = lowestSavedPrice(id);
+            if (typeof low === 'number' && low <= target) hits.push({ product, target, current: low });
         });
         return hits;
     }
@@ -4936,93 +4598,58 @@
     }
 
     function updateWatchlistNav() {
-        const n = Watchlist.count();
+        const n = Watchlist.all().length;
         const badge = document.getElementById('nav-watchlist-count');
         const link = document.getElementById('nav-watchlist');
         if (badge) badge.textContent = n;
-        if (link) link.style.display = n > 0 ? '' : 'none';
+        if (link) link.style.display = n > 0 || window.TCCSaved.needsAttention() ? '' : 'none';
+    }
+
+    function updateSavedState() {
+        updateWatchlistNav();
+        if (Browse.watchlistOnly && ['#watchlist', '#compare/watchlist'].includes(location.hash)) {
+            renderCompareDefault();
+        }
+        document.querySelectorAll('[data-watch-id]').forEach(el => {
+            if (el.disabled) return;
+            const saved = Watchlist.has(el.dataset.watchId);
+            const label = saved ? 'Saved to your watchlist' : 'Save to watchlist';
+            el.classList.toggle('is-on', saved);
+            el.setAttribute('aria-pressed', String(saved));
+            el.setAttribute('aria-label', label);
+            el.title = label;
+            el.closest('.product-card')?.classList.toggle('is-watched', saved);
+        });
+        renderWatchlistBanner();
     }
 
     function starButton(productId) {
         const on = Watchlist.has(productId);
+        const canSave = Watchlist.canSave(productId);
+        const label = canSave ? (on ? 'Saved to your watchlist' : 'Save to watchlist') : 'This listing needs a unique catalog match to be saved';
         return `<button type="button" class="product-card-star${on ? ' is-on' : ''}"
             data-watch-id="${esc(productId)}"
             aria-pressed="${on}"
-            title="${on ? 'Saved to your watchlist' : 'Save to watchlist'}"
-            onclick="tccToggleWatch('${esc(productId)}', event)">
+            aria-label="${label}"
+            title="${label}"
+            ${canSave ? 'onclick="tccToggleWatch(this.dataset.watchId, event)"' : 'disabled'}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
         </button>`;
     }
 
-    // ─── Phase 5: Sparkline SVG ───────────────────────────────────────────
-    // Tiny inline SVG showing the price-history trend. Colored by direction:
-    // green = trending down (savings), red = up, neutral gray = flat.
-    function sparkline(priceHistory, opts) {
-        if (!priceHistory || priceHistory.length < 2) return '';
-        const w = (opts && opts.width) || 64;
-        const h = (opts && opts.height) || 18;
-        const pad = 1;
-        const min = Math.min(...priceHistory);
-        const max = Math.max(...priceHistory);
-        const range = max - min || 1;
-        const stepX = (w - pad * 2) / (priceHistory.length - 1);
-        const points = priceHistory.map((v, i) => {
-            const x = pad + i * stepX;
-            const y = h - pad - ((v - min) / range) * (h - pad * 2);
-            return x.toFixed(1) + ',' + y.toFixed(1);
-        }).join(' ');
-        const first = priceHistory[0], last = priceHistory[priceHistory.length - 1];
-        const stroke = (max - min < 1) ? 'var(--text-muted)' : (last < first ? 'var(--green)' : '#ef4444');
-        return `<svg class="product-sparkline" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-            <polyline fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="${points}"/>
-        </svg>`;
-    }
-
+    // A flat, name-only history does not establish a stable price. Use
+    // the dated shop evidence from the same index as the deals page.
     function priceTrendTag(p) {
-        if (!p.priceHistory || p.priceHistory.length < 2) return '';
-        const ph = p.priceHistory;
-        const oldest = ph[0], newest = ph[ph.length - 1];
-        const diff = oldest - newest;
-        if (new Set(ph).size <= 1 || Math.abs(diff) < 1) {
-            return `<span class="tag tag-sm" style="background:rgba(139,144,154,0.08);color:var(--text-muted)" title="Price stable over tracked period">&mdash; Stable</span>`;
-        }
-        if (diff > 0) return `<span class="tag tag-sm" style="background:rgba(34,197,94,0.1);color:var(--green)" title="Price dropped $${diff.toFixed(0)} recently">&darr; $${diff.toFixed(0)}</span>`;
-        return `<span class="tag tag-sm" style="background:rgba(239,68,68,0.1);color:#ef4444" title="Price rose $${Math.abs(diff).toFixed(0)} recently">&uarr; $${Math.abs(diff).toFixed(0)}</span>`;
+        const move=window.TCCMarket.moves.find(r=>r.id===p.id);
+        if (!move) return '';
+        const shop=TCC.getDispensary(move.shop);
+        return `<span class="tag tag-sm" title="${esc(shop?.name||'')} · This week">${move.diff<0?'↓':'↑'} ${TCC.formatPrice(Math.abs(move.diff))} at ${esc(shop?.name||'one shop')}</span>`;
     }
-
-    // Memoized per-category price-percentile rank. Lazily computed on first
-    // call so renders that don't use it (e.g. dispensary pages) don't pay
-    // the cost. Lower price = lower rank number = better deal. Used to
-    // surface a small "Top X%" badge on cheap items in product cards.
-    let _priceRankCache = null;
-    function _buildPriceRanks() {
-        const byCat = {};
-        (TCC.products || []).forEach(p => {
-            const low = (TCC.getLowestPrice(p) || {}).price;
-            if (typeof low !== 'number' || !p.category) return;
-            (byCat[p.category] = byCat[p.category] || []).push({ id: p.id, low });
-        });
-        const out = {};
-        Object.entries(byCat).forEach(([, items]) => {
-            items.sort((a, b) => a.low - b.low);
-            const n = items.length;
-            items.forEach((it, i) => {
-                // Percentile: 0 = cheapest, 100 = most expensive. Use rank/N
-                // (not (rank-1)/(N-1)) so the cheapest item gets percentile 0.
-                out[it.id] = Math.round((i / Math.max(1, n - 1)) * 100);
-            });
-        });
-        _priceRankCache = out;
-    }
-    function priceRankBadge(p) {
-        if (!_priceRankCache) _buildPriceRanks();
-        const pct = _priceRankCache[p.id];
-        if (pct == null) return '';
-        // Only badge the top quartile so the page reads "these are the
-        // genuinely cheap ones" instead of being noise.
-        if (pct <= 10) return `<span class="tag tag-sm tag-green" title="Cheaper than 90% of ${esc(p.category)}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Top 10% deal</span>`;
-        if (pct <= 25) return `<span class="tag tag-sm tag-green" title="Cheaper than 75% of ${esc(p.category)}">Top 25% deal</span>`;
-        return '';
+    let tableMatches;
+    function comparablePrices(product) {
+        if (Object.keys(product.prices).length<2) return false;
+        tableMatches ??= window.TCCMarket.priceMatches(window.TCCMarket.comparisons(TCC));
+        return tableMatches(product) && Object.keys(product.prices).every(id=>TCC.offerEvidence?.[product.id]?.includes(id));
     }
 
     function productCard(p) {
@@ -5030,7 +4657,7 @@
         const strain = p.strain ? TCC.getStrain(p.strain) : null;
         const strainTag = strain ? `<span class="tag tag-sm strain-tag-${strain.type}">${strain.type}</span>` : '';
         const numDisps = Object.keys(p.prices).length;
-        const savings = range.high && range.low ? range.high - range.low : 0;
+        const showRange = numDisps===1 || comparablePrices(p);
 
         // Product image — falls back to category emoji tile if no real image
         const hasImg = p.image && p.image.length > 10;
@@ -5051,9 +4678,8 @@
                             <div class="product-card-brand">${esc(p.brand)}${p.weight ? ' &middot; ' + esc(p.weight) : ''}</div>
                         </div>
                         <div class="product-card-prices">
-                            <div class="product-card-price-low">${TCC.formatPrice(range.low)}</div>
-                            ${range.low !== range.high ? `<div class="product-card-price-range">to ${TCC.formatPrice(range.high)}</div>` : ''}
-                            ${sparkline(p.priceHistory)}
+                            <div class="product-card-price-low">${showRange?TCC.formatPrice(range.low):"See menus"}</div>
+                            ${showRange && range.low !== range.high ? `<div class="product-card-price-range">to ${TCC.formatPrice(range.high)}</div>` : ''}
                         </div>
                     </div>
                     <div class="product-card-meta">
@@ -5065,8 +4691,6 @@
                         ${p.thc && !p.mg ? `<span class="tag tag-sm" style="background:rgba(251,191,36,0.1);color:#fbbf24">THC ${esc(p.thc)}</span>` : ''}
                         ${strainBadge(p) || strainTag}
                         ${numDisps > 1 ? `<span class="tag tag-sm tag-blue">${numDisps} dispensaries</span>` : ''}
-                        ${savings > 3 ? `<span class="tag tag-sm tag-green">Save $${savings.toFixed(0)}</span>` : ''}
-                        ${priceRankBadge(p)}
                         ${priceTrendTag(p)}
                     </div>
                 </div>
@@ -5076,26 +4700,22 @@
 
     function dealCard(d) {
         const disp = TCC.getDispensary(d.dispensaryId);
-        const typeLabels = {
-            'percent-off': `${d.discount}% Off`, 'dollar-off': `$${d.discount} Off`, flash: 'Flash Sale',
-            bogo: 'BOGO', 'new-customer': 'New Customer', 'happy-hour': 'Happy Hour',
-            veteran: 'Veterans', loyalty: 'Loyalty', 'price-drop': 'Price Drop', 'new-arrival': 'New Arrival'
-        };
-
-        return `<div class="card deal-card" onclick="${d.dispensaryId ? `window.location.hash='dispensary/${d.dispensaryId}'` : ''}">
+        const source = d.ownerPosted ? 'Shop special · '+window.TCCMarket.typeNames[d.type] : 'Observed price drop';
+        const href = d.ownerPosted || !d.productId ? `#dispensary/${encodeURIComponent(d.dispensaryId)}/deals` : `#compare/${encodeURIComponent(d.productId)}`;
+        return `<a class="card deal-card" href="${href}">
             <div class="card-body">
-                <span class="deal-card-badge deal-type-${d.type}">${typeLabels[d.type] || d.type}</span>
-                ${d.featured ? '<span class="tag tag-sm tag-amber" style="margin-left:0.3rem">Featured</span>' : ''}
+                <span class="deal-card-badge">${esc(source)}</span>
                 <div class="deal-card-title">${esc(d.title)}</div>
                 ${d.details ? `<div class="text-sm text-secondary" style="margin:.2rem 0 .3rem">${esc(d.details)}</div>` : ''}
-                <div class="deal-card-dispensary">${disp ? esc(disp.name) + ' &bull; ' + esc(disp.neighborhood) : ''}</div>
+                <div class="deal-card-dispensary">${esc(disp?.name||'')} · ${esc(disp?.city||'')}</div>
                 ${d.salePrice ? `<div class="deal-card-pricing">
                     <span class="deal-card-sale">${TCC.formatPrice(d.salePrice)}</span>
-                    ${d.originalPrice ? `<span class="deal-card-original">${TCC.formatPrice(d.originalPrice)}</span>` : ''}
+                    <s class="deal-card-original">${TCC.formatPrice(d.originalPrice)}</s>
                 </div>` : ''}
-                ${d.expires ? `<div class="deal-card-expires">Expires ${esc(d.expires)}</div>` : ''}
+                ${d.expires ? `<div class="deal-card-expires">Through ${esc(d.expires)} CT · Check shop terms</div>` : ''}
+                ${d.ownerPosted ? '<p class="tcc-ad-warning tcc-ad-warning--unit">Shop promotion. Warning: Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making.</p>' : ''}
             </div>
-        </div>`;
+        </a>`;
     }
 
     function strainCard(s) {
@@ -5265,6 +4885,7 @@
     // ---- MOBILE MENU ----
     function closeMobileMenu() {
         document.querySelector('.nav-menu')?.classList.remove('open');
+        document.querySelector('.nav-mobile-toggle')?.setAttribute('aria-expanded', 'false');
     }
 
     // ---- EVENT BINDING ----
@@ -5276,8 +4897,20 @@
         document.querySelector('.nav-logo')?.addEventListener('click', () => navigate('home'));
 
         // Mobile menu
-        document.querySelector('.nav-mobile-toggle')?.addEventListener('click', () => {
-            document.querySelector('.nav-menu')?.classList.toggle('open');
+        const menuToggle = document.querySelector('.nav-mobile-toggle');
+        menuToggle?.addEventListener('click', () => {
+            const open = document.querySelector('.nav-menu')?.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(!!open));
+            if (open) document.querySelector('.nav-menu a')?.focus({preventScroll:true});
+        });
+        document.querySelector('.nav-menu')?.addEventListener('click', e => {
+            if (e.target.closest('a')) closeMobileMenu();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+                closeMobileMenu();
+                menuToggle.focus();
+            }
         });
 
         // Theme toggle (light/dark) — persists to localStorage
@@ -5306,11 +4939,14 @@
                 btn.classList.add('active');
                 layout.classList.remove('view-list', 'view-map');
                 layout.classList.add('view-' + view);
-                if (view === 'map' && App.mapInstance) {
-                    setTimeout(function() { App.mapInstance.invalidateSize(); }, 100);
-                }
+                renderMap(dispensaryMapResults);
             });
         }
+
+        // The default list view has a map only at desktop widths.
+        window.matchMedia('(max-width: 1024px)').addEventListener('change', () => {
+            renderMap(dispensaryMapResults);
+        });
 
         // Global search — hero input + sticky nav input share state (Phase 3)
         const heroInput = document.getElementById('hero-search-input');
@@ -5334,13 +4970,27 @@
             navInput.addEventListener('focus', (e) => { if (e.target.value.length >= 2) handleSearch(e.target.value); });
         }
 
-        // Enter on either input → go to /#compare/search/<query>
+        document.getElementById('night-go')?.addEventListener('click', () => {
+            submitSearch(heroInput.value);
+        });
+
+        // If there is exactly one matching store, Enter and the arrow open it too.
+        function submitSearch(value) {
+            const q = value.trim();
+            if (q.length < 2) return heroInput.focus();
+            const matches = TCC.searchDispensaries(q);
+            const exact = matches.filter(d => d.name.toLowerCase() === q.toLowerCase());
+            const shop = exact.length === 1 ? exact[0] : null;
+            window.location.hash = shop ? 'dispensary/' + encodeURIComponent(shop.id) : 'compare/search/' + encodeURIComponent(q);
+            closeSearchDropdown();
+        }
+
+        // Enter on either input uses the same handler as the hero button.
         [heroInput, navInput].filter(Boolean).forEach(input => {
             input.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' && e.target.value.trim().length >= 2) {
                     e.preventDefault();
-                    window.location.hash = 'compare/search/' + encodeURIComponent(e.target.value.trim());
-                    closeSearchDropdown();
+                    submitSearch(e.target.value);
                     e.target.blur();
                 }
             });
@@ -5519,7 +5169,11 @@
 
         // Detail tabs
         document.querySelectorAll('.detail-tab').forEach(tab => {
-            tab.addEventListener('click', () => switchDetailTab(tab.dataset.tab));
+            tab.addEventListener('click', () => {
+                switchDetailTab(tab.dataset.tab);
+                const base='#dispensary/'+App.currentDispensary;
+                history.replaceState(null,'',base+(tab.dataset.tab==='products'?'':'/'+tab.dataset.tab));
+            });
         });
 
         // Consumer email signup is now a Kit embed (script tag in index.html,
@@ -5658,52 +5312,19 @@
     }
 
     function updateHeroCounts() {
-        const pc = TCC.products ? TCC.products.length.toLocaleString() + '+' : '2,000+';
-        // Phase 7a: hero shows OPEN dispensaries, with preopening count beside it
-        const openCount = TCC.dispensaries ? operationalDispensaryCount() : 0;
-        const totalCount = TCC.dispensaries ? TCC.dispensaries.length : 0;
-        const preopening = Math.max(0, totalCount - openCount);
-        const dc = openCount ? openCount.toString() : '32';
-        // Hero + announcement bar + home stats bar + for-dispensaries proof stats
-        const productIds = ['hero-stat-products', 'announce-product-count', 'stats-bar-products', 'proof-stat-products'];
-        const dispIds = ['hero-stat-dispensaries', 'announce-disp-count', 'stats-bar-disps', 'proof-stat-disps'];
-        productIds.forEach(id => {
+        const menus = getOperationalDispIds().size;
+        const listings = TCC.dispensaries.length;
+        const products = TCC.products.length.toLocaleString('en-US');
+        const values = {
+            'hero-stat-products': products, 'announce-product-count': products,
+            'stats-bar-products': products, 'proof-stat-products': products,
+            'hero-stat-dispensaries': menus, 'announce-tagline': menus + ' priced menus',
+            'announce-disp-count': listings, 'proof-stat-disps': listings,
+            'stats-bar-disps': operationalDispensaryCount(),
+        };
+        for (const [id, value] of Object.entries(values)) {
             const el = document.getElementById(id);
-            if (el) el.textContent = pc;
-        });
-        dispIds.forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = dc;
-        });
-        // Preopening: show count or hide the wrapper when zero
-        const preopEl = document.getElementById('hero-stat-preopening');
-        const preopWrap = document.getElementById('hero-stat-preopening-wrap');
-        if (preopEl) preopEl.textContent = preopening.toString();
-        if (preopWrap) preopWrap.style.display = preopening > 0 ? '' : 'none';
-
-        // Personality: rotate a fun Minnesota-cannabis tagline in the announce bar.
-        const taglineEl = document.getElementById('announce-tagline');
-        if (taglineEl && !window._tccTicker) {
-            const lines = [
-                'every dispensary, every price, one calm place',
-                'less time comparing, more time being',
-                'honest numbers, clear mind',
-                'find your medicine, we will find the price',
-                'the whole metro, gathered with care',
-                'no noise, no games, just the real number',
-                'be here now, the prices are handled',
-                'fair prices, good company',
-            ];
-            let i = 0;
-            taglineEl.style.transition = 'opacity .4s ease';
-            window._tccTicker = setInterval(() => {
-                taglineEl.style.opacity = '0';
-                setTimeout(() => {
-                    i = (i + 1) % lines.length;
-                    taglineEl.textContent = lines[i];
-                    taglineEl.style.opacity = '1';
-                }, 400);
-            }, 4500);
+            if (el) el.textContent = value;
         }
     }
 
@@ -5775,35 +5396,26 @@
             if (!res.ok) return;
             const overrides = await res.json();
             let changed = 0;
-            for (const id of Object.keys(overrides)) {
-                const d = TCC.dispensaries.find(x => x.id === id);
-                if (!d) continue;
-                const newTier = overrides[id] && overrides[id].tier;
+            for (const d of TCC.dispensaries) {
+                const override = overrides[d.id];
+                const newTier = override?.tier;
                 if (newTier && d.tier !== newTier) {
                     d.tier = newTier;
                     changed++;
                 }
                 // Owner-verified flag (set in admin once a claim is confirmed).
-                const claimed = !!(overrides[id] && overrides[id].claimed);
+                const claimed = !!override?.claimed;
                 if (claimed !== !!d.claimed) {
                     d.claimed = claimed;
                     changed++;
                 }
             }
-            // Update Founding Member slot counter wherever it appears (the For
-            // Dispensaries pricing page and the dashboard upgrade block).
-            // Only PAID tiers (featured/premium) fill a founding slot — a free
-            // owner-claim (claimed:true, no tier) must not count, or the
-            // scarcity number lies.
-            const paidCount = Object.values(overrides).filter(o => o && o.tier).length;
-            // Featured brands flagged as a founding slot also fill one (e.g.
-            // Verist Fields for their trial). Auto-frees when the trial expires.
-            const brandOv = await getBrandOverrides();
-            const foundingBrands = Object.values(brandOv).filter(o => o && o.foundingSlot).length;
-            const remaining = Math.max(0, 10 - paidCount - foundingBrands);
-            document.querySelectorAll('.founding-slots').forEach((el) => { el.textContent = remaining; });
             if (changed > 0) {
                 console.log(`[overrides] applied ${changed} tier override(s)`);
+                // Apply claim status to direct dashboard visits as soon as it is available.
+                if (App.currentPage === 'dashboard' && dashboardShop) {
+                    renderDashboard(dashboardShop.id);
+                }
                 // Re-render anything that displays tier badges
                 renderHome();
                 renderDispensaries();
@@ -5814,12 +5426,13 @@
                 if (App.currentPage === 'dispensary' && App.currentDispensary) {
                     renderDispensaryDetail(App.currentDispensary);
                 }
-                // Same for the owner dashboard — its claim banner / CTAs depend
-                // on the claimed flag, which often resolves after first render.
-                if (App.currentPage === 'dashboard' && App.currentDashboard) {
-                    renderDashboard(App.currentDashboard);
-                }
             }
+            // Only paid dispensary tiers and brands flagged for founding slots count.
+            const paidCount = Object.values(overrides).filter(o => o && o.tier).length;
+            const brandOv = await getBrandOverrides();
+            const foundingBrands = Object.values(brandOv).filter(o => o && o.foundingSlot).length;
+            const remaining = Math.max(0, 10 - paidCount - foundingBrands);
+            document.querySelectorAll('.founding-slots').forEach((el) => { el.textContent = remaining; });
         } catch (err) {
             // Silent failure — overrides are optional, base experience still works
             console.debug('[overrides] fetch failed (non-fatal):', err.message);
@@ -5889,25 +5502,19 @@
     }
 
     function init() {
-        // Phase 21b: catch expired/used magic-link errors before the router
-        // runs. Supabase appends them as URL hash params (#error=...&error_code=otp_expired).
-        // Without this handler the SPA sees an unknown hash and renders blank.
-        if (typeof location !== 'undefined' && /[#&]error_code=/.test(location.hash)) {
-            const params = new URLSearchParams(location.hash.slice(1));
-            const code = params.get('error_code');
-            const msg = code === 'otp_expired'
-                ? 'That sign-in link has expired or already been used. Send a fresh one below.'
-                : 'Sign-in could not be completed. Try sending another link.';
-            // Defer toast until DOM is fully ready so showToast has a target
-            setTimeout(() => { try { showToast(msg, 'info'); } catch (e) {} }, 200);
-            // Clear the hash and route them to the watchlist so they see the form
+        // Old magic links can still point here while account sync is paused.
+        if (/[#&](?:error_code|access_token|refresh_token)=/.test(location.hash)) {
             history.replaceState(null, '', location.pathname + '#watchlist');
         }
-        // Phase 24 + 21: wire Watchlist change listeners now that Watchlist
-        // and Sync are both defined (they live further down in the file).
-        Watchlist.onChange(schedulePushSync);
-        Watchlist.onChange(() => {
-            if (Sync.signedIn()) Sync.pushWatchlist().catch(() => {});
+        Watchlist.onChange(updateSavedState);
+        const savedStorageKeys = new Set([
+            SavedIdentity.STORAGE_KEY, SavedIdentity.LEGACY_SAVES_KEY,
+            SavedIdentity.LEGACY_SEEN_KEY, SavedIdentity.LEGACY_TARGETS_KEY,
+        ]);
+        window.addEventListener('storage', event => {
+            if (event.storageArea === savedStorage && (event.key == null || savedStorageKeys.has(event.key))) {
+                Watchlist.reload();
+            }
         });
         installStrainMatching();
         updateHeroCounts();
@@ -5924,23 +5531,18 @@
         renderCompare();
         bindBrowseControls();
         bindEvents();
-        // Phase 21b: kick off Supabase client init (no-op if supabase-js
-        // hasn't loaded yet — DOMContentLoaded fires before <script defer>
-        // bodies finish executing). The auth listener picks up any existing
-        // session and re-renders the watchlist page if signed in.
-        if (Sync.isConfigured()) {
-            Sync.client().catch(() => {});
-        } else {
-            // supabase-js still loading — retry once after a beat
-            setTimeout(() => { if (Sync.isConfigured()) Sync.client().catch(() => {}); }, 800);
-        }
         window.renderCompareDefault = renderCompareDefault;
         bindSubscribeButtons();
         bindMenuUploadForm();
         route();
         // Async post-init: load tier overrides + start the live counter
         loadTierOverrides();
-        startActiveCounter();
+        if (window.siteConsent?.allowsAnalytics?.()) startActiveCounter();
+        else window.addEventListener('tcc-analytics-ready', () => {
+            if (!window.siteConsent?.allowsAnalytics?.()) return;
+            startActiveCounter();
+            if (App.currentPage === 'dispensary' && App.currentDispensary) trackServerEvent(App.currentDispensary, 'view');
+        }, { once: true });
     }
 
     // Wires the public menu-upload form on #menu-upload. Populates the shop
@@ -5971,7 +5573,7 @@
         function prefillFromHash() {
             const hash = window.location.hash || '';
             const m = hash.match(/[?&]slug=([a-z0-9-]+)/i);
-            if (m && slugSel) slugSel.value = m[1];
+            if (slugSel && hash.startsWith('#menu-upload')) slugSel.value = m ? m[1] : '';
         }
         prefillFromHash();
         window.addEventListener('hashchange', prefillFromHash);
@@ -6045,7 +5647,7 @@
     // so repeated renders of the same listing don't inflate the "views" count.
     const _trackedThisSession = new Set();
     function trackServerEvent(dispensaryId, event, { dedupe = true } = {}) {
-        if (!dispensaryId) return;
+        if (!dispensaryId || !window.siteConsent?.allowsAnalytics?.()) return;
         const dedupeKey = `${dispensaryId}:${event}`;
         if (dedupe && _trackedThisSession.has(dedupeKey)) return;
         _trackedThisSession.add(dedupeKey);
@@ -6512,6 +6114,7 @@
     var data = {};
     try { data = JSON.parse(document.getElementById('tcc-board-data').textContent) || {}; } catch (e) {}
 
+    window.addEventListener('tcc-index-expired',function(){host.hidden=true;host.style.display='none';});
     var items = [];
     (data.arrivals || []).forEach(function (a) {
         items.push({ tag: 'new', cls: 'new', html: '<a href="/dispensaries/' + a.shop + '/">' + a.name + '</a> — <span class="price">$' + a.price + '</span> · ' + a.shopName });
@@ -6521,7 +6124,7 @@
         .slice(0, 5)
         .forEach(function (d) {
             var shop = TCC.dispensaries.find(function (x) { return x.id === d.dispensaryId; });
-            items.push({ tag: 'drop', cls: 'drop', html: '<a href="#deals">' + d.title + '</a> — <s>$' + d.originalPrice + '</s> <span class="price">$' + d.salePrice + '</span>' + (shop ? ' · ' + shop.name : '') });
+            items.push({ tag: 'drop', cls: 'drop', html: '<a href="#deals/price-drop">' + String(d.title).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</a> — <s>$' + d.originalPrice + '</s> <span class="price">$' + d.salePrice + '</span>' + (shop ? ' · ' + shop.name : '') });
         });
     if (data.strongest) {
         items.push({ tag: 'record', cls: 'rec', html: '<a href="/strongest-cannabis-minnesota/">Strongest flower today: ' + data.strongest.thc + '% THC (' + data.strongest.brand + ')</a> — <span class="price">$' + data.strongest.price + '</span>' });

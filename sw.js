@@ -10,23 +10,10 @@
 // server endpoints to manage subscriptions). The handlers below are
 // scaffolded so adding that later is a small change, not a rewrite.
 
-// Bump CACHE_NAME on shell changes so the SW evicts the old cache on activate.
-// v3: evict the broken-app.js cache from the brief window when a top-level
-// ReferenceError was bricking the SPA boot.
-// v4: ship the "Verified Owner" badge — new index.html shell (badge element)
-// + app.js (?v=ownerbadge). Bump forces clients off the stale cached shell.
-// v8: calm-arrival view transitions in styles.css + single-sourced nav links
-// in the index.html shell (Phase 4+5).
-const CACHE_NAME = 'tcc-shell-v8';
-const SHELL_URLS = [
-  '/',
-  '/index.html',
-  '/css/styles.css',
-  // SPA runtime — without these, the cached HTML loads but the page is blank
-  // because the data + app code can't fetch from a dead network. Cached
-  // versions get evicted whenever the ?v= cache-buster in index.html changes.
-  '/js/data.js',
-  '/js/app.js',
+// Retain previously cached versions for open tabs that still request them.
+const CACHE_NAME = 'tcc-shell-v9';
+const SHELL_IMAGES = [
+  '/img/river-night.svg',
   '/img/twin-city-cannabis-logo-32.png',
   '/img/twin-city-cannabis-logo-128.png',
   '/img/twin-city-cannabis-logo-192.png',
@@ -35,73 +22,75 @@ const SHELL_URLS = [
   '/og-image.png',
 ];
 
-// Install: precache the shell
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      // Use addAll but don't fail the whole SW if one asset 404s
-      Promise.all(
-        SHELL_URLS.map((url) =>
-          cache.add(url).catch(() => null)
-        )
-      )
-    )
-  );
-  self.skipWaiting();
-});
+function noStore(headers) {
+  return /(?:^|,)\s*no-store\s*(?:,|$)/i.test(headers.get('cache-control') || '');
+}
 
-// Activate: clean up old caches
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-      )
-    )
-  );
-  self.clients.claim();
-});
+async function cacheResponse(cache, request, response) {
+  if (response.type !== 'basic') return;
+  if (noStore(response.headers)) {
+    await (await cache).delete(request);
+  } else if (response.ok && response.status !== 206) {
+    const copy = response.clone();
+    await (await cache).put(request, copy);
+  }
+}
 
-// Fetch: network-first for HTML (always-fresh data when online), cache
-// fallback when offline. Cache-first for everything else (CSS, images).
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  // Skip cross-origin requests entirely — let them go straight to network
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // HTML: network-first
-  const isHTML = req.mode === 'navigate' ||
-    (req.headers.get('accept') || '').includes('text/html');
-  if (isHTML) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          // Update cache in the background
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          return res;
-        })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('/')))
-    );
+async function precacheShell() {
+  const cache = await caches.open(CACHE_NAME);
+  const response = await fetch('/', { cache: 'no-cache' });
+  if (!response.ok || response.type !== 'basic') return;
+  if (noStore(response.headers)) {
+    await cache.delete('/');
     return;
   }
 
-  // Other assets: cache-first, fall back to network
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        // Cache successful same-origin GETs opportunistically
-        if (res.ok && res.type === 'basic') {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-        }
-        return res;
-      });
-    })
-  );
+  const html = await response.clone().text();
+  const assets = new Set(SHELL_IMAGES);
+  // Keep the query strings from the homepage so Cache Storage matches the
+  // requests made by the page and the build can update hashes independently.
+  for (const [, src] of html.matchAll(/<(?:script|link)\b[^>]*\s(?:src|href)=["']([^"']+)["']/gi)) {
+    const url = new URL(src, self.location.origin);
+    if (url.origin === self.location.origin &&
+        (/^\/(?:js|css)\/.*\.(?:js|css)$/.test(url.pathname) || url.pathname === '/consent.js')) {
+      assets.add(url.pathname + url.search);
+    }
+  }
+  await Promise.allSettled([...assets].map(async url => {
+    if (!await cache.match(url)) await cacheResponse(cache, url, await fetch(url));
+  }));
+  await cacheResponse(cache, '/', response);
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(precacheShell().catch(() => {}));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin ||
+      req.cache === 'no-store' || noStore(req.headers) || req.headers.has('authorization')) return;
+  let pathname;
+  try { pathname = decodeURIComponent(url.pathname); } catch (_) { return; }
+  if (/^\/(?:owner-menu|v1\/shops)(?:\/|$)/.test(pathname)) return;
+
+  const isHTML = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  const key = isHTML && url.pathname === '/index.html' && !url.search ? '/' : req;
+  const cache = caches.open(CACHE_NAME);
+  const cached = cache.then(store => store.match(key)).catch(() => undefined);
+  const network = isHTML ? fetch(req) : cached.then(response => response ? null : fetch(req));
+
+  event.waitUntil(network.then(response => response && cacheResponse(cache, key, response)).catch(() => {}));
+  event.respondWith(network.then(response => response || cached).catch(async error => {
+    if (!isHTML) throw error;
+    return (await cached) || (await (await cache).match('/')) || Response.error();
+  }));
 });
 
 // Notification click: focus an existing tab if one is open, otherwise
@@ -131,6 +120,9 @@ self.addEventListener('notificationclick', (event) => {
 self.addEventListener('push', (event) => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; } catch (e) {}
+  // Legacy subscriptions matched recycled numeric IDs. Until a stable-key
+  // worker ships, never show the old item's price or link on another item.
+  if (payload.identityVersion !== 2) return;
   const title = payload.title || 'Twin City Cannabis';
   const body = payload.body || 'A product you’re watching has moved.';
   const url = payload.url || '/#watchlist';

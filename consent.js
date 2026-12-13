@@ -20,8 +20,9 @@
   }
 
   function loadTrackers() {
-    if (window.__consentLoaded) return;
+    if (window.__consentLoaded || navigator.globalPrivacyControl) return;
     window.__consentLoaded = true;
+    window.dispatchEvent(new Event('tcc-analytics-ready'));
     if (cfg.ga) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
@@ -43,7 +44,7 @@
     '.cg{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;' +
     'background:#141414;color:#f2f2f2;border:1px solid #3a3a3a;border-radius:12px;padding:16px 18px;' +
     'font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)}' +
-    '.cg p{margin:0 0 12px}.cg a{color:#f2f2f2;text-decoration:underline}' +
+    '.cg p{margin:0 0 12px;color:#f2f2f2}.cg a{color:#f2f2f2;text-decoration:underline}' +
     '.cg-row{display:flex;gap:10px;flex-wrap:wrap}' +
     '.cg button{flex:1 1 120px;min-height:44px;border-radius:8px;font:600 15px/1 system-ui,-apple-system,sans-serif;cursor:pointer;' +
     'border:1px solid #f2f2f2;background:#f2f2f2;color:#141414}' +
@@ -64,7 +65,7 @@
     box.className = 'cg';
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p>Can we use analytics cookies to see which pages help people? Nothing is tracked unless you accept.' +
+    box.innerHTML = '<p>Can we use analytics cookies and count clicks to see which pages help people?' +
       (cfg.privacy ? ' <a href="' + cfg.privacy + '">Privacy policy</a>' : '') + '</p>' +
       '<div class="cg-row"><button type="button" class="cg-yes">Accept</button>' +
       '<button type="button" class="cg-no">Decline</button></div>';
@@ -78,7 +79,10 @@
     document.body.appendChild(box);
   }
 
-  window.siteConsent = { open: ask };
+  window.siteConsent = {
+    open: ask,
+    allowsAnalytics: function () { return !navigator.globalPrivacyControl && read() === 'yes'; }
+  };
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-consent-open]');
     if (t) { e.preventDefault(); ask(); }
