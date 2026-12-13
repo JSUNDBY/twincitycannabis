@@ -30,8 +30,8 @@
     } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="/css/styles.css">
-<script src="/consent.js" data-ga="G-NEZH9HCSSH" data-privacy="/privacy/" defer></script>
+<link rel="stylesheet" href="/css/styles.css?v=f8b9cfab">
+<script src="/consent.js?v=58697f63" data-ga="G-NEZH9HCSSH" data-privacy="/privacy/" defer></script>
 
 <style>
   /* Static pages speak the app's design tokens (css/styles.css :root +
@@ -229,7 +229,14 @@
     document.getElementById('fp-empty').style.display='none';
     var list = document.getElementById('fp-list');
     var _tk="https://dashboard.twincitycannabis.com/track";
-    function fpTrack(sl,ev,dd){try{if(dd){var k='fpv:'+sl;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}fetch(_tk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sl,event:ev}),keepalive:true}).catch(function(){});}catch(e){}}
+    function fpTrack(sl,ev,dd){
+      if(!window.siteConsent?.allowsAnalytics?.()){
+        if(dd)window.addEventListener('tcc-analytics-ready',function(){
+          if(window.siteConsent?.allowsAnalytics?.())fpTrack(sl,ev,true);
+        },{once:true});
+        return;
+      }
+      try{if(dd){var k='fpv:'+sl;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}fetch(_tk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sl,event:ev}),keepalive:true}).catch(function(){});}catch(e){}}
     slugs.forEach(function(slug){
       var t = THEMES[slug] || {};
       var card = document.createElement('a');

@@ -1,4 +1,5 @@
 """Run after build_seo.js to check generated URLs, JSON-LD and retired pages offline."""
+from hashlib import sha256
 from html import unescape
 import json
 from pathlib import Path
@@ -13,14 +14,23 @@ paths = {urlsplit(url).path.rstrip('/') + '/' for url in locs}
 assert len(locs) == len(paths) > 300, 'Sitemap empty, partial or contains duplicate routes'
 assert all(url.startswith(SITE + '/') for url in locs)
 retired = {'/' + s + '/' for s in json.loads((ROOT / 'scripts/legacy_routes.json').read_text())} - paths
+asset_versions = {name: sha256((ROOT / name).read_bytes()).hexdigest()[:8]
+                  for name in ("css/styles.css", "consent.js")}
 errors = []
 structured = 0
-for route in sorted(paths | retired):
+handwritten = {'/cloud-nine/', '/munchie-madness/'}
+for route in sorted(paths | retired | handwritten):
     page = ROOT / route.strip('/') / 'index.html'
     if not page.is_file():
         errors.append((route, 'missing page'))
         continue
     source = page.read_text()
+    for asset, version in asset_versions.items():
+        for ref in re.findall(r'(?:src|href)="/?(' + re.escape(asset) + r'(?:\?[^"]*)?)"', source):
+            if ref != f"{asset}?v={version}":
+                errors.append((route, 'stale asset URL', ref))
+    if route in handwritten:
+        continue
     for block in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', source, re.I | re.S):
         try:
             json.loads(block)

@@ -270,6 +270,17 @@ if (process.env.TCC_BUILD_DATE && !BLOG_PREVIEW_DATE) {
 // Never use the newest commit, build clock or a single upstream provider.
 const { menuCoverage, prepareCatalog } = require('../js/menu_coverage');
 const storeMenus = require('../js/store_menus');
+const consentHash = fileHash('consent.js');
+const cssHash = fileHash('css/styles.css');
+// These four pages have hand-written heads outside the generated template.
+for (const route of ['dosage-calculator', 'tax-calculator', 'cloud-nine', 'munchie-madness']) {
+  const file = path.join(ROOT, route, 'index.html');
+  const before = fs.readFileSync(file, 'utf8');
+  const after = before
+    .replace(/"\/consent\.js(?:\?v=[a-f0-9]+)?"/g, `"/consent.js?v=${consentHash}"`)
+    .replace(/"\/css\/styles\.css(?:\?v=[a-f0-9]+)?"/g, `"/css/styles.css?v=${cssHash}"`);
+  if (after !== before) fs.writeFileSync(file, after);
+}
 const storeStyles = '<link rel="stylesheet" href="/css/store_menus.css?v=' + fileHash('css/store_menus.css') + '">';
 const storeCode = '<script defer src="/js/store_menus.js?v=' + fileHash('js/store_menus.js') + '"></script>';
 prepareCatalog(TCC);
@@ -434,9 +445,9 @@ const headOpen = ({ title, description, canonical, ogImage = '/og-image.png', sc
     } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="/css/styles.css">${['minneapolis-cannabis-dispensaries','saint-paul-cannabis-dispensaries','minnesota-cannabis-prices'].some(route => canonical === SITE + '/' + route + '/') ? `
+<link rel="stylesheet" href="/css/styles.css?v=${cssHash}">${['minneapolis-cannabis-dispensaries','saint-paul-cannabis-dispensaries','minnesota-cannabis-prices'].some(route => canonical === SITE + '/' + route + '/') ? `
 <link rel="stylesheet" href="/css/market.css?v=${fileHash('css/market.css')}">` : ''}
-<script src="/consent.js" data-ga="G-NEZH9HCSSH" data-privacy="/privacy/" defer></script>
+<script src="/consent.js?v=${consentHash}" data-ga="G-NEZH9HCSSH" data-privacy="/privacy/" defer></script>
 ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <style>
   /* Static pages speak the app's design tokens (css/styles.css :root +
@@ -1546,7 +1557,14 @@ const buildBrandsIndex = (brands) => {
     if(t.warm){card.style.background='radial-gradient(120% 140% at 88% 20%,'+t.warm+',transparent 60%),linear-gradient(150deg,rgba(24,19,16,0.96),rgba(15,12,11,0.92))';}
     if(t.accent2){var _cta=document.getElementById('fb-cta');_cta.style.color='#fff';_cta.style.background=t.accent||'#22c55e';_cta.style.padding='.5rem 1rem';_cta.style.borderRadius='999px';_cta.style.fontWeight='700';_cta.textContent='Explore '+(t.name||name)+' →';document.getElementById('fb-badge-text').textContent='Featured Partner';}
     var _tk=${JSON.stringify(WORKER + '/track')};
-    function fpTrack(sl,ev,dd){try{if(dd){var k='fpv:'+sl;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}fetch(_tk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sl,event:ev}),keepalive:true}).catch(function(){});}catch(e){}}
+    function fpTrack(sl,ev,dd){
+      if(!window.siteConsent?.allowsAnalytics?.()){
+        if(dd)window.addEventListener('tcc-analytics-ready',function(){
+          if(window.siteConsent?.allowsAnalytics?.())fpTrack(sl,ev,true);
+        },{once:true});
+        return;
+      }
+      try{if(dd){var k='fpv:'+sl;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}fetch(_tk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sl,event:ev}),keepalive:true}).catch(function(){});}catch(e){}}
     fpTrack(slug,'featured_view',true);card.addEventListener('click',function(){fpTrack(slug,'featured_click',false);});
     document.getElementById('featured-brand-rail').style.display='';
   }).catch(function(){});
@@ -4147,7 +4165,14 @@ const buildFeaturedPage = () => {
     document.getElementById('fp-empty').style.display='none';
     var list = document.getElementById('fp-list');
     var _tk=${JSON.stringify(WORKER + '/track')};
-    function fpTrack(sl,ev,dd){try{if(dd){var k='fpv:'+sl;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}fetch(_tk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sl,event:ev}),keepalive:true}).catch(function(){});}catch(e){}}
+    function fpTrack(sl,ev,dd){
+      if(!window.siteConsent?.allowsAnalytics?.()){
+        if(dd)window.addEventListener('tcc-analytics-ready',function(){
+          if(window.siteConsent?.allowsAnalytics?.())fpTrack(sl,ev,true);
+        },{once:true});
+        return;
+      }
+      try{if(dd){var k='fpv:'+sl;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}fetch(_tk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sl,event:ev}),keepalive:true}).catch(function(){});}catch(e){}}
     slugs.forEach(function(slug){
       var t = THEMES[slug] || {};
       var card = document.createElement('a');
@@ -6293,8 +6318,8 @@ function fileHash(relPath) {
 const dataHash = fileHash('js/data.js');
 const appHash  = fileHash('js/app.js');
 const coverageHash = fileHash('js/menu_coverage.js');
-const cssHash  = fileHash('css/styles.css');
 indexHtml = indexHtml
+  .replace(/(<script[^>]+src=)"\/consent\.js(?:\?v=[^"]*)?"/g, `$1"/consent.js?v=${consentHash}"`)
   .replace(/(<script[^>]+src=)"js\/menu_coverage\.js(?:\?v=[^"]*)?"/g, `$1"js/menu_coverage.js?v=${coverageHash}"`)
   .replace(/(<script[^>]+src=)"js\/data\.js(?:\?v=[^"]*)?"/g, `$1"js/data.js?v=${dataHash}"`)
   .replace(/(<script[^>]+src=)"js\/app\.js(?:\?v=[^"]*)?"/g,  `$1"js/app.js?v=${appHash}"`)

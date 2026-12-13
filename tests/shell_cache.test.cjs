@@ -90,6 +90,10 @@ test('installs the homepage and exact versioned assets from the real shell', asy
         assets.set('/' + file + '?v=' + hash, bytes);
     }
     assert.ok([...assets.keys()].some(url => url.startsWith('/js/data.js?v=')));
+    const consent = await readFile(path.join(root, 'consent.js'));
+    const consentUrl = '/consent.js?v=' + createHash('sha256').update(consent).digest('hex').slice(0, 8);
+    assert.ok(html.includes('src="' + consentUrl + '"'));
+    assets.set(consentUrl, consent);
     const sw = await setup(async url => {
         if (offline) throw new Error('offline');
         if (url.pathname === '/') return sameOriginResponse(html);
@@ -98,6 +102,8 @@ test('installs the homepage and exact versioned assets from the real shell', asy
     });
 
     const cache = await sw.caches.open(shellCache);
+    await cache.put('/consent.js', sameOriginResponse('obsolete consent code'));
+    await cache.put('/css/styles.css', sameOriginResponse('obsolete styling'));
     await cache.put('/js/app.js?v=old-tab', sameOriginResponse('previous app'));
     const sibling = await sw.caches.open('another-project');
     await sibling.put('/asset.js', sameOriginResponse('unrelated'));
@@ -106,7 +112,7 @@ test('installs the homepage and exact versioned assets from the real shell', asy
 
     const requests = sw.requests.slice();
     assert.equal(requests.filter(url => url === '/').length, 1);
-    assert.deepEqual(requests.filter(url => /^\/(?:js|css)\//.test(url)).sort(), [...assets.keys()].sort());
+    assert.deepEqual(requests.filter(url => /^\/(?:(?:js|css)\/|consent\.js)/.test(url)).sort(), [...assets.keys()].sort());
     assert.equal(sw.claimed(), true);
     assert.equal(await (await sibling.match('/asset.js')).text(), 'unrelated');
 
@@ -175,4 +181,33 @@ test('no-store responses and private requests stay out of the cache', async () =
         await request.settled;
     }
     assert.deepEqual(sw.requests, ['/', '/article/']);
+});
+
+test('generated featured tracking waits for consent before recording or deduplicating', async () => {
+    for (const route of ['brands', 'featured']) {
+        const html = await readFile(path.join(root, route, 'index.html'), 'utf8');
+        const body = html.match(/function fpTrack\([\s\S]*?catch\(e\)\{\}\}/)?.[0];
+        assert.ok(body, route);
+        let accepted = false;
+        const sent = [], stored = new Map(), ready = [];
+        const context = {
+            window: {siteConsent: {allowsAnalytics: () => accepted},
+                addEventListener: (name, fn) => { if (name === 'tcc-analytics-ready') ready.push(fn); }},
+            sessionStorage: {getItem: k => stored.get(k), setItem: (k, v) => stored.set(k, v)},
+            fetch: async (url, opts) => sent.push(JSON.parse(opts.body).event),
+            _tk: 'mock',
+        };
+        const track = vm.runInNewContext(body + '; fpTrack', context);
+        track('demo', 'featured_view', true);
+        track('demo', 'featured_click', false);
+        assert.deepEqual(sent, []);
+        assert.equal(stored.size, 0);
+        accepted = true;
+        ready.forEach(fn => fn());
+        track('demo', 'featured_view', true);
+        track('demo', 'featured_click', false);
+        accepted = false;
+        track('demo', 'featured_click', false);
+        assert.deepEqual(sent, ['featured_view', 'featured_click']);
+    }
 });
