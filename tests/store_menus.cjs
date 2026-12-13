@@ -32,6 +32,8 @@ function loadBrowser({
     readyState = 'complete',
     placeholders = [placeholder(fiveD)],
     script = menuScript,
+    fetch,
+    location,
 } = {}) {
     const timers = new Map();
     const events = new Map();
@@ -44,6 +46,8 @@ function loadBrowser({
     }
 
     const window = {
+        fetch,
+        location,
         document: {
             readyState,
             addEventListener: (event, listener) => events.set(event, listener),
@@ -105,6 +109,117 @@ test('only the eligible stores have HTTPS menu links and price-free static marku
     assert.equal(serverMenus.html('unknown-store'), '');
     assert.equal(serverMenus.html('<img>'), '');
     assert.doesNotThrow(() => serverMenus.refresh());
+});
+
+function settle() {
+    return new Promise(resolve => setImmediate(resolve));
+}
+
+const source = serverMenus.get(fiveD).url;
+const row = { name: '<Flower & leaf>', size: '3.5 g', category: 'Flower', cents: 2000, tax: 'before tax' };
+const checkedAt = '2026-12-13T12:14:00-06:00';
+const feed = (value = {}, disabled = []) => ({
+    ok: true,
+    json: async () => ({
+        version: 1, disabled,
+        shops: { [fiveD]: { url: source, checkedAt, rows: [row], ...value } },
+    }),
+});
+
+test('shop-only feed requests render validated partial prices and a native disclosure', async () => {
+    const requests = [];
+    const targets = [];
+    const browser = loadBrowser({
+        placeholders: targets,
+        fetch: async (url, options) => {
+            requests.push([url, { ...options }]);
+            return feed({ rows: [
+                row, row, row, row, row,
+                { ...row, tax: 'tax included' }, { ...row, tax: 'unknown' },
+                { ...row, size: '' }, { ...row, cents: 20.5 }, { ...row, tax: 'unsupported' },
+            ] });
+        },
+    });
+    await settle();
+    assert.equal(requests.length, 0);
+    const target = placeholder(fiveD);
+    targets.push(target);
+    browser.menus.refresh();
+    await settle();
+
+    assert.deepEqual(requests, [['/store-prices.json', { cache: 'no-store', credentials: 'omit' }]]);
+    assert.equal(target.hidden, false);
+    assert.match(target.innerHTML, /Partial store prices/);
+    assert.match(target.innerHTML, /Checked Dec 13, 2026, 12:14 PM Central/);
+    assert.match(target.innerHTML, /&lt;Flower &amp; leaf&gt;[\s\S]*3\.5 g · Flower[\s\S]*\$20\.00[\s\S]*Before tax/);
+    assert.match(target.innerHTML, /<details[^>]*><summary>Show 2 more prices<\/summary>[\s\S]*Tax included[\s\S]*Tax status unavailable/);
+    assert.equal(target.innerHTML.match(/<li /g).length, 7);
+    assert.doesNotMatch(target.innerHTML, /Example prices|<Flower/);
+
+    browser.advanceTo(Date.parse(checkedAt) + 24 * 60 * 60 * 1000);
+    assert.equal(target.hidden, true);
+    assert.equal(target.innerHTML, '');
+});
+
+test('suppression takes precedence over samples and bad feeds use the existing fallback', async () => {
+    const invalidResponses = [
+        () => feed({ url: source + '?elsewhere' }),
+        () => feed({ checkedAt: '2026-12-12T12:15:00-06:00' }),
+        () => feed({ checkedAt: '2026-12-13T12:16:00-06:00' }),
+        () => feed({ rows: [{ ...row, cents: '2000' }] }),
+        () => ({ ok: false }),
+        () => { throw new Error('Offline'); },
+    ];
+    for (const fetch of invalidResponses) {
+        const browser = loadBrowser({ fetch });
+        await settle();
+        assert.match(browser.placeholders[0].innerHTML, /Example prices/);
+    }
+
+    let offline = false;
+    const browser = loadBrowser({
+        fetch: async () => offline ? { ok: false } : feed({}, [fiveD]),
+    });
+    assert.equal(browser.placeholders[0].hidden, true);
+    await settle();
+    assert.equal(browser.placeholders[0].hidden, true);
+    offline = true;
+    browser.dispatch('visibilitychange');
+    await settle();
+    assert.equal(browser.placeholders[0].hidden, true);
+});
+
+test('visibility expiry and navigation during a shared pending fetch do not show stale prices', async () => {
+    let resolve;
+    let calls = 0;
+    const location = { hash: `#dispensary/${fiveD}` };
+    const target = placeholder(fiveD);
+    target.closest = () => ({ classList: { contains: () => true } });
+    const browser = loadBrowser({
+        location,
+        placeholders: [target],
+        fetch: () => {
+            calls++;
+            return new Promise(done => { resolve = done; });
+        },
+    });
+    await settle();
+    browser.menus.refresh();
+    location.hash = '#home';
+    browser.dispatch('hashchange');
+    browser.dispatch('visibilitychange');
+    resolve(feed());
+    await settle();
+    assert.equal(target.hidden, true);
+    assert.equal(calls, 1);
+
+    location.hash = `#dispensary/${fiveD}`;
+    browser.menus.refresh();
+    assert.match(target.innerHTML, /Partial store prices/);
+    browser.advanceTo(Date.parse(checkedAt) + 24 * 60 * 60 * 1000, false);
+    browser.dispatch('visibilitychange');
+    assert.equal(target.hidden, true);
+    assert.equal(target.innerHTML, '');
 });
 
 test('deferred browser hydration shows 45 reviewed rows and the relevant caveats', () => {

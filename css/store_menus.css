@@ -31,7 +31,7 @@
     text-underline-offset: 0.18em;
 }
 
-.tcc-store-menu a:focus-visible {
+.tcc-store-menu :is(a, summary):focus-visible {
     outline: 2px solid var(--menu-mint);
     outline-offset: 4px;
 }
@@ -101,6 +101,27 @@
 .tcc-store-menu__size,
 .tcc-store-menu__amount {
     white-space: nowrap;
+}
+
+.tcc-store-menu__tax {
+    grid-column: 1 / -1;
+    color: var(--menu-mint);
+    font-size: 0.8125rem;
+}
+
+.tcc-store-menu__item--imported .tcc-store-menu__size {
+    white-space: normal;
+}
+
+.tcc-store-menu__more {
+    margin-bottom: 0.65rem;
+}
+
+.tcc-store-menu__more summary {
+    width: fit-content;
+    padding-block: 0.45rem;
+    color: var(--menu-mint);
+    cursor: pointer;
 }
 
 .tcc-store-menu__amount {

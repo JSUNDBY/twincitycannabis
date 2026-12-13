@@ -19,7 +19,7 @@ DEFAULT_PORT = 8750
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
 ASSET_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]*\.[a-z0-9]+")
-ROOT_ASSETS = {"consent.js", "favicon.svg", "menu-template.csv", "og-image.png", "og-image.svg"}
+ROOT_ASSETS = {"store-prices.json", "consent.js", "favicon.svg", "menu-template.csv", "og-image.png", "og-image.svg"}
 IMAGE_DIRECTORIES = {
     ("assets",),
     ("assets", "blog"),
@@ -43,6 +43,7 @@ CONTENT_TYPES = {
     ".csv": "text/csv; charset=utf-8",
     ".html": "text/html; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
 }
 
 CSP = "; ".join((

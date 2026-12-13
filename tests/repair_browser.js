@@ -199,7 +199,9 @@ async function check(browser) {
     await visible('#mx-rows .mx-record summary');
     await page.click('#mx-rows .mx-record summary');
     await visible('#mx-rows details[open] .mx-trace');
-    assert.ok(await page.$$eval('#mx-rows details[open] circle',els=>els.length>=2));
+    assert.equal(await page.$$eval('#mx-rows details[open] .mx-reading',els=>els.length),2);
+    assert.match(await read('#mx-rows details[open] .mx-trace'),/Checked/);
+    assert.doesNotMatch(await read('#mx-rows'),/\b\d{10}\b/);
     await width('Observation history');
     const save='#mx-rows .mx-save[data-save-item]';
     const id=await page.$eval(save,el=>el.dataset.saveItem);

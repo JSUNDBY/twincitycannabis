@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const origin = 'https://site.test';
 const workerSource = readFile(path.join(root, 'sw.js'), 'utf8');
-const shellCache = 'tcc-shell-v9';
+const shellCache = 'tcc-shell-v10';
 
 function sameOriginResponse(body, init) {
     const response = new Response(body, init);

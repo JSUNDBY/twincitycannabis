@@ -10,9 +10,9 @@ function start() {
   const places = new Map(t.dispensaries.map(s=>[s.id,s]));
   const shop = id=>places.get(id);
   const url = id=>'#dispensary/'+encodeURIComponent(id);
-  const specialsLink = id=>`<a href="${url(id)}/deals">${esc(shop(id)?.name)}<span aria-hidden="true"> ↗</span></a>`;
-  const shopLink = id=>`<a href="${url(id)}">${esc(shop(id)?.name)}<span aria-hidden="true"> ↗</span></a>`;
-  const label = p=>[p.brand,p.weight].filter(Boolean).join(' · ');
+  const specialsLink = id=>`<a href="${url(id)}/deals">${esc(shop(id)?.name)}<span aria-hidden="true"> →</span></a>`;
+  const shopLink = id=>`<a href="${url(id)}">${esc(shop(id)?.name)}<span aria-hidden="true"> →</span></a>`;
+  const label = p=>[p.brand,String(p.weight||'').replace(/\s*grams?\b/i,'g')].filter(Boolean).join(' · ');
   const cityTitle = n=>n==='Saint Paul'?'St. Paul':n;
   const select=byId('mx-city'), cat=byId('mx-category'), rows=byId('mx-rows');
   const cities = new Map(t.dispensaries.filter(d=>d.city).map(d=>[m.cityKey(d.city),m.city(d.city)]));
@@ -76,34 +76,43 @@ function start() {
     const {p,offers,diff}=item;
     const shown=offers.length>5?[...offers.slice(0,3),offers.at(-1)]:offers;
     panel.innerHTML=`<div class="mx-spread"><span class="mx-eyebrow">${esc(cityName())} · Same item</span><button class="mx-next" aria-label="Show next comparison" ${pool.length<2&&!medianFirst?'hidden':''}>Next <span aria-hidden="true">→</span></button></div>
-      <h2>${esc(p.name)}</h2><p class="mx-label">${esc(label(p))} · ${shown.length<offers.length ? shown.length+' of ' : ''}${offers.length} shops</p>
+      <h2>${esc(m.displayName(p,true))}</h2><p class="mx-label">${esc(label(p))} · ${shown.length<offers.length ? shown.length+' of ' : ''}${offers.length} shops</p>
       <div class="mx-bars">${prices(shown,5)}</div>
-      <div class="mx-spread mx-bottom"><span>${diff>0?`<strong>${cash(diff)}</strong> price difference`:'Same listed price'} <small>· listed</small></span>${savedButton(item.low.id,p.name)}</div>`;
+      <div class="mx-spread mx-bottom"><span>${diff>0?`<strong>${cash(diff)}</strong> price difference`:'Same listed price'} <small>· listed</small></span>${savedButton(item.low.id,m.displayName(p,true))}</div>`;
   }
+  // A short, labeled comparison keeps gaps in observations out of the graphic.
   function detailMove(r) {
-    const h=r.history||[];
-    const amounts=h.map(x=>x[1]);
-    const low=Math.min(...amounts), range=Math.max(...amounts)-low || 1;
-    const base=Date.parse(h[0]?.[0]), days=Date.parse(h.at(-1)?.[0])-base||1;
-    const dots=h.map(([when,price])=>{
-      const x=5+(Date.parse(when)-base)/days*268, y=47-((price-low)/range)*39;
-      return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.7"><title>${date(when)} · ${cash(price)}</title></circle>`;
-    });
-    return `<div class="mx-trace"><div><b>${cash(r.previous)} on ${date(r.previousAt)} → ${cash(r.current)} on ${date(r.changedAt)}</b><p>Last checked ${date(r.checkedAt)} at ${shopLink(r.shop)}. ${h.length} observations. Gaps mean we have no reading.</p></div>
-      ${h.length ? `<div><svg viewBox="0 0 278 54" role="img" aria-label="Observed prices from ${date(h[0][0])} to ${date(h.at(-1)[0])}">${dots.join('')}</svg><div class="mx-spread"><small>${date(h[0][0])}</small><small>${date(h.at(-1)[0])}</small></div></div>`:''}</div>`;
+    const length=Math.max(r.previous,r.current);
+    const bar=(amount,when)=>`<div class="mx-reading"><time datetime="${esc(when)}">${date(when)}</time><span aria-hidden="true"><i style="width:${(amount/length*100).toFixed(1)}%"></i></span><b>${cash(amount)}</b></div>`;
+    return `<div class="mx-trace">
+      <div class="mx-receipt" aria-label="Price history">${bar(r.previous,r.previousAt)}${bar(r.current,r.changedAt)}</div>
+      <div class="mx-check"><span>Checked ${date(r.checkedAt)}</span><a href="${url(r.shop)}">View shop <span aria-hidden="true">→</span></a></div>
+    </div>`;
   }
+  const glyphs={
+    flower:'<path d="M12 21v-5m0 1C8 18 4 16 2 13c3-.5 5 .1 7 1-2-2-4-5-4-8 3 1 5 3 6 6-.6-4-.4-7 1-10 1.5 3 1.6 6 1 10 1-3 3-5 6-6 0 3-2 6-4 8 2-1 4-1.5 7-1-2 3-6 5-10 4Z"/>',
+    cartridge:'<path d="m5 16 10-11 4 4L8 20zM14 6l4 4m-8 1 4 4m2-9 2-3 3 3-3 2M5 16l-2 4 1 1 4-1"/>',
+    edible:'<path d="M20 9a4 4 0 0 1-5-5A9 9 0 1 0 20 9Z"/><path d="M8 10h1m3 5h1m-6 0h1m6-5h1"/>',
+    beverage:'<path d="M5 8h14l-2 13H7L5 8Zm7 4 3-9h4M6 12h12"/>',
+    'pre-roll':'<path d="m3 18 13-12 3 4L5 21Zm3-2 2 3m10-15 2-2m0 5 2-1"/>',
+  };
   function row(r){
     const pair=!!r.offers,p=r.p;
     const pct=pair?0:Math.round(100*Math.abs(r.diff)/r.previous);
     const id=pair?r.low.id:r.id;
-    const money=pair?`<b>${cash(r.low.price)}${r.diff?' – '+cash(r.high.price):''}</b><small>${r.offers.length} shops</small>`:
-      `<b>${cash(r.current)} <s>${cash(r.previous)}</s></b><small class="${r.diff<0?'mx-down':'mx-up'}">${r.diff<0?'↓':'↑'} ${cash(Math.abs(r.diff))} · ${pct||'&lt;1'}%</small>`;
+    const name=m.displayName(p,true);
+    const amount=pair?`${cash(r.low.price)}${r.diff?' – '+cash(r.high.price):''}`:cash(r.current);
+    const change=pair?`<small>${r.offers.length} shops</small>`:
+      `<small class="mx-shift ${r.diff<0?'mx-down':'mx-up'}"><span aria-hidden="true">${r.diff<0?'↓':'↑'}</span> ${pct||'&lt;1'}%<span class="mx-a11y"> ${r.diff<0?'lower':'higher'}</span></small>`;
+    const glyph=glyphs[p.category]||'<path d="m12 2 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>';
     return `<article class="mx-record"><details><summary>
-      <span class="mx-main"><small>${esc(m.categories[p.category]||p.category)} · ${esc(label(p))}</small><b>${esc(p.name)}</b></span>
-      <span class="mx-store">${esc(shop(pair?r.low.shop:r.shop)?.name)}<small>${pair?(r.diff?'Lowest listed price':'Same price'):'Change seen '+date(r.changedAt)}</small></span>
-      <span class="mx-amount">${money}</span><span class="mx-caret" aria-hidden="true">⌄</span></summary>
-      <div class="mx-expanded">${pair?prices(r.offers,r.offers.length):detailMove(r)}</div></details>
-      ${savedButton(id,p.name)}</article>`;
+      <span class="mx-glyph" data-type="${esc(p.category)}" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" fill="none">${glyph}</svg></span>
+      <span class="mx-main"><small>${esc(m.categories[p.category]||p.category)} · ${esc(label(p))}</small><b>${esc(name)}</b></span>
+      <span class="mx-store">${esc(shop(pair?r.low.shop:r.shop)?.name)}<small>${pair?(r.diff?'Lowest listed':'Same price'):date(r.changedAt)}</small></span>
+      <span class="mx-amount"><b>${amount}</b>${change}</span>
+      <svg class="mx-caret" aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 6 5 5 5-5"/></svg>
+      </summary><div class="mx-expanded">${pair?prices(r.offers,r.offers.length):detailMove(r)}</div></details>
+      ${savedButton(id,name)}</article>`;
   }
   const allButton=()=>select.value==='all'?'':'<button class="mx-all">Show all Minnesota →</button>';
   function redraw(){
@@ -124,7 +133,7 @@ function start() {
       result=moves.filter(filter);
       title='This week in '+cityName();
       const down=result.filter(r=>r.diff<0).length,up=result.length-down;
-      info=down+' lower · '+up+' higher · Compare repeated checks at the same shop.';
+      info=down+' price drops · '+up+' increases';
       empty='No price changes met our checks for this selection. You can still compare current menus.';
     } else if(tab==='menus'){
       result=directMenus.filter(d=>local.has(d.id));
@@ -144,7 +153,7 @@ function start() {
       title='Saved in '+cityName();
       info='Saved on this device. Check the shop for availability.';
       empty=savedIds.size?'None of your saved products have a menu here.':'Save a product to find it here on your next visit.';
-      formatRow=({p,offers})=>`<article class="mx-special"><div><small>${esc(label(p))}</small><h3>${esc(p.name)}</h3><p>${offers.length?`${cash(offers[0].price)} · ${shopLink(offers[0].shop)} · Latest menu`:'No current price match. This item is still saved.'}</p></div>${savedButton(p.id,p.name)}</article>`;
+      formatRow=({p,offers})=>`<article class="mx-special"><div><small>${esc(label(p))}</small><h3>${esc(m.displayName(p,true))}</h3><p>${offers.length?`${cash(offers[0].price)} · ${shopLink(offers[0].shop)} · Latest menu`:'No current price match. This item is still saved.'}</p></div>${savedButton(p.id,m.displayName(p,true))}</article>`;
     }
     byId('mx-title').textContent=title;
     byId('mx-count').textContent=info;
@@ -157,6 +166,7 @@ function start() {
     }
     if(tab==='saved')content+='<a class="mx-manage" href="#watchlist">Manage saved items and older saves →</a>';
     if(tab==='specials'&&result.length)content+='<p class="tcc-ad-warning tcc-ad-warning--unit">Shop promotion. Warning: Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making.</p>';
+    rows.classList.toggle('mx-stack',result.length>0 && (tab==='changes'||tab==='compare'));
     rows.innerHTML=content;
     byId('mx-more').hidden=count>=result.length;
   }

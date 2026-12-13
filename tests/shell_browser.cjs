@@ -23,7 +23,7 @@ const server=createServer((req,res)=>{
   if(!/^(index\.html|sw\.js|consent\.js|(?:img|js|css)\/[\w.-]+|og-image\.png)$/.test(file)||!existsSync(src)){
     res.writeHead(404);res.end();return;
   }
-  const mime={'.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css','.png':'image/png','.html':'text/html'};
+  const mime={'.webp':'image/webp','.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css','.png':'image/png','.html':'text/html'};
   res.writeHead(200,{'Content-Type':mime[extname(file)]});res.end(readFileSync(src));
 });
 (async()=>{
@@ -38,9 +38,9 @@ const server=createServer((req,res)=>{
     await p.goto(base+'/test');
     await p.evaluate(async()=>{await navigator.serviceWorker.register('/sw.js');});
     await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-    const keys=await p.evaluate(async()=>[...(await (await caches.open('tcc-shell-v9')).keys())].map(r=>r.url));
+    const keys=await p.evaluate(async()=>[...(await (await caches.open('tcc-shell-v10')).keys())].map(r=>r.url));
     assert.ok(assets.length>=10);
-    assert.ok(keys.includes(base+'/img/river-night.svg'), 'offline welcome art');
+    assert.ok(keys.includes(base+'/img/twin-cities-dusk-mobile.webp'), 'offline welcome art');
     for(const a of assets)assert.ok(keys.includes(base+a),a);
     assert.deepEqual(requests.filter(x=>x.startsWith('/js/data.js')),assets.filter(x=>x.startsWith('/js/data.js')));
     await p.evaluate(async()=>{await (await fetch('/owner-menu/')).text();});

@@ -15,6 +15,26 @@ const validPrice = n => typeof n === 'number' && Number.isFinite(n) && n > 0;
 const fresh = (time, now) => time > 0 && time <= now && now - time < 48 * 3600e3;
 const stable = p => !/^u\d/.test(p.id) && !/\dh\d*$/.test(p.id) && (p.menu_type || 'rec') === 'rec';
 const groupKey = p => JSON.stringify([p.name,p.brand,p.category,p.weight,p.thc,p.cbd,p.menu_type || 'rec'].map(norm));
+// Product identity, history and saved keys always use the full source text.
+// Strip terminal catalog codes for display only. Keep meaningful numbers,
+// pack sizes and variants. In cards the validated package size is on its own line.
+function displayName(p, compact=false) {
+  const original = String(p.name || '').trim();
+  let name = original.replace(/\s+\d{9,14}(?=\s*(?:$|\|\s*[\d.]+\s*(?:mg|g|oz|grams?)\s*$))/i,'').trim();
+  if (/^trawa$/i.test(p.brand || '')) name=name.replace(/^TRW\s+/i,'');
+  if (compact) {
+    const size=s=>String(s||'').trim().toLowerCase().replace(/grams?\b/g,'g').replace(/\s+/g,'');
+    const unit = name.match(/\s*\|\s*([\d.]+\s*(?:g|mg|oz|grams?))\s*$/i);
+    if (unit && size(unit[1])===size(p.weight)) name=name.slice(0,unit.index).trim();
+    const prefix=String(p.brand||'').trim();
+    if(prefix && name.toLowerCase().startsWith(prefix.toLowerCase()+' ')){
+      name=name.slice(prefix.length).replace(/^[\s|–-]+/,'');
+    }
+    const repeated=name.match(/\s+((?:\d*\.)?\d+\s*(?:g|oz|grams?))\s+/i);
+    if(repeated && size(repeated[1]).replace(/^\./,'0.')===size(p.weight)) name=name.replace(repeated[0],' ');
+  }
+  return name && /[a-z]/i.test(name) ? name : original;
+}
 function currentShops(catalog,now) {
   const shops = catalog.dispensaries.filter(s=>fresh(Date.parse(catalog.menuObserved?.[s.id] || ''),now));
   const latest = Math.max(0,...shops.filter(s=>!catalog.uploadedShops?.has(s.id)).map(s=>Date.parse(catalog.menuObserved[s.id])));
@@ -96,7 +116,7 @@ function changes(catalog,source,now=Date.now()) {
 function asDeals(rows) {
   return rows.filter(r=>r.diff < 0).map(r=>({
     id:'change-'+r.shop+'-'+r.id, type:'price-drop', productId:r.id, dispensaryId:r.shop,
-    title:r.p.name, originalPrice:r.previous, salePrice:r.current,
+    title:displayName(r.p), originalPrice:r.previous, salePrice:r.current,
     discount:Math.round(-r.diff/r.previous*100), checkedAt:r.checkedAt, changedAt:r.changedAt,
     details:`${r.p.brand} · ${r.p.weight} · Lower price first seen ${date.format(new Date(r.changedAt))}`,
   }));
@@ -124,7 +144,7 @@ function priceMatches(groups) {
     return prices.length>1 && !!offers && prices.every(([id,value])=>offers.get(id)===value);
   };
 }
-const api={priceMatches,eighths,median,storeMedians,day,date,format,city,cityKey,categories,typeNames,comparisons,pairs,changes,asDeals,specials,currentShops};
+const api={displayName,priceMatches,eighths,median,storeMedians,day,date,format,city,cityKey,categories,typeNames,comparisons,pairs,changes,asDeals,specials,currentShops};
 if (typeof module !== 'undefined' && module.exports) module.exports=api;
 else {
   window.TCCMarket=api;

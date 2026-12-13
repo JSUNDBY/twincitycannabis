@@ -88,3 +88,15 @@ test('a table cannot rank a partially checked package, even when two prices matc
  assert.equal(check({...good,id:'u123'}),false);
  assert.equal(market.priceMatches(market.comparisons(t,now+48*3600000))(good),false);
 });
+
+test('display titles hide terminal catalog codes without changing package identity',()=>{
+ const item={name:'TRW Turtle Taffy 5778828260 | 3.5g',brand:'Trawa',weight:'3.5g'};
+ assert.equal(market.displayName(item,true),'Turtle Taffy');
+ assert.equal(market.displayName(item),'Turtle Taffy | 3.5g');
+ assert.ok(item.name.includes('5778828260'));
+ assert.equal(market.displayName({...item,weight:'7g'},true),'Turtle Taffy | 3.5g');
+ assert.equal(market.displayName({name:'Avio Blue Zushi .5g Live Rosin',brand:'Avio',weight:'0.5 Grams'},true),'Blue Zushi Live Rosin');
+ for(const name of ['Gorilla Glue #4','Blue 100mg','1:1 THC/CBD','Jack 1234567890mg','7 x 0.5g','1234567890']){
+   assert.equal(market.displayName({name},true),name);
+ }
+});

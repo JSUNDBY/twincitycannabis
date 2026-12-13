@@ -1016,7 +1016,7 @@ ${items.map(p => {
     ? `<img src="${esc(p.image)}" alt="" width="40" height="40" loading="lazy" style="border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:.6rem;background:rgba(255,255,255,0.04)">`
     : '';
   return `<tr>
-    <td style="display:flex;align-items:center">${thumb}<a href="${productHref(p)}">${esc(p.name)}</a>${strainTagHtml(p)}</td>
+    <td style="display:flex;align-items:center">${thumb}<a href="${productHref(p)}">${esc(market.displayName(p))}</a>${strainTagHtml(p)}</td>
     <td>${esc(p.brand || '—')}</td>
     <td style="text-align:right" class="price">$${here.toFixed(2)}</td>
   </tr>`;
@@ -1277,7 +1277,7 @@ const buildCategoryPage = (cat) => {
     const hi = highestPrice(p);
     const offerCount = Object.keys(p.prices || {}).length;
     return `<tr>
-  <td>${esc(p.name)}</td>
+  <td>${esc(market.displayName(p))}</td>
   <td>${esc(p.brand || '—')}</td>
   <td style="text-align:right" class="price">$${lo ? lo.toFixed(2) : '—'}</td>
   <td style="text-align:right">$${hi ? hi.toFixed(2) : '—'}</td>
@@ -1400,7 +1400,7 @@ const buildBrandPage = (brand) => {
     const lo = lowestPrice(p);
     const hi = highestPrice(p);
     return `<tr>
-  <td>${esc(p.name)}</td>
+  <td>${esc(market.displayName(p))}</td>
   <td>${esc((TCC.categories.find(c => c.id === p.category) || {}).name || p.category)}</td>
   <td style="text-align:right" class="price">$${lo ? lo.toFixed(2) : '—'}</td>
   <td style="text-align:right">$${hi ? hi.toFixed(2) : '—'}</td>
@@ -1602,7 +1602,7 @@ function marketPanel(place, cityId, ids) {
 <h2>${subtitle}</h2>
 <p>${medians ? `Each median covers a different selection of products. ${typical.length} shops have at least three current listings. ${pairs.length?`All ${pairs.length} matching items had the same listed price across shops.`:'No exact package matches across shops at the last check.'}` : `${known} menus from the latest check. ${pairs.length} matching items across shops, ${differences.length} with different prices.`} ${changes.length?`${changes.length} confirmed price changes across categories this week.`:''}</p>
 ${medians?typical.slice(0,4).map(o=>`<a class="mx-typical" href="/dispensaries/${esc(o.shop)}/"><span>${esc(store(o.shop).name)}</span><small>${o.count} listings</small><strong>${money(o.price)}</strong></a>`).join(''):''}
-${examples.map(r=>`<div class="mx-sample"><span><b>${esc(r.p.name)}</b><small>${esc(r.p.brand)} · ${esc(r.p.weight)}</small></span>${offer(r.low)}${offer(r.high)}</div>`).join('')}
+${examples.map(r=>`<div class="mx-sample"><span><b>${esc(market.displayName(r.p))}</b><small>${esc(r.p.brand)} · ${esc(r.p.weight)}</small></span>${offer(r.low)}${offer(r.high)}</div>`).join('')}
 <p>Tax treatment varies by shop. ${medians?'Menu selections vary.':'We match the brand, name, size, category and reported strength.'} Only repeated checks of the same item at the same shop count as price changes.</p>
 <nav aria-label="Explore ${esc(place)} prices"><a href="/#home/${cityId}?view=compare">Compare ${esc(place)} shops →</a><a href="/#home/${cityId}?view=specials">Shop specials →</a>${changes.length?`<a href="/#home/${cityId}?view=changes">See price changes →</a>`:''}</nav>
 </section>`;
@@ -1740,7 +1740,7 @@ const buildCityPage = (cityName, slug) => {
 
   const cityKey = slugify(cityName);
   const priceRows = (items) => items.map(({ p, c }) => `<tr>
-    <td>${esc(p.name)}<br><span style="font-size:.78rem;color:var(--text-muted,#8b909a)">${esc(p.brand || '')}${p.weight && p.weight !== 'each' ? ' · ' + esc(p.weight) : ''}</span></td>
+    <td>${esc(market.displayName(p))}<br><span style="font-size:.78rem;color:var(--text-muted,#8b909a)">${esc(p.brand || '')}${p.weight && p.weight !== 'each' ? ' · ' + esc(p.weight) : ''}</span></td>
     <td class="n">$${c.lo.toFixed(2)}</td>
     <td><a href="/dispensaries/${esc(c.id)}/">${esc(shopNameById(c.id))}</a></td>
   </tr>`).join('\n');
@@ -1982,7 +1982,7 @@ const buildCheapestPage = () => {
       const cheapestStoreId = Object.entries(p.prices).sort((a, b) => a[1] - b[1])[0][0];
       const store = TCC.dispensaries.find(d => d.id === cheapestStoreId);
       return `<tr>
-  <td><a href="${productHref(p)}">${esc(p.name)}</a></td>
+  <td><a href="${productHref(p)}">${esc(market.displayName(p))}</a></td>
   <td class="price">$${lo.toFixed(2)}</td>
   <td>${store ? `<a href="/dispensaries/${esc(store.id)}/">${esc(store.name)}</a>` : '—'}</td>
 </tr>`;
@@ -2067,8 +2067,8 @@ const buildProductPage = (p) => {
 </tr>`).join('\n');
 
   return headOpen({ title, description, canonical, schema }) + `
-<div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href="/products/${esc(cat.id)}/">${esc(cat.name)}</a> / ${esc(p.name)}</div>
-<h1>${esc(p.name)}</h1>
+<div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href="/products/${esc(cat.id)}/">${esc(cat.name)}</a> / ${esc(market.displayName(p))}</div>
+<h1>${esc(market.displayName(p))}</h1>
 <div class="meta">
   ${p.brand ? `<span>Brand: ${brandSlugs.has(slugify(p.brand)) ? `<a href="/brands/${esc(slugify(p.brand))}/">${esc(p.brand)}</a>` : esc(p.brand)}</span>` : ''}
   ${p.strainType ? `<span>Type: ${esc(p.strainType.charAt(0).toUpperCase() + p.strainType.slice(1))}</span>` : ''}
@@ -2080,14 +2080,14 @@ const buildProductPage = (p) => {
 
 <a class="cta" href="/#compare/${encodeURIComponent(p.id)}">Open interactive price tracker →</a>
 
-<h2>Shop listings for ${esc(p.name)}</h2>
+<h2>Shop listings for ${esc(market.displayName(p))}</h2>
 <table>
 <thead><tr><th>#</th><th>Dispensary</th><th>City</th><th style="text-align:right">Price</th></tr></thead>
 <tbody>${rows}</tbody>
 </table>
 
 <h2>About this product</h2>
-<p>${esc(p.name)} is a ${esc(cat.name.toLowerCase().replace(/s$/, ''))}${p.brand ? ' from ' + esc(p.brand) : ''}${p.thc ? ` testing at ${esc(p.thc)} THC` : ''}. Menus can change between checks. Confirm availability with the shop.</p>
+<p>${esc(market.displayName(p))} is a ${esc(cat.name.toLowerCase().replace(/s$/, ''))}${p.brand ? ' from ' + esc(p.brand) : ''}${p.thc ? ` testing at ${esc(p.thc)} THC` : ''}. Menus can change between checks. Confirm availability with the shop.</p>
 
 <h2>More ${esc(cat.name.toLowerCase())} to compare</h2>
 <p><a class="cta" href="/products/${esc(cat.id)}/">See all ${esc(cat.name.toLowerCase())} →</a></p>
@@ -3474,7 +3474,7 @@ const buildVaporizersGuide = () => {
   const picksHtml = PICKS.map((p, i) => `
 <div class="pick">
   <div class="pick-rank">#${i + 1}</div>
-  <h3 class="pick-name">${esc(p.name)}</h3>
+  <h3 class="pick-name">${esc(market.displayName(p))}</h3>
   <div class="pick-bestfor">${esc(p.bestFor)}</div>
   <div class="pick-price">${esc(p.price)}</div>
   <p><strong>What we like:</strong> ${esc(p.pros)}</p>
@@ -5182,7 +5182,7 @@ const buildSpreadIndexPage = () => {
     const prodHref = p._seoSlug ? `/products/${p.category}/${p._seoSlug}/` : `/products/${p.category}/`;
     return `<tr>
       <td class="n">${i + 1}</td>
-      <td><a href="${prodHref}">${esc(p.name)}</a><br><span style="font-size:.78rem;color:var(--text-muted,#8b909a)">${esc(p.brand || '')}${p.weight && p.weight !== 'each' ? ' · ' + esc(p.weight) : ''} · ${esc(p.category)}</span></td>
+      <td><a href="${prodHref}">${esc(market.displayName(p))}</a><br><span style="font-size:.78rem;color:var(--text-muted,#8b909a)">${esc(p.brand || '')}${p.weight && p.weight !== 'each' ? ' · ' + esc(p.weight) : ''} · ${esc(p.category)}</span></td>
       <td class="n">${r.n}</td>
       <td class="n">$${r.lo.toFixed(2)}<br><a href="/dispensaries/${esc(r.loId)}/" style="font-size:.78rem">${esc(shopName(r.loId))}</a></td>
       <td class="n">$${r.hi.toFixed(2)}</td>
@@ -5756,7 +5756,7 @@ const buildStrongestFlowerPage = () => {
 <table>
 <thead><tr><th>#</th><th>Product</th><th>Brand</th><th style="text-align:right">THC</th><th style="text-align:right">Listed price</th><th>Where</th></tr></thead>
 <tbody>
-${top.map((r, i) => `<tr><td>${i + 1}</td><td><a href="${productHref(r.p)}">${esc(r.p.name.slice(0, 60))}</a></td><td>${esc(cleanBrand(r.p.brand))}</td><td style="text-align:right"><strong>${r.thc}%</strong></td><td style="text-align:right" class="price">$${r.lo.toFixed(2)}</td><td><a href="/dispensaries/${esc(r.loId)}/">${esc(shopName(r.loId))}</a></td></tr>`).join('\n')}
+${top.map((r, i) => `<tr><td>${i + 1}</td><td><a href="${productHref(r.p)}">${esc(market.displayName(r.p).slice(0, 60))}</a></td><td>${esc(cleanBrand(r.p.brand))}</td><td style="text-align:right"><strong>${r.thc}%</strong></td><td style="text-align:right" class="price">$${r.lo.toFixed(2)}</td><td><a href="/dispensaries/${esc(r.loId)}/">${esc(shopName(r.loId))}</a></td></tr>`).join('\n')}
 </tbody>
 </table>
 <h2>A number to enjoy, not to worship</h2>
@@ -5824,7 +5824,7 @@ const buildNewArrivalsPage = () => {
 <table>
 <thead><tr><th>First seen</th><th>Product</th><th>Brand</th><th>Category</th><th style="text-align:right">Price</th><th>Where</th></tr></thead>
 <tbody>
-${arrivals.map(r => `<tr><td>${r.first.slice(5)}</td><td><a href="${productHref(r.p)}">${esc(r.p.name.slice(0, 55))}</a></td><td>${esc(r.p.brand || '')}</td><td>${esc(catName(r.p.category))}</td><td style="text-align:right" class="price">$${r.lo.toFixed(2)}</td><td><a href="/dispensaries/${esc(r.loId)}/">${esc(shopName(r.loId))}</a></td></tr>`).join('\n')}
+${arrivals.map(r => `<tr><td>${r.first.slice(5)}</td><td><a href="${productHref(r.p)}">${esc(market.displayName(r.p).slice(0, 55))}</a></td><td>${esc(r.p.brand || '')}</td><td>${esc(catName(r.p.category))}</td><td style="text-align:right" class="price">$${r.lo.toFixed(2)}</td><td><a href="/dispensaries/${esc(r.loId)}/">${esc(shopName(r.loId))}</a></td></tr>`).join('\n')}
 </tbody>
 </table>
 <p style="max-width:62ch;margin-top:1.5rem">We exclude recently added menus until we have enough history for comparison.</p>
@@ -5846,7 +5846,7 @@ const arrivalsFallback = () => {
   }
   const list = [...shops.values()].slice(0,12).map(r=>{
     const store=TCC.dispensaries.find(d=>d.id===r.shop);
-    return `<li><a href="/dispensaries/${esc(r.shop)}/">${esc(store.name)}</a> · ${esc(r.p.name)} · ${market.format(r.previous)} → ${market.format(r.current)} on ${market.date.format(new Date(r.changedAt))}</li>`;
+    return `<li><a href="/dispensaries/${esc(r.shop)}/">${esc(store.name)}</a> · ${esc(market.displayName(r.p))} · ${market.format(r.previous)} → ${market.format(r.current)} on ${market.date.format(new Date(r.changedAt))}</li>`;
   }).join('\n');
   return headOpen({
     title:'New arrivals and menu changes at Minnesota dispensaries',
@@ -6282,7 +6282,7 @@ try {
       const shops = Object.entries(p.prices || {}).filter(([, v]) => v > 0);
       if (!shops.length || shops.every(([id]) => RECENTLY_ONBOARDED.has(id))) return null;
       shops.sort((a, b) => a[1] - b[1]);
-      return { name: esc(p.name.slice(0, 46)), price: shops[0][1].toFixed(0), shop: shops[0][0], shopName: esc(shopNameB(shops[0][0])), first: seen };
+      return { name: esc(market.displayName(p).slice(0, 46)), price: shops[0][1].toFixed(0), shop: shops[0][0], shopName: esc(shopNameB(shops[0][0])), first: seen };
     })
     .filter(Boolean)
     .sort((a, b) => b.first.localeCompare(a.first))

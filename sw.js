@@ -11,9 +11,9 @@
 // scaffolded so adding that later is a small change, not a rewrite.
 
 // Retain previously cached versions for open tabs that still request them.
-const CACHE_NAME = 'tcc-shell-v9';
+const CACHE_NAME = 'tcc-shell-v10';
 const SHELL_IMAGES = [
-  '/img/river-night.svg',
+  '/img/twin-cities-dusk-mobile.webp',
   '/img/twin-city-cannabis-logo-32.png',
   '/img/twin-city-cannabis-logo-128.png',
   '/img/twin-city-cannabis-logo-192.png',

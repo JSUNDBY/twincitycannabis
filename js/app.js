@@ -1165,14 +1165,14 @@
             return `
                 <div class="card" style="display:grid;grid-template-columns:auto 1fr;gap:1.2rem;padding:1.3rem;border-color:rgba(234,179,8,0.25);background:linear-gradient(135deg,rgba(234,179,8,0.04),transparent 60%);cursor:pointer" onclick="window.location.hash='compare/${esc(product.id)}'">
                     <div style="width:120px;height:120px;border-radius:12px;overflow:hidden;background:var(--bg-secondary);flex-shrink:0;display:flex;align-items:center;justify-content:center">
-                        <img src="${esc(product.image)}" alt="${esc(product.name)}" style="width:100%;height:100%;object-fit:cover">
+                        <img src="${esc(product.image)}" alt="${esc(window.TCCMarket.displayName(product))}" style="width:100%;height:100%;object-fit:cover">
                     </div>
                     <div style="min-width:0">
                         <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem;flex-wrap:wrap">
                             <span style="font-size:0.6rem;font-weight:700;color:#eab308;background:rgba(234,179,8,0.12);padding:0.15rem 0.55rem;border-radius:var(--radius-full);letter-spacing:1.2px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.7 6.2.7-4.6 4.2 1.2 6.1L12 17.2 6.6 20.2l1.2-6.1L3.2 9.9l6.2-.7z"/></svg> TODAY'S PICK</span>
                             <span class="tag tag-sm" style="background:rgba(34,197,94,0.1);color:var(--green)">${esc(label)}</span>
                         </div>
-                        <div class="font-display font-bold" style="font-size:1.1rem;margin-bottom:0.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(product.name)}</div>
+                        <div class="font-display font-bold" style="font-size:1.1rem;margin-bottom:0.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(window.TCCMarket.displayName(product))}</div>
                         <p class="text-sm text-secondary" style="margin-bottom:0.7rem;line-height:1.5">${savingsLabel} by comparing prices across ${dispCount} dispensaries.</p>
                         <div style="font-size:1.15rem;font-weight:800;color:var(--green);margin-bottom:0.6rem">${priceRange}</div>
                         <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem">At ${locations.length} dispensar${locations.length === 1 ? 'y' : 'ies'}:</div>
@@ -2271,11 +2271,11 @@
                     : '';
                 return `<div class="card product-card" onclick="window.location.hash='compare/${p.id}'">
                     <div class="card-body-sm" style="display:flex;gap:0.8rem;align-items:flex-start">
-                        ${hasImg ? `<div class="product-card-img" onclick="event.stopPropagation();openLightbox('${p.image}','${esc(p.name).replace(/'/g,"\\'")}','${esc(p.brand||"").replace(/'/g,"\\'")}','${TCC.formatPrice(TCC.getLowestPrice(p)?.price||0)}','${esc(p.category)}','${esc(p.thc||"")}')"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
+                        ${hasImg ? `<div class="product-card-img" onclick="event.stopPropagation();openLightbox('${p.image}','${esc(window.TCCMarket.displayName(p)).replace(/'/g,"\\'")}','${esc(p.brand||"").replace(/'/g,"\\'")}','${TCC.formatPrice(TCC.getLowestPrice(p)?.price||0)}','${esc(p.category)}','${esc(p.thc||"")}')"><img src="${p.image}" alt="${esc(window.TCCMarket.displayName(p))}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
                         <div style="flex:1;min-width:0">
                             <div class="product-card-header">
                                 <div style="min-width:0">
-                                    <div class="product-card-name">${esc(p.name)}</div>
+                                    <div class="product-card-name">${esc(window.TCCMarket.displayName(p))}</div>
                                     <div class="product-card-brand">${esc(p.brand)}${p.weight ? ' &middot; ' + esc(p.weight) : ''}</div>
                                 </div>
                                 <div class="product-card-prices">
@@ -2891,7 +2891,7 @@
                     : r.diff > 1 ? `<span style="color:var(--red,#ef4444)">$${r.diff.toFixed(0)} above median</span>`
                     : '<span class="text-muted">at median</span>';
                 return `<tr>
-                    <td>${esc(r.p.name)}</td>
+                    <td>${esc(window.TCCMarket.displayName(r.p))}</td>
                     <td class="text-muted">${esc(catName(r.p.category))}</td>
                     <td style="text-align:right;color:var(--green);font-weight:600">$${r.low.toFixed(2)}</td>
                     <td style="text-align:right">${r.cm ? '$' + r.cm.toFixed(2) : '—'}</td>
@@ -2905,7 +2905,7 @@
                     <div class="font-display font-semibold" style="margin-bottom:.5rem">${missing.length} product${missing.length === 1 ? '' : 's'} missing a photo</div>
                     <p class="text-sm text-secondary" style="margin:0 0 .75rem">A blank image is a missed moment. Claim the brand and send us the real ones — we'll get them up.</p>
                     <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-                        ${missing.slice(0, 24).map(p => `<span class="tag">${esc(p.name)}</span>`).join('')}
+                        ${missing.slice(0, 24).map(p => `<span class="tag">${esc(window.TCCMarket.displayName(p))}</span>`).join('')}
                         ${missing.length > 24 ? `<span class="tag text-muted">+${missing.length - 24} more</span>` : ''}
                     </div>
                 </div>
@@ -2925,7 +2925,7 @@
             <p class="text-sm text-secondary" id="brand-buy-note" style="margin:0 0 1rem">${buyRows.length} product${buyRows.length === 1 ? '' : 's'}, cheapest price first, and the shop that has it. Tap any to see the menu.</p>
             <div class="brand-buy-grid">
                 ${buyRows.map(r => `<a class="card brand-buy-card" href="${r.d ? '#dispensary/' + esc(r.d.id) : '#compare'}">
-                    <div class="brand-buy-name font-display font-semibold">${esc(r.p.name)}</div>
+                    <div class="brand-buy-name font-display font-semibold">${esc(window.TCCMarket.displayName(r.p))}</div>
                     <div class="text-xs text-muted" style="margin:.15rem 0 .6rem">${esc(catName(r.p.category))}</div>
                     <div class="brand-buy-foot">
                         <span class="brand-buy-price">$${r.price.toFixed(2)}</span>
@@ -3572,7 +3572,7 @@
                 compareHeader.style.display = 'block';
                 const titleEl = document.getElementById('compare-mode-title');
                 const subEl = document.getElementById('compare-mode-sub');
-                if (titleEl) titleEl.textContent = product.name;
+                if (titleEl) titleEl.textContent = window.TCCMarket.displayName(product);
                 if (subEl) {
                     const numDisps = Object.keys(product.prices || {}).length;
                     const sub = `${esc(product.brand || 'Unknown brand')}${product.weight ? ' &middot; ' + esc(product.weight) : ''} &middot; Listed at ${numDisps} dispensar${numDisps === 1 ? 'y' : 'ies'}`;
@@ -4198,8 +4198,8 @@
                 <h2>Price changes this week</h2>${priceChangeList}
             </section>` : ''}
             <div class="night-package">
-                ${product.image ? `<div style="width:140px;height:140px;border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-card);border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:8px;cursor:pointer" onclick="openLightbox('${product.image}','${esc(product.name).replace(/'/g,"\\'")}','${esc(product.brand||"").replace(/'/g,"\\'")}','${lowest ? TCC.formatPrice(lowest.price) : ''}','${esc(product.category)}','${esc(product.thc||"")}')">
-                    <img src="${product.image}" alt="${esc(product.name)}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--radius-sm)" onerror="this.parentElement.style.display='none'">
+                ${product.image ? `<div style="width:140px;height:140px;border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-card);border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:8px;cursor:pointer" onclick="openLightbox('${product.image}','${esc(window.TCCMarket.displayName(product)).replace(/'/g,"\\'")}','${esc(product.brand||"").replace(/'/g,"\\'")}','${lowest ? TCC.formatPrice(lowest.price) : ''}','${esc(product.category)}','${esc(product.thc||"")}')">
+                    <img src="${product.image}" alt="${esc(window.TCCMarket.displayName(product))}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--radius-sm)" onerror="this.parentElement.style.display='none'">
                 </div>` : ''}
                 <div style="flex:1;min-width:200px">
                     <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
@@ -4411,7 +4411,7 @@
                                     .replace(/\s+[-–]\s+(Hybrid|Indica|Sativa|Cbd|CBD|Thc)(\s+(Flower|Pre.?roll|Cartridge|Vape|Edible|Gummies?))?\s*$/i, '')
                                     .trim();
                                 if (displayName.length > 42) displayName = displayName.slice(0, 40) + '…';
-                                if (!displayName) displayName = p.name;
+                                if (!displayName) displayName = window.TCCMarket.displayName(p);
                                 const catIcon = Icons[ ({flower:'leaf','pre-roll':'joint',cartridge:'cart',edible:'cookie',concentrate:'diamond',topical:'drop',tincture:'bottle',beverage:'beverage'})[p.category] || 'leaf' ] || '';
                                 // Show the actual product photo (every spotlight pick has one —
                                 // that's the selection rule). Icon stays as the onerror fallback.
@@ -4665,7 +4665,7 @@
         const hasImg = p.image && p.image.length > 10;
         const catEmoji = { flower: '\u{1F33F}', 'pre-roll': '\u{1F4A8}', cartridge: '\u{1F52B}', edible: '\u{1F36C}', beverage: '\u{1F964}', tincture: '\u{1F48A}', topical: '\u{1F9F4}', concentrate: '\u{1F48E}' }[p.category] || '\u{1F33F}';
         const imgHtml = hasImg
-            ? `<div class="product-card-img" onclick="event.stopPropagation();openLightbox('${p.image}','${esc(p.name).replace(/'/g,"\\'")}','${esc(p.brand||"").replace(/'/g,"\\'")}','${TCC.formatPrice(TCC.getLowestPrice(p)?.price||0)}','${esc(p.category)}','${esc(p.thc||"")}')"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'product-card-img-fallback\\'>${catEmoji}</div>'"></div>`
+            ? `<div class="product-card-img" onclick="event.stopPropagation();openLightbox('${p.image}','${esc(window.TCCMarket.displayName(p)).replace(/'/g,"\\'")}','${esc(p.brand||"").replace(/'/g,"\\'")}','${TCC.formatPrice(TCC.getLowestPrice(p)?.price||0)}','${esc(p.category)}','${esc(p.thc||"")}')"><img src="${p.image}" alt="${esc(window.TCCMarket.displayName(p))}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'product-card-img-fallback\\'>${catEmoji}</div>'"></div>`
             : `<div class="product-card-img"><div class="product-card-img-fallback">${catEmoji}</div></div>`;
 
         const watchedClass = Watchlist.has(p.id) ? ' is-watched' : '';
@@ -4676,7 +4676,7 @@
                 <div style="flex:1;min-width:0">
                     <div class="product-card-header">
                         <div style="min-width:0">
-                            <div class="product-card-name">${esc(p.name)}${p.menu_type === 'med' ? ' <span class="rx-badge" title="Medical menu price">℞</span>' : ''}</div>
+                            <div class="product-card-name">${esc(window.TCCMarket.displayName(p))}${p.menu_type === 'med' ? ' <span class="rx-badge" title="Medical menu price">℞</span>' : ''}</div>
                             <div class="product-card-brand">${esc(p.brand)}${p.weight ? ' &middot; ' + esc(p.weight) : ''}</div>
                         </div>
                         <div class="product-card-prices">
@@ -4849,7 +4849,7 @@
                     return `<div class="search-dropdown-item" onclick="window.location.hash='compare/${p.id}'">
                         <div class="search-dropdown-item-icon" style="background:var(--bg-secondary);border:1px solid var(--border)">${catIcons[p.category] || ''}</div>
                         <div class="search-dropdown-item-info">
-                            <div class="search-dropdown-item-name">${esc(p.name)}</div>
+                            <div class="search-dropdown-item-name">${esc(window.TCCMarket.displayName(p))}</div>
                             <div class="search-dropdown-item-detail">${esc(p.brand)}</div>
                         </div>
                         <div class="search-dropdown-item-price">${low ? TCC.formatPrice(low.price) : ''}</div>

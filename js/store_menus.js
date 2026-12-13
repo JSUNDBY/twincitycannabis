@@ -304,6 +304,15 @@
         minute: '2-digit',
     });
     let expiryTimer;
+    let request;
+    let published;
+    let disabled = new Set();
+    const rendered = new WeakMap();
+    const taxLabels = new Map([
+        ['before tax', 'Before tax'],
+        ['tax included', 'Tax included'],
+        ['unknown', 'Tax status unavailable'],
+    ]);
 
     const escapeCharacters = {
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -363,38 +372,127 @@
     <p class="tcc-store-menu__detail">Prices and availability may change.${source}</p>`;
     }
 
-    function refresh() {
+    function validText(value, maxLength) {
+        return typeof value === 'string' && value.length <= maxLength &&
+            value.trim().length > 0 && !/[\u0000-\u001f\u007f]/.test(value);
+    }
+
+    function importedPrices(slug, now) {
+        const prices = Object.hasOwn(published?.shops ?? {}, slug) && published.shops[slug];
+        if (!prices || prices.url !== get(slug)?.url || typeof prices.checkedAt !== 'string') return null;
+        const instant = checkedAt(prices.checkedAt);
+        const expires = instant + sampleLifetime;
+        if (!Number.isFinite(instant) || instant > now || now >= expires ||
+            !Array.isArray(prices.rows) || prices.rows.length > 200) return null;
+        const rows = prices.rows.filter(row => row && validText(row.name, 180) &&
+            validText(row.size, 80) && validText(row.category, 60) &&
+            Number.isInteger(row.cents) && row.cents > 0 && row.cents <= 100000 &&
+            taxLabels.has(row.tax));
+        return rows.length ? { prices, rows, instant, expires } : null;
+    }
+
+    function importedHTML({ prices, rows, instant }) {
+        const list = subset => `<ul class="tcc-store-menu__items" role="list">${subset.map(row => `
+        <li class="tcc-store-menu__item tcc-store-menu__item--imported">
+            <span>${escapeHTML(row.name)}</span>
+            <span class="tcc-store-menu__size">${escapeHTML(row.size)} · ${escapeHTML(row.category)}</span>
+            <strong class="tcc-store-menu__amount">${priceFormatter.format(row.cents / 100)}</strong>
+            <span class="tcc-store-menu__tax">${taxLabels.get(row.tax)}</span>
+        </li>`).join('')}</ul>`;
+        const more = rows.slice(5);
+        return `<p class="tcc-store-menu__heading"><strong>Partial store prices</strong></p>
+    <p class="tcc-store-menu__detail"><time datetime="${escapeHTML(prices.checkedAt)}">Checked ${escapeHTML(centralTime.format(instant))} Central</time></p>
+    ${list(rows.slice(0, 5))}
+    ${more.length ? `<details class="tcc-store-menu__more"><summary>Show ${more.length} more ${more.length === 1 ? 'price' : 'prices'}</summary>${list(more)}</details>` : ''}
+    <p class="tcc-store-menu__detail">Prices and availability may change. Check the store menu for the full selection.</p>`;
+    }
+
+    function targets() {
+        return [...document.querySelectorAll('[data-tcc-store-prices]')].filter(placeholder => {
+            const page = placeholder.closest?.('#page-dispensary-detail');
+            if (!page) return true;
+            const slug = placeholder.getAttribute('data-tcc-store-prices');
+            const route = browser.location?.hash.match(/^#dispensary\/([a-z0-9-]+)(?:[/?#]|$)/);
+            return page.classList.contains('active') && slug === route?.[1];
+        });
+    }
+
+    function renderPrices() {
         if (!document) return;
         browser.clearTimeout(expiryTimer);
         let nextExpiry = Infinity;
         const now = Date.now();
 
-        for (const placeholder of document.querySelectorAll('[data-tcc-store-prices]')) {
-            const review = entries.get(placeholder.getAttribute('data-tcc-store-prices'))?.review;
+        for (const placeholder of targets()) {
+            const slug = placeholder.getAttribute('data-tcc-store-prices');
+            const show = !disabled.has(slug) && published !== undefined;
+            const imported = show ? importedPrices(slug, now) : null;
+            const review = show ? entries.get(slug)?.review : null;
             const first = checkedAt(review?.firstChecked);
             const last = checkedAt(review?.lastChecked);
             const expires = last + sampleLifetime;
-            if (!Number.isFinite(first) || !Number.isFinite(last) || first >= last || last > now || now >= expires) {
+            const sample = first < last && last <= now && now < expires ? review : null;
+            const current = imported?.prices ?? sample;
+            if (!current) {
                 placeholder.hidden = true;
                 placeholder.textContent = '';
+                rendered.delete(placeholder);
                 continue;
             }
 
-            if (placeholder.hidden) {
-                placeholder.innerHTML = priceHTML(review, last);
+            if (placeholder.hidden || rendered.get(placeholder) !== current) {
+                placeholder.innerHTML = imported ? importedHTML(imported) : priceHTML(sample, last);
                 placeholder.hidden = false;
+                rendered.set(placeholder, current);
             }
-            nextExpiry = Math.min(nextExpiry, expires);
+            nextExpiry = Math.min(nextExpiry, imported?.expires ?? expires);
         }
 
         if (Number.isFinite(nextExpiry)) {
-            expiryTimer = browser.setTimeout(refresh, Math.max(0, nextExpiry - Date.now()));
+            expiryTimer = browser.setTimeout(renderPrices, Math.max(0, nextExpiry - Date.now()));
         }
+    }
+
+    function refresh() {
+        if (!document) return;
+        if (typeof browser.fetch !== 'function') published = null;
+        renderPrices();
+        if (typeof browser.fetch !== 'function' || request ||
+            !targets().some(target => get(target.getAttribute('data-tcc-store-prices')))) return;
+
+        request = Promise.resolve().then(async () => {
+            // An SPA navigation may have removed the shop before this task runs.
+            if (!targets().some(target => get(target.getAttribute('data-tcc-store-prices')))) return;
+            let timer;
+            try {
+                const responseBody = async () => {
+                    const response = await browser.fetch('/store-prices.json', {
+                        cache: 'no-store', credentials: 'omit',
+                    });
+                    return response.ok ? response.json() : null;
+                };
+                const timeout = new Promise(resolve => {
+                    timer = browser.setTimeout(() => resolve(null), 5000);
+                });
+                const feed = await Promise.race([responseBody(), timeout]);
+                if (!feed || feed.version !== 1 || !Array.isArray(feed.disabled) ||
+                    !feed.shops || typeof feed.shops !== 'object' || Array.isArray(feed.shops)) return;
+                disabled = new Set(feed.disabled.filter(slug => get(slug)));
+                published = feed;
+            } finally {
+                browser.clearTimeout(timer);
+            }
+        }).catch(() => {}).finally(() => {
+            request = null;
+            published ??= null;
+            renderPrices();
+        });
     }
 
     if (document) {
         document.addEventListener('visibilitychange', refresh);
         browser.addEventListener('pageshow', refresh);
+        browser.addEventListener('hashchange', renderPrices);
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', refresh, { once: true });
         } else {
