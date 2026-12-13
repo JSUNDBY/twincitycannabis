@@ -129,9 +129,9 @@ function start() {
     } else if(tab==='menus'){
       result=directMenus.filter(d=>local.has(d.id));
       title='Menus from local shops';
-      info=`${result.length} ${result.length===1?'shop':'shops'} · Open a listing for the store’s own menu. Sample prices stay out of comparisons.`;
+      info=`${result.length} ${result.length===1?'shop':'shops'} · Open a listing to visit its external menu. Only matched prices enter comparisons.`;
       empty='No extra store links in this city. See all Minnesota or browse the directory.';
-      formatRow=d=>`<a class="night-menu-row" href="${url(d.id)}"><span><small>${esc(d.city)}</small><b>${esc(d.name)}</b></span><strong>Shop details →</strong></a>`;
+      formatRow=d=>`<a class="night-menu-row" href="${url(d.id)}"><span><small>${esc(d.city)}${window.TCCStoreMenus.get(d.id).label.startsWith('Menu on ') ? ' · '+esc(window.TCCStoreMenus.get(d.id).label.slice(8)) : ''}</small><b>${esc(d.name)}</b></span><strong>Shop details →</strong></a>`;
     } else if(tab==='specials'){
       result=specials;
       title='Shop specials in '+cityName();

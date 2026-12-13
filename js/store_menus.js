@@ -13,7 +13,7 @@
             menu: { url: "https://www.loonatixz.com/flower-menu", label: "View flower menu" },
             review: {
                 category: "Flower", tax: "Tax included",
-                firstChecked: "2026-12-13T02:05:31-06:00", lastChecked: "2026-12-13T03:29:24-06:00",
+                firstChecked: "2026-12-13T02:05:31-06:00", lastChecked: "2026-12-13T12:13:21-06:00",
                 rows: [
                     ["BLUEBERRY DIESEL BY THE BUD DR.", "1/8 oz", 5500],
                     ["CHEDDAR CHEESE BY BUD DR.", "1/8 oz", 5500],
@@ -26,7 +26,7 @@
             menu: { url: "https://kodjos.dispensary.shop/rec/menu", label: "View store menu" },
             review: {
                 category: "Flower", tax: "Tax status unavailable",
-                firstChecked: "2026-12-13T02:05:30-06:00", lastChecked: "2026-12-13T03:29:23-06:00",
+                firstChecked: "2026-12-13T02:05:30-06:00", lastChecked: "2026-12-13T12:13:21-06:00",
                 rows: [
                     ["Dizgo | Bumper OG", "3.5 g", 4199],
                     ["Unbound | First class funk", "3.5 g", 3999],
@@ -38,7 +38,7 @@
             menu: { url: "https://www.blainedispensary.com/menu", label: "View store menu" },
             review: {
                 category: "Flower", tax: "Before tax",
-                firstChecked: "2026-12-13T02:05:30-06:00", lastChecked: "2026-12-13T03:29:25-06:00",
+                firstChecked: "2026-12-13T02:05:30-06:00", lastChecked: "2026-12-13T12:13:21-06:00",
                 rows: [
                     ["Dizgo Collective · Nighthawk 3.5g Pre-packed Flower Jar", "3.5 g", 5500],
                     ["FLÖR Mendo Breath Flower 3.5g", "3.5 g", 5500],
@@ -51,7 +51,7 @@
             menu: { url: "https://shop.farmerscannabisco.com/menu/", label: "View store menu" },
             review: {
                 category: "Flower", tax: "Tax status unavailable",
-                firstChecked: "2026-12-13T02:06:46-06:00", lastChecked: "2026-12-13T03:29:19-06:00",
+                firstChecked: "2026-12-13T02:06:46-06:00", lastChecked: "2026-12-13T12:13:17-06:00",
                 source: "https://shop.farmerscannabisco.com/menu/categories/flower/",
                 rows: [
                     ["BUD DOCTOR | BD | Blueberry Diesel | 3.5g", "1/8 oz", 5499],
@@ -64,7 +64,7 @@
             menu: { url: "https://green-2-go.com/menu/", label: "View store menu" },
             review: {
                 category: "Flower", tax: "Tax status unavailable",
-                firstChecked: "2026-12-13T02:06:46-06:00", lastChecked: "2026-12-13T03:29:21-06:00",
+                firstChecked: "2026-12-13T02:06:46-06:00", lastChecked: "2026-12-13T12:13:19-06:00",
                 source: "https://green-2-go.com/menu/categories/flower/",
                 rows: [
                     ["Campfire Cannabis | Permanent Markers (3.5 g)", "3.5 g", 5500],
@@ -90,7 +90,7 @@
             menu: { url: "https://www.stpaulcannabis.com/menu/flower/", label: "View flower menu" },
             review: {
                 category: "Flower", tax: "Tax status unavailable",
-                firstChecked: "2026-12-13T02:05:31-06:00", lastChecked: "2026-12-13T03:29:27-06:00",
+                firstChecked: "2026-12-13T02:05:31-06:00", lastChecked: "2026-12-13T12:13:23-06:00",
                 rows: [
                     ["Grasslandz · Glue 31", "3.5 g", 4000],
                     ["Grasslandz · Zoap", "3.5 g", 4000],
@@ -115,7 +115,7 @@
             menu: { url: "https://shop.pot-mamas.com/edina/categories/flower/", label: "View flower menu" },
             review: {
                 category: "Flower", tax: "Tax status unavailable",
-                firstChecked: "2026-12-13T02:05:31-06:00", lastChecked: "2026-12-13T03:29:26-06:00",
+                firstChecked: "2026-12-13T02:05:31-06:00", lastChecked: "2026-12-13T12:13:22-06:00",
                 rows: [
                     ["Mischief | 3.5g Pre-Packaged Small Buds | Turtle Taffy", "3.5 g", 3500],
                     ["Mischief | Pepacked Small Buds 3.5g | White Widow", "3.5 g", 5000],
@@ -128,7 +128,7 @@
             menu: { url: "https://shop.minneorganix.com/rec/menu", label: "View store menu" },
             review: {
                 category: "Vapes", tax: "Tax status unavailable",
-                firstChecked: "2026-12-13T02:05:32-06:00", lastChecked: "2026-12-13T03:29:26-06:00",
+                firstChecked: "2026-12-13T02:05:32-06:00", lastChecked: "2026-12-13T12:13:22-06:00",
                 rows: [
                     ["&Shine | Biscotti - Vape Cartridge - Hybrid - 1g", "1 g", 6499],
                     ["&Shine | Do Si Dos - Vape Cartridge - Indica - 1g", "1 g", 6499],
@@ -152,7 +152,7 @@
             menu: { url: "https://rogue-gardener.dispensary.shop/rec/menu", label: "View store menu" },
             review: {
                 category: "Flower", tax: "Tax status unavailable",
-                firstChecked: "2026-12-13T02:05:30-06:00", lastChecked: "2026-12-13T03:29:16-06:00",
+                firstChecked: "2026-12-13T02:05:30-06:00", lastChecked: "2026-12-13T12:13:17-06:00",
                 rows: [
                     ["Minny Grown- BumperOG", "3.5 g", 4500],
                     ["Minny Grown- Citronella", "3.5 g", 4500],
@@ -190,7 +190,7 @@
             menu: { url: "https://5ddispensary.com/shop/flower", label: "View flower menu" },
             review: {
                 category: "Flower", tax: "Tax status unavailable",
-                firstChecked: "2026-12-13T02:05:29-06:00", lastChecked: "2026-12-13T03:29:16-06:00",
+                firstChecked: "2026-12-13T02:05:29-06:00", lastChecked: "2026-12-13T12:13:16-06:00",
                 rows: [
                     ["Float Premium Flower - Candy Blues - 3.5g", "3.5 g", 6200],
                     ["Float Premium Flower - Green Diesel - 3.5g", "3.5 g", 6200],
@@ -199,7 +199,95 @@
             },
         }],
         ["hws-cannabis-company", { menu: { url: "https://sweede.io/dispensary/moose-lake-mn-55767-holistic-wellness-services/menu", label: "View store menu" } }],
+        // Reviewed 2026-12-13. Never count outbound destinations as price feeds.
+        ["anang-native-cannabis-co", { menu: { url: "https://weedmaps.com/dispensaries/anang-native-cannabis-co", label: "Menu on Weedmaps" } }],
+        ["anang-tasting-lounge-dispensary", { menu: { url: "https://weedmaps.com/dispensaries/anang-tasting-lounge-dispensary", label: "Menu on Weedmaps" } }],
+        ["anoka-cannabis-company", { menu: { url: "https://anokacannabis.com/menu", label: "View store menu" } }],
+        ["cali-cannabis-dispensary-uptown", { menu: { url: "https://calimn.com/shop/", label: "View store menu" } }],
+        ["canna-corners", { menu: { url: "https://shop.trf.cannacorners.com/", label: "View store menu" } }],
+        ["deep-roots-dispensary-1", { menu: { url: "https://www.deeprootscannabismn.com/shop", label: "View store menu" } }],
+        ["dna-dispensary", { menu: { url: "https://weedmaps.com/dispensaries/dna-dispensary", label: "Menu on Weedmaps" } }],
+        ["grazzhopper", { menu: { url: "https://grazzhopper.com/store/", label: "View store menu" } }],
+        ["green-box-cannabis", { menu: { url: "https://weedmaps.com/dispensaries/green-box-cannabis", label: "Menu on Weedmaps" } }],
+        ["hometown-grown-dba-mn-roots", { menu: { url: "https://mnrootsdispensary.com/stores/mn-roots-crosslake", label: "View store menu" } }],
+        ["huff-and-puff-smoke-shop", { menu: { url: "https://huffandpuffdispensarymn.com/shop", label: "View store menu" } }],
+        ["lake-of-the-woods-cannabis-company", { menu: { url: "https://shop.lowcanco.com/shop/", label: "View store menu" } }],
+        ["lake-superior-dispensary", { menu: { url: "https://weedmaps.com/Dispensaries/lake-superior-dispensary", label: "Menu on Weedmaps" } }],
+        ["litt-dispensaries-llc", { menu: { url: "https://weedmaps.com/dispensaries/litt-dispensaries-llc", label: "Menu on Weedmaps" } }],
+        ["mn-grass-hero", { menu: { url: "https://weedmaps.com/dispensaries/mn-grass-hero", label: "Menu on Weedmaps" } }],
+        ["mn-roots-alexandria", { menu: { url: "https://mnrootsdispensary.com/stores/mn-roots-alexandria", label: "View store menu" } }],
+        ["mn-roots-jenkins", { menu: { url: "https://mnrootsdispensary.com/stores/mn-roots-jenkins", label: "View store menu" } }],
+        ["nativecare-1", { menu: { url: "https://weedmaps.com/dispensaries/nativecare-1", label: "Menu on Weedmaps" } }],
+        ["pipestone-recreational-dispensary", { menu: { url: "https://weedmaps.com/dispensaries/pipestone-recreational-dispensary", label: "Menu on Weedmaps" } }],
+        ["pot-mama-s", { menu: { url: "https://www.pot-mamas.com/mendota-menu", label: "View store menu" } }],
+        ["the-stash-co", { menu: { url: "https://www.leafly.com/dispensary-info/the-stash-co----minnesota-/menu", label: "Menu on Leafly" } }],
+        ["two-harbors-cannabis", { menu: { url: "https://weedmaps.com/dispensaries/two-harbors-cannabis", label: "Menu on Weedmaps" } }],
+        ["waabigwan-mashkiki-1", { menu: { url: "https://waabigwan.com/menu/chanhassen", label: "View store menu" } }],
+        ["waabigwan-mashkiki-saint-cloud", { menu: { url: "https://waabigwan.com/menu/saint-cloud", label: "View store menu" } }],
+        ["watchtower-dispensary", { menu: { url: "https://shop.watchtowerdispensary.com/", label: "View store menu" } }],
+        ["weed-wishes-company", { menu: { url: "https://weedwishesdispensary.com/store/", label: "View store menu" } }],
     ]);
+
+    // Applied to both static pages and the interactive directory on every
+    // build. Never change feed IDs or count one location under two names.
+    const aliases = new Map([
+        ['gopher-state-ganja-llc', 'mn-roots-alexandria'],
+        ['hastings-consulting-llc', 'hometown-grown-dba-mn-roots'],
+        ['green-grass-llc', 'high-fidelity'],
+    ]);
+    const corrections = {
+        'litt-dispensaries-llc': { address:'14029 Round Lake Blvd NW, Andover, MN 55304', website:'https://www.littdispensaries.com/' },
+        'canna-corners': { address:'321 Main Avenue North, Thief River Falls, MN 56701', website:'https://cannacorners.com/thief-river-falls/' },
+        'mn-roots-jenkins': { address:'34212 Hwy 371, Jenkins, MN 56472' },
+        'pot-mama-s': { address:'1155 Centre Pointe Dr, Suite 6, Mendota Heights, MN 55120' },
+        'the-matchbox-dispensary': { website:'https://www.matchboxfarms.com/homemn' },
+        'cloud-nine-farms-llc': { city:'Willmar', neighborhood:'Willmar' },
+        'lake-of-the-woods-cannabis-company': {
+            address:'Baudette, MN', lat:null, lng:null, phone:'', website:'https://lowcanco.com/contact-us/',
+            listingNote:'The shop lists a different entrance from the directory. Confirm the pickup address directly with the shop.',
+            locationPending:true,
+        },
+    };
+    const pending = new Map([
+        ['midway-cannabis', 'We’re checking the current business and menu at this address.'],
+        ['mountain-sight-vision-llc', 'We haven’t confirmed a retail storefront at this address.'],
+        ['cloud-nine-farms-llc', 'We haven’t confirmed an adult-use menu at this address.'],
+        ['splitrock-farms-dispensary', 'We’re checking the current Champlin location. Confirm the address before visiting.'],
+        ['fullmelt-factory', 'This address also appears under Splitrock Farms. We’re checking which listing is current.'],
+    ]);
+    function applyDirectory(catalog, now = Date.now()) {
+        const byId = new Map(catalog.dispensaries.map(d => [d.id,d]));
+        const priced = new Set();
+        for (const p of catalog.products) for (const id of Object.keys(p.prices || {})) priced.add(id);
+        for (const d of catalog.dispensaries) {
+            if (Object.hasOwn(corrections, d.id)) Object.assign(d, corrections[d.id]);
+            if (priced.has(d.id)) continue;
+            const other = byId.get(aliases.get(d.id));
+            if (other) {
+                d.storeAlias = other.id;
+                d.listingNote = 'This business is also listed as ' + other.name + ' at this address.';
+            } else if (pending.has(d.id)) {
+                d.listingNote = pending.get(d.id);
+                d.place_pending = true;
+                d.phone = d.website = '';
+                d.google = null;
+                d.tcc_score = null;
+                d.verified = false;
+                d.review_count = 0;
+                d.features = [];
+            } else if (d.id === 'lake-leaf-dispensary-1') {
+                const closed = now >= Date.parse('2026-10-31T00:00:00-05:00') && now < Date.parse('2027-05-15T00:00:00-05:00');
+                d.listingNote = closed ? 'Lake Leaf reports a seasonal closure in Isle through May 14, 2027.' :
+                    'Confirm seasonal hours with Lake Leaf before visiting Isle.';
+                d.seasonal = true;
+            }
+            if (d.storeAlias || d.seasonal || d.place_pending || d.locationPending) {
+                d.hours = {weekday:'', weekend:'', note:d.seasonal ? 'Check seasonal hours' : 'Hours not yet verified'};
+                d.omitFromMap = true;
+            }
+        }
+        if (catalog.reviews) catalog.reviews = catalog.reviews.filter(r => !byId.get(r.dispensaryId)?.place_pending);
+    }
 
     const sampleLifetime = 24 * 60 * 60 * 1000;
     const document = browser?.document;
@@ -238,7 +326,8 @@
         if (!menu) return '';
 
         return `<section class="tcc-store-menu" aria-label="Store menu">
-    <a class="tcc-store-menu__action" href="${escapeHTML(menu.url)}">${escapeHTML(menu.label)}</a>
+    <a class="tcc-store-menu__action" data-action="outbound" rel="noopener nofollow" href="${escapeHTML(menu.url)}">${escapeHTML(menu.label)}</a>
+    <p class="tcc-store-menu__detail">${menu.label.startsWith('Menu on ') ? 'This menu opens on another platform.' : 'This link opens an external menu.'} Confirm availability with the shop.</p>
     <div class="tcc-store-menu__prices" data-tcc-store-prices="${escapeHTML(slug)}" hidden></div>
 </section>`;
     }
@@ -313,5 +402,6 @@
         }
     }
 
-    return Object.freeze({ get, ids: Object.freeze([...entries.keys()]), html, refresh });
+    if (browser?.TCC?.dispensaries) applyDirectory(browser.TCC);
+    return Object.freeze({ get, applyDirectory, ids: Object.freeze([...entries.keys()]), html, refresh });
 });

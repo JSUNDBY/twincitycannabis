@@ -1093,46 +1093,25 @@ module.exports = [
 
   {
     slug: 'albert-lea-dispensaries-minnesota',
-    title: 'Albert Lea dispensaries: a real guide to all six shops',
-    dek: 'A town of 18,000 people somehow has six licensed cannabis shops. Here is who they are, why they clustered here, and what to know before you go.',
+    title: 'Albert Lea dispensaries and where to check menus',
+    dek: 'Four Albert Lea addresses to check, which shop has a public menu, and why two other records need a closer look.',
     date: '2026-09-07',
-    updated: '2026-09-07',
+    updated: '2026-12-13',
     category: 'Buying smart',
-    read: 7,
+    read: 2,
     body: `
-<p>Albert Lea has six licensed cannabis dispensaries. For a town of about 18,000 people, that is a genuinely strange number, and it is one of the more interesting things happening in Minnesota cannabis right now. Minneapolis has 18 shops and more than twenty times the population. Something else is going on here, and it is worth understanding before you shop.</p>
-
-<h2>Why six shops landed in a town this size</h2>
-<p>Two reasons, and neither one is an accident. Albert Lea sits right where I-35 crosses I-90, so a lot of people pass through without planning to. More importantly, it is roughly twenty miles north of the Iowa line, and Iowa has not legalized adult-use cannabis. If you live in Mason City or Clear Lake, the nearest legal dispensary is in Minnesota, and Albert Lea is the first exit worth taking. Border towns get border business.</p>
-<p>The other half of the story is Minnesota's microbusiness license, written so that small local operators could grow and sell their own cannabis instead of the whole market going to a few large companies. Outstate Minnesota is where that idea actually worked. All six shops in Albert Lea are microbusinesses, and all six are newly licensed.</p>
-
-<h2>The six shops</h2>
+<p>If you’re getting off I-35 in Albert Lea, check the menu before you pick an exit. We found a store menu on East Main and three more businesses with published addresses. The <a href="/albert-lea-cannabis-dispensaries/">Albert Lea directory</a> shows which listings have prices and when we last checked them.</p>
+<h2>Where to start</h2>
+<p><a href="/dispensaries/aficionados/">Aficionados</a> lists its shop at 2006 E Main Street. Follow the store menu from its listing and check that the pickup location says Albert Lea.</p>
+<h2>Three more places to check directly</h2>
+<p>As of December 13, we could confirm these addresses but couldn’t verify current item lists for the Albert Lea branches.</p>
 <ul>
-  <li><strong>Aficionados</strong>, 2006 E Main Street</li>
-  <li><strong>Big Dream Organics</strong>, 1039 S Broadway Avenue</li>
-  <li><strong>Black Husky LLC</strong>, 2706 Ekko Avenue</li>
-  <li><strong>The Matchbox Dispensary</strong>, 2316 Hendrickson Road</li>
-  <li><strong>Mountain Sight Vision LLC</strong>, 2400 Myers Road</li>
-  <li><strong>The Smoking Tree</strong>, 2718 Bridge Avenue</li>
+<li><a href="/dispensaries/the-matchbox-dispensary/">The Matchbox Dispensary</a> lists 2316 Hendrickson Road on its Minnesota page.</li>
+<li><a href="/dispensaries/the-smoking-tree/">The Smoking Tree</a> lists 2718 Bridge Avenue. Its site describes product categories.</li>
+<li><a href="/dispensaries/big-dream-organics/">Big Dream Organics</a> lists 1039 S Broadway Avenue on its contact page.</li>
 </ul>
-<p>They are spread across town rather than lined up on one strip, so which one is closest depends on where in Albert Lea you are starting. Maps and whatever menu data each shop has published sit on our <a href="/albert-lea-cannabis-dispensaries/">Albert Lea dispensary page</a>.</p>
-
-<h2>Shopping a microbusiness is different, in a good way</h2>
-<p>A microbusiness grows what it sells, usually in small batches, and that has real consequences at the counter. The selection is narrower than a big metro shop and it rotates, so the strain you loved last month may simply be gone. In exchange, the flower is often fresher than anything that traveled through a distributor, the person helping you may have grown it himself, and the price is frequently better because nobody in the middle took a cut.</p>
-<p>So change your question. Instead of asking for a brand you saw in Minneapolis, ask what they grew themselves and what just came out of cure. That is the good stuff, and it is the whole reason to shop a place like this instead of a chain.</p>
-
-<h2>Call before you drive</h2>
-<p>Here is the practical warning. Most of the Albert Lea shops have not published their hours anywhere we can find, which is normal for businesses this new. Do not assume anyone is open at nine on a Sunday night. Find a phone number and call, or check the shop's own site, before you drive across town or up from Iowa. Bring cash while you are at it, for the reasons in our <a href="/blog/first-time-dispensary-guide-minnesota/">first-visit guide</a>.</p>
-
-<h2>Ask one question at the counter</h2>
-<p>Minnesota has two kinds of THC on shelves: adult-use cannabis from a licensed dispensary, and hemp-derived THC, which has been legal here since 2022 and is sold in a lot of places. Both are legal. They are not the same thing, and the second one is usually milder while sometimes carrying the first one's price. If you want actual adult-use cannabis, ask plainly whether what you are holding is adult-use or hemp-derived. Nobody will be offended, and it is the easiest way to avoid going home with the wrong product. Our <a href="/blog/cbd-vs-thc-minnesota/">CBD and THC explainer</a> covers the difference properly.</p>
-
-<h2>What you should expect to pay</h2>
-<p>We do not have live daily price tracking for Albert Lea the way we do for the metro, because these shops publish less menu data. Use the statewide picture instead. The median eighth of flower in Minnesota runs right around $50, and honest listings bottom out near $30. Our <a href="/minnesota-cannabis-prices/">Minnesota price medians</a> page keeps that current. If a shop is well above $50 for an ordinary eighth, it is fair to ask what makes it worth the difference, and it is fair to walk.</p>
-<p>One local advantage worth using: with six shops in one small town, comparison shopping is a ten-minute errand instead of a highway trip. Almost nowhere else in Minnesota is that true, and it is the same trick that saves metro shoppers real money in <a href="/blog/how-to-save-money-minnesota-dispensaries/">our savings guide</a>.</p>
-
-<h2>Coming down from the metro</h2>
-<p>Honestly, no, do not drive ninety minutes to Albert Lea just to buy weed. The metro has far better price competition, and our <a href="/cheapest-cannabis-twin-cities/">cheapest cannabis tracker</a> will find you a better eighth closer to home. But if you are already heading down I-35, or you are visiting family, it is a genuinely good stop. Small-batch flower from the person who grew it is something the big shops cannot sell you.</p>
+<h2>Why you may see six records</h2>
+<p>Black Husky and Mountain Sight Vision also appear in local records. We haven’t confirmed a current retail menu or an operating storefront for either name. Check with the business before planning a trip.</p>
 `,
     related: [
       { href: '/albert-lea-cannabis-dispensaries/', label: 'Albert Lea dispensaries' },
@@ -1254,9 +1233,8 @@ module.exports = [
 <p><strong>Twin Cities High</strong>, 7702 Olson Memorial Highway in <a href="/golden-valley-cannabis-dispensaries/">Golden Valley</a>, (612) 590-0563, takes debit and does curbside. This one earns a note for two reasons. It lists hours until 11:59pm, one of only two shops in the whole state open until midnight. And on price it is the quiet winner out here, which we will get to.</p>
 
 <h2>Maple Grove and Champlin, with a warning</h2>
-<p><strong>Fullmelt Factory</strong>, (612) 703-3265, and <strong>Splitrock Farms</strong>, (763) 260-1696, both list 13777 Grove Drive in <a href="/maple-grove-cannabis-dispensaries/">Maple Grove</a>. Two licenses at one address usually means a shared building or co-located operations, and it also means your map app will not tell you which door to use. Fullmelt runs about noon to 9pm. Splitrock's hours vary and have shown as closed. Call both before you drive.</p>
-<p><strong>Splitrock Farms Dispensary</strong> in <a href="/champlin-cannabis-dispensaries/">Champlin</a>, 11991 Business Park Boulevard, is newly licensed with no hours posted yet. Same advice.</p>
-<p>That is the honest state of the northwest side. Several of these are young microbusinesses still getting their basics online, which is exactly what we ran into writing up <a href="/blog/albert-lea-dispensaries-minnesota/">Albert Lea</a>. Newly licensed does not mean bad. It means call ahead.</p>
+<p>Fullmelt Factory and Splitrock Farms appear at 13777 Grove Drive in <a href="/maple-grove-cannabis-dispensaries/">Maple Grove</a>. They may describe the same business. We haven’t confirmed an active menu for this address.</p>
+<p>The Splitrock listing in <a href="/champlin-cannabis-dispensaries/">Champlin</a> has conflicting street numbers. Confirm the location with the shop before you head over.</p>
 
 <h2>The price story out here</h2>
 <p>Across the eighths currently listed on our tracker, Twin Cities High medians $40, with listings running $35 to $50. URBAN GREEN medians $49, running $47 to $52. The statewide median eighth in Minnesota sits right at $50.</p>
@@ -1474,72 +1452,41 @@ module.exports = [
   },
   {
     slug: 'mankato-dispensaries-minnesota',
-    title: 'Mankato dispensaries: two shops, opposite bargains, and a $40 eighth that ties the cheapest in Minnesota',
-    dek: 'Two shops you can walk into, and the cheaper one depends entirely on what you came for. Flower at the chain, edibles and topicals at the microbusiness, and a bulk ladder whose first step up has stopped paying anything at all.',
+    title: 'Mankato dispensaries and the price gap between RISE and Voyager',
+    dek: 'An eighth costs less at RISE. Edibles run lower at Voyager. Here’s how much the two Mankato menus actually have in common.',
     date: '2026-10-26',
-    updated: '2026-12-07',
+    updated: '2026-12-13',
     category: 'Buying smart',
-    read: 7,
-    // Checked on every build. A token fixes a number; these catch an argument
-    // that has quietly reversed, which is what actually went wrong here.
+    read: 2,
     claims: [
-      ['the eighth gap between the two shops is still worth the drive', 'gapEighth:rise-mankato:voyager-cannabis-co', '>=', 8],
-      ['RISE is the cheaper shop on eighths', 'eighth:rise-mankato', '<', 'eighth:voyager-cannabis-co'],
-      ['the RISE Mankato eighth ties the cheapest shop median in the state', 'eighth:rise-mankato', '==', 'stateCheapestSize:3.5'],
-      ['size ladder: the quarter is now the dead rung, saving nothing per gram over the eighth', 'pergram:rise-mankato:7', '==', 'pergram:rise-mankato:3.5'],
-      ['size ladder: the half ounce now beats the quarter per gram, the dead rung is gone', 'pergram:rise-mankato:14', '<', 'pergram:rise-mankato:7'],
-      ['size ladder: the ounce is still the cheapest rung per gram', 'pergram:rise-mankato:28', '<', 'pergram:rise-mankato:7'],
-      ['size ladder: the ounce beats the half ounce per gram', 'pergram:rise-mankato:28', '<', 'pergram:rise-mankato:14'],
-      ['Voyager owns the edible shelf', 'cat:voyager-cannabis-co:edible', '<', 'cat:rise-mankato:edible'],
-      ['even Voyager dearest topical undercuts RISE median', 'catHi:voyager-cannabis-co:topical', '<', 'cat:rise-mankato:topical'],
-      ['RISE carries more drinks than Voyager', 'catN:rise-mankato:beverage', '>', 'catN:voyager-cannabis-co:beverage'],
-      ['the two Mankato shops are priced level on carts', 'gap:rise-mankato:voyager-cannabis-co:cartridge', '<=', 5],
-      ['both Mankato shops sit over the state median on carts', 'cat:rise-mankato:cartridge', '>', 'stateCat:cartridge'],
-      ['RISE sits above the state median on pre-rolls', 'cat:rise-mankato:pre-roll', '>', 'stateCat:pre-roll'],
-      ['Voyager now sits level with or above the state median on pre-rolls', 'cat:voyager-cannabis-co:pre-roll', '>=', 'stateCat:pre-roll'],
-      ['RISE Mankato still lists a single can at or under the state median drink price', 'catLo:rise-mankato:beverage', '<=', 'stateCat:beverage'],
-      ['Voyager is the cheaper shop on pre-rolls', 'cat:voyager-cannabis-co:pre-roll', '<', 'cat:rise-mankato:pre-roll'],
-      ['the two Mankato shops still overlap on almost nothing', 'overlap:rise-mankato:voyager-cannabis-co', '<', 5],
-      ['RISE Mankato still the most reviewed shop south of the metro', 'reviews:rise-mankato', '>', 'reviews:minnesota-medical-solutions-rochester'],
+      ['RISE has a lower median eighth than Voyager', 'eighth:rise-mankato', '<', 'eighth:voyager-cannabis-co'],
+      ['RISE has eighths below its median', 'eighthLo:rise-mankato', '<', 'eighth:rise-mankato'],
+      ['Voyager has eighths below both medians', 'eighthLo:voyager-cannabis-co', '<', 'eighth:rise-mankato'],
+      ['The price ranges overlap', 'eighthHi:rise-mankato', '>', 'eighthLo:voyager-cannabis-co'],
+      ['RISE is above the lowest measured shop median', 'eighth:rise-mankato', '>', 'stateCheapestSize:3.5'],
+      ['RISE quarter costs less per gram than the eighth', 'pergram:rise-mankato:7', '<', 'pergram:rise-mankato:3.5'],
+      ['RISE half ounce costs less per gram than the quarter', 'pergram:rise-mankato:14', '<', 'pergram:rise-mankato:7'],
+      ['RISE ounce costs less per gram than the half', 'pergram:rise-mankato:28', '<', 'pergram:rise-mankato:14'],
+      ['Voyager edibles run lower', 'cat:voyager-cannabis-co:edible', '<', 'cat:rise-mankato:edible'],
+      ['Voyager maximum topical price falls below the RISE median', 'catHi:voyager-cannabis-co:topical', '<', 'cat:rise-mankato:topical'],
+      ['Voyager pre-rolls run lower', 'cat:voyager-cannabis-co:pre-roll', '<', 'cat:rise-mankato:pre-roll'],
+      ['RISE cartridges run lower', 'cat:rise-mankato:cartridge', '<', 'cat:voyager-cannabis-co:cartridge'],
+      ['The two menus have little overlap', 'overlap:rise-mankato:voyager-cannabis-co', '<', 5],
     ],
     body: `
-<p>Mankato has a state university, roughly 45,000 people, and three cannabis listings on our map. Two of them are places you can actually walk into. The price gap between those two is one of the widest we have found in any city this size, and the surprise is that it runs in opposite directions depending on what is on your list.</p>
+<p>Start with the two addresses. RISE is at 1 Sioux Road, Suite 100. Voyager Cannabis Co is at 1889 Madison Avenue. Our <a href="/mankato-cannabis-dispensaries/">Mankato directory</a> also lists Crafty Canna Mist on Sioux Road. We have prices for RISE and Voyager, so those are the two menus in this comparison.</p>
 
-<h2>The two shops, and the third listing</h2>
-<p><strong>RISE Dispensary Mankato</strong>, 1 Sioux Rd Suite 100, (507) 405-0369, Monday through Saturday 9am to 9pm and Sunday 10am to 8pm. Medical and adult-use, part of the statewide RISE chain. It has {{reviews:rise-mankato|over 1,300}} Google reviews at a {{rating:rise-mankato|4.8}} average, which makes it the most reviewed dispensary anywhere south of the Twin Cities, by roughly double the next one down.</p>
-<p><strong>Voyager Cannabis Co</strong>, 1889 Madison Avenue, (507) 779-7013. A microbusiness, newly licensed, {{reviews:voyager-cannabis-co|about 70}} reviews at a {{rating:voyager-cannabis-co|4.8}} average. Our data lists its hours as check website, which is our way of saying they move around, so call before you drive over.</p>
-<p>There is a third entry on our <a href="/mankato-cannabis-dispensaries/">Mankato dispensary page</a>, Crafty Canna Mist LLC on Sioux Road. It shares Voyager's phone number and website, so it reads as the same operation under its license name rather than a third storefront. Shop Mankato as a two shop town.</p>
+<h2>What an eighth costs across town</h2>
+<p>At RISE the median is {{eighth:rise-mankato|$50}} across {{eighthN:rise-mankato|47}} eighths, with prices from {{eighthLo:rise-mankato|$32}} to {{eighthHi:rise-mankato|$65}}. Voyager lists {{eighthN:voyager-cannabis-co|46}} eighths from {{eighthLo:voyager-cannabis-co|$25}} to {{eighthHi:voyager-cannabis-co|$65}}, with a median of {{eighth:voyager-cannabis-co|$55}}. That puts RISE {{gapEighth:rise-mankato:voyager-cannabis-co|$5}} lower in the middle, but the two ranges overlap. You can find a price below either median at either shop.</p>
+<p>For scale, the statewide median rounds to {{stateEighth|$50}}. The lowest shop median we can measure in Minnesota is {{stateCheapestSize:3.5|$38}}, below the RISE figure. The <a href="/cheapest-flower-mankato/">Mankato flower listings</a> show individual prices.</p>
 
-<h2>Flower: a {{gapEighth:rise-mankato:voyager-cannabis-co|$15}} gap on the same unit</h2>
-<p>This is the headline. The eighths we have on file at RISE Mankato run a median of {{eighth:rise-mankato|$40}} across {{eighthN:rise-mankato|48}} listings, from {{eighthLo:rise-mankato|$22}} up to {{eighthHi:rise-mankato|$65}}. Voyager's eighths sit at a median of {{eighth:voyager-cannabis-co|$55}}, from {{eighthLo:voyager-cannabis-co|$30}} up to {{eighthHi:voyager-cannabis-co|$65}}, across {{eighthN:voyager-cannabis-co|46}} listings, which is now about as deep a shelf as RISE's, so this is two full menus being compared rather than a hunch.</p>
-<p>The median eighth across the {{shopCount|146}} dispensaries we track in Minnesota is {{stateEighth|$50}}. RISE sits {{gapEighth:rise-mankato:voyager-cannabis-co|$15}} under Voyager and ten dollars under that state middle, which puts it level with the cheapest shop median anywhere in Minnesota. Voyager runs a few dollars over the market. If flower is the errand, that is not a close call. Live numbers are on <a href="/cheapest-flower-mankato/">cheapest flower in Mankato</a>.</p>
+<h2>What changes at seven grams</h2>
+<p>At RISE the quarter runs {{size:rise-mankato:7|$80}}. That works out to {{pergram:rise-mankato:7|$11.43}} a gram, down from {{pergram:rise-mankato:3.5|$14.29}} for an eighth. The half ounce runs {{size:rise-mankato:14|$150}}, or {{pergram:rise-mankato:14|$10.71}} a gram. The ounce runs {{size:rise-mankato:28|$275}}, or {{pergram:rise-mankato:28|$9.82}} a gram. Each step brings the unit price down. Those are four groups of listings, so the strains in the bigger jars may be different.</p>
 
-<h2>The dead rung has moved, and it is now the first step</h2>
-<p>This is the most useful arithmetic on the page, and it keeps changing. At RISE the ladder runs {{size:rise-mankato:3.5|$40}} for an eighth, a median of {{size:rise-mankato:7|$80}} for a seven gram, {{size:rise-mankato:14|$150}} for a half ounce and {{size:rise-mankato:28|$275}} for a full ounce.</p>
-<p>Per gram that is {{pergram:rise-mankato:3.5|$11.43}} at the eighth, {{pergram:rise-mankato:7|$11.43}} at the quarter, {{pergram:rise-mankato:14|$10.71}} at the half ounce and {{pergram:rise-mankato:28|$9.82}} at the ounce. Read the first two numbers again, because they are the same number. The quarter here costs exactly what two eighths cost, so the first step up the board now buys you nothing but a bigger jar.</p>
-<p>That is the second time this ladder has grown a dead rung in three months, and it has moved. In October the half ounce was the bad one, dearer per gram than the quarter below it. A repricing fixed that, and the eighth then fell to {{size:rise-mankato:3.5|$40}}, which flattened the step above it instead. We are leaving both on the record rather than quietly deleting them, because a shop that reprices this often will do it again.</p>
-<p>What that leaves is a board worth climbing only if you climb a long way. From the eighth to the ounce you save about a dollar sixty a gram, which is roughly fourteen percent, and you are carrying home eight times as much flower through furnace season to get it. This is the honest version of a volume discount: real, but much smaller than the word discount suggests, and smaller here than almost anywhere because the entry price is already at the state floor. There is not much room underneath a $40 eighth. Buy the size you will actually finish, not the size with the best per-gram number. The general version is in <a href="/blog/how-to-save-money-minnesota-dispensaries/">how to actually save money</a>, and the keeping-it-fresh half is in the <a href="/blog/how-to-store-cannabis-minnesota/">storage guide</a>.</p>
-<p>One warning, and we mean it. This ladder moves. The quarter here has swung between $70 and $80 inside a month, which is enough to change which step is the smart one, and the half ounce and ounce listings are thin enough that a single new jar shifts the median. Do the division on the day, with the shelf in front of you, rather than trusting this paragraph.</p>
-
-<h2>Voyager owns the edible shelf</h2>
-<p>Flip the story and Voyager wins, by more than it used to. Its edibles run a median of {{cat:voyager-cannabis-co:edible|$15}}, from {{catLo:voyager-cannabis-co:edible|$3}} to {{catHi:voyager-cannabis-co:edible|$60}}. RISE's run a median of {{cat:rise-mankato:edible|$30}}, from {{catLo:rise-mankato:edible|$7}} to {{catHi:rise-mankato:edible|$120}}. The state median is {{stateCat:edible|$21}}, so one shop in this town is well under the market on gummies and the other is well over it.</p>
-<p>Topicals go the same way, and harder. Voyager's run from {{catLo:voyager-cannabis-co:topical|$5}} to {{catHi:voyager-cannabis-co:topical|$10}} against a {{cat:rise-mankato:topical|$35}} median at RISE, so the dearest balm at the microbusiness still undercuts the middle of the chain's shelf. A microbusiness making its own product can price like that and a national chain working through distribution cannot. If gummies or a balm are the reason you are going out, the trip to Madison Avenue pays for itself. Current numbers are on <a href="/cheapest-edible-mankato/">cheapest edibles in Mankato</a>, and our <a href="/blog/edibles-dosing-guide-minnesota/">edibles dosing guide</a> covers how to actually take them.</p>
-<p>Drinks need a word of explanation rather than a median. RISE's drink listings come out at {{cat:rise-mankato:beverage|$18}}, which is not what a drink costs there. It is what happens when half of a {{catN:rise-mankato:beverage|six}} listing shelf is single cans and the other half is ten packs and a 500mg bottle: on an even-length list the middle value lands on the cheapest multipack rather than on a can. The single 12oz cans here are {{catLo:rise-mankato:beverage|$7}}, right on the {{stateCat:beverage|$7}} state median, and Voyager's few listings sit near the same place. So drinks are a wash on price at both, and the thing worth comparing is pack size, not the headline number. Our <a href="/blog/thc-drinks-minnesota/">THC drinks guide</a> has what to look for on the label.</p>
-
-<h2>Carts and pre-rolls, shop by shop</h2>
-<p>RISE has {{catN:rise-mankato:cartridge|99}} cartridges at a {{cat:rise-mankato:cartridge|$75}} median, against a {{stateCat:cartridge|$65}} state middle. Voyager has {{catN:voyager-cannabis-co:cartridge|22}}, spanning {{catLo:voyager-cannabis-co:cartridge|$35}} to {{catHi:voyager-cannabis-co:cartridge|$90}}. The two shops are priced level on carts as of this week, both of them over the state middle, so there is no cart bargain in this town and Voyager's shelf is thin to judge a shop on either way. Either way, ask whether it is a half or a full gram before you ask anything else, for the reasons in the <a href="/blog/vape-cartridges-minnesota/">cartridge guide</a>.</p>
-<p>Pre-rolls flipped in the autumn and have now largely flipped back, which is exactly the risk we warned about here. RISE lists {{catN:rise-mankato:pre-roll|68}} of them at a median of {{cat:rise-mankato:pre-roll|$25}}, over the {{stateCat:pre-roll|$20}} median statewide. Voyager lists {{catN:voyager-cannabis-co:pre-roll|14}} at {{cat:voyager-cannabis-co:pre-roll|$20}}, which is level with the state middle and only {{gap:rise-mankato:voyager-cannabis-co:pre-roll|$5}} under the chain across town. In November that gap was more than half the price and this page said so. It is five dollars now. Voyager is still the cheaper pre-roll in Mankato, but it is a tie-breaker rather than a reason to drive, and a shelf of fourteen listings is exactly the kind that moves overnight. What you are actually buying is in the <a href="/blog/pre-rolls-minnesota/">pre-roll guide</a>.</p>
-
-<h2>You basically cannot price match item for item</h2>
-<p>One honest limit on all of this. Across every product we track, these two shops overlap on {{overlap:rise-mankato:voyager-cannabis-co|two}} items. That is up from none at all and it is still effectively nothing, so you cannot walk in with a screenshot from the other menu and ask them to match it, the way you can with two metro independents carrying the same Grasslandz gummies.</p>
-<p>That is why the numbers above are medians by category rather than product by product. It also tells you something real: these two are not competing on price so much as stocking different shelves in the same town.</p>
-
-<h2>If you are willing to drive</h2>
-<p>Eleven miles north on 169, <a href="/st-peter-cannabis-dispensaries/">St. Peter</a> has Healing Harvest, {{reviews:healing-harvest|185}} reviews at a {{rating:healing-harvest|4.9}} average. Twenty five miles west, <a href="/new-ulm-cannabis-dispensaries/">New Ulm</a> has 4 North. Neither moves the math much on its own.</p>
-<p>Forty six miles east is <a href="/albert-lea-cannabis-dispensaries/">Albert Lea</a>, which has six dispensaries serving 18,000 people and all the price pressure that comes with it. We wrote that town up in the <a href="/blog/albert-lea-dispensaries-minnesota/">Albert Lea guide</a>. If you are making a real trip of it, that is where the competition actually lives.</p>
-
-<h2>The short version</h2>
-<p>Flower at RISE, where the eighth is as cheap as anything in Minnesota. Edibles and topicals at Voyager, and those are not close. Pre-rolls at Voyager too, but by five dollars now rather than half the price. Call Voyager about hours before you drive over. At RISE, skip the quarter: it costs exactly what two eighths cost, so either stay at the eighth or go to the half ounce. Prices move constantly, so look at the <a href="/mankato-cannabis-dispensaries/">Mankato page</a> the morning you go, and the <a href="/tax-calculator/">tax calculator</a> for the real out the door number.</p>
+<h2>Where the comparison changes direction</h2>
+<p>Voyager’s <a href="/cheapest-edible-mankato/">edibles</a> run {{cat:voyager-cannabis-co:edible|$15}} at the median against {{cat:rise-mankato:edible|$30}} at RISE. Even the highest topical price we see at Voyager, {{catHi:voyager-cannabis-co:topical|$10}}, falls below the RISE median of {{cat:rise-mankato:topical|$35}}. Check the amount in each container before reading the difference as savings.</p>
+<p>Pre-rolls run {{cat:voyager-cannabis-co:pre-roll|$20}} at Voyager and {{cat:rise-mankato:pre-roll|$25}} at RISE. Cartridges go the other way. RISE comes in at {{cat:rise-mankato:cartridge|$68}} across {{catN:rise-mankato:cartridge|94}} listings, Voyager at {{cat:voyager-cannabis-co:cartridge|$75}} across {{catN:voyager-cannabis-co:cartridge|22}}. The gap is {{gap:rise-mankato:voyager-cannabis-co:cartridge|$7}}. A half-gram cartridge and a full gram both count as one listing here.</p>
+<p>How often can you compare the very same item? Our count of products with prices at both shops is {{overlap:rise-mankato:voyager-cannabis-co|1}}. With so little overlap, these numbers tell you more about what each shop carries than what it charges for the same thing.</p>
 `,
     related: [
       { href: '/mankato-cannabis-dispensaries/', label: 'Mankato dispensaries' },
@@ -1550,67 +1497,40 @@ module.exports = [
 
   {
     slug: 'blaine-dispensaries-minnesota',
-    title: 'Blaine dispensaries: three shops, and the cheapest ounce in Minnesota',
-    dek: 'Three licensed shops, one of them running an ounce that ties for the cheapest in Minnesota. The other two publish nothing we can read right now, so here is what we can actually stand behind and what you need to call and ask.',
+    title: 'Blaine dispensaries and the half-ounce price at Green Goods',
+    dek: 'The biggest jar in Blaine costs more per gram than the next size down. Here’s what we can compare across the three local listings.',
     date: '2026-11-02',
-    updated: '2026-11-02',
+    updated: '2026-12-13',
     category: 'Buying smart',
-    read: 7,
+    read: 2,
     claims: [
-      ['Green Goods Blaine now sits level with or over the state median eighth', 'eighth:green-goods-blaine', '>=', 'stateEighth'],
-      ['the ounce here still ties for the cheapest in the state', 'size:green-goods-blaine:28', '==', 'stateCheapestSize:28'],
-      ['Green Goods ounce ladder still descends per gram', 'pergram:green-goods-blaine:28', '<', 'pergram:green-goods-blaine:14'],
-      ['Green Goods Blaine edibles run over the state median', 'cat:green-goods-blaine:edible', '>', 'stateCat:edible'],
-      ['Green Goods Blaine tinctures run over the state median', 'cat:green-goods-blaine:tincture', '>', 'stateCat:tincture'],
-      ['Green Goods Blaine tinctures are no longer double the market', 'cat:green-goods-blaine:tincture', '<', 80],
-      ['Green Goods Blaine carts sit level with the state median, not well over it', 'cat:green-goods-blaine:cartridge', '<=', 70],
-      ['Green Goods Blaine concentrates sit at or under the state median', 'cat:green-goods-blaine:concentrate', '<=', 'stateCat:concentrate'],
-      ['Green Goods still barely stocks drinks', 'catN:green-goods-blaine:beverage', '<', 5],
-      ['Loon Leaf is still the best rated shop in Blaine', 'rating:loon-leaf', '>', 'rating:lucid-leaf-2'],
-      ['Green Goods still has the most reviews in town', 'reviews:green-goods-blaine', '>', 'reviews:loon-leaf'],
+      ['The quarter costs less per gram than the eighth', 'pergram:green-goods-blaine:7', '<', 'pergram:green-goods-blaine:3.5'],
+      ['The half ounce costs less per gram than the quarter', 'pergram:green-goods-blaine:14', '<', 'pergram:green-goods-blaine:7'],
+      ['The ounce costs more per gram than the half ounce', 'pergram:green-goods-blaine:28', '>', 'pergram:green-goods-blaine:14'],
+      ['Blaine is above the lowest statewide ounce median', 'size:green-goods-blaine:28', '>', 'stateCheapestSize:28'],
+      ['Blaine cartridges run below the state median', 'cat:green-goods-blaine:cartridge', '<', 'stateCat:cartridge'],
+      ['Blaine edibles run above the state median', 'cat:green-goods-blaine:edible', '>', 'stateCat:edible'],
+      ['Blaine tinctures run above the state median', 'cat:green-goods-blaine:tincture', '>', 'stateCat:tincture'],
+      ['Too few concentrate prices for a median', 'catN:green-goods-blaine:concentrate', '<', 3],
+      ['Too few drink prices for a median', 'catN:green-goods-blaine:beverage', '<', 3],
     ],
     body: `
-<p>Blaine has three licensed dispensaries, which is more than most suburbs its size. One of them publishes a deep menu we can read every day. The other two publish nothing we can read at all right now, and one of those two was readable as recently as a few weeks ago.</p>
-<p>So this guide is shorter than it was in the autumn, on purpose. We have pulled every price we used to quote for Blaine Dispensary, because its menu has gone dark again and quoting a shop's last known prices as though they were today's is the one thing this site is not willing to do. What is left is one shop we can stand behind completely, two phone numbers, and a genuinely good reason to live up here if you buy flower in bulk.</p>
+<p>Three shops show up on the <a href="/blaine-cannabis-dispensaries/">Blaine map</a>. We have {{listings:green-goods-blaine|189}} priced listings for Green Goods at 672 County Highway 10. We don’t have current prices for Blaine Dispensary at 1536 NE 125th Avenue or Loon Leaf at 8700 University Avenue NE. A blank spot on our map tells you about our coverage. Either shop could have the same product for less.</p>
 
-<h2>The three shops</h2>
-<p><strong>Green Goods Blaine</strong>, 672 County Highway 10, (763) 400-4777, 10am to 8pm. Medical and adult-use, part of the eight location Green Goods chain. It has {{reviews:green-goods-blaine|around 940}} Google reviews at a {{rating:green-goods-blaine|4.4}} average, the most reviews and the lowest rating of the three, which usually just means it has been open the longest. Deepest menu in town at {{listings:green-goods-blaine|close to 200}} priced listings.</p>
-<p><strong>Blaine Dispensary</strong>, 1536 NE 125th Avenue, (763) 703-4202, 10am to 9pm, {{reviews:lucid-leaf-2|about 90}} reviews at a {{rating:lucid-leaf-2|4.8}} average. Independent, online ordering, and open latest in town, which on a weeknight is the most useful thing about it. Its menu went dark in the autumn, came back for a few weeks, and has gone dark again, so we have no prices for it today. It is well liked and it is open late. Call it.</p>
-<p><strong>Loon Leaf</strong>, 8700 University Ave NE, (763) 215-8828, 10am to 6pm, {{reviews:loon-leaf|about 140}} reviews at a {{rating:loon-leaf|4.9}} average. Best rated shop in Blaine and the one we have never been able to price. It closes at six, earlier than anywhere else in town, so it is the easiest one to accidentally drive to after work and find shut.</p>
-<p>Geography matters. Green Goods and Loon Leaf are less than a mile apart on the west side near Highway 10. Blaine Dispensary is about six miles east. All three are on our <a href="/blaine-cannabis-dispensaries/">Blaine dispensary page</a>.</p>
-
-<h2>Flower: the eighth here is no longer the bargain</h2>
-<p>Green Goods runs a median eighth of {{eighth:green-goods-blaine|$50}} across {{eighthN:green-goods-blaine|18}} listings, against a statewide median eighth of {{stateEighth|$50}}. When we first wrote this guide that number was $41.89 and a genuine discount. It is now level with the market, so the eighth is not the reason to shop here. The reason is further up the board, and we would rather update this paragraph than leave a discount on the page that the shelf stopped offering.</p>
-<p>We cannot tell you today whether either of the other two shops in town beats it, and we are not going to guess from an old menu. Live numbers are on <a href="/cheapest-flower-blaine/">cheapest flower in Blaine</a>, and the reason not to shop by the THC number on the label is in <a href="/blog/thc-percentage-myth-minnesota/">the THC percentage myth</a>.</p>
-
-<h2>The cheapest ounce in the state is sitting in Blaine</h2>
-<p>This is the find, and it has held steady all autumn while everything else in this guide moved. Green Goods Blaine's size ladder runs {{size:green-goods-blaine:3.5|$41.89}} for an eighth, {{size:green-goods-blaine:7|$70}} for a seven gram, {{size:green-goods-blaine:14|$120}} for a half ounce and {{size:green-goods-blaine:28|$220}} for a full ounce.</p>
-<p>Per gram that is {{pergram:green-goods-blaine:3.5|$14.29}}, then {{pergram:green-goods-blaine:7|$10.00}}, then {{pergram:green-goods-blaine:14|$8.57}}, then {{pergram:green-goods-blaine:28|$7.86}}. That last number ties for the lowest ounce price at any dispensary in Minnesota we can price, across every shop with enough ounce listings to measure. Buying one ounce instead of eight separate eighths cuts nearly half off what you pay per gram, which is a steeper volume discount than most Minnesota shops offer at any size. Because the eighth here went up while the ounce held, that gap is wider now than it was in the autumn, not narrower.</p>
-<p>One honest asterisk. Green Goods charges the same {{size:green-goods-blaine:28|$220}} at all eight of its Minnesota locations, so this is a chain price rather than a Blaine price. Nobody should drive across the metro for it. The point is that if you already live up here, the cheapest flower in the state by volume is a few minutes away.</p>
-<p>Only buy the ounce if you will actually get through it, which means reading the <a href="/blog/how-to-store-cannabis-minnesota/">storage guide</a> first, especially heading into furnace season.</p>
-
-<h2>What else is worth buying there, shelf by shelf</h2>
-<p>A chain is never cheap across the board, and this one is a clean example. Same store, same sign, same day, and the shelves land all over the market.</p>
+<h2>Where the price per gram turns around</h2>
+<p>At Green Goods the median eighth is {{eighth:green-goods-blaine|$50}} across {{eighthN:green-goods-blaine|16}} listings. The Minnesota median rounds to {{stateEighth|$50}}. The interesting part starts one size up.</p>
 <ul>
-  <li><strong>Pre-rolls: yes.</strong> {{catN:green-goods-blaine:pre-roll|14}} listings at a {{cat:green-goods-blaine:pre-roll|$12}} median against {{stateCat:pre-roll|$20}} statewide. That is the best value in the store after the ounce. <a href="/blog/pre-rolls-minnesota/">The pre-roll guide</a> covers what separates a good one from a bad one.</li>
-  <li><strong>Concentrates: quietly yes.</strong> {{cat:green-goods-blaine:concentrate|$65}} against {{stateCat:concentrate|$70}} statewide. It was level with the market in the autumn and has drifted under it. Thin shelf at {{catN:green-goods-blaine:concentrate|8}} listings, so check before you drive. <a href="/blog/concentrates-dabs-minnesota/">What dabs actually are</a>.</li>
-  <li><strong>Cartridges: level.</strong> {{cat:green-goods-blaine:cartridge|$65}} across {{catN:green-goods-blaine:cartridge|34}} listings against a {{stateCat:cartridge|$64.97}} state median. Dead on the market, so buy one if you need one and do not cross town for it. <a href="/blog/vape-cartridges-minnesota/">The cart guide</a>.</li>
-  <li><strong>Edibles: no.</strong> {{cat:green-goods-blaine:edible|$26}} across {{catN:green-goods-blaine:edible|49}} listings against {{stateCat:edible|$22.50}} statewide. Not outrageous, but you can do better a few miles away. <a href="/blog/edibles-dosing-guide-minnesota/">Start with the dosing guide</a> if edibles are new to you.</li>
-  <li><strong>Tinctures: no, though it has improved.</strong> {{cat:green-goods-blaine:tincture|$59}} against {{stateCat:tincture|$49}} statewide. That shelf was running at over double the market earlier in the year and has come most of the way back, which is worth knowing if you wrote it off. Still over the middle. <a href="/blog/cannabis-tinctures-minnesota/">What tinctures are for</a>.</li>
-  <li><strong>Drinks: barely a shelf.</strong> {{catN:green-goods-blaine:beverage|two}} listings we can price. If a <a href="/blog/thc-drinks-minnesota/">THC drink</a> is the errand, this is not the shop.</li>
+  <li>An eighth works out to {{pergram:green-goods-blaine:3.5|$14.29}} a gram.</li>
+  <li>A quarter at {{size:green-goods-blaine:7|$70}} comes to {{pergram:green-goods-blaine:7|$10.00}} a gram.</li>
+  <li>A half ounce at {{size:green-goods-blaine:14|$120}} comes to {{pergram:green-goods-blaine:14|$8.57}} a gram.</li>
+  <li>An ounce at {{size:green-goods-blaine:28|$275}} comes to {{pergram:green-goods-blaine:28|$9.82}} a gram.</li>
 </ul>
+<p>That puts the half ounce lowest per gram among those four sizes. Even at the same shop, the ounce can draw from a different set of strains. For a particular jar, compare the price on the label with twice the price of the matching half ounce. Our <a href="/cheapest-flower-blaine/">Blaine flower page</a> shows the individual listings.</p>
+<p>The lowest ounce median we can measure at any Minnesota shop is {{stateCheapestSize:28|$220}}. The Blaine ounce sits above that figure.</p>
 
-<h2>The two shops we cannot price, and why we say so</h2>
-<p>Loon Leaf has never published anything we can read. Its {{rating:loon-leaf|4.9}} across {{reviews:loon-leaf|143}} reviews is the best rating in Blaine by a clear margin, and people do not leave that score for a shop that overcharges them, but a rating is not a price. Call them.</p>
-<p>Blaine Dispensary is the harder case, because we did have its menu and now we do not. It went dark in the autumn, came back for a few weeks, and has gone again. We could have left its old numbers on this page with a note. We took them off instead, and the reason is worth stating plainly: a price with a disclaimer next to it is still a price, and people act on it. A shop that stopped publishing is a shop we cannot help you compare, and pretending otherwise would cost you a drive.</p>
-<p>This is not unique to Blaine. Fewer than half the {{shopCount|146}} licensed dispensaries we track publish a menu we can read at all, and a batch of them went quiet in the middle of November for reasons on the platform side rather than anything the shops themselves did. Where that has happened, you will find a phone number here instead of a number with a dollar sign. If either shop starts publishing again, it will show up on the <a href="/blaine-cannabis-dispensaries/">Blaine page</a> within a day and in this guide the week after.</p>
-
-<h2>Ten minutes gets you a lot more</h2>
-<p>Blaine sits in the densest cluster of dispensaries outside Minneapolis. <a href="/fridley-cannabis-dispensaries/">Fridley</a> is under two miles south with two shops, <a href="/anoka-cannabis-dispensaries/">Anoka</a> is seven miles west, and <a href="/brooklyn-park-cannabis-dispensaries/">Brooklyn Park</a> is five miles southwest with Urban Green and a RISE, which we covered in the <a href="/blog/brooklyn-park-dispensaries-minnesota/">Brooklyn Park guide</a>. Mounds View and New Brighton each add one within a few miles.</p>
-<p>Twenty of the dispensaries we track sit within ten miles of Blaine, so comparison shopping costs you almost nothing up here. That is where the <a href="/weed-deals-twin-cities/">deals page</a>, <a href="/open-now/">open now</a> and the <a href="/cheapest-cannabis-twin-cities/">cheapest cannabis tracker</a> earn their keep, and it is the opposite of the <a href="/blog/mankato-dispensaries-minnesota/">two shop towns</a> where you take what you get.</p>
-
-<h2>The short version</h2>
-<p>Flower, pre-rolls and concentrates at Green Goods, and buy the ounce if you will genuinely finish it, because it ties for the cheapest in Minnesota. Carts there are level with the market, so buy one if you need one. Skip its edibles and tinctures and buy those at one of the twenty dispensaries within ten miles of here. Call Loon Leaf and Blaine Dispensary rather than trusting any published price for either, ours included, because we are not publishing one. Check the <a href="/blaine-cannabis-dispensaries/">Blaine page</a> the morning you go, and the <a href="/tax-calculator/">tax calculator</a> before you decide what you can afford.</p>
+<h2>Where a median helps and where it falls short</h2>
+<p>Cartridges run {{cat:green-goods-blaine:cartridge|$62.83}} across {{catN:green-goods-blaine:cartridge|57}} listings, below the statewide {{stateCat:cartridge|$64.99}}. Pre-rolls run {{cat:green-goods-blaine:pre-roll|$30}} against {{stateCat:pre-roll|$17.94}} statewide. Edibles at {{cat:green-goods-blaine:edible|$30}} and tinctures at {{cat:green-goods-blaine:tincture|$49}} both run above their statewide medians of {{stateCat:edible|$20.38}} and {{stateCat:tincture|$42}}. Pack size can change each of those comparisons.</p>
+<p>We need three prices to report a median. The concentrate count is {{catN:green-goods-blaine:concentrate|2}} and the drink count is {{catN:green-goods-blaine:beverage|1}}. Neither clears that bar. If you’re comparing a specific item across town, check the shop’s menu for the exact weight and package count.</p>
 `,
     related: [
       { href: '/blaine-cannabis-dispensaries/', label: 'Blaine dispensaries' },
@@ -1842,68 +1762,43 @@ module.exports = [
 
   {
     slug: 'luverne-dispensaries-minnesota',
-    title: 'Luverne dispensaries: four shops in a town of 5,000, and not one of them is cheap on flower',
-    dek: 'Minnesota’s far southwest corner has four licensed dispensaries inside a few blocks. Three publish menus we can read, and the pattern is strange: the cheapest carts in town, a five dollar edible shelf, and flower that costs more than it does in the metro.',
+    title: 'Luverne dispensaries and the three menus we can compare',
+    dek: 'Coastless has the lower median eighth. The Flower Shop has the lower cartridge price. At High Fidelity the low end of the edible menu tells only part of the story.',
     date: '2026-11-23',
-    updated: '2026-11-23',
+    updated: '2026-12-13',
     category: 'Buying smart',
-    read: 7,
+    read: 2,
     claims: [
-      ['High Fidelity edible shelf still starts at or under $5', 'catLo:high-fidelity:edible', '<=', 5],
-      ['High Fidelity still lists a deep edible shelf', 'catN:high-fidelity:edible', '>=', 20],
-      ['Coastless is the cheapest of the three on eighths', 'eighth:high-fidelity', '>', 'eighth:coastless'],
-      ['Flower Shop is no dearer than High Fidelity on eighths', 'eighth:the-flower-shop-mn-llc', '<=', 'eighth:high-fidelity'],
-      ['the Luverne ounce costs well over the cheapest in the state', 'size:the-flower-shop-mn-llc:28', '>', 'stateCheapestSize:28'],
-      ['Flower Shop size ladder still pays per gram', 'pergram:the-flower-shop-mn-llc:28', '<', 'pergram:the-flower-shop-mn-llc:3.5'],
-      ['Flower Shop has the deepest menu in town', 'listings:the-flower-shop-mn-llc', '>', 'listings:high-fidelity'],
-      ['High Fidelity is cheapest in town on carts', 'cat:high-fidelity:cartridge', '<', 'cat:coastless:cartridge'],
-      ['High Fidelity carts beat the state median', 'cat:high-fidelity:cartridge', '<', 'stateCat:cartridge'],
-      ['High Fidelity drinks sit under the state middle', 'cat:high-fidelity:beverage', '<', 'stateCat:beverage'],
-      ['Coastless is at or under High Fidelity on concentrates', 'cat:coastless:concentrate', '<=', 'cat:high-fidelity:concentrate'],
-      ['Coastless concentrates beat the state median', 'cat:coastless:concentrate', '<', 'stateCat:concentrate'],
-      ['High Fidelity concentrates now run over the state median', 'cat:high-fidelity:concentrate', '>', 'stateCat:concentrate'],
-      ['Coastless undercuts High Fidelity on concentrates by at least ten dollars', 'gap:coastless:high-fidelity:concentrate', '>=', 10],
-      ['High Fidelity and The Flower Shop still match on pre-rolls', 'cat:high-fidelity:pre-roll', '==', 'cat:the-flower-shop-mn-llc:pre-roll'],
-      ['Coastless still the dearest in town on pre-rolls', 'cat:coastless:pre-roll', '>', 'cat:high-fidelity:pre-roll'],
+      ['High Fidelity edible minimum falls below its median', 'catLo:high-fidelity:edible', '<', 'cat:high-fidelity:edible'],
+      ['The Flower Shop edibles run below High Fidelity', 'cat:the-flower-shop-mn-llc:edible', '<', 'cat:high-fidelity:edible'],
+      ['Coastless edibles run below High Fidelity', 'cat:coastless:edible', '<', 'cat:high-fidelity:edible'],
+      ['Coastless eighths run below High Fidelity', 'eighth:coastless', '<', 'eighth:high-fidelity'],
+      ['The Flower Shop and High Fidelity tie on eighths', 'eighth:the-flower-shop-mn-llc', '==', 'eighth:high-fidelity'],
+      ['The Flower Shop quarter beats eighth per gram', 'pergram:the-flower-shop-mn-llc:7', '<', 'pergram:the-flower-shop-mn-llc:3.5'],
+      ['The Flower Shop half ounce beats quarter per gram', 'pergram:the-flower-shop-mn-llc:14', '<', 'pergram:the-flower-shop-mn-llc:7'],
+      ['The Flower Shop ounce beats half ounce per gram', 'pergram:the-flower-shop-mn-llc:28', '<', 'pergram:the-flower-shop-mn-llc:14'],
+      ['The Flower Shop ounce exceeds the lowest state shop median', 'size:the-flower-shop-mn-llc:28', '>', 'stateCheapestSize:28'],
+      ['The Flower Shop cartridges run below High Fidelity', 'cat:the-flower-shop-mn-llc:cartridge', '<', 'cat:high-fidelity:cartridge'],
+      ['High Fidelity cartridges run below Coastless', 'cat:high-fidelity:cartridge', '<', 'cat:coastless:cartridge'],
+      ['The Flower Shop and High Fidelity tie on pre-rolls', 'cat:high-fidelity:pre-roll', '==', 'cat:the-flower-shop-mn-llc:pre-roll'],
+      ['Coastless pre-rolls run higher', 'cat:coastless:pre-roll', '>', 'cat:high-fidelity:pre-roll'],
+      ['The Flower Shop lists fewer concentrates than Coastless', 'catN:the-flower-shop-mn-llc:concentrate', '<', 'catN:coastless:concentrate'],
+      ['The Flower Shop lists fewer concentrates than High Fidelity', 'catN:the-flower-shop-mn-llc:concentrate', '<', 'catN:high-fidelity:concentrate'],
     ],
     body: `
-<p>Luverne sits in the far southwest corner of Minnesota, about half an hour east of Sioux Falls on I-90, with fewer than 5,000 people in it. It has four licensed cannabis dispensaries. That is more than Mankato, more than Rochester, and the same number as Rochester and Winona put together.</p>
-<p>Three of the four publish menus we can read, and they are genuinely different shops rather than three versions of the same one. One of them runs a five dollar edible shelf that is hard to beat anywhere outstate. None of them is anywhere near the cheapest on flower. Knowing which is which is worth a few minutes before you park.</p>
+<p>Our <a href="/luverne-cannabis-dispensaries/">Luverne directory</a> includes four shops. We have {{listings:high-fidelity|170}} priced listings for High Fidelity on West Main Street, {{listings:coastless|279}} for Coastless on South Kniss Avenue and {{listings:the-flower-shop-mn-llc|264}} for The Flower Shop. We don’t have current prices for Green Grass, so the comparisons here cover those first three menus.</p>
 
-<h2>The four shops</h2>
-<p><strong>High Fidelity</strong>, 206 W Main St, (507) 220-5712, 10am to 9pm. {{reviews:high-fidelity|around 120}} Google reviews at a {{rating:high-fidelity|4.8}} average, with {{listings:high-fidelity|about 150}} priced listings.</p>
-<p><strong>Coastless</strong>, 1202 South Kniss Avenue, (507) 935-4030, 10am to 9pm. {{reviews:coastless|about 130}} reviews at a {{rating:coastless|4.8}} average and {{listings:coastless|roughly 120}} listings. Kniss Avenue is Highway 75, so this one is the easy in and out if you are passing through.</p>
-<p><strong>The Flower Shop MN</strong>, 706 S Kniss Avenue, (507) 283-7870, 10am to 9pm. {{reviews:the-flower-shop-mn-llc|about 110}} reviews at a {{rating:the-flower-shop-mn-llc|4.7}} average and {{listings:the-flower-shop-mn-llc|well over 200}} priced listings, which is the deepest menu in town by a wide margin.</p>
-<p><strong>Green Grass</strong>, 206 W Main Street, (507) 283-4220. Licensed, and that is about all we can tell you. It publishes nothing we can price and has a single Google review, and its address is the same one High Fidelity uses, which usually means a shared building or a license in transition. Call before you count on it.</p>
-<p>All three readable shops close at nine, which is late for a town this size and a real convenience if you are driving in from out of county. Live hours are on our <a href="/luverne-cannabis-dispensaries/">Luverne dispensary page</a> and <a href="/open-now/">open now</a>.</p>
+<h2>The low end and the middle</h2>
+<p>The first price you see when you sort <a href="/cheapest-edible-luverne/">Luverne edibles</a> from low to high can give a very different impression from the middle of a menu. At High Fidelity the lowest price we see is {{catLo:high-fidelity:edible|$5}}. The median across {{catN:high-fidelity:edible|44}} listings is {{cat:high-fidelity:edible|$24}}.</p>
+<p>The Flower Shop has an edible median of {{cat:the-flower-shop-mn-llc:edible|$16}} and Coastless comes in at {{cat:coastless:edible|$20}}. Both are lower than the High Fidelity median. Check how many pieces come in each package before comparing individual listings.</p>
 
-<h2>The cheap end of the edible shelf is genuinely cheap</h2>
-<p>High Fidelity lists {{catN:high-fidelity:edible|more than forty}} edibles, running from {{catLo:high-fidelity:edible|$5}} at the bottom up to {{catHi:high-fidelity:edible|$55}} at the top. A large block of that shelf sits right on the floor: low dose gummies and single servings at five dollars apiece, against a statewide median edible of {{stateCat:edible|$20}}. If you want to try something without putting twenty dollars behind it, that is the cheapest entry point we have found outstate.</p>
-<p>One caveat, and it belongs to us rather than to the shop. High Fidelity's menu reaches us in pieces. Most days the only shelf that comes through is the edibles, and the rest of the store arrives in a full sweep every week or two. The five dollar end we see every single day and trust completely. Any median we print for this shop can shift depending on how much of the store was visible that morning, so treat the middle of its range as a direction and not a quote. The number you should actually shop on is the live one on <a href="/cheapest-edible-luverne/">cheapest edibles in Luverne</a>.</p>
-<p>The other two shops are steadier to quote. The Flower Shop sits at a {{cat:the-flower-shop-mn-llc:edible|$16}} median and Coastless at {{cat:coastless:edible|$20}}, which is exactly the state middle. If you have not bought edibles before, read <a href="/blog/edibles-dosing-guide-minnesota/">the dosing guide</a> first. A five dollar gummy is only a bargain if you take the right amount of it.</p>
+<h2>How flower prices change with weight</h2>
+<p>Coastless has the lowest median eighth of the three at {{eighth:coastless|$45}}. High Fidelity and The Flower Shop tie at {{eighth:high-fidelity|$50}}. The statewide median rounds to {{stateEighth|$50}}.</p>
+<p>The Flower Shop gives us four sizes to compare. An eighth works out to {{pergram:the-flower-shop-mn-llc:3.5|$14.29}} a gram. The quarter at {{size:the-flower-shop-mn-llc:7|$85}} comes to {{pergram:the-flower-shop-mn-llc:7|$12.14}} a gram, the half ounce at {{size:the-flower-shop-mn-llc:14|$165}} comes to {{pergram:the-flower-shop-mn-llc:14|$11.79}} and the ounce at {{size:the-flower-shop-mn-llc:28|$300}} comes to {{pergram:the-flower-shop-mn-llc:28|$10.71}}. The unit price drops each time, though the ounce still runs above the lowest shop median we can measure statewide, {{stateCheapestSize:28|$220}}. The <a href="/cheapest-flower-luverne/">flower listings</a> show the individual prices behind those figures.</p>
 
-<h2>Flower is where Luverne stops being a bargain</h2>
-<p>Nobody here is cheap on flower. Coastless runs a median eighth of {{eighth:coastless|$45}}, and both The Flower Shop and High Fidelity sit at {{eighth:high-fidelity|$50}}. The state median eighth is {{stateEighth|$50}}, so one shop in town comes in five dollars under the middle of the market and the other two sit exactly on it. For flower, Coastless is the answer and it is not a close call.</p>
-<p>Buying bigger is the one flower move that pays here, and only one shop lets you make it. The Flower Shop is the only dispensary in town with a full size ladder: {{size:the-flower-shop-mn-llc:3.5|$50}} for an eighth, {{size:the-flower-shop-mn-llc:7|$85}} for a quarter, {{size:the-flower-shop-mn-llc:14|$165}} for a half ounce and {{size:the-flower-shop-mn-llc:28|$300}} for an ounce. Per gram that is {{pergram:the-flower-shop-mn-llc:3.5|$14.29}}, then {{pergram:the-flower-shop-mn-llc:7|$12.14}}, then {{pergram:the-flower-shop-mn-llc:14|$11.79}}, then {{pergram:the-flower-shop-mn-llc:28|$10.71}}. Every step up genuinely pays, which is more than a lot of Minnesota shops offer.</p>
-<p>It is also an expensive ounce. The cheapest ounce at any dispensary in Minnesota we can price is {{stateCheapestSize:28|$220}}, so Luverne's best ounce costs most of a hundred dollars more than the state's best. There is no fix for that from here. The nearest Minnesota dispensary of any kind is in Pipestone, 24 miles north, and it publishes no prices either. The nearest shop with a menu we can read is about 85 miles away. Isolation is the whole explanation for the flower pricing, and it is worth understanding rather than resenting. Live numbers are on <a href="/cheapest-flower-luverne/">cheapest flower in Luverne</a>.</p>
-
-<h2>Then the shops swap places again</h2>
-<p>On most of what is not flower, the ranking changes shop by shop, which is the real argument for not just defaulting to whichever one you drove past.</p>
-<ul>
-  <li><strong>Cartridges:</strong> High Fidelity, and by a clear margin. {{catN:high-fidelity:cartridge|Twenty odd}} listings at a {{cat:high-fidelity:cartridge|$60}} median, against Coastless at {{cat:coastless:cartridge|$70}} and The Flower Shop at {{cat:the-flower-shop-mn-llc:cartridge|$75}}. The state median is {{stateCat:cartridge|$65}}, so one shop here sits under the market and two sit over it.</li>
-  <li><strong>Drinks:</strong> High Fidelity again, {{catN:high-fidelity:beverage|thirteen}} listings at {{cat:high-fidelity:beverage|$5}} against a {{stateCat:beverage|$7}} state middle. The Flower Shop carries the deepest drinks shelf in town at {{catN:the-flower-shop-mn-llc:beverage|25}} listings, but prices them at {{cat:the-flower-shop-mn-llc:beverage|$8}}.</li>
-  <li><strong>Concentrates: Coastless, and it is no longer close.</strong> Coastless lists {{catN:coastless:concentrate|24}} at {{cat:coastless:concentrate|$55}}, under the {{stateCat:concentrate|$65}} state median, while High Fidelity has moved up to {{cat:high-fidelity:concentrate|$75}}, over it. These two were priced level on this shelf a fortnight ago and are now {{gap:coastless:high-fidelity:concentrate|$20}} apart, which is the fastest reversal in this guide.</li>
-  <li><strong>Pre-rolls:</strong> High Fidelity and The Flower Shop both land at {{cat:high-fidelity:pre-roll|$16}}, a dollar under the {{stateCat:pre-roll|$17}} state median. Coastless is the outlier at {{cat:coastless:pre-roll|$24}}, which makes it the one shelf where it is clearly the wrong stop.</li>
-  <li><strong>Tinctures and topicals:</strong> Thin everywhere. The Flower Shop is the only shop in town with enough tinctures for us to put a median on, at {{cat:the-flower-shop-mn-llc:tincture|$50}}. Topicals we cannot price at any of the three. Call rather than drive.</li>
-</ul>
-<p>What you are actually buying in each of those is in the <a href="/blog/vape-cartridges-minnesota/">cartridge guide</a>, <a href="/blog/thc-drinks-minnesota/">the drinks guide</a>, <a href="/blog/concentrates-dabs-minnesota/">concentrates explained</a> and <a href="/blog/pre-rolls-minnesota/">the pre-roll guide</a>.</p>
-
-<h2>If you are coming from across the border</h2>
-<p>A good share of why a town this size supports four dispensaries is that it sits half an hour from Sioux Falls on the interstate, and South Dakota has no adult-use market. So we will say the unglamorous part plainly: buying legally in Minnesota is straightforward, and carrying it back across a state line is a separate problem that Minnesota law cannot help you with. We wrote up what actually applies in <a href="/blog/traveling-with-cannabis-minnesota/">traveling with cannabis</a>, and the Minnesota rules themselves are on <a href="/minnesota-cannabis-laws/">the laws page</a>.</p>
-<p>If you are shopping Luverne as a visitor rather than a local, the <a href="/blog/first-time-dispensary-guide-minnesota/">first time guide</a> covers the ID and the counter conversation, and the <a href="/tax-calculator/">tax calculator</a> tells you what the shelf price actually becomes.</p>
-
-<h2>The short version</h2>
-<p>Carts and drinks at High Fidelity, plus the five dollar edible shelf, which is the cheapest entry point we have found outstate. Eighths and concentrates at Coastless, which has taken a clear lead on concentrates since this guide first ran. Anything bigger than an eighth at The Flower Shop, the only shop in town selling flower by the quarter, half and ounce, and the deepest menu in Luverne besides. Nobody in Luverne is cheap on flower and the ounce here costs real money, so if you are driving through on I-90 anyway, that is the purchase to make somewhere else. Call Green Grass rather than trusting any price for it, ours included. Check the <a href="/luverne-cannabis-dispensaries/">Luverne page</a> the morning you go.</p>
+<h2>Where the order changes</h2>
+<p>Cartridges run {{cat:the-flower-shop-mn-llc:cartridge|$60}} at The Flower Shop, {{cat:high-fidelity:cartridge|$65}} at High Fidelity and {{cat:coastless:cartridge|$70}} at Coastless. That puts The Flower Shop lowest among these three. The statewide figure is {{stateCat:cartridge|$64.99}}. Package weight matters more than a few cents either way, as the <a href="/blog/vape-cartridges-minnesota/">cartridge guide</a> explains.</p>
+<p>For pre-rolls, High Fidelity and The Flower Shop tie at {{cat:high-fidelity:pre-roll|$16}}. Coastless runs higher at {{cat:coastless:pre-roll|$24}}. Concentrates go in a different order again, {{cat:the-flower-shop-mn-llc:concentrate|$35}} at The Flower Shop across {{catN:the-flower-shop-mn-llc:concentrate|3}} listings, {{cat:coastless:concentrate|$55}} at Coastless across {{catN:coastless:concentrate|25}} and {{cat:high-fidelity:concentrate|$70}} at High Fidelity across {{catN:high-fidelity:concentrate|11}}. The Flower Shop has the fewest listings here, so a single change can move its median quickly.</p>
 `,
     related: [
       { href: '/luverne-cannabis-dispensaries/', label: 'Luverne dispensaries' },
@@ -1914,70 +1809,43 @@ module.exports = [
 
   {
     slug: 'st-cloud-dispensaries-minnesota',
-    title: 'St. Cloud dispensaries: two shops at one address, and the cheap shelves are 20 miles out of town',
-    dek: 'Minnesota’s third largest metro has two licensed dispensaries sharing a street address, and only one of them publishes a price. Here is what it is good at, what it badly is not, and which drive actually pays.',
+    title: 'St. Cloud dispensaries and the menus along I-94',
+    dek: 'St. Cloud and Monticello have the same median eighth. The comparison changes when you look at ounces, cartridges or the drinks cooler.',
     date: '2026-11-30',
-    updated: '2026-11-30',
+    updated: '2026-12-13',
     category: 'Buying smart',
-    read: 7,
+    read: 2,
     claims: [
-      ['the shop with no menu has more reviews than the one with a menu', 'reviews:waabigwan-mashkiki-saint-cloud', '>', 'reviews:leafline-labs-st-cloud'],
-      ['RISE St. Cloud flower sits at or under the state median eighth', 'eighth:leafline-labs-st-cloud', '<=', 'stateEighth'],
-      ['RISE St. Cloud still lists a single can at or under the state median drink price', 'catLo:leafline-labs-st-cloud:beverage', '<=', 'stateCat:beverage'],
-      ['RISE St. Cloud is not the cheapest eighth in the state', 'eighth:leafline-labs-st-cloud', '>', 'stateCheapestSize:3.5'],
-      ['the size ladder pays at every step: quarter beats eighth', 'pergram:leafline-labs-st-cloud:7', '<', 'pergram:leafline-labs-st-cloud:3.5'],
-      ['the size ladder pays at every step: half ounce beats quarter', 'pergram:leafline-labs-st-cloud:14', '<', 'pergram:leafline-labs-st-cloud:7'],
-      ['the size ladder pays at every step: ounce beats half ounce', 'pergram:leafline-labs-st-cloud:28', '<', 'pergram:leafline-labs-st-cloud:14'],
-      ['RISE St. Cloud runs over the state median on edibles', 'cat:leafline-labs-st-cloud:edible', '>', 'stateCat:edible'],
-      ['RISE St. Cloud runs over the state median on pre-rolls', 'cat:leafline-labs-st-cloud:pre-roll', '>', 'stateCat:pre-roll'],
-      ['tinctures are the one non-flower shelf that beats the market here', 'cat:leafline-labs-st-cloud:tincture', '<', 'stateCat:tincture'],
-      ['Becker is cheaper than St. Cloud on edibles', 'cat:great-cannabis-llc:edible', '<', 'cat:leafline-labs-st-cloud:edible'],
-      ['Becker carries a deeper edible shelf than St. Cloud', 'catN:great-cannabis-llc:edible', '>', 'catN:leafline-labs-st-cloud:edible'],
-      ['St. Cloud carts run over the state median', 'cat:leafline-labs-st-cloud:cartridge', '>', 'stateCat:cartridge'],
-      ['Becker carts run over the state median', 'cat:great-cannabis-llc:cartridge', '>', 'stateCat:cartridge'],
-      ['Monticello carts sit at or over the state median', 'cat:altitude-dispensary:cartridge', '>=', 'stateCat:cartridge'],
-      ['St. Michael carts run over the state median', 'cat:the-cannabis-co:cartridge', '>', 'stateCat:cartridge'],
-      ['Monticello flower costs more than St. Cloud flower', 'eighth:altitude-dispensary', '>', 'eighth:leafline-labs-st-cloud'],
-      ['St. Michael flower costs more than St. Cloud flower', 'eighth:the-cannabis-co', '>', 'eighth:leafline-labs-st-cloud'],
-      ['St. Michael drinks sit under the state middle', 'cat:the-cannabis-co:beverage', '<', 'stateCat:beverage'],
+      ['Waabigwan Mashkiki has more reviews than RISE', 'reviews:waabigwan-mashkiki-saint-cloud', '>', 'reviews:leafline-labs-st-cloud'],
+      ['St. Cloud and Monticello eighths tie', 'eighth:leafline-labs-st-cloud', '==', 'eighth:altitude-dispensary'],
+      ['St. Cloud ounces run lower than Monticello', 'size:leafline-labs-st-cloud:28', '<', 'size:altitude-dispensary:28'],
+      ['RISE quarter beats eighth per gram', 'pergram:leafline-labs-st-cloud:7', '<', 'pergram:leafline-labs-st-cloud:3.5'],
+      ['RISE half ounce beats quarter per gram', 'pergram:leafline-labs-st-cloud:14', '<', 'pergram:leafline-labs-st-cloud:7'],
+      ['RISE ounce beats half ounce per gram', 'pergram:leafline-labs-st-cloud:28', '<', 'pergram:leafline-labs-st-cloud:14'],
+      ['Monticello cartridges run below the state median', 'cat:altitude-dispensary:cartridge', '<', 'stateCat:cartridge'],
+      ['St. Cloud cartridges run above the state median', 'cat:leafline-labs-st-cloud:cartridge', '>', 'stateCat:cartridge'],
+      ['Becker cartridges run above the state median', 'cat:great-cannabis-llc:cartridge', '>', 'stateCat:cartridge'],
+      ['St. Michael cartridges run above the state median', 'cat:the-cannabis-co:cartridge', '>', 'stateCat:cartridge'],
+      ['Lowest RISE beverage listing exceeds the state median', 'catLo:leafline-labs-st-cloud:beverage', '>', 'stateCat:beverage'],
+      ['Becker lists more edibles', 'catN:great-cannabis-llc:edible', '>', 'catN:leafline-labs-st-cloud:edible'],
+      ['Becker edible median is lower', 'cat:great-cannabis-llc:edible', '<', 'cat:leafline-labs-st-cloud:edible'],
+      ['St. Cloud tinctures run below the state median', 'cat:leafline-labs-st-cloud:tincture', '<', 'stateCat:tincture'],
+      ['St. Cloud pre-rolls run above the state median', 'cat:leafline-labs-st-cloud:pre-roll', '>', 'stateCat:pre-roll'],
     ],
     body: `
-<p>St. Cloud anchors the third largest metro area in Minnesota and it has two licensed dispensaries. Both of them list the same street address. Only one publishes prices we can read.</p>
-<p>That makes it one of the thinnest cities to shop at its size, and the honest answer for most of what you might want is that it is 20 to 35 miles south of here. But there is one thing the shop in town does genuinely well, and it is not the thing most people would guess.</p>
+<p>Two entries on the <a href="/st-cloud-cannabis-dispensaries/">St. Cloud dispensary page</a> point to 141 33rd Avenue South. RISE lists (320) 443-6250 and Waabigwan Mashkiki lists (320) 204-1555. Check the name along with the address if you’re making plans.</p>
+<p>Waabigwan Mashkiki has more Google reviews, {{reviews:waabigwan-mashkiki-saint-cloud|994}} against {{reviews:leafline-labs-st-cloud|605}} for RISE. But the only St. Cloud menu we can price is RISE, with {{listings:leafline-labs-st-cloud|338}} listings. That leaves a big hole in any citywide price comparison.</p>
 
-<h2>The two shops in town</h2>
-<p><strong>RISE Dispensary St. Cloud</strong>, 141 33rd Avenue South, (320) 443-6250, 10am to 8pm. {{reviews:leafline-labs-st-cloud|around 580}} Google reviews at a {{rating:leafline-labs-st-cloud|4.9}} average, which is the best rating of any shop in this guide, across {{listings:leafline-labs-st-cloud|roughly 250}} priced listings. One of eight RISE locations in Minnesota.</p>
-<p><strong>Waabigwan Mashkiki St. Cloud</strong>, 141 33rd Ave S, (320) 204-1555, 10am to 8pm. {{reviews:waabigwan-mashkiki-saint-cloud|nearly 1,000}} reviews at a {{rating:waabigwan-mashkiki-saint-cloud|4.7}} average. It is a tribally operated shop, and it is comfortably the most reviewed dispensary in St. Cloud, with well over half again as many reviews as the RISE. It publishes no menu we can price, so we are not going to invent one.</p>
-<p>Two licensed shops listing one address is unusual and we are not going to pretend to know exactly why. It generally means a shared building or a license in transition. The practical consequence is simple: both map pins land in the same parking lot, so if you specifically want the tribal shop, call the number above rather than trusting the pin. Both are on our <a href="/st-cloud-cannabis-dispensaries/">St. Cloud dispensary page</a>.</p>
+<h2>Where the tie ends</h2>
+<p>The median eighth is {{eighth:leafline-labs-st-cloud|$50}} at RISE St. Cloud and {{eighth:altitude-dispensary|$50}} at Altitude in Monticello. The statewide figure rounds to {{stateEighth|$50}}. Look at ounces and St. Cloud comes in lower, {{size:leafline-labs-st-cloud:28|$275}} against {{size:altitude-dispensary:28|$336}} at Altitude.</p>
+<p>At RISE the median price per gram drops at every step. It goes from {{pergram:leafline-labs-st-cloud:3.5|$14.29}} on an eighth to {{pergram:leafline-labs-st-cloud:7|$11.43}} on a quarter, {{pergram:leafline-labs-st-cloud:14|$10.71}} on a half ounce and {{pergram:leafline-labs-st-cloud:28|$9.82}} on an ounce. The <a href="/cheapest-flower-st-cloud/">St. Cloud flower page</a> shows which products make up those groups.</p>
 
-<h2>Flower: ordinary on an eighth, good if you buy bigger</h2>
-<p>RISE St. Cloud runs a median eighth of {{eighth:leafline-labs-st-cloud|$48}} against a {{stateEighth|$50}} state median. That is the market exactly, and it is worth saying plainly: buying a single eighth here saves you nothing. The cheapest median eighth in Minnesota is {{stateCheapestSize:3.5|$40}}, and more than one shop is sitting on that number, so there is real money being left on the table if an eighth at a time is how you buy.</p>
-<p>Where this shop earns its keep is the size ladder, and this is the part worth knowing. An eighth at {{size:leafline-labs-st-cloud:3.5|$48}} works out to {{pergram:leafline-labs-st-cloud:3.5|$13.71}} a gram. A quarter at {{size:leafline-labs-st-cloud:7|$80}} is {{pergram:leafline-labs-st-cloud:7|$11.43}}. A half ounce at {{size:leafline-labs-st-cloud:14|$150}} is {{pergram:leafline-labs-st-cloud:14|$10.71}}. An ounce at {{size:leafline-labs-st-cloud:28|$275}} is {{pergram:leafline-labs-st-cloud:28|$9.82}}.</p>
-<p>Every step up pays, and the whole ladder takes nearly a third off the per gram price between the eighth and the ounce. Plenty of Minnesota shops flatten out after the quarter or never publish the bigger sizes at all, so a ladder that keeps descending is worth more than a couple of dollars off a single eighth. The catch is the obvious one: only buy the ounce if you will actually finish it, which means reading <a href="/blog/how-to-store-cannabis-minnesota/">the storage guide</a> first, and that goes double once the furnace is running. Live numbers are on <a href="/cheapest-flower-st-cloud/">cheapest flower in St. Cloud</a>.</p>
+<h2>Four different cartridge menus</h2>
+<p>Altitude in <a href="/monticello-cannabis-dispensaries/">Monticello</a> has a cartridge median of {{cat:altitude-dispensary:cartridge|$60}}, below the Minnesota median of {{stateCat:cartridge|$64.99}}. The other three menus run higher than the statewide figure. RISE is at {{cat:leafline-labs-st-cloud:cartridge|$68}}, Great Cannabis in Becker at {{cat:great-cannabis-llc:cartridge|$74.99}} and The Cannabis Co. in St. Michael at {{cat:the-cannabis-co:cartridge|$72}}. Check the oil weight on the <a href="/blog/vape-cartridges-minnesota/">cartridge label</a> before comparing prices.</p>
 
-<h2>Where the shop in town stops being worth it</h2>
-<p>The same store loses most of the rest of the building, and on one shelf it loses badly.</p>
-<ul>
-  <li><strong>Pre-rolls:</strong> {{cat:leafline-labs-st-cloud:pre-roll|$25}} median across {{catN:leafline-labs-st-cloud:pre-roll|over seventy}} listings, against {{stateCat:pre-roll|$17}} statewide. This is the widest miss in the store, and it is not a coincidence that the deepest shelf in the shop is also the one priced furthest over the market. If you buy pre-rolls by the handful, buy them literally anywhere else. <a href="/blog/pre-rolls-minnesota/">The pre-roll guide</a> explains what the extra is supposed to be paying for.</li>
-  <li><strong>Edibles:</strong> {{cat:leafline-labs-st-cloud:edible|$25}} median across {{catN:leafline-labs-st-cloud:edible|about fifty}} listings, against {{stateCat:edible|$20}} statewide. A couple of dollars over the middle of the market on the shelf most people actually buy from.</li>
-  <li><strong>Carts:</strong> {{cat:leafline-labs-st-cloud:cartridge|$75}} median across {{catN:leafline-labs-st-cloud:cartridge|nearly fifty}} listings, against {{stateCat:cartridge|$65}} statewide. This is the second widest miss in the store, and driving does not fix it: Becker runs {{cat:great-cannabis-llc:cartridge|$74.99}} and St. Michael {{cat:the-cannabis-co:cartridge|$72}}, both well over the state middle, and Monticello is merely level with it at {{cat:altitude-dispensary:cartridge|$65}}. So there is no cart bargain anywhere in this corridor, only degrees of paying over the odds, which is worth knowing before you drive for one. <a href="/blog/vape-cartridges-minnesota/">The cart guide</a> covers what to look at instead of price.</li>
-  <li><strong>Drinks:</strong> {{catN:leafline-labs-st-cloud:beverage|six}} listings, and this one needs explaining because the shelf median lies. A single can runs {{catLo:leafline-labs-st-cloud:beverage|$7}}, right at the {{stateCat:beverage|$7}} state middle. The rest of what is on the shelf is ten packs and one 500mg bottle, so the middle of this particular list sits well above what a can actually costs. Fair price if you want one drink, almost nothing to choose from if you want a specific one.</li>
-  <li><strong>Tinctures:</strong> {{cat:leafline-labs-st-cloud:tincture|$35}} median against {{stateCat:tincture|$44}} statewide. This is the one non-flower shelf here that genuinely beats the market, and almost nobody thinks to look at it. See <a href="/blog/cannabis-tinctures-minnesota/">the tincture guide</a>.</li>
-</ul>
-
-<h2>The three shops worth the drive</h2>
-<p>St. Cloud sits at the top of a corridor running southeast toward the metro, and the next three dispensaries down it are all inside 35 miles. Each one beats the hometown shop at something specific.</p>
-<p><strong>Great Cannabis</strong>, 14275 Bank Street in Becker, (763) 261-5286, 11am to 8pm, about 19 miles southeast. This is the edible stop and it is not close. {{catN:great-cannabis-llc:edible|Over a hundred}} edible listings at a {{cat:great-cannabis-llc:edible|$14.99}} median, which is a deeper shelf and a better price than St. Cloud and sits under the state middle besides. Skip its carts, which run {{cat:great-cannabis-llc:cartridge|$69.99}} against a {{stateCat:cartridge|$65}} state median, though as the cart section below says, that is true of every shop in this corridor. Live numbers on the <a href="/becker-cannabis-dispensaries/">Becker page</a>.</p>
-<p><strong>Altitude Dispensary</strong>, 220 Sandberg Rd in Monticello, (612) 368-7103, about 25 miles southeast. Do not come here for flower: {{eighth:altitude-dispensary|$55}} an eighth and {{size:altitude-dispensary:28|$336}} an ounce, which is well over both the state median and the shop back home. Its edibles at {{cat:altitude-dispensary:edible|$15}} are worth a stop if you are already passing. The thing that will actually bite you is the hours. It closes at 6pm, so an after work run from St. Cloud does not work. <a href="/monticello-cannabis-dispensaries/">Monticello page</a>.</p>
-<p><strong>The Cannabis Co.</strong>, 12246 NE 42nd Street in St. Michael, (763) 267-7834, about 35 miles southeast. The drinks stop, with {{catN:the-cannabis-co:beverage|about fifty}} beverage listings at a {{cat:the-cannabis-co:beverage|$6}} median, under the {{stateCat:beverage|$7}} state middle and the deepest drinks shelf in the corridor. Also shuts at 6pm, and its flower runs {{eighth:the-cannabis-co|$55}}, so go for the cooler and nothing else. See <a href="/blog/thc-drinks-minnesota/">the drinks guide</a>.</p>
-<p>The pattern is tidy enough to remember: flower in St. Cloud if you are buying by the quarter or bigger, edibles in Becker, drinks in St. Michael, and Monticello only if you happen to be there. Two of the three close at six, which is the single most useful line in this guide. Check <a href="/open-now/">open now</a> before you commit to the drive.</p>
-
-<h2>What this corridor teaches about chain pricing</h2>
-<p>St. Cloud is a clean example of something we keep running into. One store here sits exactly on the state median for an eighth of flower and five dollars over it on pre-rolls, in the same building, under the same sign, on the same day. A chain is not cheap or expensive. It is cheap on whatever its statewide price list decided to be cheap on, and nothing about the storefront tells you which shelves those are.</p>
-<p>Which is the whole argument for checking before you go instead of picking a shop and trusting it. The <a href="/cheapest-cannabis-twin-cities/">cheapest cannabis tracker</a>, the <a href="/weed-deals-twin-cities/">deals page</a> and the <a href="/price-spread-index/">price spread index</a> exist for exactly this, and the broader version is in <a href="/blog/how-to-save-money-minnesota-dispensaries/">how to actually save money</a>. The same split shows up in the <a href="/blog/luverne-dispensaries-minnesota/">Luverne guide</a>, where the shop with the five dollar edible shelf and the cheapest carts in town is also one of the dearest on flower.</p>
-
-<h2>The short version</h2>
-<p>Buy flower at RISE St. Cloud only if you are buying a quarter or bigger, because the size ladder pays all the way up to the ounce. Buy its tinctures, which quietly beat the state median. Do not buy its pre-rolls, which are its deepest shelf and its worst value. Drive 19 miles to Becker for edibles and 35 to St. Michael for drinks, and remember that both Monticello and St. Michael lock up at six. Call Waabigwan Mashkiki directly if you want the tribal shop, because the address will not tell the two apart. The <a href="/st-cloud-cannabis-dispensaries/">St. Cloud page</a> has live hours, and the <a href="/tax-calculator/">tax calculator</a> turns a shelf price into what you actually hand over.</p>
+<h2>What a drink listing buys you</h2>
+<p>The lowest beverage price we see at RISE is {{catLo:leafline-labs-st-cloud:beverage|$18}}, above the statewide beverage median of {{stateCat:beverage|$7}}. That’s a package price. It tells us very little about what a single can costs. St. Michael has {{catN:the-cannabis-co:beverage|45}} drink listings at a median of {{cat:the-cannabis-co:beverage|$6}}. Check the number of cans in each pack.</p>
+<p>For edibles, <a href="/becker-cannabis-dispensaries/">Becker</a> has more listings and a lower median, {{cat:great-cannabis-llc:edible|$14.99}} across {{catN:great-cannabis-llc:edible|96}} against {{cat:leafline-labs-st-cloud:edible|$33}} across {{catN:leafline-labs-st-cloud:edible|47}} at RISE. Back in St. Cloud, tinctures run {{cat:leafline-labs-st-cloud:tincture|$30}}, below the statewide {{stateCat:tincture|$42}}. Pre-rolls run {{cat:leafline-labs-st-cloud:pre-roll|$24}}, above the statewide {{stateCat:pre-roll|$17.94}}. That’s why we compare one category at a time.</p>
 `,
     related: [
       { href: '/st-cloud-cannabis-dispensaries/', label: 'St. Cloud dispensaries' },
@@ -1987,85 +1855,53 @@ module.exports = [
   },
   {
     slug: 'burnsville-eagan-dispensaries-minnesota',
-    title: 'Burnsville, Eagan and Prior Lake dispensaries: one ring, three completely different flower ladders',
-    dek: 'Six shops across the south metro, and the only thing they agree on is that nobody is cheap on everything. The ounce swings $55 between the two chains, pre-rolls swing more than two to one, and one shop charges the same per gram whether you buy an eighth or a quarter.',
+    title: 'Burnsville, Eagan and Prior Lake dispensaries by package size',
+    dek: 'Burnsville and Eagan start at the same price for an eighth. A quarter tells a different story, especially once you add Prior Lake.',
     date: '2026-12-07',
-    updated: '2026-12-07',
+    updated: '2026-12-13',
     category: 'Buying smart',
-    read: 7,
+    read: 2,
     claims: [
-      ['Burnsville sits level with or just over the state median eighth', 'eighth:green-goods-burnsville', '>=', 'stateEighth'],
-      ['Eagan beats the state median eighth', 'eighth:leafline-labs-eagan', '<', 'stateEighth'],
-      ['Eagan is at or under Burnsville on the eighth', 'eighth:leafline-labs-eagan', '<=', 'eighth:green-goods-burnsville'],
-      ['Prior Lake runs over the state median eighth', 'eighth:flame-flora', '>', 'stateEighth'],
-      ['the Burnsville ounce is cheaper than the Eagan ounce', 'size:green-goods-burnsville:28', '<', 'size:leafline-labs-eagan:28'],
-      ['Burnsville ladder: the quarter beats the eighth', 'pergram:green-goods-burnsville:7', '<', 'pergram:green-goods-burnsville:3.5'],
-      ['Burnsville ladder: the half ounce beats the quarter', 'pergram:green-goods-burnsville:14', '<', 'pergram:green-goods-burnsville:7'],
-      ['Burnsville ladder: the ounce beats the half ounce', 'pergram:green-goods-burnsville:28', '<', 'pergram:green-goods-burnsville:14'],
-      ['Eagan ladder descends too: the quarter beats the eighth', 'pergram:leafline-labs-eagan:7', '<', 'pergram:leafline-labs-eagan:3.5'],
-      ['Eagan ladder descends too: the ounce beats the half ounce', 'pergram:leafline-labs-eagan:28', '<', 'pergram:leafline-labs-eagan:14'],
-      ['Prior Lake’s quarter saves nothing per gram over its eighth', 'pergram:flame-flora:7', '>=', 'pergram:flame-flora:3.5'],
-      ['Burnsville pre-rolls beat the state median', 'cat:green-goods-burnsville:pre-roll', '<', 'stateCat:pre-roll'],
-      ['Lakeville pre-rolls beat the state median', 'cat:mn-thc-co-2:pre-roll', '<', 'stateCat:pre-roll'],
-      ['Prior Lake pre-rolls run over the state median', 'cat:flame-flora:pre-roll', '>', 'stateCat:pre-roll'],
-      ['Prior Lake is the dearest pre-roll in the ring, over Savage', 'cat:flame-flora:pre-roll', '>', 'cat:green-leaf-depot:pre-roll'],
-      ['Prior Lake drinks beat the state median', 'cat:flame-flora:beverage', '<', 'stateCat:beverage'],
-      ['Lakeville drinks run over the state median', 'cat:mn-thc-co-2:beverage', '>', 'stateCat:beverage'],
-      ['Prior Lake edibles sit at or under the state median', 'cat:flame-flora:edible', '<=', 'stateCat:edible'],
-      ['Prior Lake is cheaper than Burnsville on edibles', 'cat:flame-flora:edible', '<', 'cat:green-goods-burnsville:edible'],
-      ['Prior Lake carries a deep edible shelf', 'catN:flame-flora:edible', '>=', 40],
-      ['Eagan has the dearest carts in the ring, over Burnsville', 'cat:leafline-labs-eagan:cartridge', '>', 'cat:green-goods-burnsville:cartridge'],
-      ['Prior Lake carts beat the state median', 'cat:flame-flora:cartridge', '<', 'stateCat:cartridge'],
-      ['the independents undercut both chains on carts', 'cat:flame-flora:cartridge', '<', 'cat:green-goods-burnsville:cartridge'],
-      ['Prior Lake has the cheapest edible shelf in the ring', 'cat:flame-flora:edible', '<', 'cat:mn-thc-co-2:edible'],
-      ['Burnsville edibles run over the state median', 'cat:green-goods-burnsville:edible', '>', 'stateCat:edible'],
-      ['Eagan tinctures beat the state median', 'cat:leafline-labs-eagan:tincture', '<', 'stateCat:tincture'],
-      ['Burnsville tinctures run over the state median', 'cat:green-goods-burnsville:tincture', '>', 'stateCat:tincture'],
-      ['Eagan carts run over the state median', 'cat:leafline-labs-eagan:cartridge', '>', 'stateCat:cartridge'],
-      ['Burnsville carts run over the state median too', 'cat:green-goods-burnsville:cartridge', '>', 'stateCat:cartridge'],
-      ['Eagan is the most reviewed shop in the ring, over Burnsville', 'reviews:leafline-labs-eagan', '>', 'reviews:green-goods-burnsville'],
+      ['Burnsville and Eagan tie on eighths', 'eighth:green-goods-burnsville', '==', 'eighth:leafline-labs-eagan'],
+      ['Burnsville quarter runs lower', 'size:green-goods-burnsville:7', '<', 'size:leafline-labs-eagan:7'],
+      ['Burnsville half ounce runs lower', 'size:green-goods-burnsville:14', '<', 'size:leafline-labs-eagan:14'],
+      ['Burnsville ounce runs lower', 'size:green-goods-burnsville:28', '<', 'size:leafline-labs-eagan:28'],
+      ['Burnsville quarter beats eighth per gram', 'pergram:green-goods-burnsville:7', '<', 'pergram:green-goods-burnsville:3.5'],
+      ['Burnsville half ounce beats quarter per gram', 'pergram:green-goods-burnsville:14', '<', 'pergram:green-goods-burnsville:7'],
+      ['Burnsville ounce beats half ounce per gram', 'pergram:green-goods-burnsville:28', '<', 'pergram:green-goods-burnsville:14'],
+      ['Eagan quarter beats eighth per gram', 'pergram:leafline-labs-eagan:7', '<', 'pergram:leafline-labs-eagan:3.5'],
+      ['Eagan half ounce beats quarter per gram', 'pergram:leafline-labs-eagan:14', '<', 'pergram:leafline-labs-eagan:7'],
+      ['Eagan ounce beats half ounce per gram', 'pergram:leafline-labs-eagan:28', '<', 'pergram:leafline-labs-eagan:14'],
+      ['Flame and Flora quarter and eighth tie per gram', 'pergram:flame-flora:7', '==', 'pergram:flame-flora:3.5'],
+      ['Aurora has a lower median eighth', 'eighth:aurora-cannabis-prior-lake', '<', 'eighth:flame-flora'],
+      ['Aurora has few eighths', 'eighthN:aurora-cannabis-prior-lake', '<=', 5],
+      ['Eagan carts run below Burnsville', 'cat:leafline-labs-eagan:cartridge', '<', 'cat:green-goods-burnsville:cartridge'],
+      ['Eagan tinctures run below Burnsville', 'cat:leafline-labs-eagan:tincture', '<', 'cat:green-goods-burnsville:tincture'],
+      ['Prior Lake edibles run below Eagan', 'cat:flame-flora:edible', '<', 'cat:leafline-labs-eagan:edible'],
+      ['Prior Lake edibles run below Burnsville', 'cat:flame-flora:edible', '<', 'cat:green-goods-burnsville:edible'],
+      ['Lakeville pre-rolls run below the state median', 'cat:mn-thc-co-2:pre-roll', '<', 'stateCat:pre-roll'],
+      ['Burnsville pre-rolls run below the state median', 'cat:green-goods-burnsville:pre-roll', '<', 'stateCat:pre-roll'],
     ],
     body: `
-<p>The southern suburbs are the easiest part of the metro to shop badly. Eight licensed dispensaries sit inside a twenty minute arc from Burnsville to Rosemount, six of them publish enough for a real comparison, they all look about the same from the parking lot, and the gap between the best and worst buy in that arc is bigger than the gap between Minneapolis and outstate.</p>
-<p>The useful way to read this ring is not shop by shop. It is to look at what each one does to the price when you buy more, because that is where the whole difference lives.</p>
+<p>Green Goods on Burnhaven Drive and RISE on Town Centre Drive have a lot of prices to sort through, {{listings:green-goods-burnsville|235}} in Burnsville and {{listings:leafline-labs-eagan|313}} in Eagan. Here’s a way to narrow that down. Pick one weight and read across the two menus before moving to the next size.</p>
 
-<h2>The six shops with a readable menu</h2>
+<h2>Where two equal prices split</h2>
+<p>An eighth runs {{eighth:green-goods-burnsville|$50}} at <a href="/cheapest-flower-burnsville/">Green Goods Burnsville</a> and {{eighth:leafline-labs-eagan|$50}} at <a href="/cheapest-flower-eagan/">RISE Eagan</a>. That’s a tie. The statewide median rounds to {{stateEighth|$50}}.</p>
 <ul>
-  <li><strong>Green Goods Burnsville</strong>, 14334 Burnhaven Drive, (952) 856-8603. {{reviews:green-goods-burnsville|roughly 490}} Google reviews at {{rating:green-goods-burnsville|4.5}}, across {{listings:green-goods-burnsville|over 200}} priced listings. Sun to Wed 10am to 8pm, Thu to Sat 9am to 9pm.</li>
-  <li><strong>RISE Dispensary Eagan</strong>, 1340 Town Centre Dr, (651) 846-9245. {{reviews:leafline-labs-eagan|nearly 1,500}} reviews at {{rating:leafline-labs-eagan|4.5}}, the most reviewed shop in the ring by a wide margin, and {{listings:leafline-labs-eagan|over 300}} priced listings, the deepest menu out here. Listed 9am to 9pm, so it opens earliest.</li>
-  <li><strong>Flame &amp; Flora</strong>, 2571 Credit Union Drive in Prior Lake, (612) 491-9459. {{reviews:flame-flora|about 140}} reviews at {{rating:flame-flora|4.6}}. Mon to Thu 10am to 8pm, Fri and Sat to 10pm.</li>
-  <li><strong>Legit Cannabis</strong>, 16000 Cedar Ave in Rosemount, (612) 315-5882. {{reviews:legit-cannabis|about 200}} reviews at {{rating:legit-cannabis|4.8}}, the best rating in the ring.</li>
-  <li><strong>MN THC Co.</strong>, 16085 Buck Hill Rd in Lakeville, (952) 388-1036. {{reviews:mn-thc-co-2|over 160}} reviews at {{rating:mn-thc-co-2|4.7}}.</li>
-  <li><strong>Green Leaf Depot</strong>, 4126 Egan Drive in Savage, (952) 388-4269. {{reviews:green-leaf-depot|about 100}} reviews at {{rating:green-leaf-depot|4.7}}, but only {{listings:green-leaf-depot|about 35}} priced listings.</li>
+  <li>At seven grams, Burnsville runs {{size:green-goods-burnsville:7|$70}} and Eagan runs {{size:leafline-labs-eagan:7|$80}}.</li>
+  <li>At fourteen grams, Burnsville runs {{size:green-goods-burnsville:14|$120}} and Eagan runs {{size:leafline-labs-eagan:14|$150}}.</li>
+  <li>At twenty-eight grams, Burnsville runs {{size:green-goods-burnsville:28|$220}} and Eagan runs {{size:leafline-labs-eagan:28|$275}}.</li>
 </ul>
-<p>One honest warning about hours before you drive anywhere. For three of these six shops, the hours we hold from two different sources disagree with each other, and Legit Rosemount is the worst of it: one source lists it closing at 10pm, which would be the latest in the ring, and the other says 9pm. Check <a href="/open-now/">open now</a> or call. This is not a thing we can fix from a desk.</p>
+<p>Burnsville comes in lower at each of those three sizes. At both shops, the median price per gram falls with each step up. By the ounce it’s {{pergram:green-goods-burnsville:28|$7.86}} in Burnsville and {{pergram:leafline-labs-eagan:28|$9.82}} in Eagan.</p>
 
-<h2>Flower: the ladder is the whole story</h2>
-<p>All three shops with a measurable flower ladder behave completely differently once you buy more than an eighth, and that is where the money actually is.</p>
-<p><strong>Green Goods Burnsville</strong> runs {{eighth:green-goods-burnsville|$50}} an eighth, which is exactly the {{stateEighth|$50}} state median, so the entry price here is nothing to write home about. What happens above it is: {{size:green-goods-burnsville:7|$70}} a quarter, {{size:green-goods-burnsville:14|$120}} a half ounce, {{size:green-goods-burnsville:28|$220}} an ounce. Per gram that is {{pergram:green-goods-burnsville:3.5|$14.29}} down to {{pergram:green-goods-burnsville:28|$7.86}}, so a gram in the biggest jar costs a bit over half what it costs in the smallest. Every rung pays and nothing in this ring descends harder.</p>
-<p><strong>RISE Eagan</strong> does the reverse. It starts cheaper, {{eighth:leafline-labs-eagan|$45}} an eighth, and then flattens out: {{size:leafline-labs-eagan:28|$275}} an ounce works out to {{pergram:leafline-labs-eagan:28|$9.82}} a gram. So a {{gapEighth:leafline-labs-eagan:green-goods-burnsville|five dollar}} gap on an eighth, in Eagan's favor, turns into a fifty five dollar gap on an ounce in Burnsville's. Two shops ten miles apart, and which one is cheaper depends entirely on the size of the jar you carry out. Buy eighths in Eagan. Buy anything bigger in Burnsville.</p>
-<p><strong>Flame &amp; Flora in Prior Lake</strong> is the interesting one. It runs {{eighth:flame-flora|$60}} an eighth, which is over the state median and the dearest flower in the ring, and its quarter at {{size:flame-flora:7|$120}} works out to {{pergram:flame-flora:7|$17.14}} a gram against {{pergram:flame-flora:3.5|$17.14}} for the eighth. That is the same number. Buying double saves you nothing at all here, which is rare enough that it is worth saying plainly: at this shop, there is no reason to buy more than you need. Everywhere else in Minnesota, there usually is. <a href="/blog/how-to-store-cannabis-minnesota/">The storage guide</a> matters most at the shops where the ladder does pay.</p>
-<p>Live numbers are on <a href="/cheapest-flower-burnsville/">cheapest flower in Burnsville</a> and <a href="/cheapest-flower-eagan/">cheapest flower in Eagan</a>.</p>
+<h2>The two Prior Lake menus</h2>
+<p>At Flame &amp; Flora on Credit Union Drive the eighth runs {{eighth:flame-flora|$60}} and the quarter runs {{size:flame-flora:7|$120}}. Both work out to {{pergram:flame-flora:7|$17.14}} a gram. Doubling the weight leaves the unit price right where it started.</p>
+<p>Aurora Cannabis on Anna Trail has a lower median eighth at {{eighth:aurora-cannabis-prior-lake|$45}}, but that number rests on just {{eighthN:aurora-cannabis-prior-lake|3}} listings. One change can move the middle of a list that short.</p>
 
-<h2>Where each shop actually wins</h2>
-<p>Nobody out here is cheap across the board, and the splits are sharp.</p>
-<ul>
-  <li><strong>Pre-rolls: Burnsville, and it is not close.</strong> {{cat:green-goods-burnsville:pre-roll|$15}} median against {{stateCat:pre-roll|$19}} statewide, with Lakeville right behind at {{cat:mn-thc-co-2:pre-roll|$15.99}}. Prior Lake is {{cat:flame-flora:pre-roll|$32}}, over double Burnsville and the dearest in the ring. Same product category, same twenty minute drive. <a href="/blog/pre-rolls-minnesota/">The pre-roll guide</a> explains what you are and are not paying for.</li>
-  <li><strong>Drinks: Prior Lake.</strong> {{cat:flame-flora:beverage|$5}} median across {{catN:flame-flora:beverage|about forty}} listings, under the {{stateCat:beverage|$7}} state middle. Lakeville runs {{cat:mn-thc-co-2:beverage|$9.99}} on a similarly deep shelf, so the two shops closest together on the map are furthest apart on the cooler. See <a href="/blog/thc-drinks-minnesota/">the drinks guide</a>.</li>
-  <li><strong>Edibles: Prior Lake, but the margin has gone.</strong> {{cat:flame-flora:edible|$20}} across {{catN:flame-flora:edible|65}} listings, which is still the cheapest edible shelf in the ring and one of the two deepest, but it is now only about a dollar under the {{stateCat:edible|$21}} state median. It was well under the market in the autumn and it is not any more, which is worth saying plainly rather than leaving the old sentence standing. Burnsville matches it for choice at {{cat:green-goods-burnsville:edible|$26}}, roughly a quarter over the market, and Eagan is the dearest deep shelf out here at {{cat:leafline-labs-eagan:edible|$35}}. Start with <a href="/blog/edibles-dosing-guide-minnesota/">the dosing guide</a> if edibles are new to you.</li>
-  <li><strong>Tinctures: Eagan, and almost nobody looks.</strong> {{cat:leafline-labs-eagan:tincture|$34}} against {{stateCat:tincture|$49}} statewide, while Burnsville runs {{cat:green-goods-burnsville:tincture|$94}} on the same shelf, more than double the market. That is the single widest in-ring gap on anything, and it is a bigger spread than anything the flower board does. <a href="/blog/cannabis-tinctures-minnesota/">What tinctures are for</a>.</li>
-  <li><strong>Carts: neither chain, which has changed.</strong> Both big stores now sit over the {{stateCat:cartridge|$65}} state middle: Burnsville at {{cat:green-goods-burnsville:cartridge|$70}} and Eagan at {{cat:leafline-labs-eagan:cartridge|$75}} across {{catN:leafline-labs-eagan:cartridge|97}} listings, the dearest cart shelf in the ring. The cheap carts out here are at the independents, where Prior Lake, Lakeville and Rosemount all land on {{cat:flame-flora:cartridge|$60}}. Burnsville was the narrow winner on this shelf in the autumn and it is not any more. <a href="/cheapest-cartridge-prior-lake/">Cheapest carts in Prior Lake</a>, <a href="/cheapest-cartridge-burnsville/">and in Burnsville</a>.</li>
-</ul>
-
-<h2>The two shops that cannot tell you much yet</h2>
-<p><strong>Green Leaf Depot in Savage</strong> has a good rating and {{listings:green-leaf-depot|about 35}} priced listings, which is a tenth of what Eagan publishes. It lists no flower we can measure at standard sizes, and what it does publish is a mixed bag: pre-rolls under the market, carts sitting exactly on it, edibles over. Nothing against the shop; there is just not enough on the page to recommend a drive.</p>
-<p><strong>Aurora Cannabis MN in Prior Lake</strong> is the eighth shop in the arc and the one we have least to say about. {{listings:aurora-cannabis-prior-lake|35}} priced listings at {{rating:aurora-cannabis-prior-lake|4.4}} on {{reviews:aurora-cannabis-prior-lake|50}} reviews. Its eighth reads {{eighth:aurora-cannabis-prior-lake|$45}}, which would undercut Flame &amp; Flora across town, but it rests on three listings, so we would call and confirm rather than drive on it. Its pre-rolls are {{cat:aurora-cannabis-prior-lake:pre-roll|$32}}, matching the dearest in the ring.</p>
-<p><strong>Green Box Cannabis in Lakeville</strong> publishes nothing at all, on single digit review counts. If you are in Lakeville, MN THC Co. down the road is the one with a readable menu. Both are on the <a href="/lakeville-cannabis-dispensaries/">Lakeville page</a>, and Savage is <a href="/savage-cannabis-dispensaries/">here</a>.</p>
-<p>We would rather say "we cannot price this shop" than guess. That is the same call we made in <a href="/blog/st-cloud-dispensaries-minnesota/">the St. Cloud guide</a>, where the most reviewed shop in town publishes no menu at all.</p>
-
-<h2>The short version</h2>
-<p>Buy eighths in Eagan, which is five dollars under Burnsville at that size. Buy anything from a quarter upward in Burnsville, because its ladder is the only one out here that keeps paying all the way to the ounce, and its ounce undercuts Eagan's by fifty five dollars. Buy pre-rolls in Burnsville or Lakeville and never in Prior Lake. Buy drinks and edibles in Prior Lake and do not buy its flower. Buy tinctures in Eagan. Buy carts at any of the three independents rather than either chain, which is the reverse of what this page said a month ago. In Prior Lake specifically, buy only what you need, because the quarter costs exactly what two eighths cost.</p>
-<p>The ring is also a clean reminder that a chain is not a price. Two large chains sit ten miles apart here, one under the state median on an eighth and the other sitting exactly on it, and the cheaper one on eighths is fifty five dollars dearer on an ounce while the other is forty nine dollars over the market on tinctures. The <a href="/cheapest-cannabis-twin-cities/">cheapest cannabis tracker</a>, the <a href="/weed-deals-twin-cities/">deals page</a> and the <a href="/price-spread-index/">price spread index</a> recompute all of this several times a day, and the broader method is in <a href="/blog/how-to-save-money-minnesota-dispensaries/">how to actually save money at a Minnesota dispensary</a>. The <a href="/tax-calculator/">tax calculator</a> turns any of these shelf prices into what you hand over.</p>
+<h2>Where the order changes</h2>
+<p>Cartridges run {{cat:flame-flora:cartridge|$60}} at Flame &amp; Flora, {{cat:leafline-labs-eagan:cartridge|$65}} in Eagan and {{cat:green-goods-burnsville:cartridge|$68.07}} in Burnsville. Eagan comes in below Burnsville on this one. The statewide median is {{stateCat:cartridge|$64.99}}. Compare the same weight and device type before drawing conclusions from a few dollars’ difference.</p>
+<p>Tinctures also run lower in Eagan, {{cat:leafline-labs-eagan:tincture|$30}} against {{cat:green-goods-burnsville:tincture|$59}} in Burnsville. For edibles, Flame &amp; Flora comes in below both at {{cat:flame-flora:edible|$20}} against {{cat:leafline-labs-eagan:edible|$35}} in Eagan and {{cat:green-goods-burnsville:edible|$25}} in Burnsville.</p>
+<p>Pre-rolls fill in another part of the south metro map. MN THC Co. in <a href="/lakeville-cannabis-dispensaries/">Lakeville</a> runs {{cat:mn-thc-co-2:pre-roll|$14}} and Burnsville runs {{cat:green-goods-burnsville:pre-roll|$15}}, both below the statewide {{stateCat:pre-roll|$17.94}}. Green Leaf Depot in <a href="/savage-cannabis-dispensaries/">Savage</a> runs {{cat:green-leaf-depot:pre-roll|$30}} and Flame &amp; Flora runs {{cat:flame-flora:pre-roll|$32}}. A single and a multipack each count once here, so check the package count too.</p>
 `,
     related: [
       { href: '/burnsville-cannabis-dispensaries/', label: 'Burnsville dispensaries' },
@@ -2076,89 +1912,56 @@ module.exports = [
   },
   {
     slug: 'woodbury-oakdale-dispensaries-minnesota',
-    title: 'Woodbury, Oakdale and the east metro: the cheapest counter has moved again, and three shops now land on exactly ten dollars a gram',
-    dek: 'East of the river there are seven licensed dispensaries and two of them publish no prices at all. Of the five that do, Oakdale has quietly taken the cheapest carts, edibles and tinctures, the chain still owns bulk flower, and every shop out here with a measurable quarter charges almost exactly ten dollars a gram for it.',
+    title: 'Woodbury, Oakdale and Bayport dispensaries by the gram',
+    dek: 'Three east metro menus come out even on the price per gram for a quarter. The tie disappears on cartridges, edibles and tinctures.',
     date: '2026-12-14',
     updated: '2026-12-14',
-    claims: [
-      ['Oakdale has the cheapest carts out here', 'cat:terrace-high-dispensary:cartridge', '<', 'cat:my-dealer-bayport:cartridge'],
-      ['Bayport carts beat the state median', 'cat:my-dealer-bayport:cartridge', '<', 'stateCat:cartridge'],
-      ['Oakdale carts beat the state median', 'cat:terrace-high-dispensary:cartridge', '<', 'stateCat:cartridge'],
-      ['Woodbury carts have come back under the state median', 'cat:green-goods-woodbury:cartridge', '<', 'stateCat:cartridge'],
-      ['White Bear Lake carts run over the state median', 'cat:the-lakes-dispensary:cartridge', '>', 'stateCat:cartridge'],
-      ['White Bear Lake is the dearest cart shelf out here', 'cat:the-lakes-dispensary:cartridge', '>', 'cat:green-goods-woodbury:cartridge'],
-      ['White Bear Lake is rated at or above Woodbury', 'rating:the-lakes-dispensary', '>=', 'rating:green-goods-woodbury'],
-      ['Woodbury is the most reviewed shop out here, over White Bear Lake', 'reviews:green-goods-woodbury', '>', 'reviews:the-lakes-dispensary'],
-      ['Woodbury beats the state median eighth', 'eighth:green-goods-woodbury', '<', 'stateEighth'],
-      ['Bayport beats the state median eighth', 'eighth:my-dealer-bayport', '<', 'stateEighth'],
-      ['Bayport has fallen behind Woodbury on the eighth but stays under ten dollars off it', 'gapEighth:my-dealer-bayport:green-goods-woodbury', '<=', 10],
-      ['Woodbury ladder: the quarter beats the eighth', 'pergram:green-goods-woodbury:7', '<', 'pergram:green-goods-woodbury:3.5'],
-      ['Woodbury ladder: the half ounce beats the quarter', 'pergram:green-goods-woodbury:14', '<', 'pergram:green-goods-woodbury:7'],
-      ['Woodbury ladder: the ounce beats the half ounce', 'pergram:green-goods-woodbury:28', '<', 'pergram:green-goods-woodbury:14'],
-      ['Bayport quarter beats its eighth per gram', 'pergram:my-dealer-bayport:7', '<', 'pergram:my-dealer-bayport:3.5'],
-      ['Oakdale quarter beats its eighth per gram', 'pergram:terrace-high-dispensary:7', '<', 'pergram:terrace-high-dispensary:3.5'],
-      ['Oakdale and Woodbury now land on the same price per gram at the quarter', 'pergram:terrace-high-dispensary:7', '==', 'pergram:green-goods-woodbury:7'],
-      ['Bayport lands on that same quarter price per gram too', 'pergram:my-dealer-bayport:7', '==', 'pergram:green-goods-woodbury:7'],
-      ['Oakdale tinctures beat the state median', 'cat:terrace-high-dispensary:tincture', '<', 'stateCat:tincture'],
-      ['Woodbury tinctures sit at or over the state median', 'cat:green-goods-woodbury:tincture', '>=', 'stateCat:tincture'],
-      ['Bayport tinctures run over the state median', 'cat:my-dealer-bayport:tincture', '>', 'stateCat:tincture'],
-      ['Oakdale edibles beat the state median', 'cat:terrace-high-dispensary:edible', '<', 'stateCat:edible'],
-      ['Bayport edibles beat the state median', 'cat:my-dealer-bayport:edible', '<', 'stateCat:edible'],
-      ['Oakdale has the cheapest edibles out here', 'cat:terrace-high-dispensary:edible', '<', 'cat:my-dealer-bayport:edible'],
-      ['Woodbury edibles run over the state median', 'cat:green-goods-woodbury:edible', '>', 'stateCat:edible'],
-      ['Bayport drinks beat the state median', 'cat:my-dealer-bayport:beverage', '<', 'stateCat:beverage'],
-      ['Green Canopy has the deepest cooler out here, over Oakdale', 'catN:green-canopy-inc:beverage', '>', 'catN:terrace-high-dispensary:beverage'],
-      ['Oakdale still has a deeper cooler than Bayport', 'catN:terrace-high-dispensary:beverage', '>', 'catN:my-dealer-bayport:beverage'],
-      ['Green Canopy is readable again and is the second deepest menu out here', 'listings:green-canopy-inc', '>', 'listings:terrace-high-dispensary'],
-      ['Woodbury pre-rolls beat the state median', 'cat:green-goods-woodbury:pre-roll', '<', 'stateCat:pre-roll'],
-      ['Woodbury has the cheapest pre-rolls out here', 'cat:green-goods-woodbury:pre-roll', '<', 'cat:terrace-high-dispensary:pre-roll'],
-      ['Bayport pre-rolls run over the state median', 'cat:my-dealer-bayport:pre-roll', '>', 'stateCat:pre-roll'],
-      ['Oakdale pre-rolls run over the state median', 'cat:terrace-high-dispensary:pre-roll', '>', 'stateCat:pre-roll'],
-      ['Bayport topicals beat the state median', 'cat:my-dealer-bayport:topical', '<', 'stateCat:topical'],
-      ['Woodbury topicals sit at or over the state median', 'cat:green-goods-woodbury:topical', '>=', 'stateCat:topical'],
-    ],
     category: 'Buying smart',
-    read: 8,
+    read: 2,
+    claims: [
+      ['Oakdale and Woodbury quarters tie per gram', 'pergram:terrace-high-dispensary:7', '==', 'pergram:green-goods-woodbury:7'],
+      ['Bayport and Woodbury quarters tie per gram', 'pergram:my-dealer-bayport:7', '==', 'pergram:green-goods-woodbury:7'],
+      ['Woodbury and Bayport eighths tie', 'eighth:green-goods-woodbury', '==', 'eighth:my-dealer-bayport'],
+      ['Oakdale quarter beats eighth per gram', 'pergram:terrace-high-dispensary:7', '<', 'pergram:terrace-high-dispensary:3.5'],
+      ['Bayport quarter beats eighth per gram', 'pergram:my-dealer-bayport:7', '<', 'pergram:my-dealer-bayport:3.5'],
+      ['Woodbury quarter beats eighth per gram', 'pergram:green-goods-woodbury:7', '<', 'pergram:green-goods-woodbury:3.5'],
+      ['Woodbury half ounce beats quarter per gram', 'pergram:green-goods-woodbury:14', '<', 'pergram:green-goods-woodbury:7'],
+      ['Woodbury ounce beats half ounce per gram', 'pergram:green-goods-woodbury:28', '<', 'pergram:green-goods-woodbury:14'],
+      ['Bayport cartridges run below Oakdale', 'cat:my-dealer-bayport:cartridge', '<', 'cat:terrace-high-dispensary:cartridge'],
+      ['Bayport carts run below the state median', 'cat:my-dealer-bayport:cartridge', '<', 'stateCat:cartridge'],
+      ['Oakdale carts run below the state median', 'cat:terrace-high-dispensary:cartridge', '<', 'stateCat:cartridge'],
+      ['Woodbury carts run above the state median', 'cat:green-goods-woodbury:cartridge', '>', 'stateCat:cartridge'],
+      ['White Bear Lake carts run above the state median', 'cat:the-lakes-dispensary:cartridge', '>', 'stateCat:cartridge'],
+      ['Oakdale edibles run below Bayport', 'cat:terrace-high-dispensary:edible', '<', 'cat:my-dealer-bayport:edible'],
+      ['Bayport edibles run below Woodbury', 'cat:my-dealer-bayport:edible', '<', 'cat:green-goods-woodbury:edible'],
+      ['Oakdale tinctures run below Bayport', 'cat:terrace-high-dispensary:tincture', '<', 'cat:my-dealer-bayport:tincture'],
+      ['Bayport tinctures run below Woodbury', 'cat:my-dealer-bayport:tincture', '<', 'cat:green-goods-woodbury:tincture'],
+      ['Woodbury pre-rolls run below Oakdale', 'cat:green-goods-woodbury:pre-roll', '<', 'cat:terrace-high-dispensary:pre-roll'],
+      ['Woodbury pre-rolls run below Bayport', 'cat:green-goods-woodbury:pre-roll', '<', 'cat:my-dealer-bayport:pre-roll'],
+      ['Green Canopy has more drink listings than Oakdale', 'catN:green-canopy-inc:beverage', '>', 'catN:terrace-high-dispensary:beverage'],
+      ['Green Canopy has more drink listings than Bayport', 'catN:green-canopy-inc:beverage', '>', 'catN:my-dealer-bayport:beverage'],
+      ['Woodbury has too few topical prices for a median', 'catN:green-goods-woodbury:topical', '<', 3],
+    ],
     body: `
-<p>If you live east of the river, you have been handed a worse version of the metro's cannabis map than people in Minneapolis got. Seven licensed dispensaries from Woodbury up to White Bear Lake and out to the St. Croix, and two of them publish nothing we can price. One of those two has {{reviews:legacy-cannabis|over 300}} Google reviews, so it is clearly doing business. It just is not doing it on a readable menu.</p>
-<p>What is left is still worth knowing, and it keeps moving. Through the autumn the cheapest counter out here was a corner shop in a river town of three thousand people. It is now a strip-mall shop in Oakdale, which has taken the cheapest carts, the cheapest edibles and by far the cheapest tinctures east of the river. The one thing that has not moved is bulk flower, which still belongs to the chain. And a fifth menu came back this month after going quiet in November, which is the second time this year a shop out here has returned on its own.</p>
+<p>From Bielenberg Drive in Woodbury to Third Street in Bayport, you can see three different flower menus and end up doing almost exactly the same math. The trick is to compare the same weight and carry the division out to the cent.</p>
 
-<h2>The shops you can price</h2>
+<h2>Three quarters side by side</h2>
 <ul>
-  <li><strong>Green Goods Woodbury</strong>, 803 Bielenberg Drive, (612) 260-1222. {{reviews:green-goods-woodbury|about 780}} reviews at {{rating:green-goods-woodbury|4.5}}, {{listings:green-goods-woodbury|over 200}} priced listings. Sun to Wed 10am to 8pm, Thu to Sat to 9pm.</li>
-  <li><strong>Terrace High Dispensary</strong>, 6211 Upper 51st St N in Oakdale, (651) 330-0581. {{rating:terrace-high-dispensary|4.9}} stars on only {{reviews:terrace-high-dispensary|27}} reviews, so read that rating as promising rather than proven, but {{listings:terrace-high-dispensary|over 150}} priced listings, which is a real menu.</li>
-  <li><strong>My Dealer</strong>, 243 3rd St N in Bayport, (651) 323-1266. {{rating:my-dealer-bayport|5.0}} stars on {{reviews:my-dealer-bayport|23}} reviews, {{listings:my-dealer-bayport|around 130}} listings. Opens at noon, which is the thing to know.</li>
-  <li><strong>The Lakes Dispensary</strong>, 1599 E County Road E in White Bear Lake, (612) 469-7688. {{reviews:the-lakes-dispensary|over 700}} reviews at {{rating:the-lakes-dispensary|4.9}}, the highest rating out here that has real review volume behind it. Only {{listings:the-lakes-dispensary|about 50}} priced listings though, and no flower we can measure.</li>
-  <li><strong>Green Canopy Craft Dispensary</strong>, 177 Saint Croix Trail South in Lakeland Shores, (651) 337-2661. {{reviews:green-canopy-inc|84}} reviews at {{rating:green-canopy-inc|4.6}}, and {{listings:green-canopy-inc|173}} priced listings. This menu went dark in November and we pulled its prices out of this guide at the time. <strong>It is back</strong>, and it is the second deepest menu out here, so it is in the comparisons below. Worth knowing because it is the furthest east of all of them, right on the St. Croix.</li>
+  <li>Green Goods in <a href="/woodbury-cannabis-dispensaries/">Woodbury</a> runs {{eighth:green-goods-woodbury|$50}} for an eighth and {{size:green-goods-woodbury:7|$70}} for a quarter, or {{pergram:green-goods-woodbury:7|$10.00}} per gram at the larger size.</li>
+  <li>Terrace High in <a href="/oakdale-cannabis-dispensaries/">Oakdale</a> runs {{eighth:terrace-high-dispensary|$49.99}} and {{size:terrace-high-dispensary:7|$69.99}}. The quarter works out to {{pergram:terrace-high-dispensary:7|$10.00}} per gram.</li>
+  <li>My Dealer in <a href="/bayport-cannabis-dispensaries/">Bayport</a> runs {{eighth:my-dealer-bayport|$50}} and {{size:my-dealer-bayport:7|$70}}. That’s {{pergram:my-dealer-bayport:7|$10.00}} per gram for the quarter.</li>
 </ul>
-<p>Then the two we cannot price. <strong>Legacy Cannabis Woodbury</strong>, 9891 Hudson Pl, (651) 421-4088, and <strong>Silver Therapeutics</strong>, 1778 Greeley Street S in Stillwater, (651) 342-2412, have never published a readable menu. Both are licensed and well reviewed. Call them. We are not going to invent prices for a shop that has not published any.</p>
+<p>All three quarter prices per gram round to the same figure. In all three stores the quarter costs less per gram than the eighth. Woodbury and Bayport also tie on eighths. The statewide median rounds to {{stateEighth|$50}}. At Green Goods the unit price keeps falling, to {{pergram:green-goods-woodbury:14|$8.57}} for a half ounce and {{pergram:green-goods-woodbury:28|$7.86}} for an ounce.</p>
 
-<h2>Carts: the answer has changed twice now</h2>
-<p>This is the shelf that keeps making a fool of anyone who writes it down. For most of this year the cheapest cart out here was Green Goods Woodbury. In the autumn the chain went over the market and My Dealer in Bayport took the lead. Today the cheapest is <strong>Terrace High in Oakdale</strong> at {{cat:terrace-high-dispensary:cartridge|$54.99}} across {{catN:terrace-high-dispensary:cartridge|11}} listings, Bayport has slipped to {{cat:my-dealer-bayport:cartridge|$60}}, and Woodbury has come back under the state middle at {{cat:green-goods-woodbury:cartridge|$62.83}} against {{stateCat:cartridge|$65}} statewide.</p>
-<p>Three different answers in three seasons, on the same four menus. We are putting all three on the record because the pattern is the useful part: this shelf moves more than any other in the east metro, so whichever shop was cheapest last time you looked is a guess rather than a fact.</p>
-<p>At the top end, The Lakes in White Bear Lake runs {{cat:the-lakes-dispensary:cartridge|$70.11}}, which makes the best rated shop out here also the dearest place in the east metro to buy a cart, by about {{gap:the-lakes-dispensary:terrace-high-dispensary:cartridge|$15}} against Oakdale. A {{rating:the-lakes-dispensary|4.9}} rating is telling you about the staff and the room, and it is telling you nothing at all about the price. That has been true through every one of these reversals.</p>
-<p>Live numbers on <a href="/cheapest-cartridge-oakdale/">Oakdale</a>, <a href="/cheapest-cartridge-bayport/">Bayport</a>, <a href="/cheapest-cartridge-woodbury/">Woodbury</a> and <a href="/cheapest-cartridge-white-bear-lake/">White Bear Lake</a>, and <a href="/blog/vape-cartridges-minnesota/">the cart guide</a> covers what else to check before you pay for one.</p>
+<h2>Cartridge prices spread out</h2>
+<p>Bayport comes in below Oakdale on cartridges, {{cat:my-dealer-bayport:cartridge|$50}} against {{cat:terrace-high-dispensary:cartridge|$54.99}}. Both fall below the statewide {{stateCat:cartridge|$64.99}}. Woodbury at {{cat:green-goods-woodbury:cartridge|$70}} and The Lakes in White Bear Lake at {{cat:the-lakes-dispensary:cartridge|$70.11}} both come in above it. The <a href="/cheapest-cartridge-bayport/">Bayport listings</a> are a good place to see why the amount of oil matters when comparing two packages.</p>
 
-<h2>Flower: the chain owns the bulk, and nobody else out here has a ladder</h2>
-<p>Green Goods Woodbury runs {{eighth:green-goods-woodbury|$40}} an eighth, under the {{stateEighth|$50}} state median, and the ladder descends the whole way: {{size:green-goods-woodbury:7|$70}} a quarter, {{size:green-goods-woodbury:14|$120}} a half, {{size:green-goods-woodbury:28|$220}} an ounce, or {{pergram:green-goods-woodbury:3.5|$11.43}} a gram down to {{pergram:green-goods-woodbury:28|$7.86}}. Nothing on this side of the river comes close in bulk. If you buy flower by the half or the ounce, that is the answer and the rest of this section is detail.</p>
-<p>The entry prices have spread out since autumn. My Dealer in Bayport has drifted up to {{eighth:my-dealer-bayport|$47.90}} an eighth against the chain's {{eighth:green-goods-woodbury|$40}}, so what used to be a couple of dollars is now closer to eight. Terrace High in Oakdale is {{eighth:terrace-high-dispensary|$49.99}}, right on the state median, and Green Canopy is the dearest entry out here at {{eighth:green-canopy-inc|$50}}.</p>
-<p>Then something odd happens one rung up. Only three shops out here publish a quarter we can measure, and all three land on {{pergram:green-goods-woodbury:7|$10.00}} a gram: {{size:green-goods-woodbury:7|$70}} in Woodbury, {{size:my-dealer-bayport:7|$70}} in Bayport and {{size:terrace-high-dispensary:7|$69.99}} in Oakdale, which is a penny under the other two. Three separate pricing decisions landing within a cent of each other is not a conspiracy, it is what a round number does to a market, but it is worth knowing: at the quarter it genuinely does not matter which of the three you walk into, and the eight dollar spread at the eighth simply disappears. Oakdale's quarter was dear in the autumn and is not any more.</p>
-<p>Above the quarter the chain pulls away again. Oakdale can take you to a half ounce at {{size:terrace-high-dispensary:14|$124.99}}, which is {{pergram:terrace-high-dispensary:14|$8.93}} a gram, but it rests on only a handful of listings, so treat that one as soft and check it on the day. Woodbury's half ounce at {{size:green-goods-woodbury:14|$120}} is {{pergram:green-goods-woodbury:14|$8.57}} a gram on a deeper shelf, and its ounce is cheaper again. Bayport stops at the quarter altogether. The Lakes publishes no measurable flower at all. See <a href="/cheapest-flower-woodbury/">cheapest flower in Woodbury</a> and <a href="/cheapest-flower-bayport/">Bayport</a>.</p>
+<h2>Where Oakdale comes in lower</h2>
+<p>For edibles, Terrace High runs {{cat:terrace-high-dispensary:edible|$15.99}} against {{cat:my-dealer-bayport:edible|$20}} at My Dealer and {{cat:green-goods-woodbury:edible|$31}} at Green Goods. Tinctures follow the same order at {{cat:terrace-high-dispensary:tincture|$29.99}}, {{cat:my-dealer-bayport:tincture|$45}} and {{cat:green-goods-woodbury:tincture|$59}}. Woodbury has the lower pre-roll median of these three, {{cat:green-goods-woodbury:pre-roll|$15}} against {{cat:terrace-high-dispensary:pre-roll|$27.99}} in Oakdale and {{cat:my-dealer-bayport:pre-roll|$23}} in Bayport.</p>
 
-<h2>Everything else, shop by shop</h2>
-<ul>
-  <li><strong>Edibles: Oakdale, which has taken this one off Bayport.</strong> {{cat:terrace-high-dispensary:edible|$16.50}} across {{catN:terrace-high-dispensary:edible|50}} listings against {{stateCat:edible|$21}} statewide, so it now wins on price and matches on choice. Bayport has drifted up to {{cat:my-dealer-bayport:edible|$20}}, still a shade under the market. Skip Woodbury at {{cat:green-goods-woodbury:edible|$31}}, which is nearly double what Oakdale charges. <a href="/cheapest-edible-oakdale/">Live prices</a>, and the <a href="/blog/edibles-dosing-guide-minnesota/">dosing guide</a> first if you are new.</li>
-  <li><strong>Tinctures: Oakdale, and it is still the best deal in this guide.</strong> {{cat:terrace-high-dispensary:tincture|$12.99}} against {{stateCat:tincture|$45}} statewide, under a third of the market on a shelf of {{catN:terrace-high-dispensary:tincture|four}} listings, so call ahead if that is the errand, while Woodbury has gone to {{cat:green-goods-woodbury:tincture|$94}}, more than double the state median, and Bayport runs {{cat:my-dealer-bayport:tincture|$60}}. The shelf nobody checks is where the real gaps hide, in both directions. <a href="/blog/cannabis-tinctures-minnesota/">What tinctures are for</a>.</li>
-  <li><strong>Drinks: Bayport on price, Oakdale on depth.</strong> Bayport runs {{cat:my-dealer-bayport:beverage|$6}} across {{catN:my-dealer-bayport:beverage|about twenty}} listings, under the {{stateCat:beverage|$7}} state middle. Oakdale is a touch dearer at {{cat:terrace-high-dispensary:beverage|$7.99}} and carries {{catN:terrace-high-dispensary:beverage|35}}, but the deepest cooler out here is Green Canopy's {{catN:green-canopy-inc:beverage|52}} listings at {{cat:green-canopy-inc:beverage|$6.97}}, which lands between the two on price. If browsing a cooler is the point, that is the drive. <a href="/cheapest-beverage-bayport/">Bayport prices</a>, <a href="/cheapest-beverage-oakdale/">Oakdale prices</a>, and <a href="/blog/thc-drinks-minnesota/">the drinks guide</a>.</li>
-  <li><strong>Pre-rolls: Woodbury, with White Bear Lake a dollar behind.</strong> {{cat:green-goods-woodbury:pre-roll|$15}} against {{stateCat:pre-roll|$20}} statewide, with The Lakes close at {{cat:the-lakes-dispensary:pre-roll|$16.21}} and Green Canopy next at {{cat:green-canopy-inc:pre-roll|$17.99}}. Bayport at {{cat:my-dealer-bayport:pre-roll|$23}} and Oakdale at {{cat:terrace-high-dispensary:pre-roll|$27.99}} are both over the market, which is a neat inversion: the two shops with the cheapest edibles and drinks out here have the dearest pre-rolls. <a href="/cheapest-pre-roll-woodbury/">Live prices</a> and <a href="/blog/pre-rolls-minnesota/">the pre-roll guide</a>.</li>
-  <li><strong>Green Canopy, now that it is readable:</strong> nothing out here is cheapest at Green Canopy, but nothing is outrageous either. Carts {{cat:green-canopy-inc:cartridge|$68}}, edibles {{cat:green-canopy-inc:edible|$29.99}} across {{catN:green-canopy-inc:edible|70}} listings, and topicals {{cat:green-canopy-inc:topical|$47.98}}. Its tincture shelf is down to a couple of listings, which is too few for us to put a price on. It is the deepest cooler and the dearest topical shelf out here. Treat it as the convenient option if you are out on the St. Croix rather than a destination.</li>
-  <li><strong>Topicals: Bayport.</strong> {{cat:my-dealer-bayport:topical|$25}} across {{catN:my-dealer-bayport:topical|nine}} listings against {{stateCat:topical|$35}} statewide, while Woodbury sits at {{cat:green-goods-woodbury:topical|$40}}, a few dollars over it. <a href="/blog/cannabis-topicals-minnesota/">What topicals actually do</a>.</li>
-</ul>
-
-<h2>The short version</h2>
-<p>Oakdale is the answer to most of this guide now: cheapest carts, cheapest edibles, and tinctures at under a third of the state median. Bayport keeps drinks and topicals and is still worth the trip for those, but it has lost the carts and the edibles and it is eight dollars off the chain on an eighth. Woodbury owns bulk flower outright and pre-rolls, and nothing else. At the quarter, go wherever you already are, because the three shops that sell one all charge the same ten dollars a gram. Green Canopy out on the St. Croix is readable again and is the deepest cooler out here, but it leads on nothing else. Do not buy pre-rolls in Bayport or Oakdale, and do not buy tinctures anywhere but Oakdale.</p>
-<p>Green Goods Woodbury is still the only place out here to buy flower in bulk, and its pre-rolls at {{cat:green-goods-woodbury:pre-roll|$12}} are the single best price in this guide. It is no longer the cart answer. Terrace High in Oakdale is the one to drive to for tinctures at about a quarter of the state median and for the deepest cooler, though not for flower any more. The Lakes in White Bear Lake is the best rated room in the east metro and the dearest carts, which is a combination worth sitting with.</p>
-<p>And if you were planning on Legacy in Woodbury, Silver Therapeutics in Stillwater or Green Canopy in Lakeland Shores, call first, because nothing on this site can tell you what they charge today. The same pattern shows up in <a href="/blog/burnsville-eagan-dispensaries-minnesota/">the south metro ring</a>, where two of six shops publish too little to recommend. <a href="/woodbury-cannabis-dispensaries/">Woodbury</a>, <a href="/oakdale-cannabis-dispensaries/">Oakdale</a>, <a href="/bayport-cannabis-dispensaries/">Bayport</a> and <a href="/stillwater-cannabis-dispensaries/">Stillwater</a> have live hours, <a href="/open-now/">open now</a> saves a wasted drive, and the <a href="/tax-calculator/">tax calculator</a> turns a shelf price into the real one.</p>
+<h2>What we can see along the St. Croix</h2>
+<p>Green Canopy in Lakeland Shores has {{listings:green-canopy-inc|278}} priced listings, including {{catN:green-canopy-inc:beverage|77}} drinks. That’s more drink listings than Oakdale at {{catN:terrace-high-dispensary:beverage|34}} or Bayport at {{catN:my-dealer-bayport:beverage|27}}. A multipack counts once, just like a single can.</p>
+<p>Bayport has a topical median of {{cat:my-dealer-bayport:topical|$25}}. The Woodbury topical count is {{catN:green-goods-woodbury:topical|1}}, short of the three prices we need for a median. We also lack current menu prices for Legacy in Woodbury and Silver Therapeutics in <a href="/stillwater-cannabis-dispensaries/">Stillwater</a>. Those gaps limit how much we can say about the whole east metro.</p>
 `,
     related: [
       { href: '/bayport-cannabis-dispensaries/', label: 'Bayport dispensaries' },
@@ -2169,69 +1972,40 @@ module.exports = [
   },
   {
     slug: 'moorhead-dispensaries-minnesota',
-    title: 'Moorhead, Breckenridge and the North Dakota line: one shop holding metro flower prices, and forty miles to the next one',
-    dek: 'Fargo-Moorhead is a quarter million people and one licensed dispensary on the Minnesota side. It sells bulk flower at under eight dollars a gram and tinctures at well over the state median, which tells you exactly what to buy there and what to leave on the shelf.',
+    title: 'Moorhead and Breckenridge dispensaries, from flower to the drinks cooler',
+    dek: 'Green Goods lists more products overall. Green Apple has more drink listings. Here’s where the two menus make a fair comparison possible.',
     date: '2026-12-21',
     updated: '2026-12-21',
     category: 'Buying smart',
-    read: 7,
+    read: 2,
     claims: [
-      ['Moorhead beats the state median eighth', 'eighth:minnesota-medical-solutions-moorhead', '<', 'stateEighth'],
-      ['Moorhead ladder: the quarter beats the eighth per gram', 'pergram:minnesota-medical-solutions-moorhead:7', '<', 'pergram:minnesota-medical-solutions-moorhead:3.5'],
-      ['Moorhead ladder: the half ounce beats the quarter', 'pergram:minnesota-medical-solutions-moorhead:14', '<', 'pergram:minnesota-medical-solutions-moorhead:7'],
-      ['Moorhead ladder: the ounce beats the half ounce', 'pergram:minnesota-medical-solutions-moorhead:28', '<', 'pergram:minnesota-medical-solutions-moorhead:14'],
-      ['Moorhead pre-rolls beat the state median', 'cat:minnesota-medical-solutions-moorhead:pre-roll', '<', 'stateCat:pre-roll'],
-      ['Moorhead carts have come back under the state median', 'cat:minnesota-medical-solutions-moorhead:cartridge', '<', 'stateCat:cartridge'],
-      ['Moorhead tinctures run over the state median', 'cat:minnesota-medical-solutions-moorhead:tincture', '>', 'stateCat:tincture'],
-      ['Moorhead edibles run over the state median', 'cat:minnesota-medical-solutions-moorhead:edible', '>', 'stateCat:edible'],
-      ['Moorhead topicals run over the state median', 'cat:minnesota-medical-solutions-moorhead:topical', '>', 'stateCat:topical'],
-      ['both topical shelves out here are too thin to rank', 'catN:green-apple-cannabis:topical', '<=', 10],
-      ['Moorhead topicals stay at or over the state median', 'cat:minnesota-medical-solutions-moorhead:topical', '>=', 'stateCat:topical'],
-      ['Breckenridge flower runs over the state median eighth', 'cat:green-apple-cannabis:flower', '>', 'stateEighth'],
-      ['Breckenridge pre-rolls run over the state median', 'cat:green-apple-cannabis:pre-roll', '>', 'stateCat:pre-roll'],
-      ['Breckenridge carts run over the state median', 'cat:green-apple-cannabis:cartridge', '>', 'stateCat:cartridge'],
-      ['Breckenridge drinks sit close to the state median', 'cat:green-apple-cannabis:beverage', '<=', 8],
-      ['Breckenridge has the deeper cooler of the two', 'catN:green-apple-cannabis:beverage', '>', 'catN:minnesota-medical-solutions-moorhead:beverage'],
-      ['Breckenridge is rated above Moorhead', 'rating:green-apple-cannabis', '>', 'rating:minnesota-medical-solutions-moorhead'],
-      ['Moorhead has far more reviews behind its rating', 'reviews:minnesota-medical-solutions-moorhead', '>', 'reviews:green-apple-cannabis'],
-      ['Moorhead has the deeper priced menu of the two', 'listings:minnesota-medical-solutions-moorhead', '>', 'listings:green-apple-cannabis'],
+      ['Moorhead has more priced listings', 'listings:minnesota-medical-solutions-moorhead', '>', 'listings:green-apple-cannabis'],
+      ['Breckenridge has more drink listings', 'catN:green-apple-cannabis:beverage', '>', 'catN:minnesota-medical-solutions-moorhead:beverage'],
+      ['Moorhead quarter beats eighth per gram', 'pergram:minnesota-medical-solutions-moorhead:7', '<', 'pergram:minnesota-medical-solutions-moorhead:3.5'],
+      ['Moorhead half ounce beats quarter per gram', 'pergram:minnesota-medical-solutions-moorhead:14', '<', 'pergram:minnesota-medical-solutions-moorhead:7'],
+      ['Moorhead ounce beats half ounce per gram', 'pergram:minnesota-medical-solutions-moorhead:28', '<', 'pergram:minnesota-medical-solutions-moorhead:14'],
+      ['Moorhead cartridges run over the state median', 'cat:minnesota-medical-solutions-moorhead:cartridge', '>', 'stateCat:cartridge'],
+      ['Breckenridge cartridges run over the state median', 'cat:green-apple-cannabis:cartridge', '>', 'stateCat:cartridge'],
+      ['Moorhead pre-rolls run below the state median', 'cat:minnesota-medical-solutions-moorhead:pre-roll', '<', 'stateCat:pre-roll'],
+      ['Breckenridge pre-rolls run above the state median', 'cat:green-apple-cannabis:pre-roll', '>', 'stateCat:pre-roll'],
+      ['Moorhead topical sample is small', 'catN:minnesota-medical-solutions-moorhead:topical', '<=', 10],
+      ['Breckenridge topical sample is small', 'catN:green-apple-cannabis:topical', '<=', 10],
     ],
     body: `
-<p>Fargo-Moorhead is the second biggest metro on Minnesota's border and about a quarter million people live in it, and the Minnesota half of it has exactly one licensed dispensary. Not one good one. One. After that the nearest shop on this site is about forty miles south in Breckenridge, and after that you are looking at ninety plus miles to Thief River Falls or Alexandria.</p>
-<p>That is a strange market, and it produces a strange pricing picture. The one shop in town is a statewide chain, so it holds chain flower prices that are genuinely good, and then it charges whatever it likes on the shelves nobody drives across a state line to compare. Here is how to shop it.</p>
+<p>Green Goods at 800 30th Avenue South in <a href="/moorhead-cannabis-dispensaries/">Moorhead</a> has {{listings:minnesota-medical-solutions-moorhead|227}} priced listings. Green Apple Cannabis at 73 Minnesota Avenue in <a href="/breckenridge-cannabis-dispensaries/">Breckenridge</a> has {{listings:green-apple-cannabis|124}}. That’s a bigger menu in Moorhead, but look at the drinks and the order reverses.</p>
 
-<h2>The only licensed shop in Moorhead</h2>
-<p><strong>Green Goods Moorhead</strong>, 800 30th Avenue S, (218) 206-6600. {{reviews:minnesota-medical-solutions-moorhead|625}} Google reviews at {{rating:minnesota-medical-solutions-moorhead|4.4}} and {{listings:minnesota-medical-solutions-moorhead|236}} priced listings, which is a real menu by any standard and a very deep one for a city this size. Sunday through Wednesday 10am to 8pm, Thursday through Saturday until 9pm. Medical and adult-use under one roof.</p>
-<p>A {{rating:minnesota-medical-solutions-moorhead|4.4}} with that many reviews behind it is an honest number. Read the one and two star reviews and they are almost all about the same thing: one register open on a Friday night and a line out the door. That is what a monopoly looks like from the customer side. Go on a weekday afternoon if you can.</p>
+<h2>What’s in the cooler</h2>
+<p>Green Apple has {{catN:green-apple-cannabis:beverage|30}} beverage listings at a median of {{cat:green-apple-cannabis:beverage|$7.95}}. Green Goods has {{catN:minnesota-medical-solutions-moorhead:beverage|3}} at {{cat:minnesota-medical-solutions-moorhead:beverage|$25}}. The statewide median is {{stateCat:beverage|$7}}.</p>
+<p>A single can, a bottle and a multipack all count as one listing apiece. If you’re comparing two packs, divide each price by the number of cans, then check the can size. The <a href="/cheapest-beverage-breckenridge/">Breckenridge drink listings</a> show how much the package prices vary.</p>
 
-<h2>Flower is the reason to go, and the ladder never stops descending</h2>
-<p>The eighth runs {{eighth:minnesota-medical-solutions-moorhead|$40}} against a {{stateEighth|$50}} state median, which already beats the market by a fifth. Then it keeps going: {{size:minnesota-medical-solutions-moorhead:7|$70}} a quarter, {{size:minnesota-medical-solutions-moorhead:14|$120}} a half, {{size:minnesota-medical-solutions-moorhead:28|$220}} an ounce. Per gram that is {{pergram:minnesota-medical-solutions-moorhead:3.5|$11.43}} at the eighth down to {{pergram:minnesota-medical-solutions-moorhead:28|$7.86}} at the ounce, and every single rung is cheaper per gram than the one below it.</p>
-<p>That matters more than it sounds. Plenty of shops put a bulk price on the board that is barely a discount, or worse, one rung that costs more per gram than the step under it. This ladder does not have a dead rung anywhere on it. If you smoke flower regularly and you live in the valley, buy the biggest size you will actually finish and you are paying under eight dollars a gram in a state where the median eighth works out to over fourteen. Live numbers on <a href="/cheapest-flower-moorhead/">cheapest flower in Moorhead</a>.</p>
-<p>Pre-rolls are the other win here, {{cat:minnesota-medical-solutions-moorhead:pre-roll|$15}} against {{stateCat:pre-roll|$19}} statewide. See <a href="/cheapest-pre-roll-moorhead/">live pre-roll prices</a> and <a href="/blog/pre-rolls-minnesota/">the pre-roll guide</a> for what separates a good one from a bad one.</p>
+<h2>Flower by weight in Moorhead</h2>
+<p>The median eighth at Green Goods is {{eighth:minnesota-medical-solutions-moorhead|$50}} across {{eighthN:minnesota-medical-solutions-moorhead|24}} listings. For context, the statewide median rounds to {{stateEighth|$50}}. We don’t have enough comparable eighths at Green Apple to put a local figure beside it. A price across every size of flower would mix several different weights together.</p>
+<p>On the <a href="/cheapest-flower-moorhead/">Moorhead menu</a>, the price per gram drops at each step. An eighth works out to {{pergram:minnesota-medical-solutions-moorhead:3.5|$14.29}} a gram. The quarter runs {{size:minnesota-medical-solutions-moorhead:7|$70}}, or {{pergram:minnesota-medical-solutions-moorhead:7|$10.00}} a gram. The half ounce is {{size:minnesota-medical-solutions-moorhead:14|$120}}, or {{pergram:minnesota-medical-solutions-moorhead:14|$8.57}} a gram. The ounce is {{size:minnesota-medical-solutions-moorhead:28|$220}}, or {{pergram:minnesota-medical-solutions-moorhead:28|$7.86}} a gram.</p>
 
-<h2>What to leave on the shelf</h2>
-<p>Carts are the one shelf here that has got better. They run {{cat:minnesota-medical-solutions-moorhead:cartridge|$62.83}} against {{stateCat:cartridge|$65}} statewide, so this shop is now a couple of dollars under the market on carts, having been a few dollars over it in the autumn. <a href="/cheapest-cartridge-moorhead/">Check the live number</a> before you commit and read <a href="/blog/vape-cartridges-minnesota/">the cart guide</a>, because hardware and oil source matter more than price on that shelf.</p>
-<p>Tinctures are the one to actually avoid, and the gap has got worse since autumn. {{cat:minnesota-medical-solutions-moorhead:tincture|$94}} here against {{stateCat:tincture|$49}} statewide is close to double the market for a product category that is mostly MCT oil and a dropper. If tinctures are your thing, and <a href="/blog/cannabis-tinctures-minnesota/">there are good reasons they should be</a>, order ahead somewhere else or wait for a sale.</p>
-<p>Edibles sit at {{cat:minnesota-medical-solutions-moorhead:edible|$25}} against {{stateCat:edible|$21}}, which is under a fifth over the market rather than the third it was in the autumn, but still the wrong shelf to shop here. Topicals at {{cat:minnesota-medical-solutions-moorhead:topical|$40}} against {{stateCat:topical|$35}} statewide are over market, but on a shelf of only {{catN:minnesota-medical-solutions-moorhead:topical|three}} listings, which is too thin to call a price. See the warning further down before you act on it. The cooler is barely a cooler, just {{catN:minnesota-medical-solutions-moorhead:beverage|three}} drinks we can price and all of them multipacks, so if you want <a href="/blog/thc-drinks-minnesota/">a single THC drink</a> do not plan your trip around it.</p>
-
-<h2>Breckenridge, forty miles south, where the Red River starts</h2>
-<p><strong>Green Apple Cannabis</strong>, 73 Minnesota Avenue in Breckenridge, (218) 420-0404, opens late morning and closes at 5pm, so check before you drive. It is a microbusiness sitting right across the water from Wahpeton, at the spot where the Bois de Sioux and the Otter Tail meet and become the Red River.</p>
-<p>It is the best liked cannabis shop in the valley at {{rating:green-apple-cannabis|4.8}} stars, though on only {{reviews:green-apple-cannabis|57}} reviews, so read that as a very promising small shop rather than a proven one. The reviews are almost entirely about one guy behind the counter knowing his inventory, which is the thing a microbusiness can actually beat a chain at.</p>
-<p>What it is not is cheap, on most shelves. Its flower runs a {{cat:green-apple-cannabis:flower|$52}} median and nearly every listing on it is an eighth, so against the {{stateEighth|$50}} state median eighth you are paying over market, and well over Moorhead. Carts {{cat:green-apple-cannabis:cartridge|$69.99}}, pre-rolls {{cat:green-apple-cannabis:pre-roll|$23}}, edibles {{cat:green-apple-cannabis:edible|$24.95}}. All of that is at or above market. A {{listings:green-apple-cannabis|93}} listing menu cannot buy at chain volume, and the prices say so honestly.</p>
-<p>One thing is clearly worth the drive, and it is the cooler. Breckenridge publishes {{catN:green-apple-cannabis:beverage|17}} drinks at a {{cat:green-apple-cannabis:beverage|$6.95}} median, a shade under the {{stateCat:beverage|$7}} state middle, against the {{catN:minnesota-medical-solutions-moorhead:beverage|three}} we can price in Moorhead, all of which are ten packs. If you want to stand in front of a cooler and pick a drink, this is the only real one in the valley. <a href="/cheapest-beverage-breckenridge/">Live drink prices</a> and <a href="/blog/thc-drinks-minnesota/">the drinks guide</a>.</p>
-<p>Topicals deserve a warning rather than a verdict, and we are going to show our working. In the autumn Breckenridge was about ten dollars a jar under Moorhead. A fortnight ago the two were level, five cents apart. Earlier this week Breckenridge read twenty dollars under. As of this build the two are level again, {{cat:green-apple-cannabis:topical|$39.95}} here against {{cat:minnesota-medical-solutions-moorhead:topical|$40}} in Moorhead, {{gap:minnesota-medical-solutions-moorhead:green-apple-cannabis:topical|five cents}} apart.</p>
-<p>Four readings in a month, swinging twenty dollars and back. The reason is that these are not really shelves: {{catN:green-apple-cannabis:topical|six}} listings here and {{catN:minnesota-medical-solutions-moorhead:topical|three}} in Moorhead, spanning {{catLo:green-apple-cannabis:topical|$14.95}} to {{catHi:green-apple-cannabis:topical|$64.95}} down here. On a list that short one new jar moves the middle of it by twenty dollars, which is exactly what kept happening. Both shops currently sit over the {{stateCat:topical|$35}} state median.</p>
-<p>So the useful advice is the boring one: do not drive anywhere for a topical, and do not trust any single median on a shelf this thin, ours included. Look at the actual jars in front of you. <a href="/blog/cannabis-topicals-minnesota/">What topicals actually do</a> is the part that does not change weekly.</p>
-<p>See <a href="/moorhead-cannabis-dispensaries/">Moorhead</a> and <a href="/breckenridge-cannabis-dispensaries/">Breckenridge</a> for hours that update themselves, and <a href="/open-now/">open now</a> before you burn an hour of daylight.</p>
-
-<h2>If you live on the North Dakota side, read this part twice</h2>
-<p>A lot of the traffic through that Moorhead counter has North Dakota plates, and the counter is not going to explain the problem to you, so we will.</p>
-<p>Carrying cannabis across a state line is a federal matter, not a Minnesota one, and nothing on this site will tell you it is fine. Whatever North Dakota's own law happens to say in a given month, the drive home over the river is the part that puts you at risk, and the bridge is not a place where anybody splits hairs about which state you bought it in.</p>
-<p>The second problem is quieter and catches more people. Minnesota does not let you consume cannabis in public. Not in your car, not in a parking lot, not on a sidewalk. Legal consumption here means a private residence or a licensed on-site venue, and a hotel room is not automatically either of those. So if you live in Fargo, buying in Moorhead can leave you holding something you have nowhere legal to use. That is worth thinking through before you spend the money, not after. The full rules are on <a href="/minnesota-cannabis-laws/">Minnesota cannabis laws</a>, <a href="/blog/where-can-you-use-cannabis-minnesota/">where you can actually use it</a> goes deeper, and <a href="/blog/traveling-with-cannabis-minnesota/">traveling with cannabis</a> covers the rest.</p>
-
-<h2>The short version</h2>
-<p>Green Goods Moorhead is a flower shop with chain prices and a bulk ladder that genuinely descends the whole way, so buy flower and pre-rolls there and buy them big, and buy a cart there now too. Skip the tinctures, which run more than double the state median, and skip the edibles. Drive the forty minutes to Breckenridge for a cooler worth browsing and for a counter that will actually talk to you, as long as you are not expecting to save money on flower or on topicals, which are level between the two shops this week and have been all over the place for a month.</p>
-<p>And if you are crossing the river to get here, sort out where you are legally allowed to use it before you buy it. The same one shop pattern shows up in <a href="/blog/st-cloud-dispensaries-minnesota/">St. Cloud</a> and <a href="/blog/duluth-dispensaries-minnesota/">Duluth</a>, where a chain holds the flower price and gets lazy everywhere else. The <a href="/tax-calculator/">tax calculator</a> turns a shelf price into the real one, <a href="/weed-deals-twin-cities/">current deals</a> move weekly, and <a href="/blog/how-to-save-money-minnesota-dispensaries/">how to actually save money</a> is the method behind all of this.</p>
+<h2>What else lines up</h2>
+<p>Cartridges run {{cat:minnesota-medical-solutions-moorhead:cartridge|$70}} in Moorhead and {{cat:green-apple-cannabis:cartridge|$69.99}} in Breckenridge. Both are above the statewide {{stateCat:cartridge|$64.99}}. Pre-rolls split the other way around the state median of {{stateCat:pre-roll|$17.94}}. Moorhead comes in below it at {{cat:minnesota-medical-solutions-moorhead:pre-roll|$12}} and Breckenridge above it at {{cat:green-apple-cannabis:pre-roll|$23}}.</p>
+<p>Topicals are especially sensitive to a change in stock. We have {{catN:minnesota-medical-solutions-moorhead:topical|3}} prices in Moorhead and {{catN:green-apple-cannabis:topical|10}} in Breckenridge, with medians of {{cat:minnesota-medical-solutions-moorhead:topical|$40}} and {{cat:green-apple-cannabis:topical|$39.95}}. Check the container size and the actual item before relying on that gap.</p>
+<p>For questions about the North Dakota line, see the <a href="/blog/traveling-with-cannabis-minnesota/">travel guide</a> and <a href="/minnesota-cannabis-laws/">Minnesota rules</a>. This price comparison covers Minnesota menus only.</p>
 `,
     related: [
       { href: '/moorhead-cannabis-dispensaries/', label: 'Moorhead dispensaries' },
@@ -2242,68 +2016,40 @@ module.exports = [
   },
   {
     slug: 'brainerd-baxter-dispensaries-minnesota',
-    title: 'Brainerd, Baxter and the drive up north: lake country has one real menu, and its quarter is the rung to skip',
-    dek: 'RISE in Baxter runs one of the deepest priced menus in the state, a $40 eighth that ties the cheapest in Minnesota, and a flower ladder whose first step up buys you nothing at all: the quarter costs exactly what two eighths cost. Two more licensed shops up here publish nothing.',
+    title: 'Brainerd and Baxter dispensaries and the flower prices on the way north',
+    dek: 'Hinckley has a lower median eighth than Baxter. At a quarter ounce the order switches. Here’s the arithmetic behind that change.',
     date: '2026-12-28',
     updated: '2026-12-28',
     category: 'Buying smart',
-    read: 7,
+    read: 2,
     claims: [
-      ['Baxter sits at or under the state median eighth', 'eighth:rise-baxter', '<=', 'stateEighth'],
-      ['the Baxter eighth ties the cheapest shop median in the state', 'eighth:rise-baxter', '==', 'stateCheapestSize:3.5'],
-      ['Baxter ladder: the quarter is the dead rung, saving nothing per gram over the eighth', 'pergram:rise-baxter:7', '==', 'pergram:rise-baxter:3.5'],
-      ['Baxter ladder: the half ounce now beats the quarter per gram', 'pergram:rise-baxter:14', '<', 'pergram:rise-baxter:7'],
-      ['Baxter ladder: the ounce is the cheapest rung on the board', 'pergram:rise-baxter:28', '<', 'pergram:rise-baxter:14'],
-      ['Baxter tinctures beat the state median', 'cat:rise-baxter:tincture', '<', 'stateCat:tincture'],
-      ['Baxter carts run over the state median', 'cat:rise-baxter:cartridge', '>', 'stateCat:cartridge'],
-      ['Baxter pre-rolls run over the state median', 'cat:rise-baxter:pre-roll', '>', 'stateCat:pre-roll'],
-      ['Baxter concentrates run over the state median', 'cat:rise-baxter:concentrate', '>', 'stateCat:concentrate'],
-      ['Baxter edibles run over the state median', 'cat:rise-baxter:edible', '>', 'stateCat:edible'],
-      ['Baxter still lists a single can at or under the state median drink price', 'catLo:rise-baxter:beverage', '<=', 'stateCat:beverage'],
-      ['Baxter has a deeper priced menu than the deepest RISE in the metro', 'listings:rise-baxter', '>', 'listings:leafline-labs-st-paul'],
-      ['Baxter has a deeper priced menu than the deepest Minneapolis independent', 'listings:rise-baxter', '>', 'listings:levitated-cannabis'],
-      ['Hinckley pre-rolls beat the state median', 'cat:lake-leaf-cultivation-1:pre-roll', '<', 'stateCat:pre-roll'],
-      ['Onamia pre-rolls beat the state median', 'cat:lake-leaf-dispensary:pre-roll', '<', 'stateCat:pre-roll'],
-      ['Lake Leaf has no bulk discount: the quarter matches the eighth per gram', 'pergram:lake-leaf-cultivation-1:7', '==', 'pergram:lake-leaf-cultivation-1:3.5'],
-      ['Hinckley has gone back over the Baxter eighth but stays within ten dollars of it', 'gapEighth:lake-leaf-cultivation-1:rise-baxter', '<=', 10],
-      ['Baxter is now the cheaper eighth of the two', 'eighth:rise-baxter', '<', 'eighth:lake-leaf-cultivation-1'],
-      ['Baxter beats Hinckley per gram once you reach the quarter', 'pergram:rise-baxter:7', '<', 'pergram:lake-leaf-cultivation-1:7'],
-      ['Baxter is rated above Hinckley', 'rating:rise-baxter', '>', 'rating:lake-leaf-cultivation-1'],
-      ['Baxter has real review volume behind that rating', 'reviews:rise-baxter', '>', 'reviews:lake-leaf-cultivation-1'],
+      ['Hinckley has a lower median eighth than Baxter', 'eighth:lake-leaf-cultivation-1', '<', 'eighth:rise-baxter'],
+      ['Baxter is above the lowest shop median', 'eighth:rise-baxter', '>', 'stateCheapestSize:3.5'],
+      ['Hinckley quarter and eighth tie per gram', 'pergram:lake-leaf-cultivation-1:7', '==', 'pergram:lake-leaf-cultivation-1:3.5'],
+      ['Baxter quarter costs less per gram than Hinckley', 'pergram:rise-baxter:7', '<', 'pergram:lake-leaf-cultivation-1:7'],
+      ['Baxter quarter beats eighth per gram', 'pergram:rise-baxter:7', '<', 'pergram:rise-baxter:3.5'],
+      ['Baxter half ounce beats quarter per gram', 'pergram:rise-baxter:14', '<', 'pergram:rise-baxter:7'],
+      ['Baxter ounce beats half ounce per gram', 'pergram:rise-baxter:28', '<', 'pergram:rise-baxter:14'],
+      ['Onamia pre-rolls run below the state median', 'cat:lake-leaf-dispensary:pre-roll', '<', 'stateCat:pre-roll'],
+      ['Hinckley pre-rolls run below the state median', 'cat:lake-leaf-cultivation-1:pre-roll', '<', 'stateCat:pre-roll'],
+      ['Baxter pre-rolls run above the state median', 'cat:rise-baxter:pre-roll', '>', 'stateCat:pre-roll'],
+      ['Baxter tinctures run below the state median', 'cat:rise-baxter:tincture', '<', 'stateCat:tincture'],
+      ['Baxter edibles run above the state median', 'cat:rise-baxter:edible', '>', 'stateCat:edible'],
     ],
     body: `
-<p>Lake country runs on people from somewhere else. Half the traffic through Baxter in a given year is a metro family with a boat behind the truck, and the week between Christmas and New Year is one of the busier stretches up there. So it is worth knowing that the Brainerd lakes area has four licensed dispensaries on this site and only one of them publishes a menu anybody can price.</p>
-<p>That one is very good at some things and quietly expensive at others, and its flower board has a rung on it that costs you money if you take it at face value.</p>
+<p>If you’re looking at dispensaries around the Brainerd lakes, the most useful comparison may be with a place you passed on the way up. We have {{listings:rise-baxter|357}} priced listings for RISE at 14091 Baxter Drive. Our coverage gets thinner after that.</p>
+<p>Pine Mountain Ventures on Edgewood Drive in Baxter and MN Roots on County Road 3 in <a href="/crosslake-cannabis-dispensaries/">Crosslake</a> are in our directory. We don’t have current prices for either one. That leaves us with a detailed picture of RISE and little basis for ranking the whole lakes area.</p>
 
-<h2>The shop with the menu</h2>
-<p><strong>RISE Dispensary Baxter</strong>, 14091 Baxter Drive, (218) 421-6350, open daily 10am to 8pm. {{reviews:rise-baxter|995}} Google reviews at {{rating:rise-baxter|4.7}}, which is the strongest combination of rating and volume north of the metro, and {{listings:rise-baxter|354}} priced listings, which is deeper than any shop in the Twin Cities. A store in a town of eight thousand carrying more inventory than anything in Minneapolis or St. Paul tells you who it is really stocking for, and it is not the eight thousand.</p>
+<h2>The eighth and the quarter tell different stories</h2>
+<p>Lake Leaf on Lucky Trail in <a href="/hinckley-cannabis-dispensaries/">Hinckley</a> has a median eighth of {{eighth:lake-leaf-cultivation-1|$48}}, or {{gapEighth:lake-leaf-cultivation-1:rise-baxter|$2}} less than the {{eighth:rise-baxter|$50}} median at RISE Baxter. The Minnesota median rounds to {{stateEighth|$50}}, and the lowest shop median we can measure statewide is {{stateCheapestSize:3.5|$38}}.</p>
+<p>At seven grams, Lake Leaf runs {{size:lake-leaf-cultivation-1:7|$96}}. That works out to {{pergram:lake-leaf-cultivation-1:7|$13.71}} a gram, the same as its eighth. RISE runs {{size:rise-baxter:7|$80}} for a quarter, or {{pergram:rise-baxter:7|$11.43}} a gram, down from {{pergram:rise-baxter:3.5|$14.29}} at the eighth. That’s where Baxter slips below Hinckley.</p>
+<p>The <a href="/cheapest-flower-baxter/">Baxter flower listings</a> keep going. A half ounce runs {{size:rise-baxter:14|$150}}, or {{pergram:rise-baxter:14|$10.71}} a gram, and an ounce runs {{size:rise-baxter:28|$275}}, or {{pergram:rise-baxter:28|$9.82}} a gram. Each size has a lower unit price than the one before it. The strain and brand can change along the way.</p>
 
-<h2>The quarter is the dead rung, and it used to be the half ounce</h2>
-<p>The eighth runs {{eighth:rise-baxter|$40}}, which is ten dollars under the {{stateEighth|$50}} state median and ties the cheapest eighth at any shop in Minnesota we can price. That is a real entry discount and it is new: this shop sat exactly on the state median through the autumn. Then the board goes {{size:rise-baxter:7|$80}} a quarter, {{size:rise-baxter:14|$150}} a half, {{size:rise-baxter:28|$275}} an ounce.</p>
-<p>Work it per gram and the shape matters more than any single price. The eighth is {{pergram:rise-baxter:3.5|$11.43}} a gram. The quarter is {{pergram:rise-baxter:7|$11.43}} a gram. Those are the same number: two eighths and one quarter cost you the same money for the same weight, so the first step up this board is dead. The half ounce then does pay, at {{pergram:rise-baxter:14|$10.71}}, and the ounce pays most at {{pergram:rise-baxter:28|$9.82}}.</p>
-<p>So the quarter is the rung to skip here, and that is the opposite of what this page said a month ago, when the half ounce was the bad one and the quarter was the biggest saving on any board in this guide. The eighth coming down to $40 is what flattened the step above it. We are leaving the old reading on the record rather than quietly swapping it out, because a shop that reprices its entry size by ten dollars in a season will move this board again. Either stay at the eighth or go to a half ounce, and if you are going past that, go all the way to the ounce. This is not a trick anybody is playing on you, it is how bulk pricing gets set one jar at a time without anybody doing the division. Doing the division is the whole job of this site. <a href="/cheapest-flower-baxter/">Live flower prices in Baxter</a>, and <a href="/blog/how-much-does-weed-cost-minnesota/">what weed actually costs in Minnesota</a> has the per-gram math laid out properly.</p>
+<h2>Two Lake Leaf menus along the drive</h2>
+<p>Lake Leaf in <a href="/onamia-cannabis-dispensaries/">Onamia</a> has its own menu. We count {{listings:lake-leaf-dispensary|27}} priced listings there and {{listings:lake-leaf-cultivation-1|36}} in Hinckley. Pre-roll medians run {{cat:lake-leaf-dispensary:pre-roll|$16}} in Onamia and {{cat:lake-leaf-cultivation-1:pre-roll|$16}} in Hinckley. Both sit below the statewide {{stateCat:pre-roll|$17.94}}, while Baxter at {{cat:rise-baxter:pre-roll|$22}} sits above it. Compare the number of rolls and total weight in each pack.</p>
 
-<h2>Tinctures are the sleeper, carts are the tax</h2>
-<p>Tinctures here are {{cat:rise-baxter:tincture|$30}} against {{stateCat:tincture|$44}} statewide, comfortably under market on a shelf most people walk straight past. If you have been curious about them, this is the cheapest reason in the north to try one. <a href="/blog/cannabis-tinctures-minnesota/">What tinctures are for</a>.</p>
-<p>Carts are the opposite story. {{cat:rise-baxter:cartridge|$75}} across {{catN:rise-baxter:cartridge|about seventy five}} listings against {{stateCat:cartridge|$64}} statewide. That is ten dollars over the state middle on the single biggest shelf in the store, and because it is also the deepest cart selection for a hundred miles, plenty of people pay it without ever seeing another number. Now you have seen another number. <a href="/cheapest-cartridge-baxter/">Live cart prices</a> and <a href="/blog/vape-cartridges-minnesota/">the cart guide</a>.</p>
-<p>The rest of the store runs over market too, and not by trivial amounts. Pre-rolls {{cat:rise-baxter:pre-roll|$24}} against {{stateCat:pre-roll|$19}}. Concentrates {{cat:rise-baxter:concentrate|$80}} against {{stateCat:concentrate|$65}}. Edibles {{cat:rise-baxter:edible|$28}} against {{stateCat:edible|$21}}, which is a third over.</p>
-<p>Drinks need a word of their own, because the shelf median here is misleading and we would rather explain it than quote it. A single can runs {{catLo:rise-baxter:beverage|$7}}, right on the {{stateCat:beverage|$7}} state middle, so one drink costs what one drink costs anywhere. The problem is choice: there are only {{catN:rise-baxter:beverage|six}} drinks on the whole list and half of them are ten packs or a 500mg bottle. So you are not being overcharged, you simply cannot browse. If a particular <a href="/blog/thc-drinks-minnesota/">THC drink</a> is what you came for, buy it before you leave town.</p>
-
-<h2>The two shops nobody can price</h2>
-<p><strong>Pine Mountain Ventures</strong>, 14203 Edgewood Drive in Baxter, is a newly licensed microbusiness with no phone number listed, no website and no reviews yet. It may turn into the best shop up there. Today there is nothing to tell you about it, and we are not going to pretend otherwise.</p>
-<p><strong>MN Roots in Crosslake</strong>, 34443 County Road 3, (218) 692-9333, 10am to around 6 or 7pm. {{reviews:hometown-grown-dba-mn-roots|about 57}} reviews at {{rating:hometown-grown-dba-mn-roots|4.6}} and its own listing advertises a large menu with online ordering, but none of it reaches us in a form we can price. If you are out on the Whitefish chain it is the closest shop by a long way, so call ahead and ask what an eighth costs. <a href="/crosslake-cannabis-dispensaries/">Crosslake hours</a> update themselves even when the prices do not.</p>
-
-<h2>The drive up: Hinckley and Onamia</h2>
-<p>Most of the metro gets to the lakes one of two ways, I-35 through Hinckley or 169 past Mille Lacs, and there is a Lake Leaf on both routes. <strong>Hinckley</strong> at 699 Lucky Trail, (320) 280-7361, {{rating:lake-leaf-cultivation-1|4.2}} on {{reviews:lake-leaf-cultivation-1|78}} reviews. <strong>Onamia</strong> at 16420 Ataage Dr, (320) 738-0822, {{rating:lake-leaf-dispensary|4.1}} on {{reviews:lake-leaf-dispensary|50}} reviews. Both run 11am to 7pm, which is the thing to know if you are driving up early.</p>
-<p>They are small menus, around {{listings:lake-leaf-cultivation-1|30}} priced listings each, and they price almost identically to each other. Pre-rolls are the buy: {{cat:lake-leaf-cultivation-1:pre-roll|$16}} at Hinckley and {{cat:lake-leaf-dispensary:pre-roll|$16}} at Onamia, both under the {{stateCat:pre-roll|$19}} state median and {{gap:rise-baxter:lake-leaf-cultivation-1:pre-roll|eight dollars}} under what Baxter charges. Grab those on the way through.</p>
-<p>Flower has flipped back. The Hinckley eighth is {{eighth:lake-leaf-cultivation-1|$48}}, which was briefly under Baxter and is now {{gapEighth:lake-leaf-cultivation-1:rise-baxter|$8}} over it, because Baxter's eighth came down and Hinckley's did not. So Baxter is the cheaper eighth again. What has never changed is what happens above the eighth here: the quarter at {{size:lake-leaf-cultivation-1:7|$96}} works out to {{pergram:lake-leaf-cultivation-1:7|$13.71}} a gram, exactly what the eighth costs per gram, so there is no bulk discount at all. Baxter's quarter has the same problem now, but Baxter at least keeps going: its half ounce and ounce both pay. So buy pre-rolls at Hinckley, and buy flower at any size in Baxter. Its edible shelf is a single listing, which is not enough for us to put a price on. <a href="/cheapest-pre-roll-hinckley/">Hinckley pre-roll prices</a>, <a href="/cheapest-flower-onamia/">Onamia flower prices</a>, and <a href="/hinckley-cannabis-dispensaries/">Hinckley</a> and <a href="/onamia-cannabis-dispensaries/">Onamia</a> for live hours.</p>
-
-<h2>One thing about a cabin</h2>
-<p>Minnesota lets you use cannabis in a private residence. A cabin you own or rent counts. A resort unit, a campground site, a boat and a state park do not automatically, and plenty of resorts have written their own rules into the lease you signed without reading. Ask before you assume, because the fine for using in the wrong place is worse than the inconvenience of asking. <a href="/blog/where-can-you-use-cannabis-minnesota/">Where you can actually use it</a> and <a href="/minnesota-cannabis-laws/">the laws page</a> have the detail. And if you are up there in January, <a href="/blog/cannabis-winter-minnesota/">cannabis and a Minnesota winter</a> covers what the cold does to a cart and to a gummy left in the truck.</p>
-
-<h2>The short version</h2>
-<p>RISE Baxter is the only full menu in lake country and it is worth the stop. Buy flower by the eighth, where it ties the cheapest in the state, or jump straight to a half ounce or an ounce, and skip the quarter because it costs exactly what two eighths cost. Buy a tincture while you are there because it is well under the state median. Do not buy its carts or its concentrates without checking what you would pay at home first, because both run meaningfully over market and the nearest competitor is a long way off. Its drinks are fairly priced per can, there are just barely any of them.</p>
-<p>Grab pre-rolls on the drive at Hinckley or Onamia, but not flower: Baxter's eighth is {{gapEighth:lake-leaf-cultivation-1:rise-baxter|$8}} cheaper than Hinckley's now, having briefly been dearer. And do not buy a quarter at either Lake Leaf, because it costs the same per gram as the eighth. Call Crosslake if you are on that side of the lakes, because we cannot price it and it is close to a lot of cabins. The same one-chain-and-silence pattern runs through <a href="/blog/st-cloud-dispensaries-minnesota/">St. Cloud</a> and out to <a href="/blog/moorhead-dispensaries-minnesota/">Moorhead and the North Dakota line</a>. The <a href="/tax-calculator/">tax calculator</a> turns a shelf price into the real one before you decide, the <a href="/dispensaries/">full dispensary list</a> covers the rest of the state, and <a href="/open-now/">open now</a> saves a drive you did not need to make.</p>
+<h2>A closer look at Baxter</h2>
+<p>Tinctures at RISE come in below the state median, {{cat:rise-baxter:tincture|$30}} against {{stateCat:tincture|$42}}. Edibles are above it at {{cat:rise-baxter:edible|$25}} against {{stateCat:edible|$20.38}}. Cartridges run {{cat:rise-baxter:cartridge|$65}} across {{catN:rise-baxter:cartridge|95}} listings against {{stateCat:cartridge|$64.99}} statewide. That last comparison covers a mix of weights, so the <a href="/cheapest-cartridge-baxter/">individual cartridge prices</a> tell you more about a particular size.</p>
 `,
     related: [
       { href: '/baxter-cannabis-dispensaries/', label: 'Baxter dispensaries' },
@@ -2314,49 +2060,36 @@ module.exports = [
   },
   {
     slug: 'minnesota-cannabis-numbers-december-2026',
-    title: 'Minnesota cannabis by the numbers: every $50 chain store is in the metro',
-    dek: 'The median eighth has not moved in five months. What moved is geography: at both big chains every $50 store is in the metro and nothing outstate is above $45. The reason is not a regional price list, and that changes how you should read any cheapest-shop claim, ours included.',
+    title: 'Minnesota cannabis by the numbers for December 2026',
+    dek: 'What does a statewide eighth price tell you about your town? A look at four RISE locations, two Green Goods menus and the limits of a statewide median.',
     date: '2026-12-14',
     updated: '2026-12-14',
     category: 'Market watch',
-    read: 5,
+    read: 2,
+    claims: [
+      ['Lowest shop median falls below the statewide median', 'stateCheapestSize:3.5', '<', 'stateEighth'],
+      ['Eagan and St. Cloud tie on eighths', 'eighth:leafline-labs-eagan', '==', 'eighth:leafline-labs-st-cloud'],
+      ['Eagan and Mankato tie on eighths', 'eighth:leafline-labs-eagan', '==', 'eighth:rise-mankato'],
+      ['Eagan and Baxter tie on eighths', 'eighth:leafline-labs-eagan', '==', 'eighth:rise-baxter'],
+      ['Burnsville and Blaine tie on eighths', 'eighth:green-goods-burnsville', '==', 'eighth:green-goods-blaine'],
+      ['Burnsville ounces run below Blaine', 'size:green-goods-burnsville:28', '<', 'size:green-goods-blaine:28'],
+      ['Blaine half ounce costs less per gram than an ounce', 'pergram:green-goods-blaine:14', '<', 'pergram:green-goods-blaine:28'],
+    ],
     body: `
-<p>Once a month we write down what our own data says about Minnesota's legal market. No predictions, just what is on the shelves and what it costs, from our tracking as of early December 2026. Where we could not verify a number we left it out.</p>
+<p>Our Minnesota directory has {{shopCount|146}} dispensary records. Only a portion of those have menus we can price, and the shops with the most listings have the most influence on a statewide figure. That matters when you’re trying to place your own town on the map.</p>
+<p>This December guide uses figures that refresh with our catalog. The numbers below can change after publication. They describe the menus we can see, so they won’t tell you what sold last month or what shoppers paid at the register.</p>
 
-<h2>Five months, one price</h2>
-<p>The median eighth in Minnesota is $49.99, across 1,677 priced eighth listings. The run now reads about $50 in August, $49.97 in September, $48 in October, $50 in November and $49.99 today.</p>
-<p>That is five months of a market refusing to move. The tenth percentile eighth is $40, exactly where it has sat every single month we have measured it. The one thing that did change is the expensive end: the ninetieth percentile was $60 in September, $56 in October, just under $58 in November, and it is $55 now. No shop in the state runs a median eighth above $60 any more, where two sat at $65 a month ago. So the market is compressing from the top while the middle and the floor hold still. All the medians live on our <a href="/minnesota-cannabis-prices/">price page</a>.</p>
+<h2>Two ways to read the price of an eighth</h2>
+<p>Put all the priced 3.5 gram flower listings together and the middle price rounds to {{stateEighth|$50}}. Now group the same weight by shop, leave out shops with fewer than three prices and take the middle price at each remaining shop. The lowest of those shop medians is {{stateCheapestSize:3.5|$38}}.</p>
+<p>Those two numbers answer different questions. One describes a typical listing in our statewide data. The other tells you how low the middle of a single menu goes. A shop can have individual eighths for less than either number.</p>
 
-<h2>The $40 floor got crowded</h2>
-<p>Last month the headline here was that one shop, a single storefront in Minneapolis, had the cheapest eighth in Minnesota at $38 and beat every chain store in the state. That is over, and not because anyone raised prices much.</p>
-<p>Seven shops now share a median eighth of exactly $40: RISE Mankato, RISE Baxter, RISE Willmar, Green Goods Woodbury, Green Goods Rochester, and Dabney's Cannabis Co. and Unanimous Cannabis, both in Minneapolis. Flipside, also in Minneapolis, is at $40.30. The cheap end stopped being exotic.</p>
-<p>Unanimous is the one to watch, because it was last month's outright winner at $38 and it is now simply one of seven at $40. It did not get much dearer. The floor came up to meet it, and that is the more interesting half of the story.</p>
+<h2>What geography misses</h2>
+<p>Look at four RISE menus. We get {{eighth:leafline-labs-eagan|$50}} in Eagan, {{eighth:leafline-labs-st-cloud|$50}} in <a href="/blog/st-cloud-dispensaries-minnesota/">St. Cloud</a>, {{eighth:rise-mankato|$50}} in <a href="/blog/mankato-dispensaries-minnesota/">Mankato</a> and {{eighth:rise-baxter|$50}} in Baxter. They tie on the median eighth. A metro address alone would tell you very little about those four prices.</p>
+<p>Now stay in the metro and look at Green Goods. The Burnsville and Blaine eighths tie at {{eighth:green-goods-burnsville|$50}}. At an ounce, Burnsville is lower at {{size:green-goods-burnsville:28|$220}} against {{size:green-goods-blaine:28|$275}} in Blaine. In <a href="/blog/blaine-dispensaries-minnesota/">Blaine</a>, even the half ounce at {{pergram:green-goods-blaine:14|$8.57}} a gram works out lower than the ounce at {{pergram:green-goods-blaine:28|$9.82}} a gram.</p>
 
-<h2>Every $50 chain store is in the metro</h2>
-<p>This is the finding worth your time, and it is the first clean geographic pattern we have seen in sixteen chain stores.</p>
-<p>RISE runs $40 in Mankato, Baxter and Willmar, $45 in St. Cloud, New Hope and Eagan, and $50 in St. Paul and Brooklyn Park. Green Goods runs $40 in Woodbury and Rochester, $41.89 in Minneapolis, Hermantown and Moorhead, and $50 in Bloomington, Blaine and Burnsville.</p>
-<p>Line those up and two things are true at once. Every chain store sitting at $50 is in the Twin Cities metro, all five of them. And no chain store outside the metro is above $45, anywhere in Minnesota. Two metro stores break the pattern the helpful way: Green Goods Woodbury sits at $40 alongside the cheapest outstate shops, and Green Goods Minneapolis at $41.89 matches Hermantown and Moorhead to the cent. Each of these sixteen medians stands on between 17 and 48 listings, so none of them is a thin number.</p>
-<p>If you live outside the metro you have spent two years being told you get the worse end of legalization. On chain flower at the entry size, you now do not. The <a href="/blog/mankato-dispensaries-minnesota/">Mankato guide</a> and <a href="/blog/st-cloud-dispensaries-minnesota/">the St. Cloud guide</a> have what that looks like shop by shop.</p>
-
-<h2>It is not a regional price list, and that matters</h2>
-<p>The obvious explanation is that the chains charge metro customers more. We checked, and that is not what is happening.</p>
-<p>Of the eighth listings RISE carries at three or more of its own stores, 40 are priced identically at every one and only 10 vary at all, and the ones that vary move in both directions rather than as a metro premium. Green Goods is much the same, 19 identical against 8 that vary. Both chains run close to a single statewide price list, which is what we found last month too.</p>
-<p>So most of the $10 spread between RISE St. Paul and RISE Mankato is not about what they charge for a jar. It is about which jars they stock: the metro store's shelf is weighted toward dearer flower.</p>
-<p>We can put a number on how much that explains, and it is not all of it. Those two stores share 41 eighths, and 39 of the 41 carry exactly the same price at both. But across that matched basket of 41 the medians still come out $50 in St. Paul against $45 in Mankato, because the two listings that do differ sit near the middle of the list. So assortment is most of the gap, not the whole gap. The honest version is that you cannot assume an identical jar is cheaper outstate. You can only assume the shelf as a whole is.</p>
-<p>That is a real caution about every cheapest-shop number on this site, ours included. A median eighth describes what a store chose to put on the shelf as much as what it charges, so it tells you what you are likely to pay walking in blind, and it does not tell you that an identical jar is cheaper there. For a specific product, compare the product. The <a href="/price-spread-index/">price spread index</a> is built for exactly that, and <a href="/blog/thc-percentage-myth-minnesota/">why the THC number is a bad filter</a> covers the other trap on the same shelf.</p>
-
-<h2>Carts doubled again and the half gram got worse</h2>
-<p>Cartridges were 49 products statewide in August, 454 in October, 775 in November and 1,313 today, now 2,351 priced listings deep. It is still the fastest growing shelf on the site by a wide margin.</p>
-<p>The labeling held up. 70 of those 2,351 listings do not state how much oil is in the thing, which is about 3 percent, roughly the same share as last month on a shelf that has nearly doubled. The size penalty got worse though. The median half gram cart is $55, up from $52, and the median full gram is $69.99, unchanged. Per gram that is $110 against $70, so a half gram now costs you well over half again as much for the same oil. Check the size, then the price, every time. The method is in <a href="/blog/vape-cartridges-minnesota/">the cartridge buying guide</a>, or <a href="/products/cartridge/">browse carts here</a>.</p>
-
-<h2>The menus came back</h2>
-<p>We hold 146 dispensary records across 92 Minnesota cities, up from 144 records, and 140 of them clear our bar for open and operating, up from 138. Behind those sit 9,131 products and 12,869 priced listings.</p>
-<p>The number we care most about is the one that recovered. 76 shops publish a menu we can actually read and price today, against 60 a week ago. A batch of menus went dark in mid-November and most of them are readable again. We are deliberately not drawing a trend line back to the figure we published last month, because it was computed on a different basis and we would rather say so than imply a recovery we cannot measure cleanly.</p>
-<p>One consequence worth flagging. Only 134 products are now carried at three or more independent shops, against 293 last month, and just 8 of those cost the same everywhere. The median gap on an independent product that varies at all is $6.68, up from $6.39, and the widest is $50.01, up from $42.50. Independents are still drifting apart rather than converging, but that reading rests on a thinner base this month, so treat the direction as firmer than the size. One definition to be straight about: independent here means any shop that is not RISE or Green Goods, and that set does include a few two-store operators, so a little of the sameness is one owner pricing their own shops alike rather than a market agreeing on anything. <a href="/dispensaries/">The directory</a> has every shop and <a href="/open-now/">open now</a> says who is selling this minute.</p>
-
-<h2>What we would actually do with this</h2>
-<p>Keep the fifty dollar rule of thumb, because five months of data says that is what an ordinary eighth costs. Over $55 and you are in the top tenth of this market. If you are outstate, stop assuming the metro is cheaper, because on chain flower it is not. If you are in the metro and a chain eighth reads $50, the same chain is selling at $40 somewhere, and it is worth a look at the <a href="/cheapest-cannabis-twin-cities/">cheapest cannabis tracker</a> before you settle. Compare a product rather than a shop when you have a specific jar in mind. And buy the full gram cart.</p>
-<p>The fundamentals are in <a href="/blog/how-to-save-money-minnesota-dispensaries/">how to actually save money</a> and <a href="/blog/how-much-does-weed-cost-minnesota/">what weed actually costs in Minnesota</a>, and the <a href="/tax-calculator/">tax calculator</a> turns a shelf price into what you hand over. We will run these again next month and tell you what moved.</p>
+<h2>Where the comparison gets harder</h2>
+<p>The statewide cartridge median is {{stateCat:cartridge|$64.99}}. Unlike that eighth figure, it includes several package sizes. A half gram and a full gram can sit next to each other in the same list. The same issue comes up with a {{stateCat:beverage|$7}} beverage median that counts singles and multipacks together.</p>
+<p>For a closer look, the <a href="/minnesota-cannabis-prices/">Minnesota price page</a> gives the statewide context. The <a href="/price-spread-index/">price spread index</a> narrows the question to products we can match across shops. That’s the comparison to use when you already have a particular item in mind.</p>
 `,
     related: [
       { href: '/minnesota-cannabis-prices/', label: 'Minnesota price medians' },

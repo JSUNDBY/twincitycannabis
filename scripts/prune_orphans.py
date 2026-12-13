@@ -24,6 +24,7 @@ Safety guards (both abort without deleting anything):
     - the prune set must be under MAX_PRUNE_FRACTION of all served pages.
 """
 import os
+import json
 import re
 import shutil
 import subprocess
@@ -48,6 +49,21 @@ KEEP_PAGES = {
     "munchie-madness",   # interactive "Munchie Madness" game
     "cloud-nine",        # hand-built landing page, linked from the homepage
 }
+
+
+def retired_pages():
+    # Only the generator's price-free notices get the exception. A route that
+    # qualifies for the sitemap again gets the normal published HTML instead.
+    pages = set()
+    for route in json.loads((ROOT / "scripts/legacy_routes.json").read_text()):
+        if not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)?", route):
+            raise ValueError(f"Invalid retired route {route!r}")
+        page = ROOT / route / "index.html"
+        if page.resolve() != page or not page.is_file():
+            continue
+        if page.read_bytes().startswith(b"<!doctype html><!-- tcc-legacy-route -->"):
+            pages.add(route)
+    return pages
 
 
 def sitemap_paths():
@@ -86,11 +102,8 @@ def main():
         sys.exit(1)
 
     served = served_dirs()
-    orphans = sorted(p for p in served if p and p not in valid and p not in KEEP_PAGES)
-
-    if not orphans:
-        print("No orphan pages. Nothing to prune.")
-        return
+    retired = retired_pages() - valid
+    orphans = sorted(served - valid - KEEP_PAGES - retired - {""})
 
     frac = len(orphans) / max(1, len(served))
     print(f"Sitemap pages: {len(valid)} | served dirs: {len(served)} | "
@@ -101,6 +114,15 @@ def main():
               f"(> {MAX_PRUNE_FRACTION:.0%}). Too many to be real orphans, "
               "likely a build problem. Not pruning.")
         sys.exit(1)
+
+    if apply and retired:
+        # The publisher stages sitemap entries only. If a page reappears in
+        # one build and retires in the next, stage its replacement notice too.
+        files = [f"{route}/index.html" for route in sorted(retired)]
+        subprocess.run(["git", "add", "--", *files], cwd=ROOT, check=True)
+    if not orphans:
+        print("No orphan pages. Nothing to prune.")
+        return
 
     for p in orphans:
         print(("DELETE " if apply else "would delete ") + p)

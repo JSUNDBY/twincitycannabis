@@ -1,6 +1,7 @@
 """Serve the public Twin City Cannabis site on loopback for local review."""
 
 import argparse
+import json
 import os
 import re
 import stat
@@ -135,6 +136,20 @@ def public_pages(root):
         path = urlsplit(node.text or "")
         parts = tuple(path.path.strip("/").split("/"))
         if path.scheme == "https" and path.netloc == "twincitycannabis.com" and all(SLUG.fullmatch(part) for part in parts):
+            pages.add(parts)
+    try:
+        legacy = json.loads(read_regular_file(root, ("scripts", "legacy_routes.json")))
+    except FileNotFoundError:
+        legacy = []
+    for route in legacy:
+        parts = tuple(route.split("/"))
+        if parts in pages or not all(SLUG.fullmatch(part) for part in parts):
+            continue
+        try:
+            body = read_regular_file(root, (*parts, "index.html"))
+        except OSError:
+            continue
+        if body.startswith(b"<!doctype html><!-- tcc-legacy-route -->"):
             pages.add(parts)
     return pages
 

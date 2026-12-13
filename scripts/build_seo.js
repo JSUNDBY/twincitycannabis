@@ -48,7 +48,7 @@ const FEATURED_THEMES_JSON = JSON.stringify({
     name: 'Avió Supply Co',
     logo: '/assets/brands/avio-wordmark.png',
     accent: '#c34632', accent2: '#e0a32e', warm: 'rgba(195,70,50,0.12)',
-    reach: 'Available at 34+ Minnesota retailers',
+    reach: 'Minnesota brand profile',
   },
   'verist-fields': {
     name: 'Verist Fields',
@@ -57,7 +57,7 @@ const FEATURED_THEMES_JSON = JSON.stringify({
     reach: 'Craft cannabis dispensary · South Minneapolis',
     cta: 'Visit Verist Fields',
     link: '/#dispensary/verist-fields',
-    deal: '25% off all White Meridian, Sour Luxxe & Platinum Jesus · in-store thru 8/4',
+
   },
 });
 
@@ -273,6 +273,7 @@ const storeMenus = require('../js/store_menus');
 const storeStyles = '<link rel="stylesheet" href="/css/store_menus.css?v=' + fileHash('css/store_menus.css') + '">';
 const storeCode = '<script defer src="/js/store_menus.js?v=' + fileHash('js/store_menus.js') + '"></script>';
 prepareCatalog(TCC);
+storeMenus.applyDirectory(TCC);
 const coverage = menuCoverage(TCC, isRealCannabisProduct);
 const menuCount = coverage.menus.size;
 const market = require('../js/market');
@@ -368,7 +369,8 @@ const operationalDispIds = (() => {
 })();
 const isOperationalDispensary = (d) => {
   if (!d) return false;
-  if (operationalDispIds.has(d.id)) return true;
+  if (operationalDispIds.has(d.id) || storeMenus.get(d.id)) return true;
+  if (d.omitFromMap) return false;
   const note = (d.hours && d.hours.note) || '';
   if (note && !/check|coming soon|not yet listed|not yet|TBD|n\/a/i.test(note)) return true;
   if (d.website && !/weedmaps\.com/i.test(d.website)) return true;
@@ -626,7 +628,7 @@ ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s).replac
 
 const footer = `</main>
 <footer>
-  <p><strong class="footer-brand">Twin City Cannabis</strong> &middot; Real prices, real reviews, every Minnesota dispensary.</p>
+  <p><strong class="footer-brand">Twin City Cannabis</strong> &middot; Minnesota dispensary listings, reviews and menu prices.</p>
   <p><a href="/">Home</a> &middot; <a href="/products/">Products</a> &middot; <a href="/dispensaries/">Dispensaries</a> &middot; <a href="/weed-deals-twin-cities/">Deals</a> &middot; <a href="/brands/">Brands</a> &middot; <a href="/events/">Events</a> &middot; <a href="/jobs/">Jobs</a></p>
   <p><a href="/minnesota-cannabis/">Cannabis in Minnesota</a> &middot; <a href="/minnesota-cannabis-prices/">MN Cannabis Prices</a> &middot; <a href="/best-dispensaries-twin-cities/">Best-Rated Dispensaries</a> &middot; <a href="/cheapest-cannabis-twin-cities/">Cheapest Cannabis</a> &middot; <a href="/price-spread-index/">Price Spread Index</a> &middot; <a href="/minnesota-price-trends/">Price Trends</a> &middot; <a href="/strongest-cannabis-minnesota/">Strongest Flower</a> &middot; <a href="/new-cannabis-minnesota/">New Arrivals</a> &middot; <a href="/blog/">Guides</a> &middot; <a href="/answers/">Price Answers</a> &middot; <a href="/minnesota-cannabis-laws/">MN Cannabis Laws</a></p>
   <p><a href="/tax-calculator/">Tax Calculator</a> &middot; <a href="/dosage-calculator/">Dosage Calculator</a> &middot; <a href="/#for-dispensaries-claim">Add your shop</a> &middot; <a href="/for-brands/">For Brands</a> &middot; <a href="/founding-partners/">Founding Partners</a> &middot; <a href="https://venmo.com/u/Josh-Sundby" rel="noopener">Support TCC</a></p>
@@ -928,6 +930,7 @@ const buildDispensaryPage = (d) => {
   const description = [
     `${d.name} in ${d.city || 'Minnesota'}, MN.`,
     menu ? `${menu.count} products with prices. ${menu.label ? checked + ' ' + menu.label + '.' : 'Check date unavailable.'}`
+         : d.listingNote ? d.listingNote
          : direct ? 'Open the shop’s menu and compare other nearby dispensaries.'
          : 'No prices listed here. See location details and compare nearby menus.',
     rating ? `${rating}★ from ${reviewCount} Google reviews.` : '',
@@ -962,18 +965,18 @@ const buildDispensaryPage = (d) => {
     image: d.img ? (d.img.startsWith('http') ? d.img : `${SITE}${d.img}`) : `${SITE}/img/twin-city-cannabis-logo-512.png`,
     url: canonical,
     telephone: d.phone || undefined,
-    address: (() => {
+    address: d.locationPending ? undefined : (() => {
       const parts = (d.address || '').split(',').map(s => s.trim());
       return {
         '@type': 'PostalAddress',
         streetAddress: parts[0] || d.address,
         addressLocality: d.city || 'Minneapolis',
         addressRegion: 'MN',
-        postalCode: (parts[2] || '').replace(/\D/g, '').slice(-5) || undefined,
+        postalCode: /\b(\d{5})(?:-\d{4})?$/.exec(d.address || '')?.[1],
         addressCountry: 'US'
       };
     })(),
-    geo: (d.lat && d.lng) ? { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng } : undefined,
+    geo: (!d.omitFromMap && d.lat && d.lng) ? { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng } : undefined,
     openingHoursSpecification: hoursSpec(d),
   }, {
     '@context': 'https://schema.org',
@@ -1031,6 +1034,7 @@ ${d.address ? `<span>${icon('pin')} ${esc(d.address)}</span>` : ''}
 ${phone ? `<a href="tel:${phone}">${icon('phone')} ${esc(d.phone)}</a>` : ''}
 ${d.hours?.note && !/check|not yet listed|TBD/i.test(d.hours.note) ? `<span>${icon('clock')} ${esc(d.hours.note)}</span>` : ''}
 </div>
+${d.listingNote ? `<aside class="guide-check">${esc(d.listingNote)}${d.storeAlias ? ` <a href="/dispensaries/${esc(d.storeAlias)}/">View the storefront →</a>` : ''}</aside>` : ''}
 ${direct ? storeMenus.html(d.id) : `<section class="menu-availability" aria-label="Menu availability">
   <div>
     <p class="menu-kicker">${menu ? (menu.stale || menu.previous ? 'Last known menu' : 'Menu &amp; prices') : 'Menu status'}</p>
@@ -1046,7 +1050,6 @@ ${!menu && phone ? `<a class="shop-link" href="tel:${phone}">Call shop</a>` : ''
 ${!menu && !website && !phone ? '<a class="shop-link" href="/#dispensaries">Browse the map →</a>' : ''}
   </div>
 </section>`}
-${d.id === 'green-grass-llc' ? '<p>Green Grass LLC operates <a href="/dispensaries/high-fidelity/">High Fidelity</a> at this address. See that listing for menu history.</p>' : ''}
 ${!menu && nearby.length ? `
 <h2 class="nearby-title">Closest shops with prices</h2>
 <div class="grid nearby-menus">
@@ -1071,11 +1074,11 @@ ${(() => {
     const cheaper = near.filter(x => x.e.med < mine.med).sort((a, b) => a.e.med - b.e.med)[0];
     if (cheaper) {
       teaser = `<div class="card" style="padding:.9rem 1.2rem;margin:1rem 0;border-color:rgba(34,197,94,0.3)">
-  <strong>Median eighth here: $${mine.med.toFixed(0)}</strong> · $${cheaper.e.med.toFixed(0)} at <a href="/dispensaries/${esc(cheaper.n.id)}/">${esc(cheaper.n.name)}</a> (${cheaper.miles.toFixed(0)} mi) — <a href="/cheapest-cannabis-twin-cities/">compare across every shop →</a>
+  <strong>Median eighth here: $${mine.med.toFixed(0)}</strong> · $${cheaper.e.med.toFixed(0)} at <a href="/dispensaries/${esc(cheaper.n.id)}/">${esc(cheaper.n.name)}</a> (${cheaper.miles.toFixed(0)} mi) — <a href="/cheapest-cannabis-twin-cities/">compare listed prices →</a>
 </div>`;
     } else {
       teaser = `<div class="card" style="padding:.9rem 1.2rem;margin:1rem 0;border-color:rgba(234,179,8,0.4)">
-  <strong style="color:#eab308">Cheapest median eighth in this area</strong> — $${mine.med.toFixed(0)} at ${esc(d.name)}, lowest of the ${near.length + 1} nearest tracked menus. <a href="/cheapest-cannabis-twin-cities/">See the statewide cheapest →</a>
+  <strong style="color:#eab308">Lowest median eighth among nearby menus checked</strong> — $${mine.med.toFixed(0)} at ${esc(d.name)}, lowest of the ${near.length + 1} nearest tracked menus. <a href="/cheapest-cannabis-twin-cities/">Compare Twin Cities prices →</a>
 </div>`;
     }
   }
@@ -1107,9 +1110,9 @@ ${reviewsHtml}
 
 <h2>More ways to shop the Twin Cities</h2>
 <ul>
-  <li><a href="/cheapest-cannabis-twin-cities/">Cheapest cannabis in the Twin Cities</a> — lowest prices in every category, ${FRESH.refreshedDaily}.</li>
-  <li><a href="/weed-deals-twin-cities/">Biggest weed price drops in the Twin Cities</a> — real products that just got cheaper, ${FRESH.updatedDaily}.</li>
-  <li><a href="/best-dispensaries-twin-cities/">Best-rated dispensaries in the Twin Cities</a> — every metro shop ranked by real Google reviews.</li>
+  <li><a href="/cheapest-cannabis-twin-cities/">Cheapest cannabis in the Twin Cities</a> — lowest listed prices by category, ${FRESH.refreshedDaily}.</li>
+  <li><a href="/weed-deals-twin-cities/">Biggest weed price drops in the Twin Cities</a> — observed menu changes, ${FRESH.updatedDaily}.</li>
+  <li><a href="/best-dispensaries-twin-cities/">Best-rated dispensaries in the Twin Cities</a> — ranked by available Google reviews.</li>
   <li><a href="/minnesota-cannabis-laws/">Minnesota cannabis laws</a> — possession limits, public-use rules, and travel restrictions.</li>
 </ul>
 ` + footer;
@@ -1120,16 +1123,16 @@ ${reviewsHtml}
 // surface. This page answers the intent directly and funnels into the app's
 // one-tap proximity sort.
 const buildNearMePage = () => {
-  const title = 'Dispensary Near Me — Find Open Minnesota Dispensaries With Live Prices';
+  const title = 'Dispensary Near Me — Minnesota Dispensary Map and Menu Prices';
   const canonical = `${SITE}/dispensary-near-me/`;
-  const description = `Find the closest open cannabis dispensary in Minnesota: ${openDispCount} shop listings with signs of operation and ${menuCount} menus with prices. One tap sorts every dispensary by distance from you.`;
+  const description = `Find nearby Minnesota dispensaries among ${openDispCount} shop listings with signs of operation and ${menuCount} menus with prices. One tap sorts mapped shops by distance from you.`;
   const rated = TCC.dispensaries.filter(d => isOperationalDispensary(d) && d.google && d.google.rating && (d.google.review_count || 0) >= 25)
     .sort((a, b) => (b.google.rating - a.google.rating) || (b.google.review_count - a.google.review_count)).slice(0, 6);
   const bigCities = ['Minneapolis', 'Saint Paul', 'Bloomington', 'Edina', 'Roseville', 'Brooklyn Park', 'Blaine', 'Woodbury', 'Hopkins', 'Burnsville'];
   const FAQ_NEAR = [
-    { q: 'How do I find the closest dispensary to me?', a: `Tap "Dispensaries near me" on our dispensary map — your browser shares your location once and every open Minnesota shop sorts by distance, with mileage on each card. ${openDispCount} dispensaries are open statewide right now.` },
-    { q: 'Are dispensaries near me open right now?', a: 'Most Minnesota dispensaries run roughly 10am–9pm with shorter Sunday hours, and each listing here shows its hours. Our open-now page filters to shops open at this moment.' },
-    { q: 'Should I just go to the nearest dispensary?', a: 'Not always — the same product routinely costs 20% more at one shop than another a few miles apart. Check the price comparison before you drive; sometimes the second-closest shop saves you real money.' },
+    { q: 'How do I find the closest dispensary to me?', a: `Tap "Dispensaries near me" on the map and allow location access to sort nearby listings by distance. Shop hours and menu coverage vary.` },
+    { q: 'Are dispensaries near me open right now?', a: `The open-now page estimates which shops are open based on posted hours in Central time. Check directly with the shop for holiday hours or temporary closures.` },
+    { q: 'Should I just go to the nearest dispensary?', a: `Compare the same package at nearby shops when we have prices for both. Consider travel time and check availability before you go.` },
   ];
   const { html: faqHtml, schema: faqSchema } = renderFAQ(FAQ_NEAR);
   const schema = [{
@@ -1138,7 +1141,7 @@ const buildNearMePage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Dispensary near me</div>
 <h1>Find a Dispensary Near You</h1>
-<p>${openDispCount} recreational cannabis dispensaries are open across Minnesota right now. The fastest way to find the closest one: open the live map and tap <strong>"Dispensaries near me"</strong> — every shop sorts by distance from you, with mileage, hours, ratings, and live menu prices on each card.</p>
+<p>Our directory includes ${openDispCount} Minnesota listings with signs of operation. We have prices from ${menuCount} menus. Tap <strong>"Dispensaries near me"</strong> to sort mapped listings by distance. ${latestCheck}</p>
 <a class="cta" href="/#dispensaries">Find dispensaries near me →</a>
 <p style="margin-top:.75rem"><a href="/open-now/">Just show me what's open right now →</a></p>
 
@@ -1151,14 +1154,14 @@ ${rated.map(d => `<a class="card" href="/dispensaries/${esc(d.id)}/">
 </div>
 
 <h2>Browse by city</h2>
-<p>${bigCities.map(c => `<a href="/${slugify(c)}-cannabis-dispensaries/">${esc(c)}</a>`).join(' · ')} — or <a href="/dispensaries/">every Minnesota dispensary</a>.</p>
+<p>${bigCities.map(c => `<a href="/${slugify(c)}-cannabis-dispensaries/">${esc(c)}</a>`).join(' · ')} — or <a href="/dispensaries/">the Minnesota directory</a>.</p>
 
 <h2>Before you drive: check the price</h2>
 <p>Proximity is only half the answer. The same eighth or gummy pack routinely costs 20% more at one shop than another nearby — see <a href="/minnesota-cannabis-prices/">today's Minnesota price medians</a>, <a href="/cheapest-cannabis-twin-cities/">the cheapest products by category</a>, and <a href="/price-spread-index/">the products where comparing saves the most</a>.</p>
 
 ${faqHtml}
 
-<a class="cta" href="/#dispensaries">Open the live dispensary map →</a>
+<a class="cta" href="/#dispensaries">Open the dispensary map →</a>
 ` + footer;
 };
 
@@ -1197,14 +1200,15 @@ const buildDispensariesIndex = () => {
       return `<a class="card" href="/dispensaries/${esc(d.id)}/">
   <p class="title">${esc(d.name)}</p>
   <p class="sub">${esc(d.city || 'Twin Cities')}${rating ? ` &middot; <span class="stars">★</span> ${rating} (${rc})` : ''}</p>
-  <p class="sub">${coverage.menus.has(d.id) ? `<span class="price">${coverage.menus.get(d.id).count} products with prices</span>` : storeMenus.get(d.id) ? '<span class="price">Store menu ↗</span>' : 'Location &amp; contact details'}</p>
+  <p class="sub">${coverage.menus.has(d.id) ? `<span class="price">${coverage.menus.get(d.id).count} products with prices</span>` : d.storeAlias ? 'Also listed under storefront name' : d.seasonal ? 'Check seasonal status' : storeMenus.get(d.id) ? '<span class="price">External menu ↗</span>' : d.place_pending ? 'Details under review' : 'Location &amp; contact details'}</p>
 </a>`;
     }).join('\n');
 
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Dispensaries</div>
 <h1>Minnesota dispensaries</h1>
-<p>${TCC.dispensaries.length} listings · ${menuCount} menus with prices. ${latestCheck} Each listing shows when we last checked its menu.</p>
+<p>${TCC.dispensaries.length} listings · ${menuCount} menus with prices. ${latestCheck}</p>
+<p><a href="/#home/all?view=menus">${TCC.dispensaries.filter(s=>!coverage.menus.has(s.id) && storeMenus.get(s.id)).length} more menus on external sites →</a> Check prices and availability with the shop.</p>
 <a class="cta" href="/#dispensaries">Open interactive map &amp; filters →</a>
 <div class="grid">
 ${cards}
@@ -1220,7 +1224,7 @@ const buildCategoryPage = (cat) => {
     .sort(cheapestCompare(cat.id));
 
   const title = `${cat.name} — Compare Prices Across Twin Cities Dispensaries`;
-  const description = `${products.length} ${cat.name.toLowerCase()} products from Twin Cities dispensaries. Compare prices side-by-side, find the cheapest, see which dispensary has it. Updated daily.`;
+  const description = `${products.length} ${cat.name.toLowerCase()} products from tracked menus. Compare prices side-by-side, find the cheapest, see which dispensary has it. ${latestCheck}`;
   const canonical = `${SITE}/products/${cat.id}/`;
 
   const top = sorted.slice(0, 50);
@@ -1289,7 +1293,7 @@ ${products.length > top.length ? `<p style="color:#8b909a;font-size:.9rem">Showi
 // ---------- PRODUCTS HUB ----------
 const buildProductsHub = () => {
   const title = 'Browse Cannabis Products by Category — Twin City Cannabis';
-  const description = `Browse 1,400+ cannabis products from every Twin Cities dispensary by category: flower, pre-rolls, cartridges, edibles, concentrates, and more. Live price comparison.`;
+  const description = `Browse ${coverage.products.toLocaleString()} products across ${menuCount} Minnesota menus. Compare listed prices by category. ${latestCheck}`;
   const canonical = `${SITE}/products/`;
 
   const cards = TCC.categories.map(c => {
@@ -1303,7 +1307,7 @@ const buildProductsHub = () => {
   return headOpen({ title, description, canonical }) + `
 <div class="crumbs"><a href="/">Home</a> / Products</div>
 <h1>Browse Cannabis Products by Category</h1>
-<p>Every cannabis product tracked at Twin Cities dispensaries, organized by category. Click any category to compare available prices.</p>
+<p>Products from Minnesota menus, organized by category. Click any category to compare available prices.</p>
 <div class="grid">
 ${cards}
 </div>
@@ -1331,23 +1335,28 @@ const isJunkBrand = (name) => {
   return false;
 };
 
+// Use one page per URL. Case and punctuation variants used to overwrite
+// each other's inventory and repeat the same URL in the sitemap.
 const getBrands = () => {
-  const counts = {};
-  TCC.products.forEach(p => {
-    if (!p.brand) return;
-    counts[p.brand] = (counts[p.brand] || 0) + 1;
-  });
-  return Object.entries(counts)
-    .filter(([name, n]) => n >= 5)
-    .filter(([name]) => !isJunkBrand(name))
-    .map(([name, n]) => ({ name, slug: slugify(name), count: n }))
-    .sort((a, b) => b.count - a.count);
+  const groups = new Map();
+  for (const p of displayCatalog.products) {
+    if (!p.brand || isJunkBrand(p.brand)) continue;
+    const slug = slugify(p.brand);
+    if (!slug) continue;
+    if (!groups.has(slug)) groups.set(slug,{slug,counts:new Map(),products:[]});
+    const group = groups.get(slug);
+    group.counts.set(p.brand,(group.counts.get(p.brand)||0)+1);
+    group.products.push(p);
+  }
+  return [...groups.values()].filter(g=>g.products.length>=5)
+    .map(g=>({name:[...g.counts].sort((a,b)=>b[1]-a[1])[0][0],
+      slug:g.slug,count:g.products.length,products:g.products}))
+    .sort((a,b)=>b.count-a.count || a.slug.localeCompare(b.slug));
 };
 
 // ---------- BRAND PAGE ----------
 const buildBrandPage = (brand) => {
-  const products = TCC.products
-    .filter(p => p.brand === brand.name && isRealCannabisProduct(p))
+  const products = [...brand.products]
     .sort((a, b) => (lowestPrice(a) || 9999) - (lowestPrice(b) || 9999));
 
   const carriedBy = new Set();
@@ -1411,7 +1420,7 @@ const buildBrandPage = (brand) => {
 <div id="brand-claim" class="brand-claim" data-slug="${esc(slug)}">
   <div class="brand-claim-inner">
     <p class="brand-claim-eyebrow">This page is already live and working.</p>
-    <p class="brand-claim-line">If ${esc(brand.name)} is yours, claim it — confirm the details, ${missingPhotos > 0 ? `add the ${missingPhotos} missing photo${missingPhotos === 1 ? '' : 's'}, ` : ''}and see where your prices stand across every shop that carries you. No cost to claim.</p>
+    <p class="brand-claim-line">If ${esc(brand.name)} is yours, claim it — confirm the details, ${missingPhotos > 0 ? `add the ${missingPhotos} missing photo${missingPhotos === 1 ? '' : 's'}, ` : ''}and see where your prices stand across the shops we track. No cost to claim.</p>
     <a class="brand-claim-cta" href="/#brand/${esc(slug)}">Claim ${esc(brand.name)} →</a>
   </div>
 </div>`;
@@ -1437,7 +1446,7 @@ ${claimBlock}
         if (c) {
           c.querySelector('.brand-claim-eyebrow').textContent = 'Claimed by the brand.';
           c.querySelector('.brand-claim-line').textContent = rec.verified
-            ? '${esc(brand.name).replace(/'/g, "\\'")} keeps this page current. Prices below are live from the shops that carry it.'
+            ? '${esc(brand.name).replace(/'/g, "\\'")} keeps this page current. Prices come from the menus we track.'
             : 'A claim is in for this page. Listings below stay live the whole time.';
           var cta = c.querySelector('.brand-claim-cta');
           if (cta) cta.remove();
@@ -1462,7 +1471,7 @@ ${claimBlock}
   <div class="seo-strip-cell">
     <div class="seo-strip-value">${median != null ? '$' + Math.round(median) : '—'}</div>
     <div class="seo-strip-label">Median price</div>
-    <div class="seo-strip-sub">Across ${allPrices.length} live listings</div>
+    <div class="seo-strip-sub">Across ${allPrices.length} menu listings</div>
   </div>
   <div class="seo-strip-cell">
     <div class="seo-strip-value">${lo != null && hi != null && hi !== lo ? '$' + Math.round(lo) + '–$' + Math.round(hi) : (lo != null ? '$' + Math.round(lo) : '—')}</div>
@@ -1488,7 +1497,7 @@ ${claimBlock}
 
 const buildBrandsIndex = (brands) => {
   const title = 'Cannabis Brands Sold in the Twin Cities — Browse by Brand';
-  const description = `Every cannabis brand carried at Minneapolis-Saint Paul dispensaries. ${brands.length} brands tracked with live pricing.`;
+  const description = `Browse ${brands.length} cannabis brands in our Minnesota catalog. Compare prices where available. ${latestCheck}`;
   const canonical = `${SITE}/brands/`;
   const schema = [{
     '@context': 'https://schema.org',
@@ -1628,7 +1637,7 @@ const buildCityPage = (cityName, slug) => {
 <h1>Cannabis Dispensaries in ${esc(cityName)}, Minnesota</h1>
 <p>${dispensaries.length} recreational cannabis ${dispensaries.length === 1 ? 'dispensary' : 'dispensaries'} in ${esc(cityName)}. ${localMenus.length} menus with prices. ${localStamp}</p>
 <a class="cta" href="/#dispensaries">Open interactive map →</a>
-<h2>All ${esc(cityName)} dispensaries</h2>
+<h2>${esc(cityName)} dispensary listings</h2>
 <div class="grid">${cards}</div>
 <h2>Compare prices across ${esc(cityName)} stores</h2>
 <p>Compare prices from the menus we track throughout Minnesota.</p>
@@ -1788,32 +1797,32 @@ ${cityFaqHtml}
 // are factual, non-promotional, 2-4 sentences. Keep ≥8 per page so Google
 // has enough material to rotate across "People Also Ask" placements.
 const FAQ_BEST = [
-  { q: 'What is the best cannabis dispensary in Minneapolis?', a: 'It depends on what matters to you — price, brand selection, atmosphere, or location. Twin City Cannabis ranks every metro dispensary by real Google ratings and pulls live menus, so you can compare both vibe and value side by side.' },
+  { q: 'What is the best cannabis dispensary in Minneapolis?', a: `Compare location, selection and Google reviews for the shops listed here. Menu prices are available for some shops.` },
   { q: 'How does Twin City Cannabis rank dispensaries?', a: 'The ranking on this page is straight Google Maps ratings and review counts — no editorial picks, no paid placement. Free listings are ranked exactly the same as Featured listings.' },
   { q: 'What is the difference between a Featured and a free dispensary listing?', a: 'Featured listings get a banner ad placement and priority in our directory; ranking on this page is unaffected. Featured shops do not get a TCC Score boost or better visibility in price comparisons.' },
-  { q: 'Are all licensed Minnesota dispensaries on Twin City Cannabis?', a: 'Yes — every dispensary licensed by the Minnesota Office of Cannabis Management is in our directory, and new shops are added within days of opening.' },
-  { q: 'How can I tell if a Minnesota dispensary is legitimate?', a: 'Check that they hold a current OCM (Office of Cannabis Management) license — every shop in our directory is verified against the official OCM list. Avoid grey-market vendors selling cannabis without a license.' },
+  { q: 'Are all licensed Minnesota dispensaries on Twin City Cannabis?', a: `Coverage is partial. Our Minnesota directory has ${TCC.dispensaries.length} listings, with prices from ${menuCount} menus. Some shops may be missing or have incomplete information.` },
+  { q: 'How can I tell if a Minnesota dispensary is legitimate?', a: `For state licensing questions, check the Minnesota Office of Cannabis Management’s records. A directory entry alone does not establish a shop’s current license status.` },
   { q: 'What is the TCC Score?', a: 'A 0-100 score derived from a shop’s Google customer rating and review volume. Higher star ratings and more reviewers lift the score; unrated or brand-new shops start at 70 by default. It is meant as a quick credibility signal, not a comprehensive review.' },
   { q: 'Do Twin Cities dispensaries take credit cards?', a: 'Most are cash-only or use cashless ATM systems where you swipe a debit card, the system rounds up to the nearest five dollars in cash, and you hand the change back to the cashier. A few accept debit directly. Always check ahead.' },
   { q: 'Can I order ahead at Minneapolis cannabis dispensaries?', a: 'Many shops let you place an order online via Dutchie, Jane, or their own platform and pick up in store. Each dispensary detail page on TCC links straight to its online ordering system when one exists.' },
   { q: 'What ID do I need to buy cannabis at a Twin Cities dispensary?', a: 'A government-issued photo ID showing you are 21 or older. Out-of-state IDs are accepted; tribal IDs and active-duty military IDs work too. Expired IDs are not accepted.' },
   { q: 'When do dispensaries close in the Twin Cities?', a: 'Most metro dispensaries are open 9-10 AM to 8-10 PM, but hours vary by shop. Check the specific dispensary detail page for current hours before you drive.' },
-  { q: 'What if a dispensary listing on Twin City Cannabis is wrong?', a: 'Owners can claim their listing to correct it. Shoppers who notice prices or details that look off can email hello@twincitycannabis.com — we fix it within a day.' },
-  { q: 'Can I trust the prices listed on Twin City Cannabis?', a: 'Yes — prices are scraped four times a day directly from each dispensary’s live menu. The timestamp at the top of every comparison page shows the last update. Always confirm before you drive, since stock can move quickly.' },
+  { q: 'What if a dispensary listing on Twin City Cannabis is wrong?', a: `Owners can request a correction. Shoppers can send details to hello@twincitycannabis.com.` },
+  { q: 'Can I trust the prices listed on Twin City Cannabis?', a: `Prices come from menus we can read. ${latestCheck} The date of the latest check varies by shop. Confirm price and availability directly before making a trip.` },
 ];
 
 const FAQ_CHEAPEST = [
-  { q: 'How much do cannabis prices vary between Twin Cities dispensaries?', a: 'For the same product, we routinely see spreads of $5 to $30 on flower, $5 to $15 on edibles, and $10 to $25 on cartridges. The biggest gaps are between metro dispensaries with competition and shops that have a near-monopoly in smaller towns.' },
+  { q: 'How much do cannabis prices vary between Twin Cities dispensaries?', a: `Compare the same product and package size across listed menus to see the range. A category median can also reflect differences in what each store carries.` },
   { q: 'Why are cannabis prices in Minnesota so different store to store?', a: 'Recreational sales are still new in Minnesota — legalized in August 2023 — so the supply chain is fragmented. Some shops focus on volume and undercut, others position around premium brands, atmosphere, or location. The market has not stabilized yet.' },
-  { q: 'What is the cheapest cannabis flower in the Twin Cities right now?', a: 'It changes daily. Our cheapest-flower category page tracks the lowest-priced eighths (3.5g) and quarters (7g) across every licensed metro dispensary. Bulk deals on quarters and ounces often beat eighth pricing on a per-gram basis.' },
-  { q: 'Are there cannabis deals or coupons in Minneapolis?', a: `Yes — many dispensaries run weekly specials, first-time-customer discounts, and brand promos. Our deals page aggregates current promotions across the metro and is ${FRESH.refreshedDaily}.` },
-  { q: 'Is the Minnesota cannabis tax included in the listed price?', a: 'No. Prices on TCC and at most dispensaries are pre-tax. Expect roughly 17 to 18 percent added at checkout — that is the 10 percent state cannabis tax plus regular metro sales tax of 7 to 8 percent.' },
+  { q: 'What is the cheapest cannabis flower in the Twin Cities right now?', a: `The flower page shows the lowest prices we found on the menus we track. Check package weight and compare prices per gram. ${latestCheck}` },
+  { q: 'Are there cannabis deals or coupons in Minneapolis?', a: `The price drops page compares recorded prices for the same item at the same shop. Contact the shop about coupons and eligibility.` },
+  { q: 'Is the Minnesota cannabis tax included in the listed price?', a: `Shops may include taxes in the listed price or add them at checkout. Check the final total with the shop.` },
   { q: 'Do Minnesota dispensaries price-match competitors?', a: 'A few will informally match an identical product if you show them a competitor’s listing on your phone — call ahead and ask. There is no industry-wide policy yet.' },
   { q: 'What is the difference between price per gram and total price on flower?', a: 'Total price is what you pay; price per gram normalizes across sizes so you can compare an eighth ($30 / 3.5g = $8.57/g) to a quarter ($55 / 7g = $7.86/g). Price per gram is the honest way to compare bulk against single-eighth pricing.' },
   { q: 'Why does the same strain cost different prices at different dispensaries?', a: 'Even with matching strain names, the cultivator, batch, freshness, and packaging size can differ. Two shops listing "Blue Dream" might be carrying entirely different batches at different test results — the price gap reflects those variables.' },
   { q: 'Is there cannabis delivery in the Twin Cities?', a: 'Not yet. As of 2026, Minnesota has not licensed retail cannabis delivery. All recreational purchases must be made in person at licensed retail dispensaries.' },
   { q: 'Are medical-only menus cheaper than recreational menus?', a: 'Sometimes — a few dispensaries offer slightly lower medical pricing on the same products, and registered medical patients are exempt from some taxes. You need a Minnesota Medical Cannabis registration to access medical menus.' },
-  { q: 'How often do prices on Twin City Cannabis update?', a: 'We check available menus throughout the day. See each listing for the last successful check.' },
+  { q: 'How often do prices on Twin City Cannabis update?', a: `Timing depends on when we receive a menu update. Check each listing for the latest available check date.` },
   { q: 'What is the best day of the week to buy cannabis in the Twin Cities?', a: 'Many shops run mid-week specials — "Shatterday" on Saturdays, "Cart Wednesday," and similar. Tuesdays and Wednesdays tend to have the deepest discounts; weekends and holidays rarely have promos.' },
 ];
 
@@ -1907,7 +1916,7 @@ const buildBestRatedPage = () => {
     });
 
   const title = `Best-Rated Cannabis Dispensaries in the Twin Cities (${today.slice(0, 4)})`;
-  const description = `The highest-rated recreational cannabis dispensaries in Minneapolis-Saint Paul, ranked by real Google reviews. Updated daily with verified ratings.`;
+  const description = `The highest-rated recreational cannabis dispensaries in Minneapolis-Saint Paul, ranked by real Google reviews. Based on available directory listings.`;
   const canonical = `${SITE}/best-dispensaries-twin-cities/`;
 
   const { html: faqHtml, schema: faqSchema } = renderFAQ(FAQ_BEST);
@@ -1994,7 +2003,7 @@ const buildProductPage = (p) => {
     .sort((a, b) => a.price - b.price);
 
   const cat = TCC.categories.find(c => c.id === p.category) || { id: p.category, name: p.category };
-  const slug = productSlug(p);
+  const slug = p._seoSlug || productSlug(p);
   const canonical = `${SITE}/products/${cat.id}/${slug}/`;
   const comparable = completeMatch(p);
   const title = `${p.name} — Menu Prices at ${offerCount} Minnesota Dispensaries`;
@@ -2043,7 +2052,7 @@ const buildProductPage = (p) => {
 <div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href="/products/${esc(cat.id)}/">${esc(cat.name)}</a> / ${esc(p.name)}</div>
 <h1>${esc(p.name)}</h1>
 <div class="meta">
-  ${p.brand ? `<span>Brand: <a href="/brands/${esc(slugify(p.brand))}/">${esc(p.brand)}</a></span>` : ''}
+  ${p.brand ? `<span>Brand: ${brandSlugs.has(slugify(p.brand)) ? `<a href="/brands/${esc(slugify(p.brand))}/">${esc(p.brand)}</a>` : esc(p.brand)}</span>` : ''}
   ${p.strainType ? `<span>Type: ${esc(p.strainType.charAt(0).toUpperCase() + p.strainType.slice(1))}</span>` : ''}
   ${p.thc ? `<span>THC: ${esc(p.thc)}</span>` : ''}
   ${p.cbd ? `<span>CBD: ${esc(p.cbd)}</span>` : ''}
@@ -2105,7 +2114,7 @@ const assignNeighborhood = (d,cityName) => {
 
 const buildNeighborhoodPage = (n, dispensaries) => {
   const title = `Cannabis Dispensaries in ${n.name} | Twin City Cannabis`;
-  const description = `Recreational cannabis dispensaries in ${n.name}. ${dispensaries.length} stores within walking or biking distance, with real Google reviews and live price comparison.`;
+  const description = `Recreational cannabis dispensaries in ${n.name}. ${dispensaries.length} stores within walking or biking distance, with real Google reviews and menu prices where available.`;
   const canonical = `${SITE}/neighborhoods/${n.slug}/`;
 
   const schema = [{
@@ -2143,7 +2152,7 @@ const buildNeighborhoodPage = (n, dispensaries) => {
 <h2>Stores in ${esc(n.name)}</h2>
 <div class="grid">${cards}</div>
 <h2>Compare prices in ${esc(n.name)}</h2>
-<p>Twin City Cannabis is the only place where you can compare what every nearby store is charging side-by-side before you walk in. Whether you're going to your closest shop or willing to bike a few blocks for a better deal, we show you the spread.</p>
+<p>Compare listed prices from nearby shops. Check that the brand, product and package size match before comparing two listings.</p>
 <p><a class="cta" href="/#compare">Compare ${esc(n.name)} prices →</a></p>
 ` + footer;
 };
@@ -2161,7 +2170,7 @@ const buildNeighborhoodsIndex = (groups) => {
   return headOpen({ title, description, canonical }) + `
 <div class="crumbs"><a href="/">Home</a> / Neighborhoods</div>
 <h1>Cannabis Dispensaries by Twin Cities Neighborhood</h1>
-<p>The Minneapolis and Saint Paul cannabis scene is concentrated in a handful of walkable neighborhoods. Pick yours below to see every dispensary within ~1.5 miles, plus prices and reviews.</p>
+<p>The Minneapolis and Saint Paul cannabis scene is concentrated in a handful of walkable neighborhoods. Pick yours below to see listed shops within ~1.5 miles, plus prices and reviews.</p>
 <div class="grid">${cards}</div>
 ` + footer;
 };
@@ -2200,7 +2209,7 @@ const buildTermsPage = () => {
 </ul>
 
 <h2>3. Accuracy of information</h2>
-<p>We work hard to keep prices, menus, hours, and other dispensary information accurate and up to date. Our scraper updates multiple times per day. However, dispensary inventory and pricing can change at any moment, and we cannot guarantee that what you see on the Site matches what you'll find in store at any given moment.</p>
+<p>We work hard to keep prices, menus, hours, and other dispensary information accurate and up to date. Menu coverage and update times vary by shop. However, dispensary inventory and pricing can change at any moment, and we cannot guarantee that what you see on the Site matches what you'll find in store at any given moment.</p>
 <p><strong>Always verify with the dispensary directly</strong> before traveling to make a purchase.</p>
 
 <h2>4. Reviews and ratings</h2>
@@ -2234,7 +2243,7 @@ const buildTermsPage = () => {
 <p>To the maximum extent allowed by law, Twin City Cannabis is not liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the Site, including but not limited to lost profits, lost data, or any cannabis purchase decision made based on Site information.</p>
 
 <h2>10. Dispensary listings &amp; paid tiers</h2>
-<p>Every licensed Twin Cities dispensary is listed for free. Featured (from $49/month) and Market Intel (from $125/month) tiers add extra visibility in clearly-labeled sections of the Site. Paid tiers do not influence organic search rankings, the TCC Score, or review display.</p>
+<p>Basic dispensary listings are free. Featured (from $49/month) and Market Intel (from $125/month) tiers add extra visibility in clearly-labeled sections of the Site. Paid tiers do not influence organic search rankings, the TCC Score, or review display.</p>
 
 <h2>11. Changes to these terms</h2>
 <p>We may update these terms from time to time. The "Last updated" date at the top will reflect the most recent revision. Continued use of the Site after changes means you accept the updated terms.</p>
@@ -2365,11 +2374,11 @@ const buildContactPage = () => {
 </ul>
 
 <h2>Dispensary owners — claim your listing</h2>
-<p>Every Twin Cities dispensary is already listed for free. If you're a dispensary owner who wants to update info, see analytics, or upgrade to a paid tier with extra visibility, the dispensary signup form is the fastest path:</p>
+<p>Basic directory listings are free. If you're a dispensary owner who wants to update info, see analytics, or upgrade to a paid tier with extra visibility, the dispensary signup form is the fastest path:</p>
 <a class="cta" href="/#for-dispensaries">For dispensaries →</a>
 
 <h2>Support the site</h2>
-<p style="max-width:62ch">Twin City Cannabis is free for shoppers and always will be. No account walls, no pay-to-rank, no selling your data — just every menu in Minnesota, tracked honestly. If the site has saved you money and you feel like buying me a coffee, my Venmo is <a href="https://venmo.com/u/Josh-Sundby" rel="noopener">@Josh-Sundby</a>. Never expected, always appreciated.</p>
+<p style="max-width:62ch">Twin City Cannabis is free for shoppers and always will be. No account walls, no pay-to-rank, no selling your data — just prices from the Minnesota menus we track. If the site has saved you money and you feel like buying me a coffee, my Venmo is <a href="https://venmo.com/u/Josh-Sundby" rel="noopener">@Josh-Sundby</a>. Never expected, always appreciated.</p>
 
 <h2>Mailing address</h2>
 <p>Twin City Cannabis<br>Minneapolis, Minnesota</p>
@@ -2391,7 +2400,7 @@ const buildFoundingPartnersPage = () => {
     .filter(Boolean);
 
   const title = 'Founding Partners — Twin City Cannabis';
-  const description = 'The Minnesota dispensaries that verified early and partner directly with Twin City Cannabis: owner-verified listings, authorized live menus, and founding rates locked for good.';
+  const description = 'The Minnesota dispensaries that verified early and partner directly with Twin City Cannabis: owner-verified listings, authorized menus, and founding rates locked for good.';
   const canonical = `${SITE}/founding-partners/`;
   const schema = [{
     '@context': 'https://schema.org',
@@ -2424,7 +2433,7 @@ const buildFoundingPartnersPage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Founding Partners</div>
 <h1>${goldStar} Founding Partners</h1>
-<p style="max-width:62ch">Founding Partners are the Minnesota dispensaries that verified their listing early and work with us directly. The badge is a trust marker, not an ad: it means the owner has confirmed their information, authorized us to display their live menu and prices, and has a direct line to get anything fixed fast. It is never sold.</p>
+<p style="max-width:62ch">Founding Partners are the Minnesota dispensaries that verified their listing early and work with us directly. The badge is a trust marker, not an ad: it means the owner has confirmed their information, authorized us to display their menu and prices, and has a direct line to get anything fixed fast. It is never sold.</p>
 
 <h2>Current founding partners</h2>
 ${partnerCards || '<p>The first partners are being onboarded now.</p>'}
@@ -2440,12 +2449,12 @@ ${partnerCards || '<p>The first partners are being onboarded now.</p>'}
 <p style="max-width:62ch">Nothing to buy. Three things to give:</p>
 <ol>
   <li>Verify you own or manage the dispensary.</li>
-  <li>Authorize us in writing to display your live menu and pricing.</li>
+  <li>Authorize us in writing to display your menu and pricing.</li>
   <li>Link back to twincitycannabis.com from your site.</li>
 </ol>
 
 <h2>Why we do it this way</h2>
-<p style="max-width:62ch">This site exists because shoppers deserve real prices from every shop, updated daily, ranked honestly. Dispensaries that put their name behind their data early make that possible — the founding tier is how we say it mattered.</p>
+<p style="max-width:62ch">This site exists because shoppers deserve clear information about menu prices and coverage. Dispensaries that put their name behind their data early make that possible — the founding tier is how we say it mattered.</p>
 
 <p style="margin-top:2rem"><a class="cta" href="mailto:hello@twincitycannabis.com?subject=Founding%20Partner">Claim your listing → hello@twincitycannabis.com</a></p>
 ` + footer;
@@ -3033,8 +3042,8 @@ footer{position:relative;z-index:5;background:rgba(6,18,16,.95) !important;paddi
 
 <section class="events-hero">
   <div class="events-hero-eyebrow">Minnesota Cannabis Calendar</div>
-  <h1>Every MN cannabis event,<br><span class="accent">in one place.</span></h1>
-  <p class="events-hero-sub">Festivals, fashion shows, B2B conventions, community meetups &mdash; sorted by date with live countdowns. If it&rsquo;s happening in Minnesota cannabis, it&rsquo;s here.</p>
+  <h1>Minnesota cannabis events,<br><span class="accent">in one place.</span></h1>
+  <p class="events-hero-sub">Festivals, fashion shows, B2B conventions, community meetups &mdash; sorted by date with live countdowns.</p>
   <div class="events-hero-stats">
     <div class="events-hero-stat"><span class="events-hero-stat-num" id="hero-upcoming">&nbsp;</span><span class="events-hero-stat-label">Upcoming events</span></div>
     <div class="events-hero-stat"><span class="events-hero-stat-num">3</span><span class="events-hero-stat-label">Recurring orgs</span></div>
@@ -3265,14 +3274,14 @@ footer{position:relative;z-index:5;background:rgba(6,18,16,.95) !important;paddi
 
 <div class="events-footer-block">
   <h2 style="margin-top:0">Dispensary openings</h2>
-  <p>New dispensaries are opening across the Twin Cities every month. We track every new opening automatically.</p>
+  <p>Our directory includes recent additions as we learn about new shops.</p>
   <p><a class="cta" href="/dispensaries/">Browse all ${TCC.dispensaries.length} dispensaries &rarr;</a></p>
 
   <h2 style="margin-top:2rem">Know about an event we&rsquo;re missing?</h2>
   <p>Use the <a href="#event-submit">submission form above</a> and we&rsquo;ll add it.</p>
 
   <h2 style="margin-top:2rem">Want to partner on an event?</h2>
-  <p>Twin City Cannabis tracks ${TCC.products.length.toLocaleString()}+ products across ${TCC.dispensaries.length} dispensaries with real-time pricing. If you&rsquo;re organizing a cannabis event in Minnesota and want a data partner or media coverage, <a href="/contact/">get in touch</a>.</p>
+  <p>Twin City Cannabis tracks ${coverage.products.toLocaleString()} products from ${menuCount} priced menus. If you&rsquo;re organizing a cannabis event in Minnesota and want a data partner or media coverage, <a href="/contact/">get in touch</a>.</p>
 </div>
 
 <script>
@@ -3463,7 +3472,7 @@ const buildVaporizersGuide = () => {
 </div>
 
 <h1>Best Cannabis Vaporizers for Minnesota Buyers (2026)</h1>
-<p>Honest take from the people who track every cannabis price in the metro: vaporizers pay for themselves fast if you smoke regularly, and the right one lasts 5+ years. Here are the five we actually recommend right now, with what each is good at and where to skip.</p>
+<p>Here are the five we actually recommend right now, with what each is good at and where to skip.</p>
 
 <style>
   .pick { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.5rem; margin: 1.25rem 0; position: relative; }
@@ -3478,7 +3487,7 @@ const buildVaporizersGuide = () => {
 ${picksHtml}
 
 <h2>How we picked</h2>
-<p>We focus on dry-herb vaporizers because that's where Minnesota's recreational market lives — flower is the dominant category at every licensed dispensary. We weighed up-front cost against expected lifespan, vapor quality, ease of use, and how easy it is to get warranty service. We don't include disposables or budget no-name brands; the value isn't there once you account for replacement.</p>
+<p>This comparison covers dry-herb vaporizers. We weighed up-front cost against expected lifespan, vapor quality, ease of use, and how easy it is to get warranty service. We don't include disposables or budget no-name brands; the value isn't there once you account for replacement.</p>
 
 <h2>Vaporizer vs. carts vs. pre-rolls — the math</h2>
 <p>A typical recreational user burning through one half-gram cart per week at $35-50 is spending $140-200 a month. A Mighty+ at $349 pays for itself in 2-3 months versus carts. After that, you're buying flower at a fraction of the per-gram cost. Same flower, no combustion, longer-lasting hardware.</p>
@@ -3486,7 +3495,7 @@ ${picksHtml}
 ${faqHtml}
 
 <h2>Where to compare flower prices once you've got a vape</h2>
-<p>Pair your new vape with the cheapest flower in the metro. <a href="/cheapest-cannabis-twin-cities/">See current cheapest cannabis prices across every Twin Cities dispensary →</a></p>
+<p>Pair your new vape with the cheapest flower in the metro. <a href="/cheapest-cannabis-twin-cities/">See current cheapest cannabis prices across available menus →</a></p>
 ` + footer;
 };
 
@@ -3522,7 +3531,7 @@ const buildLawsPage = () => {
 <p>Adults 21 and over can possess up to <strong>2 ounces of cannabis flower</strong> in public, <strong>2 pounds at home</strong>, <strong>8 grams of concentrate</strong>, and <strong>edibles containing up to 800 mg of THC</strong>.</p>
 
 <h2>Where can I buy it?</h2>
-<p>Only at licensed retail dispensaries. <a href="/dispensaries/">Twin City Cannabis lists every licensed dispensary in the metro</a> with current menus and prices.</p>
+<p>Only at licensed retail dispensaries. <a href="/dispensaries/">Browse our Minnesota dispensary directory</a> for locations and menu prices where available.</p>
 
 <h2>Where can I use it?</h2>
 <ul>
@@ -3566,12 +3575,12 @@ const buildForBrandsPage = () => {
   const dispCount = TCC.dispensaries.length;
 
   const title = 'For Cannabis Brands — Claim Your Page on Twin City Cannabis';
-  const description = `Your brand is already listed across ${dispCount} Twin Cities dispensaries on Twin City Cannabis. Claim your page free: confirm details, add missing photos, see where your prices stand.`;
+  const description = `Find your brand in our catalog of ${menuCount} Minnesota menus. Claim a listed page for free to confirm details and add missing photos.`;
   const canonical = `${SITE}/for-brands/`;
 
   const faqs = [
     ['Does it cost anything to claim my brand?', 'No. Claiming confirms a page that is already live, lets you fix details and photos, and shows you where your prices stand. Free.'],
-    ['How is my brand already on here?', `We track live menus from ${dispCount} licensed Twin Cities dispensaries. If a shop carries your products, your brand already has a page with current prices. Claiming just puts you in the driver's seat.`],
+    ['How is my brand already on here?', `We identify brands from products on the ${menuCount} Minnesota menus we track. Coverage depends on the product details each shop provides.`],
     ['Do you sell my products?', 'No. Twin City Cannabis is a price-comparison guide. Shoppers find you here, then go to the dispensary that carries you. We never touch the sale.'],
     ['What if my product photos are missing or wrong?', `Right now ${missingPhotos.toLocaleString()} branded products on the site are missing a photo. Claim your brand and send us the right images — we'll get them up. As a Featured Brand, we do it for you across every listing.`],
     ['What does Featured Brand cost?', `Right now, $${FEATURED_PRICE} a month, locked for life for the first ${FEATURED_FOUNDING_SLOTS} brands. We're early and honest about it, so founding brands get a believer's rate that never goes up. It includes done-for-you photos, labeled featured placement, and market intel on where you sell and how your prices compare.`],
@@ -3591,7 +3600,7 @@ const buildForBrandsPage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / For brands</div>
 <h1>Your brand is already here.</h1>
-<p style="font-size:1.05rem;max-width:62ch">Twin City Cannabis tracks live menus across ${dispCount} licensed Twin Cities dispensaries. If a shop carries you, you already have a page — current prices, every store that stocks you, all in one calm place. Claiming it is free, and it puts you in control of what people see.</p>
+<p style="font-size:1.05rem;max-width:62ch">We track prices from ${menuCount} Minnesota menus. Search for your brand to see which products and shops we have on file. Claiming a listed brand page is free.</p>
 
 <a class="cta" href="/brands/">Find your brand →</a>
 
@@ -3604,12 +3613,12 @@ const buildForBrandsPage = () => {
   <div class="seo-strip-cell">
     <div class="seo-strip-value">${brandedProducts.length.toLocaleString()}</div>
     <div class="seo-strip-label">Branded products</div>
-    <div class="seo-strip-sub">With live, current prices</div>
+    <div class="seo-strip-sub">In our catalog</div>
   </div>
   <div class="seo-strip-cell">
     <div class="seo-strip-value">${dispCount}</div>
     <div class="seo-strip-label">Dispensaries</div>
-    <div class="seo-strip-sub">Twin Cities metro</div>
+    <div class="seo-strip-sub">Minnesota directory</div>
   </div>
   <div class="seo-strip-cell">
     <div class="seo-strip-value">${missingPhotos.toLocaleString()}</div>
@@ -3623,12 +3632,12 @@ const buildForBrandsPage = () => {
 <ul>
   <li><strong>Confirm what shoppers see.</strong> Your name, your story, the details that are yours to set.</li>
   <li><strong>Fix the photos.</strong> A blank image is a missed moment. Send us the real ones and we put them up.</li>
-  <li><strong>See where you stand.</strong> Your prices across every shop that carries you — the high, the low, the median. Honest, useful, yours.</li>
+  <li><strong>See where you stand.</strong> Your prices on the menus we track — the high, the low, the median. Honest, useful, yours.</li>
   <li><strong>Get the verified mark.</strong> A quiet ✓ that tells shoppers the brand itself stands behind this page.</li>
 </ul>
 
 <div class="seo-section-label">How shoppers find you</div>
-<h2 style="margin-top:.4rem">One calm place, every price</h2>
+<h2 style="margin-top:.4rem">Your listed prices in one place</h2>
 <p style="max-width:62ch">People come here to compare before they drive. They search a product, see who carries it and for how much, and go. When your page is claimed and complete — real photos, confirmed details — you are the easy yes.</p>
 
 <div class="seo-section-label">Two ways to be here</div>
@@ -3641,7 +3650,7 @@ const buildForBrandsPage = () => {
     <ul class="brand-tier-list">
       <li>Confirm your name, story, and details</li>
       <li>Send us the right photos, we put them up</li>
-      <li>See where your prices stand across every shop</li>
+      <li>See where your prices stand across tracked menus</li>
       <li>Earn the verified ✓ mark</li>
     </ul>
     <a class="brand-tier-cta ghost" href="/brands/">Find your brand →</a>
@@ -3694,6 +3703,7 @@ const buildSitemap = (extras = []) => {
     })),
     ...extras,
   ];
+  if (new Set(urls.map(u=>u.loc)).size !== urls.length) throw new Error('Duplicate sitemap entry');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -4029,7 +4039,7 @@ ${claimFailures.some(item=>item.startsWith(post.slug + ': ')) ? `  <aside class=
 const buildBlogIndex = (posts) => {
   const canonical = `${SITE}/blog/`;
   const title = 'Cannabis Guides for Minnesota — Twin City Cannabis';
-  const description = 'Plain-English guides to buying, dosing, saving, and understanding cannabis in Minnesota. Written by people who track every dispensary price in the metro.';
+  const description = 'Plain-English guides to buying, dosing, saving, and understanding cannabis in Minnesota. Written by people who track prices from Minnesota dispensary menus.';
   const schema = [{
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -4056,7 +4066,7 @@ const buildBlogIndex = (posts) => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Guides</div>
 <h1>Minnesota cannabis guides</h1>
-<p class="post-dek">No hype, no filler. Straight guidance on buying, dosing, saving, and understanding cannabis in Minnesota, from the team that tracks every dispensary price in the metro.</p>
+<p class="post-dek">No hype, no filler. Straight guidance on buying, dosing, saving, and understanding cannabis in Minnesota, from the team that tracks prices from Minnesota dispensary menus.</p>
 <div class="blog-grid">
 ${cards}
 </div>
@@ -4106,6 +4116,7 @@ count++;
 
 // Brands
 const brands = getBrands();
+const brandSlugs = new Set(brands.map(b=>b.slug));
 brands.forEach(b => {
   writePage(`brands/${b.slug}/index.html`, buildBrandPage(b));
   extraSitemap.push({ loc: `${SITE}/brands/${b.slug}/`, priority: '0.6', changefreq: 'weekly' });
@@ -4310,7 +4321,7 @@ ${overlap.length > 0 ? `<h2>Price comparison on products both carry</h2>
 <li><a href="/dispensaries/${esc(b.id)}/">Open ${esc(b.name)}'s full profile →</a></li>
 </ul>
 
-<a class="cta" href="/#compare">Compare every dispensary in Minnesota →</a>
+<a class="cta" href="/#compare">Compare listed prices in Minnesota →</a>
 ` + footer;
 };
 
@@ -4381,8 +4392,8 @@ const buildCheapestCategoryCity = (catId, catName, city) => {
 
   if (productsHere.length < 3) return null; // not enough data to make a page worth reading
 
-  const title = `Cheapest ${catName} in ${city} — Real Prices, Updated Daily | Twin City Cannabis`;
-  const description = `The lowest-priced ${catName.toLowerCase()} at ${city} cannabis dispensaries, compared side-by-side. Real prices from every licensed shop, refreshed multiple times a day.`;
+  const title = `Cheapest ${catName} in ${city} — Listed Menu Prices | Twin City Cannabis`;
+  const description = `The lowest-priced ${catName.toLowerCase()} at ${city} cannabis dispensaries, compared side-by-side. Based on available menus. ${latestCheck}`;
   const canonical = `${SITE}/cheapest-${catId}-${citySlug2}/`;
 
   const rows = productsHere.map((o, i) => {
@@ -4400,7 +4411,7 @@ const buildCheapestCategoryCity = (catId, catName, city) => {
   return headOpen({ title, description, canonical }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/${citySlug(city)}/">${esc(city)}</a> / Cheapest ${esc(catName.toLowerCase())}</div>
 <h1>Cheapest ${esc(catName)} in ${esc(city)}</h1>
-<p>The lowest-priced ${esc(catName.toLowerCase())} at ${dispensariesHere.length} licensed cannabis ${dispensariesHere.length === 1 ? 'dispensary' : 'dispensaries'} in ${esc(city)}, pulled from live menus. Latest statewide check ${dataDayHuman} — prices shift throughout the day as inventory moves.</p>
+<p>The lowest-priced ${esc(catName.toLowerCase())} at ${dispensariesHere.length} listed cannabis ${dispensariesHere.length === 1 ? 'dispensary' : 'dispensaries'} in ${esc(city)}, based on available menus. ${latestCheck}</p>
 
 <table>
 <thead><tr><th>#</th><th>Product</th><th>Lowest price</th><th>At dispensary</th></tr></thead>
@@ -4595,7 +4606,7 @@ const buildStrainCityPage = (strain, city) => {
 <h2>About this comparison</h2>
 <p>Twin City Cannabis checks a selection of publicly available Minnesota menus. Listed prices can change between checks. Always confirm stock with the dispensary before driving.</p>
 
-<a class="cta" href="/${citySlug(city)}/">See all ${esc(city)} dispensaries →</a>
+<a class="cta" href="/${citySlug(city)}/">See ${esc(city)} dispensary listings →</a>
 ` + footer;
 };
 
@@ -4644,14 +4655,14 @@ const buildNearCityPage = (nc) => {
   if (near.length < 3) return null; // not enough genuinely-close options to be useful
 
   const nearest = near[0];
-  const title = `Dispensaries Near ${nc.name}, MN — Closest Licensed Cannabis (${today.slice(0, 4)})`;
-  const description = `${nc.name} doesn't have a licensed recreational dispensary inside city limits yet. These are the closest licensed Minnesota dispensaries, with real distances and live menus.`;
+  const title = `Dispensaries Near ${nc.name}, MN — Nearby Cannabis Shops (${today.slice(0, 4)})`;
+  const description = `Browse dispensary listings near ${nc.name}, Minnesota. Compare estimated distances and available menu prices.`;
   const canonical = `${SITE}/dispensaries-near-${slugify(nc.name)}/`;
 
   const { html: faqHtml, schema: faqSchema } = renderFAQ([
-    { q: `Are there any dispensaries in ${nc.name}, Minnesota?`, a: `Not inside ${nc.name} city limits yet. Minnesota's recreational licenses are still rolling out city by city. The closest licensed dispensary is ${nearest.d.name} in ${nearest.d.city || 'the metro'}, about ${nearest.miles.toFixed(1)} miles away.` },
-    { q: `What is the closest dispensary to ${nc.name}?`, a: `${nearest.d.name} in ${nearest.d.city || 'the metro'} is currently the closest licensed shop, roughly ${nearest.miles.toFixed(1)} miles from the center of ${nc.name}. ${near.length} licensed dispensaries are within 30 miles.` },
-    { q: `Will ${nc.name} get its own dispensary?`, a: `Likely, as Minnesota's Office of Cannabis Management continues issuing retail licenses. This page tracks live data — the day a licensed shop opens in ${nc.name}, it appears here automatically.` },
+    { q: `Are there any dispensaries in ${nc.name}, Minnesota?`, a: `We have no shop listed inside ${nc.name}. The nearest listing is ${nearest.d.name} in ${nearest.d.city || "the metro"}, about ${nearest.miles.toFixed(1)} miles from the center of town.` },
+    { q: `What is the closest dispensary to ${nc.name}?`, a: `${nearest.d.name} in ${nearest.d.city || 'the metro'} is the closest shop in our directory, roughly ${nearest.miles.toFixed(1)} miles from the center of ${nc.name}. ${near.length} listed dispensaries are within 30 miles.` },
+    { q: `Will ${nc.name} get its own dispensary?`, a: `Our directory can lag behind openings. Check local announcements for new locations.` },
   ]);
 
   const rows = near.map((x, i) => `<tr>
@@ -4673,13 +4684,13 @@ const buildNearCityPage = (nc) => {
   return headOpen({ title, description, canonical, schema: [listSchema, faqSchema] }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/dispensaries/">Dispensaries</a> / Near ${esc(nc.name)}</div>
 <h1>Dispensaries Near ${esc(nc.name)}, MN</h1>
-<p>The honest answer first: ${esc(nc.name)} doesn't have a licensed recreational dispensary inside city limits yet. No need to drive around guessing — these are the closest licensed shops, with real distances and live menus. Updated ${today}.</p>
+<p>We have no dispensary listed in ${esc(nc.name)}. These are nearby shops in our directory, with approximate distances from the center of town.</p>
 <table>
 <thead><tr><th>#</th><th>Dispensary</th><th>City</th><th style="text-align:right">Distance</th><th>Rating</th></tr></thead>
 <tbody>${rows}</tbody>
 </table>
 <h2>Worth the short drive</h2>
-<p>Every shop above is licensed by the Minnesota Office of Cannabis Management, and we track their menus multiple times a day. Same products can vary 20-50% in price between shops, so a few minutes comparing here usually pays for the gas.</p>
+<p>Menu coverage varies by shop. Confirm current hours, availability and prices before traveling. ${latestCheck}</p>
 ${faqHtml}
 <a class="cta" href="/cheapest-cannabis-twin-cities/">Compare today's lowest prices →</a>
 ` + footer;
@@ -4743,7 +4754,7 @@ const writeAnswer = ({ slug, question, answer, bodyHtml, extraFaqs = [] }) => {
 ${bodyHtml}
 <p style="font-size:.85rem;color:var(--text-muted);margin-top:1.5rem">Twin City Cannabis tracks ${coverage.products.toLocaleString()} products across ${menuCount} Minnesota menus. ${latestCheck}</p>
 ${extraFaqs.length ? `<h2>Related questions</h2><div class="faq">${extraFaqs.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
-<a class="cta" href="/#compare">Compare every price live →</a>
+<a class="cta" href="/#compare">Compare listed prices →</a>
 ` + footer;
   writePage(`answers/${slug}/index.html`, html);
   extraSitemap.push({ loc: canonical, priority: '0.7', changefreq: 'daily' });
@@ -4776,16 +4787,16 @@ Object.entries(catStats).forEach(([catId, s]) => {
   writeAnswer({
     slug: `${catId}-prices-minnesota`,
     question: `How much ${catId === 'flower' ? 'does cannabis flower' : `do ${s.name.toLowerCase()}`} cost in Minnesota?`,
-    answer: `As of ${todayHuman}, ${s.name.toLowerCase()} at licensed Minnesota dispensaries range from ${fmtUsd(s.min)} to ${fmtUsd(s.max)}, with a median lowest price of ${fmtUsd(s.med)} across ${s.n} tracked products.`,
+    answer: `${latestCheck} Among the listings we track, ${s.name.toLowerCase()} at licensed Minnesota dispensaries range from ${fmtUsd(s.min)} to ${fmtUsd(s.max)}, with a median lowest price of ${fmtUsd(s.med)} across ${s.n} tracked products.`,
     bodyHtml: `
 <h2>The 10 cheapest ${esc(s.name.toLowerCase())} in Minnesota right now</h2>
 <table>
 <thead><tr><th>Product</th><th>Brand</th><th>Cheapest at</th><th style="text-align:right">Price</th></tr></thead>
 <tbody>${cheapest.map(x => `<tr><td>${esc(x.p.name)}</td><td>${esc(x.p.brand || '—')}</td><td>${esc(dispName(x.p))}</td><td style="text-align:right" class="price">${fmtUsd(x.low)}</td></tr>`).join('\n')}</tbody>
 </table>
-<p><a href="/products/${esc(catId)}/">See every ${esc(s.name.toLowerCase())} price in the metro →</a></p>`,
+<p><a href="/products/${esc(catId)}/">Compare listed ${esc(s.name.toLowerCase())} prices →</a></p>`,
     extraFaqs: [
-      [`What is the cheapest ${s.name.toLowerCase().replace(/s$/, '')} in Minnesota?`, `${cheapest[0] ? `${cheapest[0].p.name} at ${fmtUsd(cheapest[0].low)} (${dispName(cheapest[0].p)})` : 'See the live comparison'} — prices move daily, so check the live table.`],
+      [`What is the cheapest ${s.name.toLowerCase().replace(/s$/, '')} in Minnesota?`, `${cheapest[0] ? `${cheapest[0].p.name} at ${fmtUsd(cheapest[0].low)} (${dispName(cheapest[0].p)})` : 'See the comparison'} — confirm availability with the shop.`],
       ['Do these prices include tax?', 'Prices are as listed on dispensary menus. Some include tax, others add it at checkout — Minnesota adds a 10% cannabis gross receipts tax plus standard sales tax. Confirm the final price with the dispensary.'],
     ],
   });
@@ -4814,12 +4825,12 @@ allCities.forEach(city => {
   writeAnswer({
     slug: `eighth-price-${slugCity}`,
     question: `How much does an eighth of weed cost in ${city}?`,
-    answer: `As of ${todayHuman}, an eighth (3.5g) of cannabis flower in ${city} runs from ${fmtUsd(Math.min(...eighths))} to ${fmtUsd(Math.max(...eighths))}, with a median price of ${fmtUsd(median(eighths))} across ${eighths.length} eighths on ${city} dispensary menus.`,
-    bodyHtml: `<p>The same eighth can vary 20–50% between shops a few miles apart. The live comparison shows every ${esc(city)} eighth side by side, updated twice daily.</p>
+    answer: `${latestCheck} Among the listings we track, an eighth (3.5g) of cannabis flower in ${city} runs from ${fmtUsd(Math.min(...eighths))} to ${fmtUsd(Math.max(...eighths))}, with a median price of ${fmtUsd(median(eighths))} across ${eighths.length} eighths on ${city} dispensary menus.`,
+    bodyHtml: `<p>Compare prices for the same weight across the ${esc(city)} menus we track. Products and availability vary by shop.</p>
 <p><a href="/cheapest-flower-${esc(slugCity)}/">Cheapest flower in ${esc(city)} right now →</a></p>`,
     extraFaqs: [
       ['Is it legal to buy recreational cannabis in ' + city + '?', `Yes — adults 21+ with valid ID can buy at any licensed recreational dispensary in ${city}. Out-of-state IDs are accepted.`],
-      ['How many dispensaries are in ' + city + '?', `${TCC.dispensaries.filter(d => d.city === city).length} licensed dispensaries are tracked in ${city} on Twin City Cannabis.`],
+      ['How many dispensaries are in ' + city + '?', `${TCC.dispensaries.filter(d => d.city === city).length} dispensary listings are tracked in ${city} on Twin City Cannabis.`],
     ],
   });
 });
@@ -4842,7 +4853,7 @@ bigCities.forEach(city => {
   writeAnswer({
     slug: `cheapest-dispensary-${slugCity}`,
     question: `What is the cheapest dispensary in ${city}, MN?`,
-    answer: `As of ${todayHuman}, ${rows[0].d.name} has the lowest median item price in ${city} at ${fmtUsd(rows[0].med)} across ${rows[0].n} menu items, based on live prices from ${rows.length} ${city} dispensaries with full menus.`,
+    answer: `${latestCheck} Among the listings we track, ${rows[0].d.name} has the lowest median item price in ${city} at ${fmtUsd(rows[0].med)} across ${rows[0].n} menu items, based on listed prices from ${rows.length} ${city} dispensaries with available prices.`,
     bodyHtml: `
 <h2>${esc(city)} dispensaries ranked by median item price</h2>
 <p style="font-size:.9rem;color:var(--text-muted)">"Cheapest" here means the lowest median price across a shop's full menu — a fair, transparent measure that one loss-leader can't game.</p>
@@ -4887,7 +4898,7 @@ bigCities.forEach(city => {
       answer: `The same product can cost dramatically more at one Minnesota dispensary than another — the widest gap we track right now is ${esc((top.name || '').split('|')[0].trim())}, which ranges from $${top.lo.toFixed(2)} to $${top.hi.toFixed(2)} across ${top.shops} shops, a ${Math.round(top.pct)}% difference for the identical item. Prices aren't standardized: each shop sets its own based on sourcing, overhead, taxes, and strategy, so comparing before you buy can cut a purchase nearly in half.`,
       bodyHtml: `
 <h2>The same product, very different prices</h2>
-<p>Twin City Cannabis compares prices from ${menuCount} Minnesota menus. Because ${spreads.length}+ identical products are sold at multiple shops, we can measure exactly how much the same item costs around the state. These are the widest gaps on the same product right now, ${todayHuman}:</p>
+<p>We found ${spreads.length} products with price differences across tracked menus. These are the widest recorded gaps. ${latestCheck}</p>
 <table>
 <thead><tr><th>Product</th><th style="text-align:right">Lowest</th><th style="text-align:right">Highest</th><th style="text-align:right">Spread</th><th style="text-align:right">Shops</th></tr></thead>
 <tbody>${rowsHtml}</tbody>
@@ -4895,7 +4906,7 @@ bigCities.forEach(city => {
 <p>Cannabis is not price-regulated in Minnesota. Each dispensary sets its own prices, so the identical lab-tested product can differ by 50% or more between two shops a few miles apart. Comparing first is the single easiest way to save.</p>
 <p><a href="/cheapest-cannabis-twin-cities/">See the cheapest cannabis in every category →</a></p>`,
       extraFaqs: [
-        ['Is a cheaper dispensary lower quality?', 'No. Every product sold in Minnesota is lab-tested and regulated. Price gaps reflect each shop’s sourcing, overhead, and pricing strategy, not product safety or quality.'],
+        ['Is a cheaper dispensary lower quality?', 'Price alone cannot establish product quality. Compare the brand, package size and product details.'],
         ['How much can I save by comparing?', `On the widest gaps, more than half. The top spread we track is ${Math.round(top.pct)}% on the same item. Even average products vary 15–30% between shops.`],
       ],
     });
@@ -4907,12 +4918,12 @@ bigCities.forEach(city => {
 // 4) Statewide overview answers
 writeAnswer({
   slug: 'how-many-dispensaries-minnesota',
-  question: 'How many dispensaries are open in Minnesota right now?',
-  answer: `As of ${todayHuman}, ${openDispCount} recreational cannabis dispensaries are open and selling in Minnesota, out of ${TCC.dispensaries.length} licensed locations tracked — the rest are licensed and preparing to open.`,
-  bodyHtml: `<p>Minnesota's recreational market opened in 2024 and new licenses are still rolling out through the Office of Cannabis Management. Twin City Cannabis tracks every licensed shop and its live menu.</p>
-<p><a href="/dispensaries/">Every Minnesota dispensary, with menus and prices →</a></p>`,
+  question: 'How many Minnesota dispensaries does Twin City Cannabis track?',
+  answer: `We track ${TCC.dispensaries.length} Minnesota directory listings. ${openDispCount} show signs of operation, and we have prices from ${menuCount} menus.`,
+  bodyHtml: `<p>Our directory may miss recent openings or closures. Check posted hours and confirm with the shop before visiting. ${latestCheck}</p>
+<p><a href="/dispensaries/">Browse the Minnesota dispensary directory →</a></p>`,
   extraFaqs: [
-    ['Which cities have the most dispensaries?', bigCities.slice(0, 5).map(c => `${c} (${cityCounts[c]})`).join(', ') + ' lead the state by open-dispensary count.'],
+    ['Which cities have the most dispensaries?', bigCities.slice(0, 5).map(c => `${c} (${cityCounts[c]})`).join(', ') + ' have the most listings showing signs of operation in our directory.'],
   ],
 });
 
@@ -4927,7 +4938,7 @@ if (cityMedians.length >= 3) {
   writeAnswer({
     slug: 'where-is-weed-cheapest-minnesota',
     question: 'Where is weed cheapest in Minnesota?',
-    answer: `As of ${todayHuman}, ${cityMedians[0].city} has the lowest median cannabis prices in Minnesota (${fmtUsd(cityMedians[0].med)} median item price), based on live menu data across ${cityMedians.reduce((s, c) => s + c.n, 0).toLocaleString()} prices in ${cityMedians.length} cities.`,
+    answer: `${latestCheck} Among the listings we track, ${cityMedians[0].city} has the lowest median item price in the cities compared (${fmtUsd(cityMedians[0].med)} median item price), based on listed menu prices across ${cityMedians.reduce((s, c) => s + c.n, 0).toLocaleString()} prices in ${cityMedians.length} cities.`,
     bodyHtml: `
 <h2>Minnesota cities ranked by median cannabis price</h2>
 <table>
@@ -4978,17 +4989,17 @@ const hoursShops = openShops
     <td class="open-state" style="font-weight:700">—</td>
   </tr>`).join('\n');
   const html = headOpen({
-    title: `Dispensaries Open Now in Minnesota — Live Hours (${today.slice(0, 4)})`,
-    description: `Which Minnesota dispensaries are open right now? Live open/closed status and hours for ${hoursShops.length} licensed dispensaries — Minneapolis, St. Paul, and statewide. Updated twice daily.`,
+    title: `Dispensaries Open Now in Minnesota — Posted Hours (${today.slice(0, 4)})`,
+    description: `Check estimated open status from posted hours for ${hoursShops.length} Minnesota dispensaries. Confirm holiday hours with the shop.`,
     canonical,
     schema: [{
       '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: [{ '@type': 'Question', name: 'Which dispensaries are open right now in Minnesota?', acceptedAnswer: { '@type': 'Answer', text: `Twin City Cannabis tracks live hours for ${hoursShops.length} open Minnesota dispensaries. This page shows exactly which are open at this minute, Central time, with each shop's weekday and weekend hours.` } }],
+      mainEntity: [{ '@type': 'Question', name: 'Which dispensaries are open right now in Minnesota?', acceptedAnswer: { '@type': 'Answer', text: `We estimate which of ${hoursShops.length} listed shops are open using posted hours and Central time. Check with the shop for holiday hours and temporary closures.` } }],
     }],
   }) + `
 <div class="crumbs"><a href="/">Home</a> / Open now</div>
-<h1>Dispensaries open right now</h1>
-<p style="max-width:64ch">Live open/closed status for ${hoursShops.length} licensed Minnesota dispensaries, computed from each shop's posted hours in Central time. Open shops rise to the top. Hours change on holidays — call ahead if it's one.</p>
+<h1>Dispensaries by posted hours</h1>
+<p style="max-width:64ch">Estimated open status for ${hoursShops.length} listed Minnesota dispensaries, computed from each shop's posted hours in Central time. Open shops rise to the top. Hours change on holidays — call ahead if it's one.</p>
 <style>
   .open-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--text-muted,#8b909a);margin-right:.5rem;vertical-align:middle}
   tr.is-open .open-dot{background:var(--green,#22c55e)}
@@ -5051,7 +5062,7 @@ ${rowsHtml}
 <thead><tr><th>Dispensary</th><th>City</th><th>Mon–Fri</th><th>Sat–Sun</th></tr></thead>
 <tbody>${late.map(s => `<tr><td><a href="/dispensaries/${esc(s.id)}/">${esc(s.name)}</a></td><td>${esc(s.city)}</td><td>${esc(s.wdText)}</td><td>${esc(s.weText)}</td></tr>`).join('\n')}</tbody>
 </table>
-<p><a href="/open-now/">See who's open right now (live) →</a></p>`,
+<p><a href="/open-now/">Check posted hours →</a></p>`,
       extraFaqs: [
         ['What time do dispensaries close in Minnesota?', 'Most Minnesota dispensaries close between 8pm and 10pm. Closing times are set by each shop within state rules — the table above shows the late crowd.'],
       ],
@@ -5064,12 +5075,12 @@ ${rowsHtml}
   const canonical = `${SITE}/answers/`;
   const hubHtml = headOpen({
     title: `Minnesota Cannabis Prices — Straight Answers (${today.slice(0, 4)})`,
-    description: `Straight, current answers about Minnesota cannabis prices and dispensaries — median prices, cheapest shops, live counts. Prices from ${menuCount} dispensary menus. ${latestCheck}`,
+    description: `Straight, current answers about Minnesota cannabis prices and dispensaries — median prices, cheapest shops, directory counts. Prices from ${menuCount} dispensary menus. ${latestCheck}`,
     canonical,
     schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Minnesota cannabis price answers', url: canonical }],
   }) + `
 <div class="crumbs"><a href="/">Home</a> / Answers</div>
-<h1>Straight answers, live numbers.</h1>
+<h1>Minnesota dispensary and price questions</h1>
 <p style="max-width:64ch">We use published menus from ${menuCount} shops for price comparisons. ${latestCheck}</p>
 <div class="grid" style="margin-top:1.5rem">
 ${answerPages.map(a => `<a class="card" href="/answers/${esc(a.slug)}/"><p class="title">${esc(a.question)}</p><p class="sub">Updated ${today}</p></a>`).join('\n')}
@@ -5114,13 +5125,13 @@ const buildSpreadIndexPage = () => {
   const biggestSave = top.length ? top[0].save : 0;
 
   const title = 'Cannabis Price Spread Index — Where Shopping Around Saves the Most in Minnesota';
-  const description = `${rows.length} cannabis products are carried at 3+ Minnesota dispensaries right now, and the median gap between the cheapest and priciest shop is ${medianGap}%. These are the products where checking prices saves the most, updated daily.`;
+  const description = `${rows.length} cannabis products have prices at three or more shops we track, and the median gap between the cheapest and priciest shop is ${medianGap}%. ${latestCheck}`;
   const canonical = `${SITE}/price-spread-index/`;
 
   const FAQ_SPREAD = [
-    { q: 'What is the Price Spread Index?', a: `A daily ranking of the cannabis products where prices differ most between Minnesota dispensaries. We track live menus at every shop we cover, find products carried at three or more open dispensaries, and rank them by the dollar gap between the cheapest and priciest shop.` },
-    { q: 'Why do prices for the same product vary so much?', a: `Minnesota's recreational market is young and fragmented. Shops set prices independently based on their supply deals, margins, and local competition — so the same jar can cost ${medianGap}% more a few miles away. That gap is the whole reason comparing pays off.` },
-    { q: 'How often is this updated?', a: 'The underlying menu prices refresh several times a day, and this page is rebuilt with them. What you see reflects current listed prices, though shops can change a price at any moment — confirm at the counter.' },
+    { q: 'What is the Price Spread Index?', a: `We rank products with prices from at least three shops by the dollar difference between the lowest and highest listed prices.` },
+    { q: 'Why do prices for the same product vary so much?', a: `Prices reflect different menus and offers. Check product details, package size and discount terms before comparing two listings.` },
+    { q: 'How often is this updated?', a: `The index changes as we receive menu updates. ${latestCheck} Prices and availability can change between checks.` },
   ];
   const { html: faqHtml, schema: faqSchema } = renderFAQ(FAQ_SPREAD);
 
@@ -5157,12 +5168,12 @@ const buildSpreadIndexPage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Price Spread Index</div>
 <h1>The Price Spread Index</h1>
-<p>The same cannabis product almost never costs the same at two Minnesota dispensaries. This page tracks every product carried at <strong>three or more open shops</strong> and ranks the ones where checking prices before you drive saves the most, computed from live menus and refreshed throughout the day.</p>
+<p>We compare products with listed prices at <strong>three or more shops</strong> and rank them by the gap between the highest and lowest price. ${latestCheck}</p>
 
 <div class="seo-strip">
   <div class="seo-strip-cell"><div class="seo-strip-value">${rows.length}</div><div class="seo-strip-label">Products at 3+ shops</div><div class="seo-strip-sub">same product, multiple menus</div></div>
   <div class="seo-strip-cell"><div class="seo-strip-value">${medianGap}%</div><div class="seo-strip-label">Median price gap</div><div class="seo-strip-sub">cheapest vs priciest shop</div></div>
-  <div class="seo-strip-cell"><div class="seo-strip-value">$${biggestSave.toFixed(0)}</div><div class="seo-strip-label">Biggest save right now</div><div class="seo-strip-sub">on a single product</div></div>
+  <div class="seo-strip-cell"><div class="seo-strip-value">$${biggestSave.toFixed(0)}</div><div class="seo-strip-label">Largest listed gap</div><div class="seo-strip-sub">on a single product</div></div>
   <div class="seo-strip-cell"><div class="seo-strip-value">${menuCount}</div><div class="seo-strip-label">Priced menus</div><div class="seo-strip-sub">Minnesota</div></div>
 </div>
 
@@ -5175,13 +5186,13 @@ ${trs}
 </table>
 
 <h2>How this is computed</h2>
-<p>We compare the listed price of the <em>exact same product</em> across every open dispensary carrying it, and only when at least three shops carry it. The "you save" figure is the gap between the cheapest and priciest listing. We exclude spreads so extreme they usually indicate a listing error rather than a real price, and we exclude accessories. Prices come straight from dispensary menus and refresh several times a day, so treat this as a live snapshot, not a guarantee — a shop can reprice at any moment.</p>
+<p>We compare the listed price of the <em>exact same product</em> across available menus, and only when at least three shops carry it. The "you save" figure is the gap between the cheapest and priciest listing. We exclude spreads so extreme they usually indicate a listing error rather than a real price, and we exclude accessories. Check the price and package details with the shop.</p>
 
-<p>Want the full picture? Browse <a href="/cheapest-cannabis-twin-cities/">the cheapest products by category</a>, today's <a href="/weed-deals-twin-cities/">real price drops</a>, or <a href="/dispensaries/">every dispensary we track</a>. And the <a href="/tax-calculator/">tax calculator</a> shows what you'll actually pay out the door.</p>
+<p>Want the full picture? Browse <a href="/cheapest-cannabis-twin-cities/">the cheapest products by category</a>, <a href="/weed-deals-twin-cities/">real price drops</a>, or <a href="/dispensaries/">every dispensary we track</a>. And the <a href="/tax-calculator/">tax calculator</a> shows what you'll actually pay out the door.</p>
 
 ${faqHtml}
 
-<a class="cta" href="/#compare">Compare any product across every shop →</a>
+<a class="cta" href="/#compare">Compare listed prices →</a>
 ` + footer;
 };
 
@@ -5234,11 +5245,11 @@ const buildPricesPage = () => {
 
   const priceShops = new Set(CATS.flatMap(c => [...c.s.shops])).size;
   const title = 'Minnesota Cannabis Price Index | Compare Dispensary Prices';
-  const description = `Minnesota cannabis prices from ${priceShops} menus, ${FRESH.updatedDaily}. ${e8 ? `Median eighth: $${e8.s.med} (typical range $${e8.s.lo}–$${e8.s.hi}).` : ''} Flower, edibles, beverages, cartridges, and concentrates — computed from live menus, not estimates.`;
+  const description = `Minnesota cannabis prices from ${priceShops} menus, ${FRESH.updatedDaily}. ${e8 ? `Median eighth: $${e8.s.med} (typical range $${e8.s.lo}–$${e8.s.hi}).` : ''} Flower, edibles, beverages, cartridges, and concentrates — based on available menus.`;
   const canonical = `${SITE}/minnesota-cannabis-prices/`;
 
   const FAQ_PRICES = [
-    { q: 'How much does an eighth cost in Minnesota?', a: e8 ? `As of ${todayHumanFull}, the median price of an eighth (3.5g) of flower across ${e8.s.shops.size} Minnesota menus is $${e8.s.med}, with most eighths selling between $${e8.s.lo} and $${e8.s.hi}. Prices refresh daily on this page.` : 'Check the live table on this page — it updates daily from real dispensary menus.' },
+    { q: 'How much does an eighth cost in Minnesota?', a: e8 ? `The median price of an eighth (3.5g) of flower across ${e8.s.shops.size} Minnesota menus is $${e8.s.med}, with most eighths selling between $${e8.s.lo} and $${e8.s.hi}. ${latestCheck}` : 'We have insufficient prices for this comparison.' },
     { q: 'Do menu prices include taxes?', a: 'Shops may include taxes in their listed prices or add them at checkout. Check the final total with the shop.' },
     { q: 'How can I compare Minnesota dispensary prices?', a: 'Select a city and compare the same brand and package across shops. Shop medians reflect different menus, so differences in those medians are not savings on a specific product.' },
     { q: 'Where does this price data come from?', a: `We measured ${totalPts.toLocaleString('en-US')} listed prices from ${priceShops} shops with items in the categories below. ${latestCheck}` },
@@ -5293,14 +5304,14 @@ ${bullets}
 ${rows}
 </tbody>
 </table>
-<p style="font-size:.85rem;color:var(--text-muted,#8b909a)">Typical range = the middle 80% of live listed prices (extreme outliers and probable listing errors excluded). Prices move daily; this page recomputes with every menu refresh.</p>
+<p style="font-size:.85rem;color:var(--text-muted,#8b909a)">Typical range = the middle 80% of listed prices (extreme outliers and probable listing errors excluded). Prices can change between checks.</p>
 
 <h2>Reading the price index</h2>
 <p>Some shops include taxes in menu prices. Check the shop’s final price and make sure the package sizes match before comparing totals.</p>
 
 ${faqHtml}
 
-<a class="cta" href="/#compare">Compare every price across every shop →</a>
+<a class="cta" href="/#compare">Compare listed prices →</a>
 ` + footer;
 };
 
@@ -5333,12 +5344,12 @@ const buildMinnesotaHub = () => {
   const legacyCupLive = today <= '2026-09-26';
 
   const title = 'Cannabis in Minnesota — Dispensaries, Prices, Laws & Events';
-  const description = `The live picture of Minnesota cannabis: ${open.length} open dispensaries across ${cityCount} cities, ${(TCC.products || []).length.toLocaleString('en-US')} products with real prices${e8med ? `, median eighth $${e8med}` : ''}, plus the laws in plain English and upcoming events. Updated daily.`;
+  const description = `Browse ${TCC.dispensaries.length} Minnesota dispensary listings and ${coverage.products.toLocaleString()} products from ${menuCount} priced menus. ${latestCheck}`;
 
   const FAQ_HUB = [
     { q: 'Is cannabis legal in Minnesota?', a: 'Yes. Minnesota legalized recreational cannabis for adults 21 and over on August 1, 2023. Adults can possess up to 2 ounces of flower in public and 2 pounds at home, and grow up to 8 plants (4 flowering) at home.' },
-    { q: 'How many dispensaries are open in Minnesota?', a: `${open.length} recreational dispensaries are open in Minnesota right now, across ${cityCount} cities, out of ${TCC.dispensaries.length} licensed locations we track. New shops open nearly every week — this page updates daily.` },
-    { q: 'How much does cannabis cost in Minnesota?', a: e8med ? `As of ${hubToday}, the median eighth of flower across open Minnesota dispensaries is $${e8med}. Our Minnesota cannabis prices page tracks live medians and ranges for every product category, ${FRESH.updatedDaily}.` : `Our Minnesota cannabis prices page tracks live medians and ranges for every category, ${FRESH.updatedDaily}.` },
+    { q: 'How many dispensaries are open in Minnesota?', a: `We track ${TCC.dispensaries.length} listings. ${open.length} show signs of operation across ${cityCount} cities. Coverage can lag behind openings and closures. Check posted hours for each shop.` },
+    { q: 'How much does cannabis cost in Minnesota?', a: e8med ? `The median eighth of flower on the menus we track is $${e8med}. Our Minnesota cannabis prices page tracks medians and ranges by category, ${FRESH.updatedDaily}.` : `Our Minnesota cannabis prices page tracks medians and ranges by category, ${FRESH.updatedDaily}.` },
     { q: 'Can visitors buy cannabis in Minnesota?', a: 'Yes — anyone 21 or older with a government ID can buy at licensed dispensaries, resident or not. You cannot legally take cannabis across state lines, including into Wisconsin, Iowa, or the Dakotas.' },
   ];
   const { html: faqHtml, schema: faqSchema } = renderFAQ(FAQ_HUB);
@@ -5346,7 +5357,7 @@ const buildMinnesotaHub = () => {
   const schema = [{
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Cannabis in Minnesota: the live statewide picture',
+    headline: 'Cannabis in Minnesota: directory and menu prices',
     description,
     dateModified: today,
     author: { '@type': 'Organization', name: 'Twin City Cannabis', url: SITE },
@@ -5357,20 +5368,20 @@ const buildMinnesotaHub = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / Minnesota cannabis</div>
 <h1>Cannabis in Minnesota</h1>
-<p><strong>Updated ${hubToday}.</strong> Recreational cannabis has been legal in Minnesota for adults 21+ since August 1, 2023. Right now, <strong>${open.length} dispensaries are open across ${cityCount} Minnesota cities</strong>, selling ${(TCC.products || []).length.toLocaleString('en-US')} tracked products${e8med ? `, and the median eighth of flower statewide costs <strong>$${e8med}</strong>` : ''}. This page is the live statewide picture — recomputed from real menus several times a day.</p>
+<p><strong>${latestCheck}</strong> Our directory includes <strong>${open.length} listings with signs of operation across ${cityCount} Minnesota cities</strong>. We track ${coverage.products.toLocaleString()} products from ${menuCount} priced menus. Individual shops may change prices or hours between checks.</p>
 
 <div class="seo-strip">
-  <div class="seo-strip-cell"><div class="seo-strip-value">${open.length}</div><div class="seo-strip-label">Open dispensaries</div><div class="seo-strip-sub">${TCC.dispensaries.length} licensed tracked</div></div>
+  <div class="seo-strip-cell"><div class="seo-strip-value">${open.length}</div><div class="seo-strip-label">Signs of operation</div><div class="seo-strip-sub">${TCC.dispensaries.length} directory listings</div></div>
   <div class="seo-strip-cell"><div class="seo-strip-value">${cityCount}</div><div class="seo-strip-label">Cities with a shop</div><div class="seo-strip-sub">metro + greater Minnesota</div></div>
-  <div class="seo-strip-cell"><div class="seo-strip-value">${e8med ? '$' + e8med : '—'}</div><div class="seo-strip-label">Median eighth today</div><div class="seo-strip-sub"><a href="/minnesota-cannabis-prices/">full price data</a></div></div>
-  <div class="seo-strip-cell"><div class="seo-strip-value">${(TCC.products || []).length.toLocaleString('en-US')}</div><div class="seo-strip-label">Products tracked</div><div class="seo-strip-sub">live prices, daily</div></div>
+  <div class="seo-strip-cell"><div class="seo-strip-value">${e8med ? '$' + e8med : '—'}</div><div class="seo-strip-label">Median eighth</div><div class="seo-strip-sub"><a href="/minnesota-cannabis-prices/">full price data</a></div></div>
+  <div class="seo-strip-cell"><div class="seo-strip-value">${coverage.products.toLocaleString('en-US')}</div><div class="seo-strip-label">Products tracked</div><div class="seo-strip-sub">${menuCount} priced menus</div></div>
 </div>
 
 <h2>What's legal, in one paragraph</h2>
 <p>Adults 21+ can buy at licensed dispensaries and possess up to <strong>2 ounces of flower in public</strong> (2 pounds at home), plus concentrates and edibles within state limits. You can grow <strong>8 plants at home</strong> (4 flowering) in an enclosed, locked space. You can't use in public, in a vehicle, or on federal land, and cannabis can't cross state lines. Full plain-English breakdown: <a href="/minnesota-cannabis-laws/">Minnesota cannabis laws</a>.</p>
 
 <h2>Where to buy</h2>
-<p>The metro leads — <a href="/minneapolis-cannabis-dispensaries/">Minneapolis</a> and <a href="/saint-paul-cannabis-dispensaries/">Saint Paul (St. Paul)</a> each have flagship guides with live city prices — and greater Minnesota is filling in fast, from Duluth to Rochester to Albert Lea. Browse <a href="/dispensaries/">every open dispensary</a>, see <a href="/best-dispensaries-twin-cities/">the best-rated by real Google reviews</a>, or find <a href="/open-now/">what's open right now</a>.</p>
+<p>The metro leads — <a href="/minneapolis-cannabis-dispensaries/">Minneapolis</a> and <a href="/saint-paul-cannabis-dispensaries/">Saint Paul (St. Paul)</a> each have flagship guides with listed prices — and greater Minnesota is filling in fast, from Duluth to Rochester to Albert Lea. Browse <a href="/dispensaries/">the directory</a>, see <a href="/best-dispensaries-twin-cities/">the best-rated by real Google reviews</a>, or find <a href="/open-now/">what's open right now</a>.</p>
 
 <h2>Highest-rated dispensaries in Minnesota</h2>
 <div class="grid">
@@ -5381,7 +5392,7 @@ ${best.map(d => `<a class="card" href="/dispensaries/${esc(d.id)}/">
 </div>
 
 <h2>What it costs</h2>
-<p>${e8med ? `The median eighth statewide is <strong>$${e8med}</strong> today, and the same product routinely costs 20% more at one shop than another.` : 'Prices vary widely between shops.'} See <a href="/minnesota-cannabis-prices/">live Minnesota price medians and ranges</a>, <a href="/cheapest-cannabis-twin-cities/">the cheapest products by category</a>, <a href="/weed-deals-twin-cities/">today's price drops</a>, and <a href="/price-spread-index/">the Price Spread Index</a> — the products where shopping around saves the most.</p>
+<p>${e8med ? `The median eighth statewide is <strong>$${e8med}</strong> on the menus we track.` : 'Prices vary widely between shops.'} See <a href="/minnesota-cannabis-prices/">Minnesota price medians and ranges</a>, <a href="/cheapest-cannabis-twin-cities/">the cheapest products by category</a>, <a href="/weed-deals-twin-cities/">recorded price drops</a>, and <a href="/price-spread-index/">the Price Spread Index</a> — the products where shopping around saves the most.</p>
 
 ${legacyCupLive ? `<h2>Coming up in Minnesota cannabis</h2>
 <p><strong>Legacy Cup 2026</strong> — the Midwest's largest cannabis festival — lands at Surly Festival Field in Minneapolis on <strong>September 26</strong>, with Big Boi, Bone Thugs-N-Harmony, and The Cup Awards. See <a href="/events/">all Minnesota cannabis events</a>.</p>` : `<h2>Events</h2>
@@ -5392,7 +5403,7 @@ ${legacyCupLive ? `<h2>Coming up in Minnesota cannabis</h2>
 
 ${faqHtml}
 
-<a class="cta" href="/#compare">Compare every Minnesota price live →</a>
+<a class="cta" href="/#compare">Compare listed prices →</a>
 ` + footer;
 };
 
@@ -5478,11 +5489,11 @@ const buildChainComparePage = () => {
       return `<tr><td>${esc(catName)}</td><td style="text-align:right">${fmt(r && r.med)}</td><td style="text-align:right">${fmt(g && g.med)}</td><td>${edge}</td></tr>`;
     }).join('\n');
 
-  const title = 'RISE vs. Green Goods in Minnesota — Live Price & Menu Comparison';
-  const description = `RISE (Green Thumb) and Green Goods (Vireo) compared with live menu data: median flower eighth ${fmt(rE.med)} vs ${fmt(gE.med)}, category prices, and all 16 Minnesota locations. ${FRESH.updatedDaily}.`;
+  const title = 'RISE vs. Green Goods in Minnesota — Price & Menu Comparison';
+  const description = `RISE (Green Thumb) and Green Goods (Vireo) compared with listed menu prices: median flower eighth ${fmt(rE.med)} vs ${fmt(gE.med)}, category prices, and all 16 Minnesota locations. ${FRESH.updatedDaily}.`;
   const canonical = `${SITE}/rise-vs-green-goods-minnesota/`;
   const faq = [
-    ['Which is cheaper, RISE or Green Goods?', `On listed menu prices today, a median 3.5g flower eighth costs ${fmt(rE.med)} at RISE and ${fmt(gE.med)} at Green Goods. Edibles median ${fmt(rCats.edible && rCats.edible.med)} at RISE vs ${fmt(gCats.edible && gCats.edible.med)} at Green Goods. Prices move daily — the numbers on this page recompute from live menus.`],
+    ['Which is cheaper, RISE or Green Goods?', `On the menus we track, a median 3.5g flower eighth costs ${fmt(rE.med)} at RISE and ${fmt(gE.med)} at Green Goods. Edibles median ${fmt(rCats.edible && rCats.edible.med)} at RISE vs ${fmt(gCats.edible && gCats.edible.med)} at Green Goods. ${latestCheck}`],
     ['How many Minnesota locations does each chain have?', `Both chains run 8 Minnesota stores. RISE: ${riseCities}. Green Goods: ${ggCities}.`],
     ['Do RISE and Green Goods sell recreational cannabis?', 'Yes. Both chains serve adult-use (21+) customers at all Minnesota locations, and both also run medical menus for registered patients.'],
   ];
@@ -5496,8 +5507,8 @@ const buildChainComparePage = () => {
 
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/minnesota-cannabis/">Minnesota</a> / RISE vs. Green Goods</div>
-<h1>RISE vs. Green Goods: Minnesota's two big chains, compared with live data</h1>
-<p><strong>${latestCheck}</strong> RISE Dispensaries (Green Thumb Industries) and Green Goods (Vireo) each operate <strong>8 Minnesota stores</strong>. This page compares their live menus — ${(rE.n + gE.n).toLocaleString()} flower eighths and ${Object.values(rCats).concat(Object.values(gCats)).reduce((s, c) => s + c.n, 0).toLocaleString()} priced products — recomputed several times a day from each chain's own menu.</p>
+<h1>RISE vs. Green Goods: Minnesota's two big chains, compared with menu prices</h1>
+<p><strong>${latestCheck}</strong> RISE Dispensaries (Green Thumb Industries) and Green Goods (Vireo) each operate <strong>8 Minnesota stores</strong>. This page compares their listed prices — ${(rE.n + gE.n).toLocaleString()} flower eighths and ${Object.values(rCats).concat(Object.values(gCats)).reduce((s, c) => s + c.n, 0).toLocaleString()} priced entries from the menus we track.</p>
 
 <h2>Which is cheaper, RISE or Green Goods?</h2>
 <p>On listed menu prices today, the median 3.5g flower eighth costs <strong>${fmt(rE.med)} at RISE</strong> (${rE.n} eighths tracked) and <strong>${fmt(gE.med)} at Green Goods</strong> (${gE.n} eighths tracked). Neither chain includes Minnesota's roughly 17–18% cannabis and sales taxes in listed prices.</p>
@@ -5513,10 +5524,10 @@ ${catRows}
 <p><strong>Green Goods</strong>: ${ggShops.map(d => `<a href="/dispensaries/${esc(d.id)}/">${esc(d.city)}</a>`).join(' · ')}</p>
 
 <h2>How the menus differ</h2>
-<p>RISE leans on Green Thumb house brands like RYTHM, Dogwalkers, and incredibles; Green Goods carries Vireo lines such as Good Green and Limited Salad alongside third-party Minnesota brands. Both run separate medical menus with tax exemptions for registered patients. Live menus for every store are on their Twin City Cannabis pages linked above.</p>
+<p>RISE leans on Green Thumb house brands like RYTHM, Dogwalkers, and incredibles; Green Goods carries Vireo lines such as Good Green and Limited Salad alongside third-party Minnesota brands. Both run separate medical menus with tax exemptions for registered patients. The shop pages above show menu prices where available.</p>
 
 <h2>How this comparison works</h2>
-<p>Twin City Cannabis tracks both chains' menus directly and recomputes this page ${FRESH.updatedDaily.toLowerCase()}. Neither chain pays for placement, and paid placement never affects rankings anywhere on this site. Cross-shop with the <a href="/minnesota-cannabis-prices/">statewide price medians</a> and the <a href="/price-spread-index/">Price Spread Index</a>.</p>
+<p>Twin City Cannabis compares prices from both chains. ${latestCheck} Neither chain pays for placement, and paid placement never affects rankings anywhere on this site. Cross-shop with the <a href="/minnesota-cannabis-prices/">statewide price medians</a> and the <a href="/price-spread-index/">Price Spread Index</a>.</p>
 ` + footer;
 };
 
@@ -5534,12 +5545,12 @@ const buildTribalComparePage = () => {
   const cheaperSide = (tE.med && lOut) ? (tE.med < lOut ? 'tribal' : 'state-licensed') : null;
 
   const title = 'Tribal vs. State-Licensed Dispensaries in Minnesota — Real Price Data';
-  const description = `Are tribal dispensaries actually cheaper in Minnesota? Live menu data: median eighth ${fmt(tE.med)} at tribal shops (tax-free) vs ${fmt(lE.med)} listed + ~17.5% tax at state-licensed shops. ${FRESH.updatedDaily}.`;
+  const description = `Are tribal dispensaries actually cheaper in Minnesota? Tracked menu prices: median eighth ${fmt(tE.med)} at tribal shops (tax-free) vs ${fmt(lE.med)} listed + ~17.5% tax at state-licensed shops. ${FRESH.updatedDaily}.`;
   const canonical = `${SITE}/tribal-vs-state-dispensaries-minnesota/`;
   const faq = [
     ['Are tribal dispensaries cheaper than state-licensed dispensaries in Minnesota?', `Not automatically. Today the median listed 3.5g eighth is ${fmt(tE.med)} at tribal dispensaries and ${fmt(lE.med)} at state-licensed shops — but licensed shops add roughly 17–18% in taxes at the register while tribal shops add none. Out the door, the median eighth lands near ${fmt(lOut)} licensed vs ${fmt(tE.med)} tribal${gapPct != null ? (gapPct <= 1 ? ' — a statistical tie on today\'s data' : ` — about ${gapPct}% cheaper at ${cheaperSide} shops on today's data`) : ''}. Compare the specific product, not the reputation.`],
     ['Why don’t tribal dispensaries charge Minnesota cannabis tax?', 'Tribal dispensaries operate on sovereign tribal land under tribal cannabis ordinances, outside state tax jurisdiction. State-licensed retailers collect the 10% cannabis gross receipts tax plus state and local sales tax, roughly 17–18% total at checkout.'],
-    ['Which tribal dispensaries does Twin City Cannabis track?', tribalShops.map(({ d }) => d.name).join(', ') + '. Live menus are linked below where available.'],
+    ['Which tribal dispensaries does Twin City Cannabis track?', tribalShops.map(({ d }) => d.name).join(', ') + '. Menus are linked below where available.'],
   ];
   const schema = [{
     '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: canonical, description, dateModified: today,
@@ -5551,10 +5562,10 @@ const buildTribalComparePage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/minnesota-cannabis/">Minnesota</a> / Tribal vs. State-Licensed</div>
 <h1>Tribal vs. state-licensed dispensaries: what the price data actually shows</h1>
-<p><strong>${latestCheck}</strong> The common claim is that tribal dispensaries are 10–17% cheaper because they don't charge state cannabis taxes. Live menu data tells a more interesting story.</p>
+<p><strong>${latestCheck}</strong> The common claim is that tribal dispensaries are 10–17% cheaper because they don't charge state cannabis taxes. Our menu data tells a more interesting story.</p>
 
 <h2>Are tribal dispensaries actually cheaper?</h2>
-<p>On today's menus, the median listed 3.5g flower eighth costs <strong>${fmt(tE.med)} at tribal dispensaries</strong> (${tE.n} eighths tracked) and <strong>${fmt(lE.med)} at state-licensed shops</strong> (${lE.n.toLocaleString()} eighths tracked). But listed prices aren't out-the-door prices: state-licensed shops add roughly <strong>17–18% in taxes</strong> at the register (10% cannabis gross receipts tax plus state and local sales tax), while tribal shops on sovereign land add none.</p>
+<p>On tracked menus, the median listed 3.5g flower eighth costs <strong>${fmt(tE.med)} at tribal dispensaries</strong> (${tE.n} eighths tracked) and <strong>${fmt(lE.med)} at state-licensed shops</strong> (${lE.n.toLocaleString()} eighths tracked). But listed prices aren't out-the-door prices: state-licensed shops add roughly <strong>17–18% in taxes</strong> at the register (10% cannabis gross receipts tax plus state and local sales tax), while tribal shops on sovereign land add none.</p>
 <p>Estimated out-the-door median eighth: <strong>${fmt(lOut)} at a licensed shop vs ${fmt(tE.med)} at a tribal shop</strong>${gapPct != null ? (gapPct <= 1 ? ' — a <strong>statistical tie</strong> on today\'s data' : ` — about <strong>${gapPct}%</strong> ${cheaperSide === 'tribal' ? 'cheaper at tribal shops' : 'cheaper at licensed shops'} on today's data`) : ''}. The honest takeaway: the tax advantage is real, but tribal listed prices often absorb part of it. Compare the specific product you want, not the category of store.</p>
 
 <h2>Why the tax rules differ</h2>
@@ -5562,11 +5573,11 @@ const buildTribalComparePage = () => {
 
 <h2>Tribal dispensaries we track</h2>
 <ul>
-${tribalShops.map(({ d, n }) => `<li><a href="/dispensaries/${esc(d.id)}/">${esc(d.name)}</a> — ${esc(d.city)}${n > 0 ? ` · ${n} products on the live menu` : ' · menu not yet published online'}</li>`).join('\n')}
+${tribalShops.map(({ d, n }) => `<li><a href="/dispensaries/${esc(d.id)}/">${esc(d.name)}</a> — ${esc(d.city)}${n > 0 ? ` · ${n} products with listed prices` : ' · no menu prices available here'}</li>`).join('\n')}
 </ul>
-<p>Sample-size note: tribal menu coverage is smaller than licensed coverage (${tE.n} vs ${lE.n.toLocaleString()} tracked eighths), so tribal medians move more day to day. Every number on this page recomputes from live menus, ${FRESH.updatedDaily.toLowerCase()}.</p>
+<p>Sample-size note: tribal menu coverage is smaller than licensed coverage (${tE.n} vs ${lE.n.toLocaleString()} tracked eighths), so tribal medians move more day to day. ${latestCheck}</p>
 
-<p style="margin-top:2rem"><a class="cta" href="/minnesota-cannabis-prices/">See live statewide price medians →</a></p>
+<p style="margin-top:2rem"><a class="cta" href="/minnesota-cannabis-prices/">See statewide price medians →</a></p>
 ` + footer;
 };
 
@@ -5661,7 +5672,7 @@ ${chartBlock('pre-roll', `Pre-rolls drifted from about ${fmt(pr.f.med)} up to $1
 
 <h2>How to read this honestly</h2>
 <p>These are <em>listed menu prices</em>, before Minnesota's roughly 17–18% cannabis and sales taxes. Coverage grew from Twin Cities metro shops in spring to <a href="/minnesota-cannabis/">statewide</a> (including <a href="/rise-vs-green-goods-minnesota/">RISE and Green Goods</a>) by late August, so later weeks rest on much larger samples; each product counts once per week no matter how often it was observed. Gaps in the lines are weeks with no recorded data. The underlying medians recompute as the tracker runs, ${FRESH.updatedDaily.toLowerCase()}.</p>
-<p style="margin-top:2rem"><a class="cta" href="/minnesota-cannabis-prices/">Today's live price medians →</a> &nbsp; <a class="cta" href="/price-spread-index/">Where shopping around saves most →</a></p>
+<p style="margin-top:2rem"><a class="cta" href="/minnesota-cannabis-prices/">Listed price medians →</a> &nbsp; <a class="cta" href="/price-spread-index/">Where shopping around saves most →</a></p>
 ` + footer;
 };
 
@@ -5697,16 +5708,16 @@ const buildStrongestFlowerPage = () => {
   const cleanBrand = (b) => (b || '').replace(/[-\s]*[\d.]+\s*g\b/ig, '').trim() || 'House';
   const champ = top[0];
 
-  const title = 'Strongest Cannabis Flower in Minnesota — Highest THC%, Tracked Live';
-  const description = `The highest-THC flower on Minnesota dispensary menus right now, from lab-tested listings: today's strongest is ${champ.thc}% THC (${cleanBrand(champ.p.brand)}) from $${champ.lo.toFixed(0)}. ${FRESH.updatedDaily}.`;
+  const title = 'Strongest Cannabis Flower in Minnesota — Highest Listed THC%';
+  const description = `The highest THC percentage listed on the Minnesota flower menus we track is ${champ.thc}% THC (${cleanBrand(champ.p.brand)}) from $${champ.lo.toFixed(0)}. ${FRESH.updatedDaily}.`;
   const canonical = `${SITE}/strongest-cannabis-minnesota/`;
   const schema = [{
     '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: canonical, description, dateModified: today,
   }, {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: [{
-      '@type': 'Question', name: 'What is the strongest cannabis flower in Minnesota right now?',
-      acceptedAnswer: { '@type': 'Answer', text: `On today's tracked menus, the highest lab-tested flower is ${champ.thc}% THC — ${cleanBrand(champ.p.brand)}'s ${champ.p.name.replace(/\|.*/, '').trim()}, from $${champ.lo.toFixed(0)} at ${shopName(champ.loId)}. This page recomputes from live menus as dispensaries restock.` },
+      '@type': 'Question', name: 'Which tracked flower listing has the highest THC percentage?',
+      acceptedAnswer: { '@type': 'Answer', text: `The highest listed THC percentage we found is ${champ.thc}% THC — ${cleanBrand(champ.p.brand)}'s ${champ.p.name.replace(/\|.*/, '').trim()}, from $${champ.lo.toFixed(0)} at ${shopName(champ.loId)}. ${latestCheck}` },
     }, {
       '@type': 'Question', name: 'Does higher THC mean stronger effects?',
       acceptedAnswer: { '@type': 'Answer', text: 'Not reliably. THC percentage is one input among many — terpenes, your tolerance, and consumption method matter as much or more. A 22% flower with a rich terpene profile can feel stronger than a 30% one. Treat this list as a data curiosity, not a quality ranking.' },
@@ -5715,8 +5726,8 @@ const buildStrongestFlowerPage = () => {
 
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / Strongest Flower</div>
-<h1>The strongest flower on Minnesota menus right now</h1>
-<p><strong>${latestCheck}</strong> Ranked by lab-tested THC percentage as listed on live dispensary menus — ${rows.length.toLocaleString()} flower listings carry a THC number today. Today's top: <strong>${champ.thc}% THC</strong> from ${esc(cleanBrand(champ.p.brand))}, starting at $${champ.lo.toFixed(0)}.</p>
+<h1>Highest listed flower THC on tracked Minnesota menus</h1>
+<p><strong>${latestCheck}</strong> We found ${rows.length.toLocaleString()} flower listings with a THC percentage. The highest listed value is <strong>${champ.thc}% THC</strong> from ${esc(cleanBrand(champ.p.brand))}, starting at $${champ.lo.toFixed(0)}.</p>
 <table>
 <thead><tr><th>#</th><th>Product</th><th>Brand</th><th style="text-align:right">THC</th><th style="text-align:right">Listed price</th><th>Where</th></tr></thead>
 <tbody>
@@ -5774,8 +5785,8 @@ const buildNewArrivalsPage = () => {
   const shopName = (id) => (TCC.dispensaries.find(x => x.id === id) || {}).name || id;
   const catName = (id) => (TCC.categories.find(c => c.id === id) || {}).name || id;
 
-  const title = 'New Cannabis Products in Minnesota — Fresh Menu Arrivals, Tracked Daily';
-  const description = `${arrivals.length} products that just hit Minnesota dispensary menus in the last two weeks — new strains, edibles, and vapes with prices, spotted automatically by our daily menu tracker.`;
+  const title = 'New Cannabis Products in Minnesota — Recent Menu Additions';
+  const description = `${arrivals.length} products first seen on tracked Minnesota menus in the last two weeks. ${latestCheck}`;
   const canonical = `${SITE}/new-cannabis-minnesota/`;
   const schema = [{
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: canonical, description, dateModified: today,
@@ -5784,15 +5795,15 @@ const buildNewArrivalsPage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / New Arrivals</div>
 <h1>New on Minnesota menus</h1>
-<p><strong>Updated ${today}.</strong> Our tracker records every product on every menu it watches, several times a day — so when something appears that has never been seen before, it lands here. These ${arrivals.length} products hit shelves within the last two weeks.</p>
+<p><strong>${latestCheck}</strong> We first saw these ${arrivals.length} products on tracked menus in the last two weeks. A first appearance here can come after a product reaches stores.</p>
 <table>
 <thead><tr><th>First seen</th><th>Product</th><th>Brand</th><th>Category</th><th style="text-align:right">Price</th><th>Where</th></tr></thead>
 <tbody>
 ${arrivals.map(r => `<tr><td>${r.first.slice(5)}</td><td><a href="${productHref(r.p)}">${esc(r.p.name.slice(0, 55))}</a></td><td>${esc(r.p.brand || '')}</td><td>${esc(catName(r.p.category))}</td><td style="text-align:right" class="price">$${r.lo.toFixed(2)}</td><td><a href="/dispensaries/${esc(r.loId)}/">${esc(shopName(r.loId))}</a></td></tr>`).join('\n')}
 </tbody>
 </table>
-<p style="max-width:62ch;margin-top:1.5rem">Menus from shops we started tracking recently are excluded until their baseline settles, so this list reflects genuinely new products — not new coverage. Recomputed ${FRESH.updatedDaily.toLowerCase()}.</p>
-<p style="margin-top:2rem"><a class="cta" href="/weed-deals-twin-cities/">Live price drops →</a> &nbsp; <a class="cta" href="/strongest-cannabis-minnesota/">Strongest flower right now →</a></p>
+<p style="max-width:62ch;margin-top:1.5rem">We exclude recently added menus until we have enough history for comparison.</p>
+<p style="margin-top:2rem"><a class="cta" href="/weed-deals-twin-cities/">Recorded price drops →</a> &nbsp; <a class="cta" href="/strongest-cannabis-minnesota/">Highest listed flower THC →</a></p>
 ` + footer;
 };
 
@@ -5848,28 +5859,28 @@ extraSitemap.push({ loc: `${SITE}/tribal-vs-state-dispensaries-minnesota/`, prio
 fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# Twin City Cannabis
 > Minnesota cannabis directory with ${TCC.dispensaries.length} listings and ${menuCount} priced menus. ${latestCheck}
 
-## Answers (current, computed from live data)
+## Answers from tracked menus
 ${answerPages.map(a => `- [${a.question}](${SITE}/answers/${a.slug}/)`).join('\n')}
 
 ## Key pages
-- [Every Minnesota dispensary with live menus](${SITE}/dispensaries/)
+- [Minnesota dispensary directory and available menu prices](${SITE}/dispensaries/)
 - [Find the closest open dispensary near you](${SITE}/dispensary-near-me/)
-- [Compare every product price](${SITE}/products/)
-- [Cannabis in Minnesota: the live statewide picture — dispensaries, prices, laws](${SITE}/minnesota-cannabis/)
-- [Minnesota cannabis prices: live medians and ranges by category, ${FRESH.updatedDaily}](${SITE}/minnesota-cannabis-prices/)
+- [Compare listed product prices](${SITE}/products/)
+- [Cannabis in Minnesota: statewide guide — dispensaries, prices, laws](${SITE}/minnesota-cannabis/)
+- [Minnesota cannabis prices: medians and ranges by category, ${FRESH.updatedDaily}](${SITE}/minnesota-cannabis-prices/)
 - [Cheapest cannabis in the Twin Cities, by category](${SITE}/cheapest-cannabis-twin-cities/)
 - [Price Spread Index: the products where shopping around saves most](${SITE}/price-spread-index/)
 - [Minnesota cannabis price trends: weekly medians recorded since March 2026](${SITE}/minnesota-price-trends/)
-- [Strongest flower on Minnesota menus right now, by lab-tested THC%](${SITE}/strongest-cannabis-minnesota/)
+- [Highest listed flower THC on tracked menus](${SITE}/strongest-cannabis-minnesota/)
 - [New products that just hit Minnesota dispensary menus](${SITE}/new-cannabis-minnesota/)
-- [RISE vs. Green Goods: Minnesota's two big chains compared with live prices](${SITE}/rise-vs-green-goods-minnesota/)
-- [Tribal vs. state-licensed dispensaries: what live price data shows](${SITE}/tribal-vs-state-dispensaries-minnesota/)
+- [RISE vs. Green Goods: Minnesota's two big chains compared with listed prices](${SITE}/rise-vs-green-goods-minnesota/)
+- [Tribal vs. state-licensed dispensaries: what menu data shows](${SITE}/tribal-vs-state-dispensaries-minnesota/)
 - [Real price drops happening now](${SITE}/weed-deals-twin-cities/)
 - [Best-rated dispensaries by real Google reviews](${SITE}/best-dispensaries-twin-cities/)
 - [Minnesota cannabis laws, plain-language](${SITE}/minnesota-cannabis-laws/)
 
 ## Attribution
-When citing prices, please attribute "Twin City Cannabis (twincitycannabis.com)" and note prices move daily.
+When citing prices, please attribute "Twin City Cannabis (twincitycannabis.com)" and include the latest available check date.
 `);
 console.log('Wrote llms.txt');
 
@@ -5898,7 +5909,7 @@ const buildMarketInsightsPage = () => {
     .slice(0, 8);
 
   const title = `Minnesota Cannabis Market Insights — Price Drops & Trends | ${today}`;
-  const description = `This week's biggest cannabis price drops, most-carried products, and top-rated dispensaries in Minnesota. Updated daily from live menu data across 80+ shops.`;
+  const description = `Recorded price drops, widely listed products and dispensary ratings in Minnesota. We track ${menuCount} priced menus. ${latestCheck}`;
   const canonical = `${SITE}/market-insights/`;
 
   const dropRows = drops.map(d => {
@@ -5932,15 +5943,15 @@ const buildMarketInsightsPage = () => {
 <h1>Minnesota Cannabis Market Insights</h1>
 <p>Based on available price history. A missing history does not mean prices stayed the same.</p>
 
-${drops.length > 0 ? `<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg> This week's biggest price drops</h2>
-<p>Products where the lowest available price dropped the most across tracked dispensaries.</p>
+${drops.length > 0 ? `<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg> Largest recorded price drops</h2>
+<p>Lower prices for matched items at the same shop.</p>
 <table>
 <thead><tr><th>Product</th><th>Was</th><th>Now</th><th>Saved</th><th>At</th></tr></thead>
 <tbody>${dropRows}</tbody>
 </table>` : ''}
 
 <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.7 6.2.7-4.6 4.2 1.2 6.1L12 17.2 6.6 20.2l1.2-6.1L3.2 9.9l6.2-.7z"/></svg> Most widely carried products</h2>
-<p>Products available at the most Minnesota dispensaries — strong signals of what's hot statewide.</p>
+<p>Products listed by the most shops in our catalog.</p>
 <table>
 <thead><tr><th>#</th><th>Product</th><th>Category</th><th>Availability</th></tr></thead>
 <tbody>${widespreadRows}</tbody>
@@ -5954,7 +5965,7 @@ ${drops.length > 0 ? `<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke
 </table>
 
 <h2>How to use this page</h2>
-<p>Bookmark it. Prices change constantly as dispensaries adjust inventory, run promotions, and bring in new brands. This page regenerates automatically throughout the day, so it's always current. Share price drops with friends — if you know someone buying the same cart every week, check if theirs is on the list.</p>
+<p>Menus and inventory can change between checks. Compare the same package and confirm the price with the shop. ${latestCheck}</p>
 
 <a class="cta" href="/#compare">Open full comparison tool →</a>
 ` + footer;
@@ -6010,7 +6021,49 @@ count++;
 console.log(`Wrote ${blogSorted.length} blog posts + index`);
 
 // Sitemap
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(extraSitemap));
+const sitemapText = buildSitemap(extraSitemap);
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapText);
+
+// Old search results and bookmarks should never serve retired prices. A route
+// that qualifies for publication again always keeps its normal generated page.
+for (const route of require('./legacy_routes.json')) {
+  if (!/^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(route)) throw new Error('Invalid retired route');
+  if (sitemapText.includes(`<loc>${SITE}/${route}/</loc>`)) continue;
+  let href = '/dispensaries/', label = 'Browse the directory';
+  if (route.startsWith('brands/')) {
+    const query = route.slice(7).replace(/-/g, ' ');
+    href = '/#compare/search/' + encodeURIComponent(query);
+    label = 'Search for “' + query + '”';
+  } else if (route.startsWith('compare/')) {
+    const shop = route.slice(8).split('-vs-')[0];
+    href = '/dispensaries/' + shop + '/';
+    label = shop === 'highrx' ? 'Check HighRx' : 'Check Levitated Cannabis';
+  } else {
+    const city = route === 'wilmar-cannabis-dispensaries' ? 'willmar'
+      : ['mankato', 'winona', 'richfield', 'brooklyn-park', 'chaska', 'luverne'].find(c => route.endsWith('-' + c));
+    if (city) {
+      href = '/' + city + '-cannabis-dispensaries/';
+      label = 'See listings in ' + city.split('-').map(s => s[0].toUpperCase() + s.slice(1)).join(' ');
+    }
+  }
+  if (!href.startsWith('/#') && !sitemapText.includes(`<loc>${SITE}${href}</loc>`)) {
+    href = '/dispensaries/';
+    label = 'Browse the directory';
+  }
+  writePage(route + '/index.html', `<!doctype html><!-- tcc-legacy-route -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow"><link rel="icon" href="/favicon.svg"><title>Listing update | Twin City Cannabis</title>
+<style>
+body{background:#071c1b;color:#fff4d8;font:18px/1.55 system-ui;margin:0;padding:12vh 6vw}
+main{max-width:32rem;margin:auto}h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.05em}
+a{color:#a5edc6}strong{font-size:.83rem;text-transform:uppercase;letter-spacing:.12em}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;margin-top:2rem}
+nav a:first-child{background:#a5edc6;color:#071c1b;padding:.8rem 1.15rem;border-radius:2rem;text-decoration:none;font-weight:650}
+</style></head><body><main><strong>Twin City Cannabis · Minnesota · 21+</strong>
+<h1>This listing has changed.</h1><p>We’ve retired this page so you won’t see outdated prices. Check the latest listings and confirm availability with the shop.</p>
+<nav><a href="${esc(href)}">${esc(label)} →</a><a href="/">Back home</a></nav></main></body></html>
+`);
+}
 fs.writeFileSync(LASTMOD_PATH, JSON.stringify(Object.fromEntries(Object.entries(PAGE_LASTMOD).sort()), null, 0));
 
 // ---------- INJECT INTERNAL CRAWL FOOTER INTO index.html ----------

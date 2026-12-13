@@ -1264,10 +1264,7 @@
             plane: 'assets/brands/avio-plane.png',
             accent: '#c34632', accent2: '#e0a32e', warm: 'rgba(195,70,50,0.10)',
             cta: 'Explore Avió',
-            // Brand-provided reach. TCC only scrapes live menus at ~47 shops, so
-            // our tracked shop count undercounts a brand's real retail footprint —
-            // for a featured partner we show their true reach, not our sample.
-            reach: 'Available at 34+ Minnesota retailers',
+            reach: 'Minnesota brand profile',
         },
         'verist-fields': {
             name: 'Verist Fields',
@@ -1588,7 +1585,7 @@
 
         const bounds = [];
         dispensaries.forEach(d => {
-            if (!d.lat || !d.lng) return;
+            if (d.omitFromMap || !d.lat || !d.lng) return;
             bounds.push([d.lat, d.lng]);
             const color = d.place_pending ? '#77918a' : TCC.getScoreColor(d.tcc_score);
             const marker = L.circleMarker([d.lat, d.lng], {
@@ -1736,9 +1733,9 @@
         if (App.mapPageInstance) App.mapPageInstance.remove();
         canvasEl.replaceChildren();
 
-        const dispensaries = TCC.dispensaries.filter(d => d.lat && d.lng && isOperationalDispensary(d));
-        const preopening = TCC.dispensaries.filter(d => !isOperationalDispensary(d)).length;
-        countEl.textContent = `${dispensaries.length} open dispensaries${preopening ? ` · ${preopening} more licensed but not yet selling` : ''}.`;
+        const dispensaries = TCC.dispensaries.filter(d => d.lat && d.lng && !d.omitFromMap && isOperationalDispensary(d));
+        const unshown = TCC.dispensaries.length - dispensaries.length;
+        countEl.textContent = `${dispensaries.length} shops on the map${unshown ? ` · ${unshown} other directory listings` : ''}.`;
 
         const map = L.map('map-page-canvas', {
             scrollWheelZoom: true,
@@ -1900,7 +1897,7 @@
             if (viewportEnabled) {
                 countEl.textContent = `${filtered.length} shops in this view · ${dispensaries.length} statewide.`;
             } else {
-                countEl.textContent = `${dispensaries.length} open dispensaries${preopening ? ` · ${preopening} more licensed but not yet selling` : ''}.`;
+                countEl.textContent = `${dispensaries.length} shops on the map${unshown ? ` · ${unshown} other directory listings` : ''}.`;
             }
             listEl.innerHTML = filtered.map(d => {
                 const color = tierColor(d.tier);
@@ -2058,8 +2055,8 @@
 
         // Info
         document.getElementById('detail-name').textContent = d.name;
-        document.getElementById('detail-tagline').textContent = d.place_pending && !storeLink
-            ? 'Listing details under review' : d.tagline;
+        document.getElementById('detail-tagline').textContent = d.listingNote ||
+            (d.place_pending && !storeLink ? 'Listing details under review' : d.tagline);
         document.getElementById('detail-address').innerHTML = `${Icons.pin} ${esc(d.address)}`;
         document.getElementById('detail-hours').innerHTML = `${Icons.clock} ${esc(d.hours.note || d.hours.weekday)}`;
         document.getElementById('detail-phone').innerHTML = d.phone ? `${Icons.phone} ${esc(d.phone)}` : '';
@@ -2157,8 +2154,9 @@
             const phone = (d.phone || '').replace(/[^0-9+]/g, '');
             const website = /^https?:\/\//i.test(d.website || '') ? d.website : '';
             const label = /weedmaps\.com|wm\.store/i.test(website) ? 'View on Weedmaps' : 'Visit shop website';
-            const aliases = id === 'green-grass-llc'
-                ? '<p>See <a href="#dispensary/high-fidelity">High Fidelity</a> for the menu at this address.</p>' : '';
+            const relatedShop = d.storeAlias && TCC.getDispensary(d.storeAlias);
+            const aliases = relatedShop
+                ? `<p>See <a href="#dispensary/${encodeURIComponent(relatedShop.id)}">${esc(relatedShop.name)}</a> at this address.</p>` : '';
             productsContainer.innerHTML = direct ? `
                 <div class="store-detail">
                     ${direct}
@@ -2178,7 +2176,12 @@
                         <a href="#dashboard/${esc(d.id)}" data-shop-claim class="btn btn-secondary btn-sm">Claim or manage listing →</a>
                     </div>
                 </div>`;
-            if (direct) window.TCCStoreMenus.refresh();
+            if (direct) {
+                window.TCCStoreMenus.refresh();
+                const outbound = () => trackServerEvent(d.id, 'outbound', { dedupe: false });
+                productsContainer.querySelector('.tcc-store-menu__action').onclick = outbound;
+                menuShortcut.querySelector('a').onclick = outbound;
+            }
             productsContainer.querySelector('[data-other-menus]').onclick = () => trackServerEvent(id, 'nearby_menu', { dedupe: false });
             productsContainer.querySelector('[data-shop-claim]').onclick = () => trackServerEvent(id, 'claim_start', { dedupe: false });
             // Skip the rest of product rendering
@@ -2831,10 +2834,9 @@
         if (!host) return;
         if (!slug) { navigate('compare'); return; }
 
-        // Resolve slug → brand name by scanning products (slugs are stable).
-        const nameForSlug = {};
-        TCC.products.forEach(p => { if (p.brand) nameForSlug[brandSlugify(p.brand)] = p.brand; });
-        const brandName = nameForSlug[slug];
+        // Resolve the same name variants as the generated brand page.
+        const products = TCC.products.filter(p => p.brand && brandSlugify(p.brand) === slug);
+        const brandName = _getBrandIndex().find(b => b.slug === slug)?.name;
         if (!brandName) {
             host.innerHTML = `<div style="padding:3rem 0;text-align:center">
                 <h1 class="font-display font-bold text-2xl" style="margin-bottom:.5rem">Brand not found</h1>
@@ -2846,7 +2848,6 @@
         // /stats/<slug> and the featured report show brand-page traffic too.
         trackServerEvent(slug, 'view');
 
-        const products = TCC.products.filter(p => p.brand === brandName);
         const carriedBy = new Set();
         products.forEach(p => Object.keys(p.prices || {}).forEach(id => carriedBy.add(id)));
         const dispCount = carriedBy.size;
@@ -4344,7 +4345,7 @@
         const stars = '&#9733;'.repeat(fullStars) + (halfStar ? '&#189;' : '') + '&#9734;'.repeat(5 - fullStars - (halfStar ? 1 : 0));
 
         // A shared hour-of-day guess cannot tell us whether a store is open.
-        const statusBadge = window.TCCStoreMenus?.get(d.id)
+        const statusBadge = !TCC.getProductsForDispensary(d.id).length && window.TCCStoreMenus?.get(d.id)
             ? '<span class="tag tag-sm">Store menu</span>' : '';
 
         // Avatar (real image or gradient fallback)
@@ -4364,7 +4365,7 @@
         const productCount = products.length;
 
         // Features badges
-        const featureBadges = (d.place_pending ? [] : d.features || []).slice(0, 3).map(f =>
+        const featureBadges = (d.place_pending || !productCount ? [] : d.features || []).slice(0, 3).map(f =>
             `<span class="tag tag-sm">${esc(f)}</span>`
         ).join('');
 
@@ -4509,7 +4510,8 @@
     }
     function isOperationalDispensary(d) {
         if (!d) return false;
-        if (getOperationalDispIds().has(d.id)) return true;
+        if (getOperationalDispIds().has(d.id) || window.TCCStoreMenus?.get(d.id)) return true;
+        if (d.omitFromMap) return false;
         const note = (d.hours && d.hours.note) || '';
         if (note && !/check|coming soon|not yet listed|not yet|TBD|n\/a/i.test(note)) return true;
         if (d.website && !/weedmaps\.com/i.test(d.website)) return true;
@@ -4758,19 +4760,26 @@
     let _brandIndex = null;
     function _getBrandIndex() {
         if (_brandIndex) return _brandIndex;
-        const counts = {};
-        TCC.products.forEach(p => {
-            if (!p.brand) return;
-            counts[p.brand] = (counts[p.brand] || 0) + 1;
-        });
-        _brandIndex = Object.entries(counts)
-            .map(([name, count]) => ({ name, count, slug: brandSlugify(name) }))
-            .sort((a, b) => b.count - a.count);
+        const brands = new Map();
+        for (const { brand } of TCC.products) {
+            if (!brand) continue;
+            const slug = brandSlugify(brand);
+            if (!slug) continue;
+            if (!brands.has(slug)) brands.set(slug, new Map());
+            const names = brands.get(slug);
+            names.set(brand, (names.get(brand) || 0) + 1);
+        }
+        _brandIndex = [...brands].map(([slug, names]) => ({
+            slug,
+            name: [...names].sort((a, b) => b[1] - a[1])[0][0],
+            count: [...names.values()].reduce((sum, n) => sum + n, 0),
+            variants: [...names.keys()].map(name => name.toLowerCase()),
+        })).sort((a, b) => b.count - a.count);
         return _brandIndex;
     }
     function searchBrands(query) {
         const q = query.toLowerCase();
-        return _getBrandIndex().filter(b => b.name.toLowerCase().includes(q));
+        return _getBrandIndex().filter(b => b.variants.some(name => name.includes(q)));
     }
 
     function handleSearch(query) {

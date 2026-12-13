@@ -10,8 +10,8 @@ const menuPath = path.join(__dirname, '../js/store_menus.js');
 const serverMenus = require(menuPath);
 const menuScript = fs.readFileSync(menuPath, 'utf8');
 const fiveD = '5d-dispensary-llc';
-const verifiedAt = Date.parse('2026-12-13T03:29:16-06:00');
-const loadedAt = Date.parse('2026-12-13T09:30:00Z');
+const verifiedAt = Date.parse('2026-12-13T12:13:16-06:00');
+const loadedAt = Date.parse('2026-12-13T18:15:00Z');
 const expiresAt = verifiedAt + 24 * 60 * 60 * 1000;
 
 function placeholder(slug) {
@@ -86,13 +86,13 @@ function loadBrowser({
 }
 
 test('only the eligible stores have HTTPS menu links and price-free static markup', () => {
-    assert.equal(serverMenus.ids.length, 23);
-    assert.equal(new Set(serverMenus.ids).size, 23);
+    assert.equal(serverMenus.ids.length, 49);
+    assert.equal(new Set(serverMenus.ids).size, 49);
     for (const slug of serverMenus.ids) {
         const menu = serverMenus.get(slug);
         const { protocol, username, password, search, hash } = new URL(menu.url);
         assert.deepEqual([protocol, username, password, search, hash], ['https:', '', '', '', '']);
-        assert.match(menu.label, /^View (?:store|flower) menu$/);
+        assert.match(menu.label, /^(?:View (?:store|flower) menu|Menu on (?:Weedmaps|Leafly))$/);
 
         const markup = serverMenus.html(slug);
         assert.ok(markup.includes(`href="${menu.url}">${menu.label}</a>`));
@@ -118,7 +118,7 @@ test('deferred browser hydration shows 45 reviewed rows and the relevant caveats
     for (const target of visible) {
         assert.equal(target.innerHTML.match(/<li /g).length, 3);
         assert.match(target.innerHTML, /Example prices/);
-        assert.match(target.innerHTML, /Checked Dec 13, 2026, 3:29 AM Central/);
+        assert.match(target.innerHTML, /Checked Dec 13, 2026, (?:3:29 AM|12:13 PM) Central/);
         assert.match(target.innerHTML, /Prices and availability may change/);
     }
     assert.ok(placeholders.filter((target) => target.hidden).every((target) => !target.innerHTML));
@@ -172,16 +172,16 @@ test('stale, future, malformed, impossible and reversed check dates fail closed'
         { now: expiresAt },
         { now: verifiedAt - 1 },
         {
-            script: menuScript.replaceAll('2026-12-13T03:29:16-06:00', 'not-a-date'),
+            script: menuScript.replaceAll('2026-12-13T12:13:16-06:00', 'not-a-date'),
         },
         {
             now: Date.parse('2026-12-01T10:00:00Z'),
             script: menuScript
                 .replace('2026-12-13T02:05:29-06:00', '2026-11-30T02:05:29-06:00')
-                .replaceAll('2026-12-13T03:29:16-06:00', '2026-11-31T03:29:16-06:00'),
+                .replaceAll('2026-12-13T12:13:16-06:00', '2026-11-31T03:29:16-06:00'),
         },
         {
-            script: menuScript.replace('2026-12-13T02:05:29-06:00', '2026-12-13T03:29:17-06:00'),
+            script: menuScript.replace('2026-12-13T02:05:29-06:00', '2026-12-13T12:13:17-06:00'),
         },
     ];
     for (const variant of variants) {
@@ -190,4 +190,25 @@ test('stale, future, malformed, impossible and reversed check dates fail closed'
         assert.equal(browser.placeholders[0].innerHTML, '');
         assert.equal(browser.timers.size, 0);
     }
+});
+
+test('aliases, uncertain addresses and a seasonal closure do not create menu feeds', () => {
+    const ids=['gopher-state-ganja-llc','hastings-consulting-llc','green-grass-llc','high-fidelity',
+      'lake-leaf-dispensary-1','mn-roots-alexandria','hometown-grown-dba-mn-roots',
+      'litt-dispensaries-llc','lake-of-the-woods-cannabis-company','midway-cannabis'];
+    const catalog={dispensaries:ids.map(id=>({id})),products:[{prices:{'high-fidelity':25}}]};
+    serverMenus.applyDirectory(catalog,loadedAt);
+    const get=id=>catalog.dispensaries.find(d=>d.id===id);
+    for(const id of ids.slice(0,3)){
+        assert.ok(get(id).storeAlias);
+        assert.equal(serverMenus.get(id),null);
+    }
+    assert.match(get('lake-leaf-dispensary-1').listingNote,/closure/);
+    assert.equal(get('lake-leaf-dispensary-1').omitFromMap,true);
+    assert.equal(get('lake-of-the-woods-cannabis-company').lat,null);
+    assert.match(get('litt-dispensaries-llc').address,/14029/);
+    assert.equal(get('midway-cannabis').website,'');
+    assert.equal(serverMenus.get('mary-jane-hut'),null);
+    assert.equal(serverMenus.get('splitrock-farms-1'),null);
+    assert.equal(serverMenus.get('mn-roots-alexandria').url,'https://mnrootsdispensary.com/stores/mn-roots-alexandria');
 });
