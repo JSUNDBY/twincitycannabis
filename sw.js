@@ -19,7 +19,6 @@ const SHELL_IMAGES = [
   '/img/twin-city-cannabis-logo-192.png',
   '/img/twin-city-cannabis-logo-512.png',
   '/img/twin-city-cannabis-brand-mark-512.png',
-  '/og-image.png',
 ];
 
 function noStore(headers) {

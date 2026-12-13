@@ -320,6 +320,27 @@ fi
 #       after 7 days in build_jobs.js.
 "$NODE_BIN" scraper/fetch_jobs.js || echo "Jobs fetch failed (non-fatal)"
 
+# Keep store-specific samples separate from comparable catalog products.
+# This only contacts allowlisted shops with notice/consent in the private
+# registry. The existing timer and publication gate also cover this step.
+store_refresh=(python3 -B scripts/refresh_store_prices.py)
+if command -v timeout >/dev/null 2>&1; then
+    store_refresh=(timeout 180s "${store_refresh[@]}")
+fi
+if ! "${store_refresh[@]}"; then
+    echo "Store price refresh failed. Suppressing store prices for this cycle."
+    python3 -B - <<'PY_CLEAR'
+import json
+from pathlib import Path
+sources = json.loads(Path('scripts/store_sources.json').read_text())
+target = Path('store-prices.json')
+previous = json.loads(target.read_text())
+denied = sorted(set(sources) | set(previous.get('disabled', [])))
+target.write_text(json.dumps(dict(version=1, disabled=denied, shops={}), sort_keys=True,
+                             separators=(',', ':')) + '\n')
+PY_CLEAR
+fi
+
 # 8. Rebuild static SEO pages (per-dispensary, per-category, sitemap.xml)
 #    These are crawler-facing pages with LocalBusiness/Product Schema.org markup
 #    so Google indexes every dispensary + category as its own URL.
@@ -363,7 +384,7 @@ python3 scripts/prune_orphans.py --apply
 #    {category}-{city}, strain-city, calculators, market-insights, ...) is
 #    ever silently left behind serving stale prices, and a brand-new page can
 #    never appear in the pushed sitemap without its HTML being pushed too.
-git add js/data.js index.html sitemap.xml \
+git add js/data.js index.html sitemap.xml store-prices.json \
     scraper/data/price_history.json scraper/data/price_history_export.json \
     scraper/data/full_menu_products.json scraper/data/last_weedmaps_scrape.txt \
     scraper/data/dispensaries.json scraper/data/dispensaries_export.json \

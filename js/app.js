@@ -2464,14 +2464,14 @@
             if (!matches.length) return;
             const low = matches.reduce((a, o) => o.price < a.price ? o : a);
             const k = b + '|' + p.category + '|' + s;
-            const row = { id: p.id, brand: p.brand, cat: p.category, size: s, product: p.name, mine: p.prices[d.id], low, diff: low.price - p.prices[d.id] };
+            const row = { id: p.id, brand: p.brand, cat: p.category, size: s, product: window.TCCMarket.displayName(p), mine: p.prices[d.id], low, diff: low.price - p.prices[d.id] };
             if (!brandRows[k] || row.diff < brandRows[k].diff) brandRows[k] = row;
         });
         const brandList = Object.values(brandRows).sort((a, b) => a.diff - b.diff);
 
         // 3. Exact same product
         const exact = mine.filter(p => nearIds.some(id => p.prices[id] != null))
-            .map(p => { const shops = nearIds.filter(id => p.prices[id] != null); const lowId = shops.reduce((a, id) => p.prices[id] < p.prices[a] ? id : a); return { id: p.id, name: p.name, mine: p.prices[d.id], low: p.prices[lowId], shop: nameOf[lowId], diff: p.prices[lowId] - p.prices[d.id] }; })
+            .map(p => { const shops = nearIds.filter(id => p.prices[id] != null); const lowId = shops.reduce((a, id) => p.prices[id] < p.prices[a] ? id : a); return { id: p.id, name: window.TCCMarket.displayName(p), mine: p.prices[d.id], low: p.prices[lowId], shop: nameOf[lowId], diff: p.prices[lowId] - p.prices[d.id] }; })
             .sort((a, b) => a.diff - b.diff);
 
         // 4. Brands two or more nearby shops carry that you don't (the shelf shoppers expect)
@@ -2584,7 +2584,7 @@
             brandList.slice(0, 30).map(r => `<tr>
                 ${tdName(plink(r.id, r.product))}
                 ${td('You', money(r.mine))}
-                ${td('Lowest nearby', `${money(r.low.price)}<div class="text-xs text-muted">${esc(nameOf[r.low.shop])} &middot; ${esc(r.low.p.name.slice(0, 40))}</div>`)}
+                ${td('Lowest nearby', `${money(r.low.price)}<div class="text-xs text-muted">${esc(nameOf[r.low.shop])} &middot; ${esc(window.TCCMarket.displayName(r.low.p).slice(0, 40))}</div>`)}
                 ${td('Gap', `${dbar(r.diff, brandMax)}${signed(r.diff)}`, `text-align:right;white-space:nowrap;font-weight:600;color:${gap(r.diff)}`)}
             </tr>`)) : '<p class="text-sm text-muted">No nearby shop carries your brands in matching sizes right now.</p>';
 
@@ -4401,7 +4401,7 @@
                                 // Strip everything after " | " (metadata), strip weight/THC
                                 // tails, and cut to the strain name before the dash if the
                                 // suffix is just a category like "Hybrid Flower".
-                                let displayName = (p.name || '')
+                                let displayName = window.TCCMarket.displayName(p)
                                     .split(/\s*\|\s*/)[0]  // drop " | 17% THC (3.5g)"
                                     .replace(/\s*\([^)]*\)/g, '')  // drop "(3.5g)", "(100mg)"
                                     .replace(/\s*\[[^\]]*\]/g, '')

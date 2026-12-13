@@ -413,7 +413,9 @@ const NAV_SECTIONS = [
   { label: 'Learn',        appHref: '#learn',        appId: 'nav-learn',        staticHref: '/minnesota-cannabis-laws/' },
 ];
 
-const headOpen = ({ title, description, canonical, ogImage = '/og-image.png', schema = [] }) => `<!DOCTYPE html>
+const defaultSocialImage = '/img/twin-cities-social-dusk.jpg';
+const socialAlt = 'Twin City Cannabis above an illustrated Minneapolis and St. Paul, joined by a river bridge under the northern lights.';
+const headOpen = ({ title, description, canonical, ogImage = defaultSocialImage, schema = [] }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -426,12 +428,17 @@ const headOpen = ({ title, description, canonical, ogImage = '/og-image.png', sc
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE}${ogImage}">
+<meta property="og:image" content="${SITE}${ogImage}">${ogImage === defaultSocialImage ? `
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${socialAlt}">` : ''}
 <meta property="og:site_name" content="Twin City Cannabis">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}${ogImage}">
+<meta name="twitter:image" content="${SITE}${ogImage}">${ogImage === defaultSocialImage ? `
+<meta name="twitter:image:alt" content="${socialAlt}">` : ''}
 <link rel="icon" type="image/png" sizes="32x32" href="/img/twin-city-cannabis-logo-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/twin-city-cannabis-logo-192.png">
 <link rel="apple-touch-icon" href="/img/twin-city-cannabis-logo-192.png">
@@ -822,7 +829,7 @@ const hiringBlock = (d) => {
 };
 
 const checkinBlock = (d, products) => {
-  const datalist = [...new Set(products.slice(0, 120).map(p => p.name.split('|')[0].trim()))]
+  const datalist = [...new Set(products.slice(0, 120).map(p => market.displayName(p).split('|')[0].trim()))]
     .slice(0, 80)
     .map(n => `<option value="${esc(n)}">`).join('');
   return `
@@ -1250,7 +1257,7 @@ const buildCategoryPage = (cat) => {
       position: i + 1,
       item: {
         '@type': 'Product',
-        name: p.name,
+        name: market.displayName(p),
         brand: p.brand || undefined,
         image: p.image || undefined,
         offers: {
@@ -1747,7 +1754,7 @@ const buildCityPage = (cityName, slug) => {
 
   const FAQ_CITY = [
     { q: `How many dispensaries are in ${cityName}?`, a: `We list ${dispensaries.length} shops in ${cityName}. ${localMenus.length} have menu prices here. Check each shop’s hours before visiting.` },
-    { q: `What is the lowest listed eighth price in ${cityName}?`, a: cheapEighth ? `${localStamp} The lowest matched listing was $${cheapEighth.c.lo.toFixed(2)} for ${cheapEighth.p.name} at ${shopNameById(cheapEighth.c.id)}. Check availability with the shop.` : 'We could not verify an eighth price at the last check.' },
+    { q: `What is the lowest listed eighth price in ${cityName}?`, a: cheapEighth ? `${localStamp} The lowest matched listing was $${cheapEighth.c.lo.toFixed(2)} for ${market.displayName(cheapEighth.p)} at ${shopNameById(cheapEighth.c.id)}. Check availability with the shop.` : 'We could not verify an eighth price at the last check.' },
     { q: `Is recreational cannabis legal in ${cityName}?`, a: `Yes. Minnesota legalized recreational cannabis for adults 21 and over on August 1, 2023, and licensed dispensaries operate across ${cityName}. Bring a government ID; most shops are cash-preferred.` },
     { q: `Which ${cityName} dispensary is the best?`, a: best.length ? `By Google rating, the current leader is ${best[0].name} (${best[0].google.rating}★ across ${best[0].google.review_count} reviews). "Best" depends on what you want — the best price on your product often lives at a different shop, which is what this site is for.` : `It depends what you value — ratings, price, or selection. Compare all three here before you go.` },
   ];
@@ -2024,13 +2031,13 @@ const buildProductPage = (p) => {
   const slug = p._seoSlug || productSlug(p);
   const canonical = `${SITE}/products/${cat.id}/${slug}/`;
   const comparable = completeMatch(p);
-  const title = `${p.name} — Menu Prices at ${offerCount} Minnesota Dispensaries`;
-  const description = `${p.name}${p.brand ? ' by ' + p.brand : ''} listed at ${offerCount} Minnesota dispensaries. ${comparable ? `Listed prices range from $${lo.toFixed(2)} to $${hi.toFixed(2)}. ` : ''}${latestCheck}`;
+  const title = `${market.displayName(p)} — Menu Prices at ${offerCount} Minnesota Dispensaries`;
+  const description = `${market.displayName(p)}${p.brand ? ' by ' + p.brand : ''} listed at ${offerCount} Minnesota dispensaries. ${comparable ? `Listed prices range from $${lo.toFixed(2)} to $${hi.toFixed(2)}. ` : ''}${latestCheck}`;
 
   const schema = [{
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: p.name,
+    name: market.displayName(p),
     brand: p.brand ? { '@type': 'Brand', name: p.brand } : undefined,
     image: p.image || undefined,
     description,
@@ -2055,7 +2062,7 @@ const buildProductPage = (p) => {
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
       { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE}/products/` },
       { '@type': 'ListItem', position: 3, name: cat.name, item: `${SITE}/products/${cat.id}/` },
-      { '@type': 'ListItem', position: 4, name: p.name, item: canonical }
+      { '@type': 'ListItem', position: 4, name: market.displayName(p), item: canonical }
     ]
   }];
 
@@ -2565,7 +2572,7 @@ const buildCannaFestPage = () => {
     },
     organizer: { '@type': 'Organization', name: c.host, url: c.hostUrl },
     offers: { '@type': 'Offer', url: c.ticketUrl, price: c.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
-    image: [`${SITE}/og-image.png`],
+    image: [`${SITE}${defaultSocialImage}`],
     url: canonical,
   }, {
     '@context': 'https://schema.org',
@@ -3466,7 +3473,7 @@ const buildVaporizersGuide = () => {
     itemListElement: PICKS.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: p.name,
+      name: market.displayName(p),
       url: p.url
     }))
   }, faqSchema];
@@ -4034,7 +4041,7 @@ const buildBlogPost = (post, allPosts) => {
     articleSection: post.category,
   }, hasImg ? { image: `${SITE}${imgPath}` } : {})];
   const related = (post.related || []).map(r => `<li><a href="${r.href}">${esc(r.label)}</a></li>`).join('');
-  return headOpen({ title, description, canonical, ogImage: hasImg ? imgPath : '/og-image.png', schema }) + `
+  return headOpen({ title, description, canonical, ogImage: hasImg ? imgPath : defaultSocialImage, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Guides</a> / ${esc(post.title)}</div>
 <article class="post">
   <div class="post-meta"><span class="post-cat">${esc(post.category)}</span> <time datetime="${post.date}">${humanDate(post.date)}</time> · ${post.read} min read</div>
@@ -4425,7 +4432,7 @@ const buildCheapestCategoryCity = (catId, catName, city) => {
     const store = TCC.dispensaries.find(d => d.id === o.dispensaryId);
     return `<tr>
   <td>${i + 1}</td>
-  <td><a href="${productHref(o.p)}">${esc(o.p.name)}</a></td>
+  <td><a href="${productHref(o.p)}">${esc(market.displayName(o.p))}</a></td>
   <td class="price">$${o.price.toFixed(2)}</td>
   <td>${store ? `<a href="/dispensaries/${esc(store.id)}/">${esc(store.name)}</a>` : '—'}</td>
 </tr>`;
@@ -4588,7 +4595,7 @@ const buildStrainCityPage = (strain, city) => {
           '@type': 'Offer',
           price: o.price.toFixed(2),
           priceCurrency: 'USD',
-          itemOffered: { '@type': 'Product', name: o.p.name },
+          itemOffered: { '@type': 'Product', name: market.displayName(o.p) },
           availability: 'https://schema.org/InStock',
           seller: store ? {
             '@type': ['Store', 'LocalBusiness'],
@@ -4611,7 +4618,7 @@ const buildStrainCityPage = (strain, city) => {
   const rows = matches.slice(0, 15).map((o, i) => {
     const store = TCC.dispensaries.find(d => d.id === o.dispensaryId);
     return `<tr>
-  <td>${esc(o.p.name)}</td>
+  <td>${esc(market.displayName(o.p))}</td>
   <td>${esc(o.p.category)}</td>
   <td class="price">$${o.price.toFixed(2)}</td>
   <td>${store ? `<a href="/dispensaries/${esc(store.id)}/">${esc(store.name)}</a>` : '—'}</td>
@@ -4817,11 +4824,11 @@ Object.entries(catStats).forEach(([catId, s]) => {
 <h2>The 10 cheapest ${esc(s.name.toLowerCase())} in Minnesota right now</h2>
 <table>
 <thead><tr><th>Product</th><th>Brand</th><th>Cheapest at</th><th style="text-align:right">Price</th></tr></thead>
-<tbody>${cheapest.map(x => `<tr><td>${esc(x.p.name)}</td><td>${esc(x.p.brand || '—')}</td><td>${esc(dispName(x.p))}</td><td style="text-align:right" class="price">${fmtUsd(x.low)}</td></tr>`).join('\n')}</tbody>
+<tbody>${cheapest.map(x => `<tr><td>${esc(market.displayName(x.p))}</td><td>${esc(x.p.brand || '—')}</td><td>${esc(dispName(x.p))}</td><td style="text-align:right" class="price">${fmtUsd(x.low)}</td></tr>`).join('\n')}</tbody>
 </table>
 <p><a href="/products/${esc(catId)}/">Compare listed ${esc(s.name.toLowerCase())} prices →</a></p>`,
     extraFaqs: [
-      [`What is the cheapest ${s.name.toLowerCase().replace(/s$/, '')} in Minnesota?`, `${cheapest[0] ? `${cheapest[0].p.name} at ${fmtUsd(cheapest[0].low)} (${dispName(cheapest[0].p)})` : 'See the comparison'} — confirm availability with the shop.`],
+      [`What is the cheapest ${s.name.toLowerCase().replace(/s$/, '')} in Minnesota?`, `${cheapest[0] ? `${market.displayName(cheapest[0].p)} at ${fmtUsd(cheapest[0].low)} (${dispName(cheapest[0].p)})` : 'See the comparison'} — confirm availability with the shop.`],
       ['Do these prices include tax?', 'Prices are as listed on dispensary menus. Some include tax, others add it at checkout — Minnesota adds a 10% cannabis gross receipts tax plus standard sales tax. Confirm the final price with the dispensary.'],
     ],
   });
@@ -4904,7 +4911,7 @@ bigCities.forEach(city => {
       if (vals.length < 4) return null;
       const lo = Math.min(...vals), hi = Math.max(...vals);
       if (lo < 5) return null; // ignore sub-$5 noise/unit artifacts
-      return { name: p.name, brand: p.brand, lo, hi, shops: vals.length, pct: (hi - lo) / lo * 100 };
+      return { name: market.displayName(p), brand: p.brand, lo, hi, shops: vals.length, pct: (hi - lo) / lo * 100 };
     })
     .filter(Boolean)
     .sort((a, b) => b.pct - a.pct);
@@ -5174,7 +5181,7 @@ const buildSpreadIndexPage = () => {
     '@type': 'ItemList',
     name: 'Products with the largest price spread across Minnesota dispensaries',
     numberOfItems: top.length,
-    itemListElement: top.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.p.name })),
+    itemListElement: top.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: market.displayName(r.p) })),
   }, faqSchema];
 
   const trs = top.map((r, i) => {
@@ -5742,7 +5749,7 @@ const buildStrongestFlowerPage = () => {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: [{
       '@type': 'Question', name: 'Which tracked flower listing has the highest THC percentage?',
-      acceptedAnswer: { '@type': 'Answer', text: `The highest listed THC percentage we found is ${champ.thc}% THC — ${cleanBrand(champ.p.brand)}'s ${champ.p.name.replace(/\|.*/, '').trim()}, from $${champ.lo.toFixed(0)} at ${shopName(champ.loId)}. ${latestCheck}` },
+      acceptedAnswer: { '@type': 'Answer', text: `The highest listed THC percentage we found is ${champ.thc}% THC — ${cleanBrand(champ.p.brand)}'s ${market.displayName(champ.p).replace(/\|.*/, '').trim()}, from $${champ.lo.toFixed(0)} at ${shopName(champ.loId)}. ${latestCheck}` },
     }, {
       '@type': 'Question', name: 'Does higher THC mean stronger effects?',
       acceptedAnswer: { '@type': 'Answer', text: 'Not reliably. THC percentage is one input among many — terpenes, your tolerance, and consumption method matter as much or more. A 22% flower with a rich terpene profile can feel stronger than a 30% one. Treat this list as a data curiosity, not a quality ranking.' },
@@ -5940,7 +5947,7 @@ const buildMarketInsightsPage = () => {
   const dropRows = drops.map(d => {
     const disp = TCC.dispensaries.find(x => x.id === d.shop);
     return `<tr>
-  <td>${esc(d.p.name)}</td>
+  <td>${esc(market.displayName(d.p))}</td>
   <td class="price">$${d.start.toFixed(2)}</td>
   <td class="price" style="color:#22c55e;font-weight:700">$${d.now.toFixed(2)}</td>
   <td style="color:#22c55e">−$${d.diff.toFixed(2)}</td>
@@ -5950,7 +5957,7 @@ const buildMarketInsightsPage = () => {
 
   const widespreadRows = widespread.map((x, i) => `<tr>
   <td>${i + 1}</td>
-  <td>${esc(x.p.name)}</td>
+  <td>${esc(market.displayName(x.p))}</td>
   <td>${esc(x.p.category)}</td>
   <td>${x.count} dispensar${x.count === 1 ? 'y' : 'ies'}</td>
 </tr>`).join('\n');
@@ -6247,8 +6254,14 @@ indexHtml = indexHtml.replace(/(?<!first\s|First\s)\b\d{1,4}\s+dispensaries\b/g,
 
 // Distinguish a directory listing from an observed, priced menu.
 const homeDescription = `Compare prices on ${menuCount} Minnesota menus. Browse ${liveDispCount} dispensary listings for hours, locations and reviews. ${latestCheck}`;
-indexHtml = indexHtml.replace(/(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")[^"]*"/g,
+indexHtml = indexHtml.replace(/(<meta name="description" content=")[^"]*"/g,
   (_, tag) => tag + esc(homeDescription) + '"');
+// Social cards often outlive a single refresh. Keep dates and counts on the page.
+const shareCopy = 'Compare dispensary prices in Minneapolis, St. Paul and across Minnesota. Check menus, see what changed and save your favorites.';
+indexHtml = indexHtml.replace(/(<meta (?:name="twitter:description"|property="og:description") content=")[^"]*"/g,
+  (_, tag) => tag + esc(shareCopy) + '"')
+  .replace(/(<meta (?:name="twitter:image"|property="og:image") content=")[^"]*"/g,
+    (_, tag) => tag + SITE + defaultSocialImage + '"');
 indexHtml = indexHtml.replace(/(id="(?:announce-disp-count|proof-stat-disps)">)[\d,]+(<\/)/g, `$1${liveDispCount}$2`);
 indexHtml = indexHtml.replace(/(id="(?:announce-tagline|hero-stat-dispensaries)">)[^<]*(<\/)/g,
   (_, tag, end) => tag + menuCount + (tag.includes('tagline') ? ' priced menus' : '') + end);
