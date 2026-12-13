@@ -1,7 +1,29 @@
 {
- "merged_groups": 358,
- "absorbed": 769,
+ "merged_groups": 378,
+ "absorbed": 798,
  "groups": [
+  {
+   "key": "tasty gems|cartridge|0.5g|maui wowie",
+   "kept": {
+    "name": "Maui Wowie 0.5g Vape",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Maui Wowie 0.5g Vape",
+     "shops": [
+      "coastless"
+     ]
+    },
+    {
+     "name": "Tasty Gems- Maui Wowie Vape- .5g (Sativa)",
+     "shops": [
+      "winona-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
   {
    "key": "stigma|beverage|10mg|club soda",
    "kept": {
@@ -1586,28 +1608,6 @@
    "shops_after": 2
   },
   {
-   "key": "northpark|cartridge|1g|1 all ct express in ix mixed one pineapple",
-   "kept": {
-    "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
-     "shops": [
-      "coastless"
-     ]
-    },
-    {
-     "name": "All In One Vape-IX | Northpark | Mixed | 1g | Pineapple Express | 1 ct",
-     "shops": [
-      "coastless"
-     ]
-    }
-   ],
-   "shops_after": 3
-  },
-  {
    "key": "granny's|edible|50mg|mores pretzels",
    "kept": {
     "name": "Granny's S'mores Pretzels 1mg THC (50 pack)",
@@ -1945,7 +1945,7 @@
    "key": "(inc)ensored|edible|100mg|peach summer",
    "kept": {
     "name": "Summer Peach [10pk] (100mg)",
-    "shops_before": 4
+    "shops_before": 3
    },
    "absorbed": [
     {
@@ -1955,7 +1955,7 @@
      ]
     }
    ],
-   "shops_after": 5
+   "shops_after": 4
   },
   {
    "key": "unbound|cartridge|1g|kush watermelon",
@@ -2016,6 +2016,22 @@
    "absorbed": [
     {
      "name": "Campfire | Soap | 3.5G",
+     "shops": [
+      "urban-green-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "campfire|flower|3.5g|runtz",
+   "kept": {
+    "name": "Campfire Runtz 3.5g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Campfire | Runtz | 3.5G",
      "shops": [
       "urban-green-dispensary"
      ]
@@ -2097,12 +2113,6 @@
      ]
     },
     {
-     "name": "Gastro Pop | 1 G",
-     "shops": [
-      "dinky-dope-dispensary"
-     ]
-    },
-    {
      "name": "Redwood County Weed Management Gastro Pop Preroll | 1g",
      "shops": [
       "holy-smokes-cannabis"
@@ -2115,7 +2125,7 @@
      ]
     }
    ],
-   "shops_after": 5
+   "shops_after": 4
   },
   {
    "key": "minny grown|flower|3.5g|parm zesty",
@@ -2962,7 +2972,6 @@
     {
      "name": "Jack's Delight | 3.5g",
      "shops": [
-      "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "rise-baxter",
       "rise-willmar"
@@ -3263,7 +3272,7 @@
    "key": "good green|flower|3.5g|beaver cookies",
    "kept": {
     "name": "Beaver Cookies | 3.5g",
-    "shops_before": 8
+    "shops_before": 7
    },
    "absorbed": [
     {
@@ -3283,7 +3292,6 @@
      "shops": [
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
       "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
@@ -3384,6 +3392,22 @@
      "name": "Durban Z Live Resin Cart | 0.5g",
      "shops": [
       "bloom-wellness-dispensary-st-paul"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
+   "key": "northpark|cartridge|1g|1 all ct express in ix mixed one pineapple",
+   "kept": {
+    "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "All In One Vape-IX | Northpark | Mixed | 1g | Pineapple Express | 1 ct",
+     "shops": [
+      "coastless"
      ]
     }
    ],
@@ -3513,21 +3537,20 @@
      ]
     },
     {
-     "name": "Jack's Delight | 7g",
+     "name": "Jack's Delight",
      "shops": [
       "leafline-labs-eagan",
-      "leafline-labs-st-cloud",
       "leafline-labs-st-paul",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-new-hope",
-      "rise-willmar"
+      "rise-new-hope"
      ]
     },
     {
-     "name": "Jack's Delight",
+     "name": "Jack's Delight | 7g",
      "shops": [
-      "rise-new-hope"
+      "leafline-labs-st-cloud",
+      "rise-brooklyn-park",
+      "rise-mankato",
+      "rise-willmar"
      ]
     },
     {
@@ -4043,7 +4066,7 @@
    "key": "granny's|edible|50mg|cheddar pretzels",
    "kept": {
     "name": "Granny's Pretzels - Cheddar [50pk] (50mg)",
-    "shops_before": 5
+    "shops_before": 4
    },
    "absorbed": [
     {
@@ -4065,7 +4088,7 @@
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 7
   },
   {
    "key": "granny's|edible|50mg|dill pickle pretzels",
@@ -4493,13 +4516,19 @@
    },
    "absorbed": [
     {
+     "name": "Garlic Jam 1G Pre-Roll by Flor",
+     "shops": [
+      "flame-flora"
+     ]
+    },
+    {
      "name": "Garlic Jam | 1g",
      "shops": [
       "the-flower-shop-mn-llc"
      ]
     }
    ],
-   "shops_after": 2
+   "shops_after": 3
   },
   {
    "key": "unbound|cartridge|1g|berry velvet",
@@ -4625,9 +4654,15 @@
      "shops": [
       "flame-flora"
      ]
+    },
+    {
+     "name": "BLNCD - 10mg THC Mocktail - PRICKLY PEAR BEE'S KNEES | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
     }
    ],
-   "shops_after": 2
+   "shops_after": 3
   },
   {
    "key": "minny grown|cartridge|1g|blue disposable dream",
@@ -5131,6 +5166,28 @@
      "shops": [
       "my-dealer-bayport"
      ]
+    },
+    {
+     "name": "BLNCD - Cannabis + Adaptogen - 5mg THC Elixir - BRAIN BOOST | 0.005g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
+   "key": "blncd|beverage|5mg|adaptogen blend elixir zen",
+   "kept": {
+    "name": "BLNCD Adaptogen Elixir 5mg - Zen Blend - 12oz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "BLNCD - Cannabis + Adaptogen - 5mg THC Elixir - ZEN BLEND | 0.005g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
     }
    ],
    "shops_after": 2
@@ -5566,9 +5623,69 @@
      "shops": [
       "flame-flora"
      ]
+    },
+    {
+     "name": "BLNCD - Sparkling Water BALANCE - 20mg CBD - 12oz",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 4
+  },
+  {
+   "key": "blncd|beverage|5mg|blood cardamom orange sparkling water",
+   "kept": {
+    "name": "Blood Orange Cardamom | THC Sparkling Water | 5mg",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "BLNCD - 5mg THC Sparkling Water - Blood Orange Cardamom | 0.005g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "blncd|beverage|20mg|chill sparkling water",
+   "kept": {
+    "name": "Chill | CBD Sparkling Water | 20mg",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "CBD Sparkling Water CHILL 20mg - BLNCD",
+     "shops": [
+      "flame-flora"
+     ]
+    },
+    {
+     "name": "BLNCD - Sparkling Water CHILL - 20mg CBD - 12oz",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
     }
    ],
    "shops_after": 3
+  },
+  {
+   "key": "blncd|beverage|10mg|margarita mocktail watermelon",
+   "kept": {
+    "name": "Watermelon Margarita | THC Mocktail | 10mg",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "BLNCD - 10mg THC Mocktail - WATERMELON MARGARITA | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "looner|tincture|50mg|grape tincture wild",
@@ -5635,6 +5752,22 @@
    "shops_after": 2
   },
   {
+   "key": "retro bakery|edible|50mg|chocolate dark mores",
+   "kept": {
+    "name": "Dark Chocolate S'mores | THC | 50mg",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Retro Bakery- Dark Chocolate S'mores (50mg)",
+     "shops": [
+      "winona-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "retro bakery|edible|50mg|bar chocolate dubai",
    "kept": {
     "name": "Dubai Chocolate Bar | THC | 50mg",
@@ -5645,6 +5778,22 @@
      "name": "Dubai Chocolate Bar 50mg - Retro Bakery",
      "shops": [
       "flame-flora"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "retro bakery|edible|50mg|bar chocolate dark espresso",
+   "kept": {
+    "name": "Espresso Dark Chocolate Bar | THC | 50mg",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Retro Bakery- Espresso Dark Chocolate Bar (sativa) 50mg THC",
+     "shops": [
+      "winona-dispensary"
      ]
     }
    ],
@@ -5981,6 +6130,28 @@
    "shops_after": 3
   },
   {
+   "key": "campfire cannabis|pre-roll|1g|soap",
+   "kept": {
+    "name": "1G Preroll Campfire Cannabis Soap",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Soap 1g Pre-roll",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    },
+    {
+     "name": "Soap Preroll 1g - Campfire Cannabis",
+     "shops": [
+      "flame-flora"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
    "key": "gigli|beverage|10mg|blood margarita orange",
    "kept": {
     "name": "Blood Orange Margarita | 10mg THC",
@@ -6045,6 +6216,38 @@
    "shops_after": 2
   },
   {
+   "key": "looner|beverage|10mg|diet pepper professor",
+   "kept": {
+    "name": "Diet Professor Pepper | 10mg THC",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Looner - Diet Professor Pepper - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "looner|beverage|10mg|beer diet root",
+   "kept": {
+    "name": "Diet Root Beer | 10mg THC",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Looner - Diet Root Beer - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "looner|beverage|10mg|lemonade peach",
    "kept": {
     "name": "Peach Lemonade | 10mg THC",
@@ -6071,6 +6274,22 @@
      "name": "Looner- Pink Lemonade- 10mg-12oz",
      "shops": [
       "marawanna"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "looner|beverage|10mg|pepper professor",
+   "kept": {
+    "name": "Professor Pepper | 10mg THC",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Looner - Professor Pepper - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
      ]
     }
    ],
@@ -6454,22 +6673,6 @@
    "shops_after": 16
   },
   {
-   "key": "rythm|flower|28g|brownie scout",
-   "kept": {
-    "name": "Brownie Scout | 28g",
-    "shops_before": 7
-   },
-   "absorbed": [
-    {
-     "name": "Brownie Scout",
-     "shops": [
-      "minnesota-medical-solutions"
-     ]
-    }
-   ],
-   "shops_after": 8
-  },
-  {
    "key": "rythm|flower|3.5g|1 runtz",
    "kept": {
     "name": "Runtz S1",
@@ -6541,7 +6744,7 @@
    "key": "simple|flower|14g|blue dream",
    "kept": {
     "name": "Blue Dream",
-    "shops_before": 4
+    "shops_before": 3
    },
    "absorbed": [
     {
@@ -6553,7 +6756,7 @@
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 6
   },
   {
    "key": "simple|flower|28g|dream durban",
@@ -6600,30 +6803,13 @@
     {
      "name": "Garlic Budder",
      "shops": [
-      "green-goods-blaine",
       "green-goods-burnsville",
       "green-goods-woodbury",
       "minnesota-medical-solutions-bloomington"
      ]
     }
    ],
-   "shops_after": 8
-  },
-  {
-   "key": "simple|flower|28g|gmo punch",
-   "kept": {
-    "name": "GMO Punch | 28g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "GMO Punch",
-     "shops": [
-      "minnesota-medical-solutions"
-     ]
-    }
-   ],
-   "shops_after": 3
+   "shops_after": 7
   },
   {
    "key": "simple|flower|14g|pave",
@@ -6814,14 +7000,13 @@
    "key": "vireo|flower|7g|4 citrus rotten",
    "kept": {
     "name": "Rotten Citrus #4",
-    "shops_before": 5
+    "shops_before": 6
    },
    "absorbed": [
     {
      "name": "Rotten Citrus #4 | 7g",
      "shops": [
-      "green-goods-duluth",
-      "minnesota-medical-solutions-moorhead"
+      "green-goods-duluth"
      ]
     }
    ],
@@ -6949,22 +7134,6 @@
    "shops_after": 9
   },
   {
-   "key": "simple|flower|28g|black maple",
-   "kept": {
-    "name": "Black Maple",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Black Maple | 28g",
-     "shops": [
-      "green-goods-burnsville"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "simple|flower|14g|dream durban",
    "kept": {
     "name": "Durban Dream | 14g",
@@ -6984,13 +7153,12 @@
    "key": "simple|flower|14g|gmo punch",
    "kept": {
     "name": "GMO Punch",
-    "shops_before": 5
+    "shops_before": 6
    },
    "absorbed": [
     {
      "name": "GMO Punch | 14g",
      "shops": [
-      "green-goods-woodbury",
       "minnesota-medical-solutions-rochester"
      ]
     }
@@ -7001,14 +7169,13 @@
    "key": "simple|flower|14g|cough minnesota",
    "kept": {
     "name": "Minnesota Cough",
-    "shops_before": 3
+    "shops_before": 4
    },
    "absorbed": [
     {
      "name": "Minnesota Cough | 14g",
      "shops": [
-      "green-goods-woodbury",
-      "minnesota-medical-solutions-rochester"
+      "green-goods-woodbury"
      ]
     }
    ],
@@ -7210,7 +7377,6 @@
      "shops": [
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
       "minnesota-medical-solutions-moorhead",
       "rise-baxter",
       "rise-mankato",
@@ -7399,9 +7565,15 @@
    "key": "good green|flower|7g|beaver cookies",
    "kept": {
     "name": "Beaver Cookies | 7g",
-    "shops_before": 8
+    "shops_before": 7
    },
    "absorbed": [
+    {
+     "name": "Beaver Cookies",
+     "shops": [
+      "leafline-labs-eagan"
+     ]
+    },
     {
      "name": "Beaver Cookies | 7g",
      "shops": [
@@ -7446,40 +7618,6 @@
      "name": "EverCrisp | 7g",
      "shops": [
       "bloom-wellness-dispensary-st-paul"
-     ]
-    }
-   ],
-   "shops_after": 9
-  },
-  {
-   "key": "good green|flower|14g|delight jack",
-   "kept": {
-    "name": "Jack's Delight | 14g",
-    "shops_before": 6
-   },
-   "absorbed": [
-    {
-     "name": "Jack's Delight | 14g",
-     "shops": [
-      "rise-willmar"
-     ]
-    },
-    {
-     "name": "Jack's Delight | 14g",
-     "shops": [
-      "bloom-wellness-dispensary-st-paul"
-     ]
-    },
-    {
-     "name": "Good Green Jack's Delight | 14g",
-     "shops": [
-      "terrace-high-dispensary"
-     ]
-    },
-    {
-     "name": "Jack's Delight | 14g",
-     "shops": [
-      "sweet-leaves"
      ]
     }
    ],
@@ -7793,9 +7931,15 @@
      "shops": [
       "dinky-dope-dispensary"
      ]
+    },
+    {
+     "name": "Tasty Gems- AquaMarine Dream Vape- .5g (Indica)",
+     "shops": [
+      "winona-dispensary"
+     ]
     }
    ],
-   "shops_after": 9
+   "shops_after": 10
   },
   {
    "key": "tasty gems|cartridge|0.5g|lights northern",
@@ -7809,9 +7953,15 @@
      "shops": [
       "dinky-dope-dispensary"
      ]
+    },
+    {
+     "name": "Tasty Gems- Northern Lights Vape- .5g (Indica)",
+     "shops": [
+      "winona-dispensary"
+     ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 9
   },
   {
    "key": "tasty gems|cartridge|0.5g|apricot orange sunstone",
@@ -7828,6 +7978,22 @@
     }
    ],
    "shops_after": 7
+  },
+  {
+   "key": "tasty gems|cartridge|0.5g|original tanzanite z",
+   "kept": {
+    "name": "Tanzanite Original Z [500mg]",
+    "shops_before": 8
+   },
+   "absorbed": [
+    {
+     "name": "Tasty Gems- Tanzanite Original Z Vape- .5g (Sativa)",
+     "shops": [
+      "winona-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 9
   },
   {
    "key": "good green|flower|3.5g|glove velvet",
@@ -7901,6 +8067,40 @@
     }
    ],
    "shops_after": 7
+  },
+  {
+   "key": "good green|flower|14g|delight jack",
+   "kept": {
+    "name": "Jack's Delight | 14g",
+    "shops_before": 5
+   },
+   "absorbed": [
+    {
+     "name": "Jack's Delight | 14g",
+     "shops": [
+      "rise-willmar"
+     ]
+    },
+    {
+     "name": "Jack's Delight | 14g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
+     ]
+    },
+    {
+     "name": "Good Green Jack's Delight | 14g",
+     "shops": [
+      "terrace-high-dispensary"
+     ]
+    },
+    {
+     "name": "Jack's Delight | 14g",
+     "shops": [
+      "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 8
   },
   {
    "key": "matchbox farms|flower|3.5g|chunky hut terpi",
@@ -7984,16 +8184,16 @@
    "shops_after": 2
   },
   {
-   "key": "campfire cannabis|pre-roll|1g|soap",
+   "key": "blncd|beverage|5mg|ginger sparkling water yuzu",
    "kept": {
-    "name": "Soap 1g Pre-roll",
+    "name": "Yuzu Ginger THC Sparkling Water - 5mg THC",
     "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Soap Preroll 1g - Campfire Cannabis",
+     "name": "BLNCD - 5mg THC Sparkling Water - Yuzu Ginger | 0.005g",
      "shops": [
-      "flame-flora"
+      "off-the-path-cannabis-dispensary"
      ]
     }
    ],
@@ -8032,6 +8232,22 @@
    "shops_after": 2
   },
   {
+   "key": "looner|beverage|10mg|lemon lime",
+   "kept": {
+    "name": "Looner- Lemon Lime-10mg-12oz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Looner - Lemon Lime - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "looner|beverage|10mg|dew",
    "kept": {
     "name": "Looner- Dew-10mg-12oz",
@@ -8042,6 +8258,76 @@
      "name": "Looner - Dew 10mg THC",
      "shops": [
       "lucky-strains-cannabis-dispensary"
+     ]
+    },
+    {
+     "name": "Looner - Dew - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
+   "key": "looner|beverage|10mg|creme",
+   "kept": {
+    "name": "Looner- Creme-10mg-12oz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Looner - Creme - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "looner|beverage|10mg|cola",
+   "kept": {
+    "name": "Looner- Cola-10mg-12oz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Looner - Cola - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "looner|beverage|10mg|grape wild",
+   "kept": {
+    "name": "Looner- Wild Grape-10mg-12oz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Looner - Wild Grape - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "looner|beverage|10mg|orange sweet",
+   "kept": {
+    "name": "Looner- Sweet Orange-10mg-12oz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Looner - Sweet Orange - 10mg THC - 12oz | 0.01g",
+     "shops": [
+      "off-the-path-cannabis-dispensary"
      ]
     }
    ],
@@ -8080,14 +8366,14 @@
    "shops_after": 2
   },
   {
-   "key": "nebula|cartridge|1g|disposable galaxy guava",
+   "key": "grasslandz|pre-roll|2g|2 ember infused pk tropical",
    "kept": {
-    "name": "Guava Galaxy Disposable 1g - Nebula",
+    "name": "Tropical Ember 1g Infused Pre-Rolls - 2pk (Hybrid) by Grasslandz",
     "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Nebula Disposable Vape - Guava Galaxy (Hybrid) | 1g",
+     "name": "Grasslandz Infused Preroll - Tropical Ember - 2pk (Hybrid) | 2g",
      "shops": [
       "island-pezi"
      ]
@@ -8096,14 +8382,14 @@
    "shops_after": 2
   },
   {
-   "key": "grasslandz|edible|100mg|blueberry sour",
+   "key": "nebula|cartridge|1g|disposable galaxy guava",
    "kept": {
-    "name": "Sour Blueberry Gummies 100mg - Grasslandz",
+    "name": "Guava Galaxy Disposable 1g - Nebula",
     "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Grasslandz Sour Blueberry Gummies - 100mg THC",
+     "name": "Nebula Disposable Vape - Guava Galaxy (Hybrid) | 1g",
      "shops": [
       "island-pezi"
      ]
@@ -8200,6 +8486,86 @@
    "absorbed": [
     {
      "name": "Nebula Disposable Vape - Strawberry Jelly (Indica) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "grasslandz|edible|100mg|blueberry sour",
+   "kept": {
+    "name": "Sour Blueberry Gummies 100mg - Grasslandz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Grasslandz Sour Blueberry Gummies - 100mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "foundry nation|beverage|20mg|blue dream soda",
+   "kept": {
+    "name": "Foundry Nation - 20mg THC Soda - Blue Dream - 12oz | 0.02g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Foundry THC Soda - Blue Dream 20mg - Sativa",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "off the path|edible|150mg|bar chocolate white",
+   "kept": {
+    "name": "Off The Path - White Chocolate Bar - 150mg THC | .15g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Off The Path - White Chocolate Bar - 150mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "looner|beverage|10mg|lemonade pink sparkling",
+   "kept": {
+    "name": "Looner - Sparkling Pink Lemonade - 10mg THC - 12oz | 0.01g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Sparkling Pink Lemonade | 10mg | 0.01g",
+     "shops": [
+      "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "foundry nation|beverage|20mg|granddaddy purple soda",
+   "kept": {
+    "name": "Foundry Nation - 20mg THC Soda - Granddaddy Purple - 12oz | 0.02g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Foundry THC Soda - Granddaddy Purple 20mg - Indica",
      "shops": [
       "island-pezi"
      ]
@@ -8342,22 +8708,6 @@
    "shops_after": 2
   },
   {
-   "key": "float cannabis co.|pre-roll|1g|canyon grape zkittlez",
-   "kept": {
-    "name": "Grape Canyon Zkittlez | 1g Pre-Roll",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Float Grape Canyon Zkittlez Preroll | 1g",
-     "shops": [
-      "holy-smokes-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "&shine|edible|100mg|10 pk tropical",
    "kept": {
     "name": "Tropical 100mg Gummies | 10pk | .1g",
@@ -8368,6 +8718,44 @@
      "name": "Tropical | 100mg | 10pk | .1g",
      "shops": [
       "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "float cannabis co.|pre-roll|1g|bomb glitter",
+   "kept": {
+    "name": "Glitter Bomb | 1g Pre-Roll",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Float Glitter Bomb Preroll | 1g",
+     "shops": [
+      "holy-smokes-cannabis"
+     ]
+    },
+    {
+     "name": "Glitter Bomb | 1g",
+     "shops": [
+      "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
+   "key": "float cannabis co.|pre-roll|1g|canyon grape zkittlez",
+   "kept": {
+    "name": "Grape Canyon Zkittlez | 1g Pre-Roll",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Float Grape Canyon Zkittlez Preroll | 1g",
+     "shops": [
+      "holy-smokes-cannabis"
      ]
     }
    ],
@@ -8420,28 +8808,6 @@
     }
    ],
    "shops_after": 2
-  },
-  {
-   "key": "float cannabis co.|pre-roll|1g|bomb glitter",
-   "kept": {
-    "name": "Glitter Bomb | 1g Pre-Roll",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Float Glitter Bomb Preroll | 1g",
-     "shops": [
-      "holy-smokes-cannabis"
-     ]
-    },
-    {
-     "name": "Glitter Bomb | 1g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 3
   },
   {
    "key": "unbound|pre-roll|2.5g|5 pk wilfunk",
