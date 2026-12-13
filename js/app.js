@@ -2037,7 +2037,7 @@
         const storeLink = !TCC.getProductsForDispensary(id).length && window.TCCStoreMenus?.get(id);
         const menuShortcut = document.getElementById('detail-menu-link');
         menuShortcut.innerHTML = storeLink
-            ? `<a href="${esc(storeLink.url)}" rel="noopener nofollow">${esc(storeLink.label)} ↗</a>` : '';
+            ? `<a href="${esc(storeLink.url)}" rel="noopener nofollow">${esc(storeLink.label)}</a>` : '';
         document.getElementById('page-dispensary-detail').classList.toggle('direct-shop', !!storeLink);
         const hasImg = d.img && d.img.length > 10 && !d.img.includes('placeholder');
         const fallback = () => {
@@ -2170,7 +2170,7 @@
                     ${aliases}
                     <div class="empty-menu-desc">${website || phone ? 'Check with the shop for current availability.' : 'We haven’t confirmed this shop’s hours or menu.'}</div>
                     <div class="empty-menu-actions">
-                        ${website ? `<a href="${esc(website)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${label} ↗</a>` : ''}
+                        ${website ? `<a href="${esc(website)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${label}</a>` : ''}
                         ${phone ? `<a href="tel:${phone}" class="btn btn-secondary btn-sm">${Icons.phone} Call shop</a>` : ''}
                         <a href="/dispensaries/${esc(d.id)}/" data-other-menus class="btn btn-secondary btn-sm">Find nearby menus →</a>
                         <a href="#dashboard/${esc(d.id)}" data-shop-claim class="btn btn-secondary btn-sm">Claim or manage listing →</a>

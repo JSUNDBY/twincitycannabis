@@ -16,7 +16,7 @@ body:has(#page-home.active) .announce-bar { display:none }
 :root:not([data-theme=light]) .nav-logo-text span { color:var(--foam) }
 .nav-menu .nav-link { padding:.6rem .62rem; color:var(--text-secondary); font-size:.88rem; font-weight:500; white-space:nowrap; }
 .nav-menu .nav-link:hover { color:var(--text-primary) }
-.nav-menu .night-owner { color:var(--green-text); border:1px solid var(--border-light); padding:.5rem .9rem; border-radius:24px; margin-left:.4rem; font-weight:600; }
+.nav-menu .night-owner { text-align:center; color:var(--green-text); border:1px solid var(--border-light); padding:.5rem .9rem; border-radius:24px; margin-left:.4rem; font-weight:600; }
 .nav-mobile-toggle { border:none; background:none; min-width:44px; min-height:44px; align-items:center; justify-content:center; }
 .nav-menu .nav-icon-link { padding:0; }
 #tcc-age-gate {
@@ -179,7 +179,8 @@ html .hero-search.mx-hero.night {
 @media(max-width:750px) {
   :root { --nav-height:64px; --cities:url('/img/twin-cities-dusk-mobile.webp'); }
   .nav-menu.open .nav-link:not(.nav-icon-link) { margin:0; width:calc(50% - 4px); }
-  .nav-menu .night-owner { border-radius:10px; }
+  .nav-menu.open .nav-link.night-owner { width:auto; flex:1 0 auto; padding-inline:10px; border-radius:10px; }
+  .nav-menu.open .theme-toggle { margin-right:0; }
   .nav .nav-logo-text { font-size:1.14rem; }
   .nav .nav-logo-mark-img { width:43px; height:43px; }
   .night .mx-intro { width:100%; padding:28px 0 49vw; }
@@ -321,4 +322,8 @@ html .hero-search.mx-hero.night {
   .night-index .mx-tabs button[data-short] { font-size:0; min-height:44px; flex-shrink:0; }
   .night-index .mx-tabs button[data-short]::before { content:attr(data-short); font-size:clamp(.73rem,3.36vw,.95rem); }
   .night-index .mx-tools { min-width:0; }
+}
+
+@media(max-width:360px) {
+  .nav-menu.open { padding-inline:12px; gap:5px; }
 }

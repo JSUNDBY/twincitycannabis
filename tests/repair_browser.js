@@ -111,6 +111,8 @@ async function check(browser) {
     await page.click('#tcc-age-yes');
     await visible('#detail-products .product-card');
     assert.equal(new URL(page.url()).hash, '#dispensary/'+claimed);
+    assert.equal(await page.$eval('#tcc-nav-items .night-owner', a=>a.textContent.trim()), 'List your shop');
+    assert.doesNotMatch(await page.$eval('#tcc-nav-items', e=>e.textContent), /\p{Extended_Pictographic}/u);
     assert.match(await read('#detail-product-count'),/menu as of/);
     has(claimed,'menu_open');
     console.log('PASS shop, nearby menus, age gate, interactive visitor route and event attribution');

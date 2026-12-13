@@ -956,7 +956,7 @@ const buildDispensaryPage = (d) => {
   const phone = (d.phone || '').replace(/[^0-9+]/g, '');
   const website = /^https?:\/\//i.test(d.website || '') ? d.website : '';
   const siteLabel = /weedmaps\.com|wm\.store/i.test(website) ? 'View on Weedmaps' : 'Visit shop website';
-  const shopLink = website ? `<a class="shop-link" href="${esc(website)}" rel="nofollow noopener" target="_blank">${siteLabel} ↗</a>` : '';
+  const shopLink = website ? `<a class="shop-link" href="${esc(website)}" rel="nofollow noopener" target="_blank">${siteLabel}</a>` : '';
   const nearby = !menu && d.lat && d.lng ? TCC.dispensaries
     .filter(o => o.id !== d.id && o.lat && o.lng && coverage.menus.has(o.id) && !coverage.menus.get(o.id).stale)
     .map(o => {
@@ -1218,7 +1218,7 @@ const buildDispensariesIndex = () => {
       return `<a class="card" href="/dispensaries/${esc(d.id)}/">
   <p class="title">${esc(d.name)}</p>
   <p class="sub">${esc(d.city || 'Twin Cities')}${rating ? ` &middot; <span class="stars">★</span> ${rating} (${rc})` : ''}</p>
-  <p class="sub">${coverage.menus.has(d.id) ? `<span class="price">${coverage.menus.get(d.id).count} products with prices</span>` : d.storeAlias ? 'Also listed under storefront name' : d.seasonal ? 'Check seasonal status' : storeMenus.get(d.id) ? '<span class="price">External menu ↗</span>' : d.place_pending ? 'Details under review' : 'Location &amp; contact details'}</p>
+  <p class="sub">${coverage.menus.has(d.id) ? `<span class="price">${coverage.menus.get(d.id).count} products with prices</span>` : d.storeAlias ? 'Also listed under storefront name' : d.seasonal ? 'Check seasonal status' : storeMenus.get(d.id) ? '<span class="price">External menu</span>' : d.place_pending ? 'Details under review' : 'Location &amp; contact details'}</p>
 </a>`;
     }).join('\n');
 
