@@ -3127,6 +3127,7 @@
         const ownerAccess = document.getElementById('dash-owner-access');
         const ownerDescription = document.getElementById('dash-owner-access-description');
         document.getElementById('dash-private-menu')?.remove();
+        document.getElementById('dash-shop-report')?.remove();
         const linkButton = document.getElementById('dash-owner-link-btn');
         const linkMessage = document.getElementById('dash-owner-link-msg');
         const linkLabel = 'Email me my access link';
@@ -3172,6 +3173,14 @@
             reportVerified = true;
             refreshOwnerReport();
             ownerDescription.textContent = 'Owner access is active in this browser.';
+            if (verification.shop === d.id && d.id === 'levitated-cannabis') {
+                const reportLink = document.createElement('a');
+                reportLink.id = 'dash-shop-report';
+                reportLink.className = 'btn btn-primary btn-sm';
+                reportLink.href = '/owner/levitated/';
+                reportLink.textContent = 'Open Minneapolis price report';
+                linkButton.before(reportLink);
+            }
             if (verification.pilot === true && verification.shop === d.id) {
                 const launch = document.createElement('a');
                 launch.id = 'dash-private-menu';

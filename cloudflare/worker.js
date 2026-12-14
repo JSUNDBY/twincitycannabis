@@ -1,3 +1,5 @@
+import { ownerReport } from './owner_report.mjs';
+
 /**
  * Twin City Cannabis — Stripe webhook → Cloudflare KV
  *
@@ -143,6 +145,10 @@ export default {
 
     if (url.pathname === '/owner/link' && request.method === 'POST') {
       return handleOwnerLink(request, env, cors, false);
+    }
+
+    if (url.pathname === '/owner/report') {
+      return ownerReport(request, env, cors);
     }
 
     if (url.pathname === '/owner/verify' && request.method === 'GET') {

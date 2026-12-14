@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://dashboard.twincitycannabis.com; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Levitated Dispensaries • Minneapolis market report</title>
+    <link rel="icon" href="/assets/brands/levitated-mark.svg" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="report.css?v=1" />
+    <script src="report.js?v=1" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <img src="/assets/brands/levitated-wordmark-knockout.svg" alt="Levitated Dispensaries" />
+        </div>
+        <nav hidden id="nav" aria-label="Owner tools">
+          <button data-to="report"><i data-i="chart"></i>Market report</button
+          ><button data-to="menu"><i data-i="list"></i>Your menu</button
+          ><button data-to="updates"><i data-i="sync"></i>Updates</button>
+        </nav>
+        <button type="button" class="row local" hidden id="logout"><i data-i="lock"></i>Sign out</button>
+      </div>
+    </header>
+    <section class="hero">
+      <div class="wrap">
+        <div class="label">Minneapolis <span> / </span> <span id="dated">Owner access</span></div>
+        <h1 id="title">Local price report</h1>
+        <p id="intro">Levitated Dispensaries · Hiawatha Ave</p>
+      </div>
+    </section>
+    <div class="wrap gateWrap" id="locked">
+      <section id="gate" class="card stack">
+        <div class="label">Levitated Dispensaries</div>
+        <h2 id="gateTitle">Checking owner access…</h2>
+        <p class="muted" role="status" id="message"></p>
+        <noscript>Enable JavaScript to check your owner access.</noscript>
+        <div class="ctas">
+          <button class="btn" type="button" id="requestAccess" hidden>Email my access link</button>
+          <a href="/#dashboard/levitated-cannabis" class="btn light" id="login" hidden>Owner dashboard</a
+          ><button id="retry" type="button" class="btn light" hidden>Try again</button
+          ><a class="textlink" href="/">Twin City Cannabis</a>
+        </div>
+      </section>
+    </div>
+    <main class="wrap stack" hidden id="app"></main>
+    <footer hidden id="footer" class="wrap split foot">
+      <a class="textlink" href="/#dashboard/levitated-cannabis">Back to owner dashboard</a
+      ><button class="textlink" data-act="method">How we compare prices <i data-i="info"></i></button>
+    </footer>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="split dialogtop">
+        <h2 id="modalTitle"></h2>
+        <button class="close" aria-label="Close" data-act="close"><i data-i="x"></i></button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+  </body>
+</html>

@@ -18,7 +18,9 @@ asset_versions = {name: sha256((ROOT / name).read_bytes()).hexdigest()[:8]
                   for name in ("css/styles.css", "consent.js")}
 errors = []
 structured = 0
-handwritten = {'/cloud-nine/', '/munchie-madness/'}
+handwritten = {'/cloud-nine/', '/munchie-madness/', '/owner/levitated/'}
+assert '/owner/levitated/' not in paths
+assert 'noindex,nofollow' in (ROOT / 'owner/levitated/index.html').read_text()
 for route in sorted(paths | retired | handwritten):
     page = ROOT / route.strip('/') / 'index.html'
     if not page.is_file():

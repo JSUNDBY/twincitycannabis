@@ -418,6 +418,12 @@ else
     bash scripts/indexnow_ping.sh || true
 fi
 
+# A report failure must never roll back the catalog or its heartbeat.
+if [ -r "$HOME/.config/tcc/levitated-report.pem" ]; then
+    flock -n "$HOME/.config/tcc/levitated-report.lock" "$NODE_BIN" scripts/publish_owner_report.cjs --publish \
+      || echo "Owner report kept its last snapshot"
+fi
+
 # Heartbeat: ping the uptime monitor. set -e means we only reach here on a
 # fully successful run, so a failed/aborted scrape never pings -> monitor goes
 # red. URL is supplied via env (TCC_HEARTBEAT_URL) so the push token stays out
