@@ -23,9 +23,12 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-import raw_archive
-
 import requests
+
+import raw_archive
+from menu_retry import PageReads
+
+READS = PageReads()
 
 DATA_DIR = Path(__file__).parent / "data"
 DATA_DIR.mkdir(exist_ok=True)
@@ -140,24 +143,6 @@ def extract_remix_context(html):
         return {}
 
 
-def find_product_arrays(node):
-    """Recursively yield every list-of-products found anywhere in the tree."""
-    if isinstance(node, dict):
-        for k, v in node.items():
-            if (
-                k == "products"
-                and isinstance(v, list)
-                and v
-                and isinstance(v[0], dict)
-                and "product_id" in v[0]
-            ):
-                yield v
-            yield from find_product_arrays(v)
-    elif isinstance(node, list):
-        for item in node:
-            yield from find_product_arrays(item)
-
-
 def normalize_product(raw, dispensary_id):
     """Convert one dispensary.shop product to TCC merger schema."""
     # Drop non-cannabis categories at the door (pipes, seeds, merch, accessories,
@@ -214,6 +199,12 @@ def normalize_product(raw, dispensary_id):
     }
 
 
+def _get_page(url):
+    response = requests.get(url, headers=HEADERS, proxies=PROXIES, timeout=30)
+    response.raise_for_status()
+    return response
+
+
 def scrape_shop(dispensary_id, hostname):
     # 2026-08-28 rewrite: the platform moved to streamed Remix routes — the
     # /rec/menu page's initial context no longer holds products (they arrive
@@ -224,8 +215,7 @@ def scrape_shop(dispensary_id, hostname):
     menu_url = f"https://{hostname}/rec/menu"
     print(f"[{dispensary_id}] fetching {menu_url}")
     try:
-        r = requests.get(menu_url, headers=HEADERS, proxies=PROXIES, timeout=30)
-        r.raise_for_status()
+        r = READS.read(f"{dispensary_id} menu", lambda: _get_page(menu_url))
     except Exception as e:
         print(f"  HTTP error: {e}")
         raw_archive.record("dispensary.shop", dispensary_id, [], status="failed")
@@ -249,11 +239,11 @@ def scrape_shop(dispensary_id, hostname):
     error = False
     page = 1
     total = None
+    received = 0
     while True:
         url = f"https://{hostname}{browse_path}?page={page}"
         try:
-            r = requests.get(url, headers=HEADERS, proxies=PROXIES, timeout=30)
-            r.raise_for_status()
+            r = READS.read(f"{dispensary_id} page {page}", lambda: _get_page(url))
         except Exception as e:
             print(f"  HTTP error on page {page}: {e}")
             error = True
@@ -265,48 +255,60 @@ def scrape_shop(dispensary_id, hostname):
             error = True
             break
 
-        page_new = 0
-        for arr in find_product_arrays(ctx):
-            for p in arr:
-                pid = p.get("product_id")
-                if not pid or pid in seen:
-                    continue
-                seen.add(pid)
-                raw_items.append(p)
-                normalized = normalize_product(p, dispensary_id)
-                if normalized:
-                    products.append(normalized)
-                page_new += 1
+        # The provider counts raw rows, while the catalog deduplicates IDs.
+        # Only trust the browse group for this page, never a related carousel.
+        group = _browse_group(ctx)
+        if group is None:
+            print(f"  missing browse metadata on page {page}")
+            error = True
+            break
+        count, limit, start = (group[k] for k in ("total", "limit", "offset"))
+        rows = group["products"]
+        if (limit <= 0 or start != received or count < 0
+                or (total is not None and total != count)
+                or len(rows) != min(limit, count - start)
+                or any(not isinstance(p, dict) or not p.get("product_id") for p in rows)):
+            print(f"  incomplete or shifted browse page {page}")
+            error = True
+            break
+        total = count
+        received += len(rows)
+        for p in rows:
+            pid = p["product_id"]
+            if pid in seen:
+                continue
+            seen.add(pid)
+            raw_items.append(p)
+            normalized = normalize_product(p, dispensary_id)
+            if normalized:
+                products.append(normalized)
 
-        # total comes from the browse group that carries the products list
-        if total is None:
-            total = _find_browse_total(ctx)
-
-        if page_new == 0 or (total and len(seen) >= total) or page >= 60:
+        if received == total:
+            break
+        if page >= 60:
+            error = True
             break
         page += 1
         time.sleep(0.5)  # gentle pacing
 
-    print(f"  parsed {len(products)} unique products" + (f" of {total} listed" if total else ""))
+    print(f"  {received}/{total} menu rows, {len(seen)} unique IDs, {len(products)} priced")
     status = "ok" if not error else ("partial" if raw_items else "failed")
     raw_archive.record("dispensary.shop", dispensary_id, raw_items, status=status, expected=total)
     return products
 
 
-def _find_browse_total(node):
-    """Find the `total` on the browse group that holds the products array."""
+def _browse_group(node):
     if isinstance(node, dict):
-        if isinstance(node.get("products"), list) and isinstance(node.get("total"), int):
-            return node["total"]
-        for v in node.values():
-            t = _find_browse_total(v)
-            if t:
-                return t
-    elif isinstance(node, list):
-        for v in node:
-            t = _find_browse_total(v)
-            if t:
-                return t
+        if (isinstance(node.get("products"), list)
+                and all(type(node.get(k)) is int for k in ("total", "limit", "offset"))):
+            return node
+        node = node.values()
+    elif not isinstance(node, list):
+        return None
+    for child in node:
+        group = _browse_group(child)
+        if group is not None:
+            return group
     return None
 
 

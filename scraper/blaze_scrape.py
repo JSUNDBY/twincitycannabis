@@ -28,6 +28,9 @@ import time
 from pathlib import Path
 
 import raw_archive
+from menu_retry import PageReads
+
+READS = PageReads()
 
 try:
     from curl_cffi import requests as creq
@@ -133,16 +136,27 @@ def scrape_store(slug, cfg):
     seen = 0
     offset = 0
     total = None
-    while total is None or offset < min(total, 2000):
+
+    def read_page():
         r = creq.get(
             f"https://ecom-api.blaze.me/api/v1/products?limit=20&offset={offset}&delivery_type=pickup",
             impersonate="chrome", timeout=30, headers=headers)
         r.raise_for_status()
-        d = r.json()
-        total = d.get("meta", {}).get("total_count") or 0
-        rows = d.get("data") or []
+        return r.json()
+
+    while total is None or offset < min(total, 2000):
+        d = READS.read(f"{slug} offset {offset}", read_page)
+        count = d.get("meta", {}).get("total_count")
+        rows = d.get("data")
+        if (type(count) is not int or count < 0 or not isinstance(rows, list)
+                or (total is not None and total != count)
+                or offset + len(rows) > count):
+            raise ValueError("Missing or inconsistent Blaze menu count")
+        total = count
         raw_items.extend(rows)
         if not rows:
+            if offset < total:
+                raise ValueError("Store page empty before reported end of menu")
             break
         for p in rows:
             a = p.get("attributes", {})
@@ -183,6 +197,8 @@ def scrape_store(slug, cfg):
             })
         offset += len(rows)
         time.sleep(0.3)
+    if offset < total:
+        raise ValueError("Store menu exceeds page limit")
     print(f"  {cfg['name']}: {seen} listed -> {len(products)} cannabis products")
     raw_archive.record("blaze", slug, raw_items, expected=total)
     return products

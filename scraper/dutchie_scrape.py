@@ -29,6 +29,9 @@ import urllib.parse
 from pathlib import Path
 
 import raw_archive
+from menu_retry import PageReads, QueryUnavailable
+
+READS = PageReads()
 
 try:
     from curl_cffi import requests as creq
@@ -139,26 +142,23 @@ def fetch_page(dispensary_id, page, per_page=100):
     url = (GRAPHQL + "?operationName=FilteredProducts"
            + "&variables=" + urllib.parse.quote(json.dumps(variables))
            + "&extensions=" + urllib.parse.quote(json.dumps(ext)))
-    # Since ~2026-09-11 Cloudflare challenges a random fraction of these
-    # calls ("Just a moment..." 403) — the same request retried a few
-    # seconds later usually passes. One unretried 403 used to kill the
-    # whole store, and three cycles of that wiped all 8 menus.
-    last_err = None
-    for attempt in range(5):
-        if attempt:
-            time.sleep(4 * attempt)
-        try:
-            r = creq.get(url, impersonate=("chrome", "safari", "chrome")[attempt % 3],
-                         timeout=30, headers={"content-type": "application/json"})
-            r.raise_for_status()
-        except Exception as e:
-            last_err = e
-            continue
-        data = r.json()
-        if "errors" in data and not data.get("data"):
-            raise RuntimeError(json.dumps(data["errors"])[:200])
+
+    def read_page():
+        response = creq.get(url, impersonate="chrome", timeout=30,
+                            headers={"content-type": "application/json"})
+        response.raise_for_status()
+        data = response.json()
+        errors = data.get("errors") or []
+        if errors:
+            if not data.get("data") and all(
+                isinstance(e, dict) and e.get("message") == "PersistedQueryNotFound"
+                for e in errors
+            ):
+                raise QueryUnavailable("PersistedQueryNotFound")
+            raise RuntimeError(json.dumps(errors)[:200])
         return data["data"]["filteredProducts"]
-    raise last_err
+
+    return READS.read(f"Dutchie {dispensary_id} page {page}", read_page)
 
 
 def scrape_store(slug, config):
@@ -171,8 +171,15 @@ def scrape_store(slug, config):
     while page < total_pages and page < 30:
         result = fetch_page(config["dispensary_id"], page)
         qi = result.get("queryInfo") or {}
-        total_pages = qi.get("totalPages") or 1
-        listed = qi.get("totalCount") or 0
+        pages, count = qi.get("totalPages"), qi.get("totalCount")
+        if (type(pages) is not int or type(count) is not int or count < 0
+                or pages < 0 or (count and not pages)
+                or (page and (total_pages != pages or listed != count))
+                or not isinstance(result.get("products"), list)
+                or (count > 0 and not result["products"])):
+            raise ValueError("Missing or inconsistent Dutchie menu count")
+        total_pages = pages
+        listed = count
 
         raw_items.extend(result.get("products") or [])
         for p in result.get("products") or []:
@@ -222,6 +229,15 @@ def scrape_store(slug, config):
         page += 1
         time.sleep(1.5)  # pace: stay friendly with Cloudflare
 
+    # These menus regularly count a single undisplayed row even with all
+    # pages present (77 completed reads in the Dec 7–13 archive). Restrict
+    # that exception to the observed shops. An empty page still fails.
+    known_gap = slug in {
+        "great-cannabis-llc", "jens-consulting-llc-dba-fridley-dispensary",
+        "the-lakes-dispensary",
+    } and listed >= 90 and listed - len(raw_items) == 1
+    if page < total_pages or (len(raw_items) != listed and not known_gap):
+        raise ValueError("Incomplete Dutchie menu")
     print(f"  {config['name']}: {listed} listed -> {len(all_products)} cannabis variants")
     raw_archive.record("dutchie", slug, raw_items, expected=listed)
     return all_products
