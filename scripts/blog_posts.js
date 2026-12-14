@@ -1763,7 +1763,7 @@ module.exports = [
   {
     slug: 'luverne-dispensaries-minnesota',
     title: 'Luverne dispensaries and the three menus we can compare',
-    dek: 'Coastless has the lower median eighth. The Flower Shop has the lower cartridge price. At High Fidelity the low end of the edible menu tells only part of the story.',
+    dek: 'Coastless has the lower median eighth and the higher cartridge price. At High Fidelity the low end of the edible menu tells only part of the story.',
     date: '2026-11-23',
     updated: '2026-12-13',
     category: 'Buying smart',
@@ -1778,7 +1778,8 @@ module.exports = [
       ['The Flower Shop half ounce beats quarter per gram', 'pergram:the-flower-shop-mn-llc:14', '<', 'pergram:the-flower-shop-mn-llc:7'],
       ['The Flower Shop ounce beats half ounce per gram', 'pergram:the-flower-shop-mn-llc:28', '<', 'pergram:the-flower-shop-mn-llc:14'],
       ['The Flower Shop ounce exceeds the lowest state shop median', 'size:the-flower-shop-mn-llc:28', '>', 'stateCheapestSize:28'],
-      ['The Flower Shop cartridges run below High Fidelity', 'cat:the-flower-shop-mn-llc:cartridge', '<', 'cat:high-fidelity:cartridge'],
+      ['The Flower Shop cartridges run at or below High Fidelity', 'cat:the-flower-shop-mn-llc:cartridge', '<=', 'cat:high-fidelity:cartridge'],
+      ['Coastless cartridges run above The Flower Shop', 'cat:coastless:cartridge', '>', 'cat:the-flower-shop-mn-llc:cartridge'],
       ['High Fidelity cartridges run below Coastless', 'cat:high-fidelity:cartridge', '<', 'cat:coastless:cartridge'],
       ['The Flower Shop and High Fidelity tie on pre-rolls', 'cat:high-fidelity:pre-roll', '==', 'cat:the-flower-shop-mn-llc:pre-roll'],
       ['Coastless pre-rolls run higher', 'cat:coastless:pre-roll', '>', 'cat:high-fidelity:pre-roll'],
@@ -1797,7 +1798,7 @@ module.exports = [
 <p>The Flower Shop gives us four sizes to compare. An eighth works out to {{pergram:the-flower-shop-mn-llc:3.5|$14.29}} a gram. The quarter at {{size:the-flower-shop-mn-llc:7|$85}} comes to {{pergram:the-flower-shop-mn-llc:7|$12.14}} a gram, the half ounce at {{size:the-flower-shop-mn-llc:14|$165}} comes to {{pergram:the-flower-shop-mn-llc:14|$11.79}} and the ounce at {{size:the-flower-shop-mn-llc:28|$300}} comes to {{pergram:the-flower-shop-mn-llc:28|$10.71}}. The unit price drops each time, though the ounce still runs above the lowest shop median we can measure statewide, {{stateCheapestSize:28|$220}}. The <a href="/cheapest-flower-luverne/">flower listings</a> show the individual prices behind those figures.</p>
 
 <h2>Where the order changes</h2>
-<p>Cartridges run {{cat:the-flower-shop-mn-llc:cartridge|$60}} at The Flower Shop, {{cat:high-fidelity:cartridge|$65}} at High Fidelity and {{cat:coastless:cartridge|$70}} at Coastless. That puts The Flower Shop lowest among these three. The statewide figure is {{stateCat:cartridge|$64.99}}. Package weight matters more than a few cents either way, as the <a href="/blog/vape-cartridges-minnesota/">cartridge guide</a> explains.</p>
+<p>Cartridges run {{cat:the-flower-shop-mn-llc:cartridge|$60}} at The Flower Shop, {{cat:high-fidelity:cartridge|$65}} at High Fidelity and {{cat:coastless:cartridge|$70}} at Coastless. Coastless has the lowest median eighth of the three and the highest cartridge median, which is a good reminder that one shelf does not set the price of another. The statewide figure is {{stateCat:cartridge|$64.99}}. Package weight matters more than a few cents either way, as the <a href="/blog/vape-cartridges-minnesota/">cartridge guide</a> explains.</p>
 <p>For pre-rolls, High Fidelity and The Flower Shop tie at {{cat:high-fidelity:pre-roll|$16}}. Coastless runs higher at {{cat:coastless:pre-roll|$24}}. Concentrates go in a different order again, {{cat:the-flower-shop-mn-llc:concentrate|$35}} at The Flower Shop across {{catN:the-flower-shop-mn-llc:concentrate|3}} listings, {{cat:coastless:concentrate|$55}} at Coastless across {{catN:coastless:concentrate|25}} and {{cat:high-fidelity:concentrate|$70}} at High Fidelity across {{catN:high-fidelity:concentrate|11}}. The Flower Shop has the fewest listings here, so a single change can move its median quickly.</p>
 `,
     related: [
@@ -1810,14 +1811,14 @@ module.exports = [
   {
     slug: 'st-cloud-dispensaries-minnesota',
     title: 'St. Cloud dispensaries and the menus along I-94',
-    dek: 'St. Cloud and Monticello have the same median eighth. The comparison changes when you look at ounces, cartridges or the drinks cooler.',
+    dek: 'St. Cloud and Monticello land within {{gapEighth:leafline-labs-st-cloud:altitude-dispensary|$1}} of each other on the median eighth. The comparison changes when you look at ounces, cartridges or the drinks cooler.',
     date: '2026-11-30',
     updated: '2026-12-13',
     category: 'Buying smart',
     read: 2,
     claims: [
       ['Waabigwan Mashkiki has more reviews than RISE', 'reviews:waabigwan-mashkiki-saint-cloud', '>', 'reviews:leafline-labs-st-cloud'],
-      ['St. Cloud and Monticello eighths tie', 'eighth:leafline-labs-st-cloud', '==', 'eighth:altitude-dispensary'],
+      ['St. Cloud and Monticello eighths stay within $5', 'gapEighth:leafline-labs-st-cloud:altitude-dispensary', '<=', 5],
       ['St. Cloud ounces run lower than Monticello', 'size:leafline-labs-st-cloud:28', '<', 'size:altitude-dispensary:28'],
       ['RISE quarter beats eighth per gram', 'pergram:leafline-labs-st-cloud:7', '<', 'pergram:leafline-labs-st-cloud:3.5'],
       ['RISE half ounce beats quarter per gram', 'pergram:leafline-labs-st-cloud:14', '<', 'pergram:leafline-labs-st-cloud:7'],
@@ -1837,7 +1838,7 @@ module.exports = [
 <p>Waabigwan Mashkiki has more Google reviews, {{reviews:waabigwan-mashkiki-saint-cloud|994}} against {{reviews:leafline-labs-st-cloud|605}} for RISE. But the only St. Cloud menu we can price is RISE, with {{listings:leafline-labs-st-cloud|338}} listings. That leaves a big hole in any citywide price comparison.</p>
 
 <h2>Where the tie ends</h2>
-<p>The median eighth is {{eighth:leafline-labs-st-cloud|$50}} at RISE St. Cloud and {{eighth:altitude-dispensary|$50}} at Altitude in Monticello. The statewide figure rounds to {{stateEighth|$50}}. Look at ounces and St. Cloud comes in lower, {{size:leafline-labs-st-cloud:28|$275}} against {{size:altitude-dispensary:28|$336}} at Altitude.</p>
+<p>The median eighth is {{eighth:leafline-labs-st-cloud|$50}} at RISE St. Cloud and {{eighth:altitude-dispensary|$49}} at Altitude in Monticello, a difference of {{gapEighth:leafline-labs-st-cloud:altitude-dispensary|$1}}. The statewide figure rounds to {{stateEighth|$50}}. Look at ounces and St. Cloud comes in lower, {{size:leafline-labs-st-cloud:28|$275}} against {{size:altitude-dispensary:28|$336}} at Altitude.</p>
 <p>At RISE the median price per gram drops at every step. It goes from {{pergram:leafline-labs-st-cloud:3.5|$14.29}} on an eighth to {{pergram:leafline-labs-st-cloud:7|$11.43}} on a quarter, {{pergram:leafline-labs-st-cloud:14|$10.71}} on a half ounce and {{pergram:leafline-labs-st-cloud:28|$9.82}} on an ounce. The <a href="/cheapest-flower-st-cloud/">St. Cloud flower page</a> shows which products make up those groups.</p>
 
 <h2>Four different cartridge menus</h2>
@@ -2069,7 +2070,7 @@ module.exports = [
     claims: [
       ['Lowest shop median falls below the statewide median', 'stateCheapestSize:3.5', '<', 'stateEighth'],
       ['Eagan and St. Cloud tie on eighths', 'eighth:leafline-labs-eagan', '==', 'eighth:leafline-labs-st-cloud'],
-      ['Eagan and Mankato tie on eighths', 'eighth:leafline-labs-eagan', '==', 'eighth:rise-mankato'],
+      ['Mankato eighths run below Eagan', 'eighth:rise-mankato', '<', 'eighth:leafline-labs-eagan'],
       ['Eagan and Baxter tie on eighths', 'eighth:leafline-labs-eagan', '==', 'eighth:rise-baxter'],
       ['Burnsville and Blaine tie on eighths', 'eighth:green-goods-burnsville', '==', 'eighth:green-goods-blaine'],
       ['Burnsville ounces run below Blaine', 'size:green-goods-burnsville:28', '<', 'size:green-goods-blaine:28'],
@@ -2084,7 +2085,7 @@ module.exports = [
 <p>Those two numbers answer different questions. One describes a typical listing in our statewide data. The other tells you how low the middle of a single menu goes. A shop can have individual eighths for less than either number.</p>
 
 <h2>What geography misses</h2>
-<p>Look at four RISE menus. We get {{eighth:leafline-labs-eagan|$50}} in Eagan, {{eighth:leafline-labs-st-cloud|$50}} in <a href="/blog/st-cloud-dispensaries-minnesota/">St. Cloud</a>, {{eighth:rise-mankato|$50}} in <a href="/blog/mankato-dispensaries-minnesota/">Mankato</a> and {{eighth:rise-baxter|$50}} in Baxter. They tie on the median eighth. A metro address alone would tell you very little about those four prices.</p>
+<p>Look at four RISE menus. We get {{eighth:leafline-labs-eagan|$50}} in Eagan, {{eighth:leafline-labs-st-cloud|$50}} in <a href="/blog/st-cloud-dispensaries-minnesota/">St. Cloud</a> and {{eighth:rise-baxter|$50}} in Baxter. Three towns with very little in common, and the same median eighth. <a href="/blog/mankato-dispensaries-minnesota/">Mankato</a> is the one that broke ranks, at {{eighth:rise-mankato|$45}}, or {{gapEighth:leafline-labs-eagan:rise-mankato|$5}} under the other three. Same sign over the door, and the address still does not tell you the price.</p>
 <p>Now stay in the metro and look at Green Goods. The Burnsville and Blaine eighths tie at {{eighth:green-goods-burnsville|$50}}. At an ounce, Burnsville is lower at {{size:green-goods-burnsville:28|$220}} against {{size:green-goods-blaine:28|$275}} in Blaine. In <a href="/blog/blaine-dispensaries-minnesota/">Blaine</a>, even the half ounce at {{pergram:green-goods-blaine:14|$8.57}} a gram works out lower than the ounce at {{pergram:green-goods-blaine:28|$9.82}} a gram.</p>
 
 <h2>Where the comparison gets harder</h2>
@@ -2096,6 +2097,132 @@ module.exports = [
       { href: '/price-spread-index/', label: 'Price spread index' },
       { href: '/cheapest-cannabis-twin-cities/', label: 'Cheapest cannabis tracker' },
       { href: '/weed-deals-twin-cities/', label: 'Twin Cities weed deals' },
+    ],
+  },
+  {
+    slug: 'north-metro-dispensaries-minnesota',
+    title: 'Roseville, Fridley and Mounds View dispensaries, shelf by shelf',
+    dek: 'Six menus inside one short loop of the north metro, and not one of them is cheapest at everything. The lowest eighth, the lowest cartridge and the lowest edible are at three different addresses.',
+    date: '2027-01-04',
+    updated: '2027-01-04',
+    category: 'Buying smart',
+    read: 3,
+    claims: [
+      ['Mounds View eighths run below Roseville', 'eighth:marawanna', '<', 'eighth:frostbite-dispensary'],
+      ['New Brighton eighths run below Roseville', 'eighth:lucky-strains-cannabis-dispensary', '<', 'eighth:frostbite-dispensary'],
+      ['Little Canada eighths run above Roseville', 'eighth:feelin-mn', '>', 'eighth:frostbite-dispensary'],
+      ['HighRx eighths run above Little Canada', 'eighth:highrx', '>', 'eighth:feelin-mn'],
+      ['Mounds View eighths run below the state median', 'eighth:marawanna', '<', 'stateEighth'],
+      ['New Brighton eighths run below the state median', 'eighth:lucky-strains-cannabis-dispensary', '<', 'stateEighth'],
+      ['Roseville eighths are not below the state median', 'eighth:frostbite-dispensary', '>=', 'stateEighth'],
+      ['Little Canada eighths are not below the state median', 'eighth:feelin-mn', '>=', 'stateEighth'],
+      ['Roseville has a deep eighth bench', 'eighthN:frostbite-dispensary', '>=', 20],
+      ['Mounds View has few eighths', 'eighthN:marawanna', '<=', 8],
+      ['New Brighton has few eighths', 'eighthN:lucky-strains-cannabis-dispensary', '<=', 12],
+      ['Roseville cartridges run below the state median', 'cat:frostbite-dispensary:cartridge', '<', 'stateCat:cartridge'],
+      ['HighRx cartridges are not below the state median', 'cat:highrx:cartridge', '>=', 'stateCat:cartridge'],
+      ['Little Canada cartridges are not below the state median', 'cat:feelin-mn:cartridge', '>=', 'stateCat:cartridge'],
+      ['New Brighton cartridges are not below the state median', 'cat:lucky-strains-cannabis-dispensary:cartridge', '>=', 'stateCat:cartridge'],
+      ['Fridley Dispensary cartridges are not below the state median', 'cat:jens-consulting-llc-dba-fridley-dispensary:cartridge', '>=', 'stateCat:cartridge'],
+      ['Mounds View has the highest cartridge median of the six', 'cat:marawanna:cartridge', '>', 'cat:jens-consulting-llc-dba-fridley-dispensary:cartridge'],
+      ['New Brighton edibles run below Little Canada', 'cat:lucky-strains-cannabis-dispensary:edible', '<', 'cat:feelin-mn:edible'],
+      ['Roseville edibles run above Fridley Dispensary', 'cat:frostbite-dispensary:edible', '>', 'cat:jens-consulting-llc-dba-fridley-dispensary:edible'],
+      ['Roseville edibles run above Mounds View', 'cat:frostbite-dispensary:edible', '>', 'cat:marawanna:edible'],
+      ['New Brighton drinks run below Mounds View', 'cat:lucky-strains-cannabis-dispensary:beverage', '<', 'cat:marawanna:beverage'],
+      ['Mounds View has more drink listings than Roseville', 'catN:marawanna:beverage', '>', 'catN:frostbite-dispensary:beverage'],
+      ['Little Canada pre-rolls run below the state median', 'cat:feelin-mn:pre-roll', '<', 'stateCat:pre-roll'],
+      ['Little Canada pre-rolls run below Fridley Dispensary', 'cat:feelin-mn:pre-roll', '<', 'cat:jens-consulting-llc-dba-fridley-dispensary:pre-roll'],
+      ['Fridley Dispensary pre-rolls run below HighRx', 'cat:jens-consulting-llc-dba-fridley-dispensary:pre-roll', '<', 'cat:highrx:pre-roll'],
+      ['Mounds View pre-rolls run above HighRx', 'cat:marawanna:pre-roll', '>', 'cat:highrx:pre-roll'],
+    ],
+    body: `
+<p>Five cities, six storefronts, and you can drive the whole loop on a long lunch break. Roseville, Fridley, Little Canada, Mounds View and New Brighton sit close enough together that most people up here have all six menus in range. The thing worth knowing before you pick one: no shop on this list is cheapest at everything. The lowest eighth, the lowest cartridge and the lowest edible are at three different addresses.</p>
+
+<h2>The cheapest eighths are on the shortest menus</h2>
+<ul>
+  <li>marawanna in <a href="/mounds-view-cannabis-dispensaries/">Mounds View</a> runs {{eighth:marawanna|$45}}.</li>
+  <li>Lucky Strains in <a href="/new-brighton-cannabis-dispensaries/">New Brighton</a> runs {{eighth:lucky-strains-cannabis-dispensary|$45}}.</li>
+  <li>Frostbite in <a href="/roseville-cannabis-dispensaries/">Roseville</a> runs {{eighth:frostbite-dispensary|$49.99}}.</li>
+  <li>Feelin&rsquo; MN in <a href="/little-canada-cannabis-dispensaries/">Little Canada</a> runs {{eighth:feelin-mn|$53.12}}.</li>
+  <li>HighRx in <a href="/fridley-cannabis-dispensaries/">Fridley</a> runs {{eighth:highrx|$55}}.</li>
+</ul>
+<p>The two lowest numbers also sit on the thinnest evidence. The Mounds View median comes from {{eighthN:marawanna|5}} priced eighth listings and New Brighton from {{eighthN:lucky-strains-cannabis-dispensary|8}}. Frostbite comes from {{eighthN:frostbite-dispensary|55}}. A median built on five jars can move the week one of them sells out, so read the short lists as a starting point and the long one as a trend. The statewide median rounds to {{stateEighth|$50}}, and only the Mounds View and New Brighton menus come in clearly under it.</p>
+
+<h2>Cartridges put a different store in front</h2>
+<p>Roseville comes in lowest on cartridges at {{cat:frostbite-dispensary:cartridge|$59.99}}, and it is the only one of the six below the statewide median of {{stateCat:cartridge|$64.99}}. HighRx at {{cat:highrx:cartridge|$65}} and Feelin&rsquo; MN at {{cat:feelin-mn:cartridge|$65}} sit together in the middle. Lucky Strains at {{cat:lucky-strains-cannabis-dispensary:cartridge|$70}} and Fridley Dispensary at {{cat:jens-consulting-llc-dba-fridley-dispensary:cartridge|$70.01}} are close enough to call even. Mounds View, which had the lowest eighth on the list, carries the highest cartridge median at {{cat:marawanna:cartridge|$74.99}}.</p>
+<p>So the store that wins your flower order loses your cart order. If cartridges are most of what you buy, start with the <a href="/cheapest-cartridge-roseville/">Roseville listings</a> and check the oil weight before anything else, because a half gram and a full gram land side by side on nearly every menu. The <a href="/blog/vape-cartridges-minnesota/">cartridge guide</a> covers what is actually on the label.</p>
+
+<h2>Edibles and the drinks cooler</h2>
+<p>Lucky Strains has the lowest edible median of the six at {{cat:lucky-strains-cannabis-dispensary:edible|$12}}, then Feelin&rsquo; MN at {{cat:feelin-mn:edible|$17.99}}, HighRx at {{cat:highrx:edible|$18}}, marawanna at {{cat:marawanna:edible|$19.99}}, Fridley Dispensary at {{cat:jens-consulting-llc-dba-fridley-dispensary:edible|$20.30}} and Frostbite at {{cat:frostbite-dispensary:edible|$29.99}}. That is the full reversal: the Roseville menu that wins on cartridges comes in last on gummies.</p>
+<p>Drinks follow the edible order more than the flower order. New Brighton runs {{cat:lucky-strains-cannabis-dispensary:beverage|$5}} and Mounds View {{cat:marawanna:beverage|$6.99}}. The Mounds View cooler is also the deepest of the group, with {{catN:marawanna:beverage|50}} priced drink listings against {{catN:frostbite-dispensary:beverage|24}} in Roseville, so it is a real part of that store rather than an afterthought. Keep in mind that a multipack counts once in these numbers, the same as a single can. <a href="/blog/thc-drinks-minnesota/">THC drinks</a> gets into why the per can math is the one that matters.</p>
+
+<h2>The two Fridley menus are not the same store twice</h2>
+<p>HighRx on University Avenue and Fridley Dispensary on Highway 65 are minutes apart and built differently. HighRx prices {{listings:highrx|103}} listings, Fridley Dispensary {{listings:jens-consulting-llc-dba-fridley-dispensary|95}}, and the Fridley Dispensary flower bench is the thinner of the two. Where it does show up is pre-rolls, at {{cat:jens-consulting-llc-dba-fridley-dispensary:pre-roll|$18.36}} against {{cat:highrx:pre-roll|$25}} at HighRx. Feelin&rsquo; MN is lower still at {{cat:feelin-mn:pre-roll|$16.34}}, under the statewide {{stateCat:pre-roll|$17.94}}, and Mounds View anchors the high end at {{cat:marawanna:pre-roll|$30}}.</p>
+
+<h2>How to actually use this</h2>
+<p>Pick the shelf you buy most and let it choose the store, not the other way round. On this stretch of the north metro that means Roseville for cartridges, New Brighton for edibles and drinks, Little Canada for pre-rolls, and Mounds View or New Brighton for a cheap eighth if a short menu does not bother you. Anything running a promotion that week shows up on <a href="/weed-deals-twin-cities/">Twin Cities weed deals</a>, and <a href="/blog/how-to-save-money-minnesota-dispensaries/">how to actually save money</a> covers the part prices alone will not tell you.</p>
+`,
+    related: [
+      { href: '/roseville-cannabis-dispensaries/', label: 'Roseville dispensaries' },
+      { href: '/fridley-cannabis-dispensaries/', label: 'Fridley dispensaries' },
+      { href: '/mounds-view-cannabis-dispensaries/', label: 'Mounds View dispensaries' },
+      { href: '/cheapest-cartridge-roseville/', label: 'Cheapest carts in Roseville' },
+    ],
+  },
+  {
+    slug: 'willmar-morton-dispensaries-minnesota',
+    title: 'Willmar and Morton dispensaries, from the eighth to the ounce',
+    dek: 'RISE Willmar prices flower in clean steps all the way to an ounce. Off The Path in Morton barely prices flower at all, and still comes in far lower on cartridges.',
+    date: '2027-01-11',
+    updated: '2027-01-11',
+    category: 'Buying smart',
+    read: 3,
+    claims: [
+      ['Willmar quarter beats eighth per gram', 'pergram:rise-willmar:7', '<', 'pergram:rise-willmar:3.5'],
+      ['Willmar half ounce beats quarter per gram', 'pergram:rise-willmar:14', '<', 'pergram:rise-willmar:7'],
+      ['Willmar ounce beats half ounce per gram', 'pergram:rise-willmar:28', '<', 'pergram:rise-willmar:14'],
+      ['Willmar eighths run below the state median', 'eighth:rise-willmar', '<', 'stateEighth'],
+      ['Morton cartridges run below Willmar', 'cat:off-the-path-cannabis-dispensary:cartridge', '<', 'cat:rise-willmar:cartridge'],
+      ['Morton cartridges run below the state median', 'cat:off-the-path-cannabis-dispensary:cartridge', '<', 'stateCat:cartridge'],
+      ['Morton has a deep cartridge bench', 'catN:off-the-path-cannabis-dispensary:cartridge', '>=', 30],
+      ['Morton concentrates run below Willmar', 'cat:off-the-path-cannabis-dispensary:concentrate', '<', 'cat:rise-willmar:concentrate'],
+      ['Morton ounces run below Willmar', 'size:off-the-path-cannabis-dispensary:28', '<', 'size:rise-willmar:28'],
+      ['Willmar edibles run below Morton', 'cat:rise-willmar:edible', '<', 'cat:off-the-path-cannabis-dispensary:edible'],
+      ['Willmar pre-rolls run below Morton', 'cat:rise-willmar:pre-roll', '<', 'cat:off-the-path-cannabis-dispensary:pre-roll'],
+      ['Willmar pre-rolls run above the state median', 'cat:rise-willmar:pre-roll', '>', 'stateCat:pre-roll'],
+      ['Morton pre-rolls run above the state median', 'cat:off-the-path-cannabis-dispensary:pre-roll', '>', 'stateCat:pre-roll'],
+      ['Morton drinks run below Willmar', 'cat:off-the-path-cannabis-dispensary:beverage', '<', 'cat:rise-willmar:beverage'],
+      ['Morton has more drink listings than Willmar', 'catN:off-the-path-cannabis-dispensary:beverage', '>', 'catN:rise-willmar:beverage'],
+      ['Willmar has few drink listings', 'catN:rise-willmar:beverage', '<=', 10],
+    ],
+    body: `
+<p>Willmar sits in Kandiyohi County and Morton down in Renville County, and the two menus out there could hardly be built more differently. RISE on First Street South prices flower in clean steps from an eighth to an ounce. Off The Path on County Road 24 prices {{listings:off-the-path-cannabis-dispensary|309}} listings and still barely gives us enough flower to work with. Both are worth the drive, for completely different reasons.</p>
+
+<h2>Willmar has a real price ladder</h2>
+<ul>
+  <li>An eighth runs {{eighth:rise-willmar|$45}}, or {{pergram:rise-willmar:3.5|$12.86}} a gram.</li>
+  <li>A quarter runs {{size:rise-willmar:7|$80}}, or {{pergram:rise-willmar:7|$11.43}} a gram.</li>
+  <li>A half ounce runs {{size:rise-willmar:14|$150}}, or {{pergram:rise-willmar:14|$10.71}} a gram.</li>
+  <li>An ounce runs {{size:rise-willmar:28|$275}}, or {{pergram:rise-willmar:28|$9.82}} a gram.</li>
+</ul>
+<p>Every step up lowers the price per gram, which is less common around here than you would expect. Plenty of Minnesota menus flatten out at the quarter and hand you nothing for buying more. The Willmar eighth also lands under the statewide median of {{stateEighth|$50}}. If you buy flower in any volume and you are out that way, this is a menu to check before you point the car at the metro. The <a href="/cheapest-flower-willmar/">Willmar flower listings</a> carry the current numbers.</p>
+
+<h2>Morton is a cartridge store with flower attached</h2>
+<p>Off The Path has {{catN:off-the-path-cannabis-dispensary:cartridge|71}} priced cartridge listings with a median of {{cat:off-the-path-cannabis-dispensary:cartridge|$48.55}}. Willmar sits at {{cat:rise-willmar:cartridge|$65}} and the statewide figure is {{stateCat:cartridge|$64.99}}. That is a wide gap for one category, and it rests on a deep list rather than a handful of prices. Concentrates run the same direction, {{cat:off-the-path-cannabis-dispensary:concentrate|$48.55}} in Morton against {{cat:rise-willmar:concentrate|$80}} in Willmar. Weigh the oil before you celebrate, as always. The <a href="/cheapest-cartridge-morton/">Morton cartridge listings</a> show the package sizes side by side.</p>
+<p>Flower is where Morton goes quiet. The only pack size we can price there is the ounce, at {{size:off-the-path-cannabis-dispensary:28|$242.73}}, which comes in under the Willmar ounce at {{size:rise-willmar:28|$275}}. That median sits on the smallest sample we will publish one from, so treat it as a hint rather than a promise.</p>
+
+<h2>Where Willmar takes the rest</h2>
+<p>Edibles run {{cat:rise-willmar:edible|$25}} in Willmar against {{cat:off-the-path-cannabis-dispensary:edible|$33.98}} in Morton. Pre-rolls run {{cat:rise-willmar:pre-roll|$24}} and {{cat:off-the-path-cannabis-dispensary:pre-roll|$36.89}}. Both of those sit above the statewide {{stateCat:pre-roll|$17.94}}, Morton by a lot, so a pre-roll habit is the one thing you probably should not drive out here to feed.</p>
+<p>Drinks are the odd category. The Morton median is {{cat:off-the-path-cannabis-dispensary:beverage|$8.75}} across {{catN:off-the-path-cannabis-dispensary:beverage|69}} listings. Willmar reads {{cat:rise-willmar:beverage|$25}} across {{catN:rise-willmar:beverage|4}}. That is not RISE charging triple for a can. It is a handful of listings, most of them multipacks, and a multipack counts once in our medians exactly like a single can does. <a href="/blog/thc-drinks-minnesota/">THC drinks</a> explains why you want the per can price before you compare two coolers.</p>
+
+<h2>Worth the drive, or not</h2>
+<p>Buying cartridges or concentrates, Morton is the stop and it is not close. Buying flower, especially in volume, Willmar has the better structure and the only complete ladder of the two. Store details are on the <a href="/willmar-cannabis-dispensaries/">Willmar</a> and <a href="/morton-cannabis-dispensaries/">Morton</a> pages, and the guides for <a href="/blog/st-cloud-dispensaries-minnesota/">St. Cloud</a> and <a href="/blog/moorhead-dispensaries-minnesota/">Moorhead</a> cover the next towns over. For the statewide baseline behind every number here, the <a href="/minnesota-cannabis-prices/">Minnesota price medians</a> page is the place to start.</p>
+`,
+    related: [
+      { href: '/willmar-cannabis-dispensaries/', label: 'Willmar dispensaries' },
+      { href: '/morton-cannabis-dispensaries/', label: 'Morton dispensaries' },
+      { href: '/cheapest-cartridge-morton/', label: 'Cheapest carts in Morton' },
+      { href: '/blog/st-cloud-dispensaries-minnesota/', label: 'St. Cloud guide' },
     ],
   },
 ];
