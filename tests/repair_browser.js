@@ -17,6 +17,7 @@ async function check(browser) {
   await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'light'},{name:'prefers-reduced-motion',value:'reduce'}]);
   const errors = [], events = [], requests = [];
   let mailOK = false, accept = false;
+  let tiersReady;
   const noMenu = '4-north', claimed = 'unanimous-cannabis', free = 'mary-jane-hut';
   // Replay the catalog in its observed window even after its 48h cutoff.
   const data=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/id="tcc-index-history" type="application\/json">([^<]*)/);
@@ -38,7 +39,13 @@ async function check(browser) {
     const json = (data,status=200) => r.respond({status,headers,contentType:'application/json',body:JSON.stringify(data)});
     if (r.method() === 'OPTIONS') return json({});
     const api = u.pathname;
-    if (api === '/overrides') return json({ [claimed]:{claimed:true,tier:'premium'}, [free]:{claimed:true} });
+    if (api === '/overrides') {
+      if (tiersReady) {
+        await tiersReady;
+        return json({[claimed]:{tier:'platinum',claimed:true}});
+      }
+      return json({ [claimed]:{claimed:true,tier:'premium'}, [free]:{claimed:true} });
+    }
     if (api === '/stats/list') return json({shops:[]});
     if (api.startsWith('/stats/')) return json({last_7_days:{view:24,outbound:3,menu_open:7,nearby_menu:2},series_30d:[]});
     if (api === '/checkins/public') return json([]);
@@ -116,6 +123,58 @@ async function check(browser) {
     assert.match(await read('#detail-product-count'),/menu as of/);
     has(claimed,'menu_open');
     console.log('PASS shop, nearby menus, age gate, interactive visitor route and event attribution');
+    // Follow a real generated menu link. Hold the tier response until the
+    // product is visible to reproduce the delayed reset to the catalog.
+    await go('/dispensaries/'+claimed+'/');
+    const productLink = 'table a[href^="/#compare/"]';
+    const item = await page.$eval(productLink, a => ({
+      title: a.textContent.trim(), hash: a.hash,
+      price: Number(a.closest('tr').querySelector('.price').textContent.replace('$','')),
+    }));
+    let releaseTiers;
+    tiersReady = new Promise(resolve => { releaseTiers = resolve; });
+    await Promise.all([
+      page.waitForNavigation({waitUntil:'domcontentloaded'}),
+      page.click(productLink),
+    ]);
+    await visible('#compare-mode-header');
+    assert.equal(await read('#compare-mode-title'),item.title);
+    const shopLink = '#compare-content .compare-table a[href="#dispensary/'+claimed+'"]';
+    const selected = await visible(shopLink);
+    await selected.focus();
+    releaseTiers();
+    await page.waitForFunction(shop=>window.TCC.getDispensary(shop).tier==='platinum',{},claimed);
+    tiersReady = null;
+    assert.equal(new URL(page.url()).hash,item.hash);
+    assert.equal(await page.$eval('#compare-mode-header', el=>el.offsetHeight>0),true,'product stayed visible after tier update');
+    assert.equal(await read('#compare-mode-title'),item.title);
+    assert.equal(await selected.evaluate(a=>a===document.activeElement),true,'shop link kept focus');
+    const row = await selected.evaluate(a=>a.closest('tr').innerText);
+    assert.match(row,/Platinum Partner/i);
+    assert.equal(await selected.evaluate(a=>Number(a.closest('tr').cells[1].textContent.replace('$',''))),item.price);
+    // A query suffix must also survive navigation and price-index expiry.
+    await page.evaluate(hash => { location.hash = hash + '?from=menu'; },item.hash);
+    await page.waitForFunction(() => location.hash.endsWith('?from=menu'));
+    await page.evaluate(() => window.dispatchEvent(new Event('tcc-index-expired')));
+    await visible(shopLink);
+    assert.equal(await read('#compare-mode-title'),item.title);
+    console.log('PASS selected product, shop, price and focus survive a late tier refresh');
+
+    await page.click('#compare-mode-header .browse-back-link');
+    await visible('#browse-search-input');
+    const next = await page.evaluate(() => {
+      const input = document.getElementById('browse-search-input');
+      input.value = 'pending search';
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+      document.querySelector('#browse-grid .product-card').click();
+      return location.hash;
+    });
+    await visible('#compare-content .compare-table');
+    await wait(300); // Let the 200 ms search debounce run.
+    assert.equal(new URL(page.url()).hash,next);
+    await visible('#compare-content .compare-table');
+    console.log('PASS pending search cannot overwrite a product click');
+
     await go('/dispensaries/'+noMenu+'/');
     await shot('no-menu-desktop');
     await page.setViewport({width:375,height:812});

@@ -2716,8 +2716,9 @@
         tableMatches = null;
         renderTrendingProducts(); renderLiveMetrics(); renderShopDeals(); updateDeals(); renderWatchlistBanner();
         if (document.getElementById('page-compare')?.classList.contains('active')) {
-            const id = location.hash.split('/')[1];
-            if (id && TCC.getProduct(id)) renderCompareProduct(TCC.getProduct(id));
+            const id = location.hash.slice(1).split(/[?#]/, 1)[0].split('/')[1];
+            const product = id && TCC.getProduct(id);
+            if (product) renderCompareProduct(product);
             else renderCompareDefault();
         }
     });
@@ -3878,7 +3879,9 @@
         const notifyBtn = document.getElementById('browse-watchlist-notify');
         if (notifyBtn) {
             notifyBtn.addEventListener('click', () => {
-                requestNotifyOptIn().then(() => renderCompareDefault());
+                requestNotifyOptIn().then(() => {
+                    if (notifyBtn.isConnected) renderCompareDefault();
+                });
             });
         }
 
@@ -4109,7 +4112,10 @@
         let searchTimer;
         searchInput.addEventListener('input', (e) => {
             clearTimeout(searchTimer);
+            const searchRoute = location.hash;
             searchTimer = setTimeout(() => {
+                // A product tap can beat the debounce. Never replace its URL or table.
+                if (location.hash !== searchRoute) return;
                 Browse.query = e.target.value;
                 Browse.page = 1;
                 syncBrowseHash();
@@ -4157,6 +4163,10 @@
                 renderCompareDefault();
             });
         }
+    }
+
+    function comparisonTier(disp) {
+        return disp.tier !== 'free' ? `<span class="tag tag-sm" style="margin-left:0.3rem;background:${TCC.getTierColor(disp.tier)};color:${disp.tier === 'platinum' ? '#0a0a0a' : '#fff'};border:none">${TCC.getTierLabel(disp.tier)}</span>` : '';
     }
 
     function renderCompareProduct(product) {
@@ -4260,7 +4270,7 @@
                                 <td>
                                     <a href="#dispensary/${encodeURIComponent(dispId)}">${esc(disp.name)}</a>
                                     <small>${esc(disp.city || disp.neighborhood)}</small>
-                                    ${disp.tier !== 'free' ? `<span class="tag tag-sm" style="margin-left:0.3rem;background:${TCC.getTierColor(disp.tier)};color:${disp.tier === 'platinum' ? '#0a0a0a' : '#fff'};border:none">${TCC.getTierLabel(disp.tier)}</span>` : ''}
+                                    <span data-compare-tier="${esc(dispId)}">${comparisonTier(disp)}</span>
                                 </td>
                                 <td class="${isLowest ? 'compare-lowest' : ''}" style="font-family:var(--font-display);font-weight:600">${TCC.formatPrice(price)}</td>
                                 <td class="text-muted">${!comparable ? observed : isLowest ? '<span class="tag tag-sm tag-green">Lowest listed</span>' : '+$' + diff.toFixed(2)}</td>
@@ -5449,7 +5459,12 @@
                 // Re-render anything that displays tier badges
                 renderHome();
                 renderDispensaries();
-                renderCompare();
+                // The asynchronous response can arrive after a menu deep link
+                // has opened. Only the shop badges depend on these overrides.
+                document.querySelectorAll('#compare-content [data-compare-tier]').forEach(el => {
+                    const shop = TCC.getDispensary(el.dataset.compareTier);
+                    if (shop) el.innerHTML = comparisonTier(shop);
+                });
                 // If the visitor is currently viewing a dispensary's detail
                 // page, re-render it too so a freshly-applied tier / claimed
                 // flag shows without a manual reload.
@@ -5750,26 +5765,6 @@
     } else {
         init();
     }
-
-    // Expose for hash routing on compare
-    window.addEventListener('hashchange', () => {
-        const hash = window.location.hash.slice(1);
-        if (hash.startsWith('compare/cat/')) {
-            // Quick-category navigation from the homepage tiles
-            const cat = hash.split('/')[2];
-            Browse.category = cat || 'all';
-            Browse.page = 1;
-            renderCompare();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (hash.startsWith('compare/')) {
-            const productId = hash.split('/')[1];
-            renderCompare(productId);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else if (hash === 'compare') {
-            renderCompare();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    });
 
 })();
 
