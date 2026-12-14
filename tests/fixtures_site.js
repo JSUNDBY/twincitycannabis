@@ -52,7 +52,7 @@ try { mgKey = loadMgKey(); } catch (e) { failures.push(`extract: ${e.message}`);
 
 if (filters) {
   for (const c of FIX.site_filter) {
-    const p = { id: c.id, name: c.name, category: c.category, weight: c.weight, prices: { 'fixture-shop': c.price } };
+    const p = { id: c.id, name: c.name, category: c.category, weight: c.weight, singlePackTincture: c.singlePackTincture, prices: { 'fixture-shop': c.price } };
     for (const [where, fn] of Object.entries(filters)) {
       const kept = !!fn(p);
       if (kept !== c.keep) failures.push(`site_filter [${where}] "${c.name}" ${kept ? 'kept' : 'dropped'}, expected ${c.keep ? 'kept' : 'dropped'} (${c.incident})`);

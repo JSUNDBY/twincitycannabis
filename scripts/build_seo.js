@@ -215,7 +215,10 @@ const isRealCannabisProduct = (p) => {
   // Verified storefront sodas can cost less than the accessory cutoff.
   const labeledDrink = p.category === 'beverage' && lo >= 3 && !/^p\d/.test(p.id)
       && /\b(?:soda|seltzer|drink|beverage)\b/i.test(p.name) && parseFloat(p.thc) > 0 && /mg$/i.test(p.thc);
-  if (floor != null && lo < floor && !labeledDrink) return false;
+  // Retail packs on the store's beverage shelf use the beverage floor.
+  const labeledPack = p.category === 'tincture' && p.singlePackTincture === true
+      && /^ds\d+(?:h\d*)?$/.test(p.id) && lo >= MIN_PRICE_BY_CATEGORY.beverage;
+  if (floor != null && lo < floor && !labeledDrink && !labeledPack) return false;
   // Only re-judge Weedmaps products ('p' ids). Their categories are famously
   // wrong, which is why these heuristics exist. Every other source carries the
   // store's own shelf through normalize.py, and second-guessing it here hid 21

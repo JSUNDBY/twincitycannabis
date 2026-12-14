@@ -37,6 +37,12 @@
   ],
 
   "site_filter": [
+    {"id": "ds0042", "name": "Example Tincture 5mg THC (1 pack)", "category": "tincture", "weight": "", "price": 5.99, "singlePackTincture": true, "keep": true, "incident": "2026-12-14 Levitated retail single packs below the bottle cutoff"},
+    {"id": "ds0042", "name": "Example Tincture 5mg THC (1 pack)", "category": "tincture", "weight": "", "price": 5.99, "keep": false, "incident": "2026-12-14 unconfirmed tincture stays below the bottle cutoff"},
+    {"id": "p0042", "name": "Example Tincture 5mg THC (1 pack)", "category": "tincture", "weight": "", "price": 5.99, "singlePackTincture": true, "keep": false, "incident": "2026-12-14 only a dispensary.shop import can qualify"},
+    {"id": "ds0042", "name": "Example Tincture 5mg THC (1 pack)", "category": "tincture", "weight": "", "price": 3.99, "singlePackTincture": true, "keep": false, "incident": "2026-12-14 pack must still meet the beverage floor"},
+    {"id": "ds0042", "name": "Glass Pipe Tincture 5mg THC (1 pack)", "category": "tincture", "weight": "", "price": 5.99, "singlePackTincture": true, "keep": false, "incident": "2026-12-14 accessory check takes priority"},
+    {"id": "ds0042h2", "name": "Example Tincture 5mg THC (1 pack)", "category": "tincture", "weight": "", "price": 5.99, "singlePackTincture": true, "keep": true, "incident": "2026-12-14 a retained single pack keeps the same display rule"},
     {"id": "du0001", "name": "Turtle Taffy 3.5G Jar", "category": "flower", "weight": "3.5g", "price": 35, "keep": true, "incident": "2026-09-15 'jar' in ACCESSORY_RE hid real flower"},
     {"id": "du0002", "name": "Fight Club Case | Grade A Flower", "category": "flower", "weight": "", "price": 45, "keep": true, "incident": "2026-09-15 'case' in ACCESSORY_RE hid real flower"},
     {"id": "du0003", "name": "Cotton Candy | 3.5g", "category": "flower", "weight": "3.5g", "price": 30, "keep": true, "incident": "2026-09-15 Weedmaps-only validators hid 21 of Great Cannabis's 25 flower"},

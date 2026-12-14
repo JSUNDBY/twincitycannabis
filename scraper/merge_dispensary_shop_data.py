@@ -70,6 +70,23 @@ DATA_JS = Path(__file__).parent.parent / "js" / "data.js"
 ID_PREFIX = "ds"
 
 
+def labeled_tincture_pack(row):
+    """Recognize a retail single pack from the store's own beverage shelf.
+
+    The label may describe a serving while the potency field describes the
+    entire pack. Neither field identifies its basis, so never infer one.
+    """
+    if ((row.get("category") or "").strip().casefold() != "hemp - beverages"
+            or (row.get("type") or "").strip().casefold() != "1pk"
+            or row.get("menu_type") != "rec" or not row.get("source_id")
+            or (row.get("brand") or "").strip().casefold() in ("", "house", "unknown")):
+        return False
+    name = row["name"].strip()
+    if re.search(r"\b(?:samples?|testers?|empty|droppers?|bottles? only|accessor(?:y|ies))\b", name, re.I):
+        return False
+    return bool(re.search(r"\btincture\s+[1-9]\d*(?:\.\d+)?\s*mg\s*THC\b.*\(1 pack\)$", name, re.I))
+
+
 def main():
     if not DS_FILE.exists():
         print("No dispensary_shop_products.json found, skipping")
@@ -131,7 +148,12 @@ def main():
                 "weight": weight,
                 "image": p.get("image", ""),
                 "prices": {},
+                "tincture_pack": cat == "tincture" and labeled_tincture_pack(p),
             }
+        elif grouped[key]["tincture_pack"]:
+            # Grouping would lose the individual row's provenance. Never carry
+            # the exception over to a duplicate, another shop, or a different SKU.
+            grouped[key]["tincture_pack"] = False
         grouped[key]["prices"][p["dispensary_id"]] = p["price"]
 
     if not DATA_JS.exists():
@@ -177,6 +199,10 @@ def main():
         brand_escaped = p["brand"].replace("\\", "\\\\").replace("'", "\\'")
         image_escaped = (p.get("image") or "").replace('"', '\\"')
 
+        # Keep the store's full name, including its labeled amount. Do not
+        # repeat a second, potentially conflicting THC figure in UI badges.
+        pack_field = "singlePackTincture: true, " if p["tincture_pack"] else ""
+        thc = "" if p["tincture_pack"] else p.get("thc", "")
         entry = (
             f"{{ id: '{ID_PREFIX}{len(new_entries):04d}', "
             f"name: '{name_escaped}', "
@@ -184,7 +210,7 @@ def main():
             f"category: '{p['category']}', "
             f"strain: null, "
             f"weight: '{p['weight']}', "
-            f"thc: '{p.get('thc', '')}', "
+            f"{pack_field}thc: '{thc}', "
             f"cbd: '{p.get('cbd', '')}',\n"
             f"      image: \"{image_escaped}\",\n"
             f"      prices: {{ {prices_js} }},\n"
