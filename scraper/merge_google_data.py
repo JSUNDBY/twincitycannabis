@@ -118,7 +118,7 @@ def merge():
             def link_only(match):
                 fields = re.match(r"rating: [\d.]+, review_count: \d+, maps_url: '(?:[^'\\]|\\.)*', ", match[1])
                 prefix = fields[0] if fields else ""
-                return f"        google: {{ {prefix}reviews_url: '{_esc(review_link)}', reviews: [] }}{match[2]}"
+                return f"        google: {{ {prefix}reviews_url: '{_esc(review_link)}' }}{match[2]}"
 
             entry = re.sub(r"^        google: \{ (.*) \}(,?)$", link_only, entry, flags=re.MULTILINE)
         if not tcc_id or tcc_id not in cache:
@@ -186,13 +186,13 @@ def merge():
                 )
             reviews_js = "[" + ", ".join(review_objs) + "]"
 
-        link_js = f"reviews_url: '{_esc(review_link)}', " if review_link else ""
+        review_field = f"reviews_url: '{_esc(review_link)}'" if review_link else f"reviews: {reviews_js}"
         google_js = (
             "{ "
             f"rating: {rating or 0}, "
             f"review_count: {review_count or 0}, "
             f"maps_url: '{_esc(maps_url)}', "
-            f"{link_js}reviews: {reviews_js}"
+            f"{review_field}"
             " }"
         )
 

@@ -1686,7 +1686,7 @@ TCC.dispensaries = [
         gradient: 'linear-gradient(135deg, #166534, #22c55e)',
         initial: 'LD',
         img: "/img/dispensary-logos/levitated-dispensaries-knockout.png",
-        google: { rating: 5, review_count: 341, maps_url: 'https://maps.google.com/?cid=14958951321624369590&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA', reviews_url: 'https://search.google.com/local/reviews?placeid=ChIJ7xWN5Bkp9ocRttnHmfjemM8', reviews: [] }
+        google: { rating: 5, review_count: 341, maps_url: 'https://maps.google.com/?cid=14958951321624369590&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA', reviews_url: 'https://search.google.com/local/reviews?placeid=ChIJ7xWN5Bkp9ocRttnHmfjemM8' }
     },
     {
         id: 'rise-brooklyn-park',

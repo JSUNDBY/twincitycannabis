@@ -263,7 +263,7 @@ function mount(d) {
     return (
       '<div class="two more"><section class="card"><div class="titleRow"><h2>Listing activity</h2><span class="pill">7 days</span></div><div id="activity" aria-live="polite">' +
       activityHtml() +
-      '</div></section><section class="card stack"><h2>Google reviews</h2><p class="muted">Read feedback for the Hiawatha Avenue shop. Choose <strong>Highest rating</strong> on Google for top reviews or <strong>Newest</strong> for recent feedback.</p><div class="ctas">' +
+      '</div></section><section class="card stack"><h2>Google reviews</h2><p class="muted">On Google, choose <strong>Highest rating</strong> to see top reviews first or <strong>Newest</strong> to see recent visits.</p><div class="ctas">' +
       reviewsLink('Read Google reviews', 'btn') +
       '<a class="textlink" href="' + maps + '" target="_blank" rel="noopener noreferrer">View on Maps</a>' +
       '</div></section></div>'

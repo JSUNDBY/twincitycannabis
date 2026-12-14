@@ -65,7 +65,7 @@ class ReviewLinks(unittest.TestCase):
                     self.assertEqual(first, path.read_text())
                 self.assertEqual(first.count(REVIEW_LINKS[SHOP]), 1)
                 self.assertNotIn('canary', first)
-                self.assertIn('reviews: []', first)
+                self.assertNotIn('reviews: ', first)
                 self.assertIn('other-ok', first)
                 self.assertIn('rating: 4.8, review_count: 28' if entry else 'rating: 4.1, review_count: 2', first)
 

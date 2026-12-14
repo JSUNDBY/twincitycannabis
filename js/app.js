@@ -344,7 +344,7 @@
         if (!/^https:\/\/search\.google\.com\/local\/reviews\?placeid=[A-Za-z0-9_-]+$/.test(url || '')) return '';
         return `<div class="reviews-google-header" style="flex-wrap:wrap;gap:1rem">
             <span class="text-secondary text-sm">Choose “Highest rating” or “Newest” on Google to sort the reviews.</span>
-            <a class="btn btn-sm btn-secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Read Google reviews</a>
+            <a class="btn btn-sm btn-secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read Google reviews for ${esc(d.name)} (opens separately)">Read Google reviews</a>
         </div>`;
     }
 
