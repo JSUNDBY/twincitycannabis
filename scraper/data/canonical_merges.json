@@ -1,6 +1,6 @@
 {
- "merged_groups": 380,
- "absorbed": 806,
+ "merged_groups": 379,
+ "absorbed": 800,
  "groups": [
   {
    "key": "tasty gems|cartridge|0.5g|maui wowie",
@@ -249,40 +249,6 @@
     }
    ],
    "shops_after": 3
-  },
-  {
-   "key": "granny's|edible|50mg|dill pickle pretzels",
-   "kept": {
-    "name": "Granny's Pretzels - Dill Pickle [50pk] (50mg)",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Granny's Pretzels - Dill Pickle [50pk] (50mg)",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Granny's Dill Pickle Pretzels 1mg THC (50 pack)",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Dill Pickle Pretzels 50mg - Granny's",
-     "shops": [
-      "flame-flora"
-     ]
-    },
-    {
-     "name": "Granny's Dill Pickle Pretzels - 50mg THC",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 5
   },
   {
    "key": "emerald fire farms|flower|3.5g|melon mochi",
@@ -1040,6 +1006,12 @@
      ]
     },
     {
+     "name": "Strawberry Haze Distillate 1G",
+     "shops": [
+      "legit-cannabis"
+     ]
+    },
+    {
      "name": "Strawberry Haze 1g Distillate",
      "shops": [
       "dinky-dope-dispensary"
@@ -1052,7 +1024,7 @@
      ]
     }
    ],
-   "shops_after": 3
+   "shops_after": 4
   },
   {
    "key": "unbound|cartridge|1g|berry distillate velvet",
@@ -1468,9 +1440,15 @@
      "shops": [
       "hopkis-dispensary"
      ]
+    },
+    {
+     "name": "Minny Grown AK-47 Disposable | 1g",
+     "shops": [
+      "holy-smokes-cannabis"
+     ]
     }
    ],
-   "shops_after": 3
+   "shops_after": 4
   },
   {
    "key": "minny grown|cartridge|1g|disposable lights northern",
@@ -1520,7 +1498,7 @@
    "key": "verist fields|flower|3.5g|ice mimosa",
    "kept": {
     "name": "Verist Fields | Mimosa Ice Hybrid Flower | 3.5g",
-    "shops_before": 2
+    "shops_before": 3
    },
    "absorbed": [
     {
@@ -1556,8 +1534,7 @@
     {
      "name": "Verist Fields | Mimosa Ice Hybrid Flower | 3.5g",
      "shops": [
-      "mnloon",
-      "mnloon-1"
+      "mnloon"
      ]
     }
    ],
@@ -1690,28 +1667,6 @@
     }
    ],
    "shops_after": 3
-  },
-  {
-   "key": "unbound|flower|3.5g|grape pie",
-   "kept": {
-    "name": "Unbound Grape Pie 3.5g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Unbound Grape Pie 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Unbound | Grape Pie Hybrid Flower | 3.5g",
-     "shops": [
-      "mnloon-1"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "campfire cannabis|flower|3.5g|breath god",
@@ -1936,58 +1891,6 @@
    "shops_after": 2
   },
   {
-   "key": "verist fields|flower|3.5g|frost valley",
-   "kept": {
-    "name": "Verist Fields | Valley Frost Hybrid Flower | 3.5g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Verist Fields | Valley Frost Hybrid Flower | 3.5g",
-     "shops": [
-      "voyager-cannabis-co"
-     ]
-    },
-    {
-     "name": "Valley Frost | 3.5g |",
-     "shops": [
-      "voyager-cannabis-co"
-     ]
-    },
-    {
-     "name": "Valley Frost - 3.5g",
-     "shops": [
-      "lake-daze"
-     ]
-    },
-    {
-     "name": "Valley Frost - Flower - Verist Fields - 3.5g",
-     "shops": [
-      "verist-fields"
-     ]
-    },
-    {
-     "name": "Valley Frost | 3.5g",
-     "shops": [
-      "bloom-wellness-dispensary-st-paul"
-     ]
-    },
-    {
-     "name": "Verist Fields | Valley Frost | 3.5g",
-     "shops": [
-      "terrace-high-dispensary"
-     ]
-    },
-    {
-     "name": "Valley Frost | 3.5g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 8
-  },
-  {
    "key": "verist fields|flower|3.5g|clarity",
    "kept": {
     "name": "Clarity | 3.5G | Sativa",
@@ -2020,40 +1923,6 @@
     }
    ],
    "shops_after": 4
-  },
-  {
-   "key": "campfire cannabis|flower|3.5g|octane purple",
-   "kept": {
-    "name": "Purple Octane | 3.5g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Campfire Cannabis Purple Octane 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Campfire Cannabis Purple Octane 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Purple Octane - 3.5g",
-     "shops": [
-      "wildflower-5"
-     ]
-    },
-    {
-     "name": "PURPLE OCTANE (Pre-packed) | 3.5g",
-     "shops": [
-      "the-flower-shop-mn-llc"
-     ]
-    }
-   ],
-   "shops_after": 5
   },
   {
    "key": "tasty gems|edible|100mg|lemonade pink tourmaline",
@@ -2092,6 +1961,28 @@
     }
    ],
    "shops_after": 2
+  },
+  {
+   "key": "northpark|cartridge|1g|1 all ct express in ix mixed one pineapple",
+   "kept": {
+    "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "All In One Vape-IX | Northpark | Mixed | 1g | Pineapple Express | 1 ct",
+     "shops": [
+      "coastless"
+     ]
+    },
+    {
+     "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
+     "shops": [
+      "hempire-llc"
+     ]
+    }
+   ],
+   "shops_after": 3
   },
   {
    "key": "unbound|cartridge|1g|daddy grand purple",
@@ -2236,26 +2127,10 @@
    "shops_after": 2
   },
   {
-   "key": "unbound|cartridge|1g|1 510 ct distillate haze ix lemon mixed super",
-   "kept": {
-    "name": "Distillate 510 Vape-IX | Unbound | Mixed | 1g | Super Lemon Haze | 1 ct",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Distillate 510 Vape-IX | Unbound | Mixed | 1g | Super Lemon Haze | 1 ct",
-     "shops": [
-      "bloomn"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "minny grown|flower|3.5g|scotch soda",
    "kept": {
     "name": "Scotch & Soda",
-    "shops_before": 7
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -2277,7 +2152,23 @@
      ]
     }
    ],
-   "shops_after": 10
+   "shops_after": 9
+  },
+  {
+   "key": "unbound|cartridge|1g|1 510 ct distillate haze ix lemon mixed super",
+   "kept": {
+    "name": "Distillate 510 Vape-IX | Unbound | Mixed | 1g | Super Lemon Haze | 1 ct",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Distillate 510 Vape-IX | Unbound | Mixed | 1g | Super Lemon Haze | 1 ct",
+     "shops": [
+      "bloomn"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "redwood county weed management|pre-roll|1g|gastro pop",
@@ -2418,15 +2309,9 @@
      "shops": [
       "holy-smokes-cannabis"
      ]
-    },
-    {
-     "name": "Minny Grown | Tamarindo Flower Hybrid | 3.5g",
-     "shops": [
-      "mnloon-1"
-     ]
     }
    ],
-   "shops_after": 17
+   "shops_after": 16
   },
   {
    "key": "minny grown|flower|3.5g|purple starfruit",
@@ -2803,7 +2688,6 @@
       "minnesota-medical-solutions",
       "minnesota-medical-solutions-bloomington",
       "minnesota-medical-solutions-moorhead",
-      "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -2862,7 +2746,7 @@
    "key": "rythm|flower|3.5g|brownie scout",
    "kept": {
     "name": "Brownie Scout",
-    "shops_before": 15
+    "shops_before": 14
    },
    "absorbed": [
     {
@@ -2910,7 +2794,7 @@
      ]
     }
    ],
-   "shops_after": 20
+   "shops_after": 19
   },
   {
    "key": "good green|flower|3.5g|evercrisp",
@@ -3023,8 +2907,8 @@
   {
    "key": "good green|flower|3.5g|chem cookies n",
    "kept": {
-    "name": "Chem n' Cookies",
-    "shops_before": 5
+    "name": "Chem n' Cookies | 3.5g",
+    "shops_before": 4
    },
    "absorbed": [
     {
@@ -3034,11 +2918,11 @@
      ]
     },
     {
-     "name": "Chem n' Cookies | 3.5g",
+     "name": "Chem n' Cookies",
      "shops": [
+      "leafline-labs-eagan",
       "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
-      "rise-baxter",
+      "rise-mankato",
       "rise-willmar"
      ]
     }
@@ -3076,7 +2960,6 @@
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "leafline-labs-st-paul",
-      "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -3116,7 +2999,6 @@
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "leafline-labs-st-paul",
-      "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -3141,7 +3023,7 @@
    "key": "good green|flower|3.5g|delight jack",
    "kept": {
     "name": "Jack's Delight | 3.5g",
-    "shops_before": 7
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -3350,6 +3232,34 @@
    "shops_after": 3
   },
   {
+   "key": "&shine|cartridge|1g|express pineapple",
+   "kept": {
+    "name": "Pineapple Express | 1g",
+    "shops_before": 7
+   },
+   "absorbed": [
+    {
+     "name": "Pineapple Express | Cartridge | 1g | &Shine |",
+     "shops": [
+      "black-bear-weed-dispensary-winona"
+     ]
+    },
+    {
+     "name": "Pineapple Express 1g Cartridge",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    },
+    {
+     "name": "&Shine | Pineapple Express Vape Cart | 1g",
+     "shops": [
+      "terrace-high-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 10
+  },
+  {
    "key": "unbound|cartridge|1g|distillate zelato",
    "kept": {
     "name": "Zelato | Distillate Cartridge | 1g | Unbound |",
@@ -3378,32 +3288,20 @@
    "shops_after": 4
   },
   {
-   "key": "&shine|cartridge|1g|express pineapple",
+   "key": "avio|pre-roll|1g|infused taffy turtle",
    "kept": {
-    "name": "Pineapple Express | 1g",
-    "shops_before": 7
+    "name": "Turtle Taffy 1g Infused Pre-roll",
+    "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Pineapple Express | Cartridge | 1g | &Shine |",
+     "name": "Turtle Taffy | Infused | 1g | Avio |",
      "shops": [
       "black-bear-weed-dispensary-winona"
      ]
-    },
-    {
-     "name": "Pineapple Express 1g Cartridge",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    },
-    {
-     "name": "&Shine | Pineapple Express Vape Cart | 1g",
-     "shops": [
-      "terrace-high-dispensary"
-     ]
     }
    ],
-   "shops_after": 10
+   "shops_after": 2
   },
   {
    "key": "unbound|cartridge|1g|distillate maui wowie",
@@ -3440,22 +3338,6 @@
    "shops_after": 5
   },
   {
-   "key": "avio|pre-roll|1g|infused taffy turtle",
-   "kept": {
-    "name": "Turtle Taffy 1g Infused Pre-roll",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Turtle Taffy | Infused | 1g | Avio |",
-     "shops": [
-      "black-bear-weed-dispensary-winona"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "good green|flower|3.5g|beaver cookies",
    "kept": {
     "name": "Beaver Cookies | 3.5g",
@@ -3479,7 +3361,6 @@
      "shops": [
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
-      "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -3493,40 +3374,6 @@
     }
    ],
    "shops_after": 11
-  },
-  {
-   "key": "good green|flower|7g|gelato lavender",
-   "kept": {
-    "name": "Lavender Gelato | 7g",
-    "shops_before": 6
-   },
-   "absorbed": [
-    {
-     "name": "Lavender Gelato | Prepacked | 7g | Good Green |",
-     "shops": [
-      "black-bear-weed-dispensary-winona"
-     ]
-    },
-    {
-     "name": "Lavender Gelato | 7g",
-     "shops": [
-      "bloom-wellness-dispensary-st-paul"
-     ]
-    },
-    {
-     "name": "Good Green | Lavender Gelato | 7g",
-     "shops": [
-      "terrace-high-dispensary"
-     ]
-    },
-    {
-     "name": "Lavender Gelato | 7g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 10
   },
   {
    "key": "&shine|cartridge|0.5g|kush og",
@@ -3585,20 +3432,38 @@
    "shops_after": 3
   },
   {
-   "key": "northpark|cartridge|1g|1 all ct express in ix mixed one pineapple",
+   "key": "good green|flower|7g|gelato lavender",
    "kept": {
-    "name": "All In One Vape-IX | Northpark | Mixed | 1g | Pineapple Express | 1 ct",
-    "shops_before": 1
+    "name": "Lavender Gelato | 7g",
+    "shops_before": 6
    },
    "absorbed": [
     {
-     "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
+     "name": "Lavender Gelato | Prepacked | 7g | Good Green |",
      "shops": [
-      "hempire-llc"
+      "black-bear-weed-dispensary-winona"
+     ]
+    },
+    {
+     "name": "Lavender Gelato | 7g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
+     ]
+    },
+    {
+     "name": "Good Green | Lavender Gelato | 7g",
+     "shops": [
+      "terrace-high-dispensary"
+     ]
+    },
+    {
+     "name": "Lavender Gelato | 7g",
+     "shops": [
+      "sweet-leaves"
      ]
     }
    ],
-   "shops_after": 2
+   "shops_after": 10
   },
   {
    "key": "campfire cannabis|pre-roll|1g|ll octane purple",
@@ -3660,7 +3525,7 @@
    "key": "(inc)ensored|edible|100mg|apple pucker sour",
    "kept": {
     "name": "Sour Apple Pucker [10pk] (100mg)",
-    "shops_before": 11
+    "shops_before": 10
    },
    "absorbed": [
     {
@@ -3676,13 +3541,41 @@
      ]
     }
    ],
-   "shops_after": 13
+   "shops_after": 12
+  },
+  {
+   "key": "campfire cannabis|flower|3.5g|octane purple",
+   "kept": {
+    "name": "Purple Octane | 3.5g",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Campfire Cannabis Purple Octane 3.5g",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Purple Octane - 3.5g",
+     "shops": [
+      "wildflower-5"
+     ]
+    },
+    {
+     "name": "PURPLE OCTANE (Pre-packed) | 3.5g",
+     "shops": [
+      "the-flower-shop-mn-llc"
+     ]
+    }
+   ],
+   "shops_after": 5
   },
   {
    "key": "good green|flower|7g|delight jack",
    "kept": {
     "name": "Jack's Delight | 7g",
-    "shops_before": 7
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -3696,7 +3589,6 @@
      "shops": [
       "leafline-labs-st-cloud",
       "minnesota-medical-solutions-moorhead",
-      "rise-baxter",
       "rise-willmar"
      ]
     },
@@ -3728,7 +3620,7 @@
      ]
     }
    ],
-   "shops_after": 11
+   "shops_after": 10
   },
   {
    "key": "unbound|flower|3.5g|fanta hawaiian",
@@ -3829,13 +3721,28 @@
      "name": "Animal Scout | 14g",
      "shops": [
       "leafline-labs-st-cloud",
-      "rise-baxter",
       "rise-mankato",
       "rise-willmar"
      ]
     }
    ],
    "shops_after": 10
+  },
+  {
+   "key": "&shine|cartridge|1g|distillate express pineapple",
+   "kept": {
+    "name": "&Shine Pineapple Express 1g Distillate Vape Cartridge",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Pineapple Express Distillate Cart - 1g",
+     "shops": [
+      "lake-daze"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "campfire cannabis|flower|3.5g|runtz",
@@ -3870,22 +3777,6 @@
     }
    ],
    "shops_after": 5
-  },
-  {
-   "key": "&shine|cartridge|1g|distillate express pineapple",
-   "kept": {
-    "name": "&Shine Pineapple Express 1g Distillate Vape Cartridge",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Pineapple Express Distillate Cart - 1g",
-     "shops": [
-      "lake-daze"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "good green|flower|7g|chem cookies n",
@@ -3956,7 +3847,7 @@
    "key": "rythm|flower|3.5g|durban z",
    "kept": {
     "name": "Durban Z",
-    "shops_before": 10
+    "shops_before": 9
    },
    "absorbed": [
     {
@@ -4019,7 +3910,6 @@
      "name": "Gogurtz",
      "shops": [
       "leafline-labs-st-cloud",
-      "rise-baxter",
       "rise-mankato",
       "rise-willmar"
      ]
@@ -4050,12 +3940,6 @@
      "name": "Rythm Velvet Glove 3.5g",
      "shops": [
       "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "VELVET GLOVE",
-     "shops": [
-      "rise-baxter"
      ]
     },
     {
@@ -4098,7 +3982,6 @@
       "minnesota-medical-solutions-bloomington",
       "minnesota-medical-solutions-moorhead",
       "minnesota-medical-solutions-rochester",
-      "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -4137,75 +4020,6 @@
     }
    ],
    "shops_after": 21
-  },
-  {
-   "key": "rythm|flower|7g|animal scout",
-   "kept": {
-    "name": "Animal Scout",
-    "shops_before": 16
-   },
-   "absorbed": [
-    {
-     "name": "Rythm Animal Scout Popcorn 7g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Animal Scout | Flower | 7g",
-     "shops": [
-      "green-rose"
-     ]
-    },
-    {
-     "name": "Animal Scout",
-     "shops": [
-      "green-goods-blaine",
-      "minnesota-medical-solutions-bloomington"
-     ]
-    },
-    {
-     "name": "Animal Scout Popcorn 7g",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    },
-    {
-     "name": "Animal Scout | 7g",
-     "shops": [
-      "bloom-wellness-dispensary-st-paul"
-     ]
-    }
-   ],
-   "shops_after": 20
-  },
-  {
-   "key": "granny's|edible|50mg|cheddar pretzels",
-   "kept": {
-    "name": "Granny's Pretzels - Cheddar [50pk] (50mg)",
-    "shops_before": 4
-   },
-   "absorbed": [
-    {
-     "name": "Granny's Cheddar Pretzels 1mg THC (50 pack)",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Cheddar Pretzels 50mg - Granny's",
-     "shops": [
-      "flame-flora"
-     ]
-    },
-    {
-     "name": "Granny's Cheddar Pretzels - 50mg THC",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 7
   },
   {
    "key": "unbound|flower|3.5g|fuel papaya",
@@ -4249,10 +4063,107 @@
    "shops_after": 14
   },
   {
+   "key": "rythm|flower|7g|animal scout",
+   "kept": {
+    "name": "Animal Scout",
+    "shops_before": 16
+   },
+   "absorbed": [
+    {
+     "name": "Rythm Animal Scout Popcorn 7g",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Animal Scout | Flower | 7g",
+     "shops": [
+      "green-rose"
+     ]
+    },
+    {
+     "name": "Animal Scout",
+     "shops": [
+      "green-goods-blaine",
+      "minnesota-medical-solutions-bloomington"
+     ]
+    },
+    {
+     "name": "Animal Scout Popcorn 7g",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    },
+    {
+     "name": "Animal Scout | 7g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
+     ]
+    }
+   ],
+   "shops_after": 20
+  },
+  {
+   "key": "granny's|edible|50mg|dill pickle pretzels",
+   "kept": {
+    "name": "Granny's Pretzels - Dill Pickle [50pk] (50mg)",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Granny's Dill Pickle Pretzels 1mg THC (50 pack)",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Dill Pickle Pretzels 50mg - Granny's",
+     "shops": [
+      "flame-flora"
+     ]
+    },
+    {
+     "name": "Granny's Dill Pickle Pretzels - 50mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 5
+  },
+  {
+   "key": "granny's|edible|50mg|cheddar pretzels",
+   "kept": {
+    "name": "Granny's Pretzels - Cheddar [50pk] (50mg)",
+    "shops_before": 4
+   },
+   "absorbed": [
+    {
+     "name": "Granny's Cheddar Pretzels 1mg THC (50 pack)",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Cheddar Pretzels 50mg - Granny's",
+     "shops": [
+      "flame-flora"
+     ]
+    },
+    {
+     "name": "Granny's Cheddar Pretzels - 50mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 7
+  },
+  {
    "key": "rythm|flower|3.5g|animal face",
    "kept": {
     "name": "Animal Face",
-    "shops_before": 15
+    "shops_before": 14
    },
    "absorbed": [
     {
@@ -4326,7 +4237,6 @@
      "shops": [
       "leafline-labs-st-cloud",
       "leafline-labs-st-paul",
-      "rise-baxter",
       "rise-mankato",
       "rise-willmar"
      ]
@@ -4480,6 +4390,52 @@
      "name": "Platinum Jesus - Flower - Verist Fields - 3.5g",
      "shops": [
       "verist-fields"
+     ]
+    }
+   ],
+   "shops_after": 7
+  },
+  {
+   "key": "verist fields|flower|3.5g|frost valley",
+   "kept": {
+    "name": "Valley Frost | 3.5g |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Valley Frost - 3.5g",
+     "shops": [
+      "lake-daze"
+     ]
+    },
+    {
+     "name": "Valley Frost - Flower - Verist Fields - 3.5g",
+     "shops": [
+      "verist-fields"
+     ]
+    },
+    {
+     "name": "Valley Frost | 3.5g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
+     ]
+    },
+    {
+     "name": "Verist Fields | Valley Frost | 3.5g",
+     "shops": [
+      "terrace-high-dispensary"
+     ]
+    },
+    {
+     "name": "Valley Frost | 3.5g",
+     "shops": [
+      "sweet-leaves"
+     ]
+    },
+    {
+     "name": "Verist Fields | Valley Frost Hybrid Flower | 3.5g",
+     "shops": [
+      "mnloon"
      ]
     }
    ],
@@ -5389,7 +5345,7 @@
    "key": "rythm|flower|7g|brownie scout",
    "kept": {
     "name": "Brownie Scout",
-    "shops_before": 7
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -5437,7 +5393,6 @@
       "green-goods-woodbury",
       "leafline-labs-st-cloud",
       "minnesota-medical-solutions",
-      "rise-baxter",
       "rise-willmar"
      ]
     },
@@ -5472,12 +5427,11 @@
     {
      "name": "Unbound | Illemonati Hybrid Flower | 3.5g",
      "shops": [
-      "mnloon",
-      "mnloon-1"
+      "mnloon"
      ]
     }
    ],
-   "shops_after": 11
+   "shops_after": 10
   },
   {
    "key": "unbound|flower|3.5g|rosanna",
@@ -5705,13 +5659,19 @@
    },
    "absorbed": [
     {
+     "name": "CBD Sparkling Water CHILL 20mg - BLNCD",
+     "shops": [
+      "flame-flora"
+     ]
+    },
+    {
      "name": "BLNCD - Sparkling Water CHILL - 20mg CBD - 12oz",
      "shops": [
       "off-the-path-cannabis-dispensary"
      ]
     }
    ],
-   "shops_after": 2
+   "shops_after": 3
   },
   {
    "key": "blncd|beverage|10mg|margarita mocktail watermelon",
@@ -5968,7 +5928,6 @@
       "minnesota-medical-solutions-bloomington",
       "minnesota-medical-solutions-moorhead",
       "minnesota-medical-solutions-rochester",
-      "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -6066,18 +6025,18 @@
   {
    "key": "minny grown|flower|3.5g|cosmic crunch",
    "kept": {
-    "name": "Minny Grown | Cosmic Crunch Flower Hybrid | 3.5g",
-    "shops_before": 2
+    "name": "Minny Grown Flower- Cosmic Crunch 3.5g",
+    "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Minny Grown Flower- Cosmic Crunch 3.5g",
+     "name": "Minny Grown | Cosmic Crunch Flower Hybrid | 3.5g",
      "shops": [
-      "northern-crown-cannabis"
+      "mnloon"
      ]
     }
    ],
-   "shops_after": 3
+   "shops_after": 2
   },
   {
    "key": "native care|flower|3.5g|cherry gelato lemon",
@@ -6098,24 +6057,24 @@
   {
    "key": "purple prince|flower|3.5g|blueprint forbidden",
    "kept": {
-    "name": "Purple Prince | Forbidden Blueprint Hybrid Flower | 3.5g",
-    "shops_before": 2
+    "name": "Purple Prince Flower- Forbidden Blueprint 3.5g",
+    "shops_before": 1
    },
    "absorbed": [
-    {
-     "name": "Purple Prince Flower- Forbidden Blueprint 3.5g",
-     "shops": [
-      "northern-crown-cannabis"
-     ]
-    },
     {
      "name": "FORBIDDEN BLUEPRINT (Bulk) | 3.5g",
      "shops": [
       "the-flower-shop-mn-llc"
      ]
+    },
+    {
+     "name": "Purple Prince | Forbidden Blueprint Hybrid Flower | 3.5g",
+     "shops": [
+      "mnloon"
+     ]
     }
    ],
-   "shops_after": 4
+   "shops_after": 3
   },
   {
    "key": "campfire cannabis|pre-roll|1g|octane purple",
@@ -6150,28 +6109,6 @@
      "name": "FL\u00d6R Garlic Jam Preroll | 1g",
      "shops": [
       "holy-smokes-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 3
-  },
-  {
-   "key": "campfire cannabis|pre-roll|1g|soap",
-   "kept": {
-    "name": "1G Preroll Campfire Cannabis Soap",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Soap 1g Pre-roll",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    },
-    {
-     "name": "Soap Preroll 1g - Campfire Cannabis",
-     "shops": [
-      "flame-flora"
      ]
     }
    ],
@@ -6373,7 +6310,7 @@
    "key": "minny grown|cartridge|1g|lights northern",
    "kept": {
     "name": "Northern Lights",
-    "shops_before": 12
+    "shops_before": 11
    },
    "absorbed": [
     {
@@ -6429,7 +6366,7 @@
    "key": "rythm|flower|14g|brownie scout",
    "kept": {
     "name": "Brownie Scout | 14g",
-    "shops_before": 7
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -6448,18 +6385,19 @@
      ]
     }
    ],
-   "shops_after": 12
+   "shops_after": 11
   },
   {
    "key": "rythm|flower|3.5g|gogurtz",
    "kept": {
     "name": "Gogurtz",
-    "shops_before": 15
+    "shops_before": 14
    },
    "absorbed": [
     {
      "name": "Gogurtz",
      "shops": [
+      "green-goods-blaine",
       "green-goods-burnsville",
       "green-goods-duluth",
       "green-goods-woodbury",
@@ -6469,8 +6407,7 @@
       "minnesota-medical-solutions",
       "minnesota-medical-solutions-bloomington",
       "minnesota-medical-solutions-moorhead",
-      "rise-baxter",
-      "rise-brooklyn-park",
+      "minnesota-medical-solutions-rochester",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -6511,7 +6448,6 @@
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "leafline-labs-st-paul",
-      "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -6598,10 +6534,29 @@
    "shops_after": 7
   },
   {
+   "key": "&shine|beverage|100mg|fruit punch",
+   "kept": {
+    "name": "Fruit Punch [10pk] (100mg)",
+    "shops_before": 10
+   },
+   "absorbed": [
+    {
+     "name": "Fruit Punch [10pk] (100mg)",
+     "shops": [
+      "leafline-labs-eagan",
+      "leafline-labs-st-paul",
+      "rise-baxter",
+      "rise-willmar"
+     ]
+    }
+   ],
+   "shops_after": 11
+  },
+  {
    "key": "&shine|edible|100mg|tropical",
    "kept": {
     "name": "Tropical [10pk] (100mg)",
-    "shops_before": 9
+    "shops_before": 8
    },
    "absorbed": [
     {
@@ -6618,6 +6573,26 @@
     }
    ],
    "shops_after": 10
+  },
+  {
+   "key": "(inc)ensored|edible|100mg|acting express fast pineapple",
+   "kept": {
+    "name": "Fast-Acting Pineapple Express [10pk] (100mg)",
+    "shops_before": 14
+   },
+   "absorbed": [
+    {
+     "name": "Fast-Acting Pineapple Express [10pk] (100mg)",
+     "shops": [
+      "green-goods-blaine",
+      "green-goods-duluth",
+      "rise-baxter",
+      "rise-mankato",
+      "rise-willmar"
+     ]
+    }
+   ],
+   "shops_after": 15
   },
   {
    "key": "rythm|flower|28g|animal scout",
@@ -6641,7 +6616,6 @@
      "name": "Animal Scout | 28g",
      "shops": [
       "leafline-labs-st-cloud",
-      "rise-baxter",
       "rise-mankato",
       "rise-willmar"
      ]
@@ -6671,7 +6645,6 @@
       "minnesota-medical-solutions",
       "minnesota-medical-solutions-moorhead",
       "minnesota-medical-solutions-rochester",
-      "rise-baxter",
       "rise-new-hope"
      ]
     },
@@ -6707,7 +6680,7 @@
    "key": "rythm|flower|3.5g|1 runtz",
    "kept": {
     "name": "Runtz S1",
-    "shops_before": 15
+    "shops_before": 14
    },
    "absorbed": [
     {
@@ -6738,22 +6711,6 @@
     }
    ],
    "shops_after": 18
-  },
-  {
-   "key": "rythm|flower|28g|velcroz",
-   "kept": {
-    "name": "Velcroz",
-    "shops_before": 7
-   },
-   "absorbed": [
-    {
-     "name": "Velcroz | 28g",
-     "shops": [
-      "rise-baxter"
-     ]
-    }
-   ],
-   "shops_after": 8
   },
   {
    "key": "simple|flower|28g|ai sherbert",
@@ -6792,18 +6749,18 @@
   {
    "key": "simple|flower|28g|dream durban",
    "kept": {
-    "name": "Durban Dream",
-    "shops_before": 1
+    "name": "Durban Dream | 28g",
+    "shops_before": 2
    },
    "absorbed": [
     {
-     "name": "Durban Dream | 28g",
+     "name": "Durban Dream",
      "shops": [
-      "minnesota-medical-solutions-moorhead"
+      "minnesota-medical-solutions"
      ]
     }
    ],
-   "shops_after": 2
+   "shops_after": 3
   },
   {
    "key": "simple|flower|14g|cream fried ice",
@@ -7066,7 +7023,7 @@
    "key": "vireo|concentrate|2g|oil rso",
    "kept": {
     "name": "RSO Oil - Sativa [2g]",
-    "shops_before": 13
+    "shops_before": 12
    },
    "absorbed": [
     {
@@ -7095,13 +7052,12 @@
       "minnesota-medical-solutions",
       "minnesota-medical-solutions-moorhead",
       "minnesota-medical-solutions-rochester",
-      "rise-baxter",
       "rise-mankato",
       "rise-willmar"
      ]
     }
    ],
-   "shops_after": 15
+   "shops_after": 14
   },
   {
    "key": "minny grown|cartridge|1g|47 ak",
@@ -7163,7 +7119,7 @@
    "key": "simple|flower|14g|ai sherbert",
    "kept": {
     "name": "A\u00e7ai Sherbert",
-    "shops_before": 6
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -7175,19 +7131,19 @@
      ]
     }
    ],
-   "shops_after": 9
+   "shops_after": 8
   },
   {
    "key": "simple|flower|14g|dream durban",
    "kept": {
-    "name": "Durban Dream",
+    "name": "Durban Dream | 14g",
     "shops_before": 2
    },
    "absorbed": [
     {
-     "name": "Durban Dream | 14g",
+     "name": "Durban Dream",
      "shops": [
-      "minnesota-medical-solutions-moorhead"
+      "minnesota-medical-solutions-rochester"
      ]
     }
    ],
@@ -7213,7 +7169,7 @@
    "key": "simple|flower|14g|cough minnesota",
    "kept": {
     "name": "Minnesota Cough",
-    "shops_before": 4
+    "shops_before": 3
    },
    "absorbed": [
     {
@@ -7223,7 +7179,7 @@
      ]
     }
    ],
-   "shops_after": 5
+   "shops_after": 4
   },
   {
    "key": "simple|flower|28g|4 citrus rotten",
@@ -7343,12 +7299,6 @@
     {
      "name": "OMG | 3.5g",
      "shops": [
-      "rise-baxter"
-     ]
-    },
-    {
-     "name": "OMG | 3.5g",
-     "shops": [
       "my-dealer-bayport"
      ]
     }
@@ -7421,6 +7371,7 @@
      "shops": [
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
+      "leafline-labs-st-paul",
       "minnesota-medical-solutions-moorhead",
       "rise-baxter",
       "rise-mankato",
@@ -7436,7 +7387,6 @@
     {
      "name": "OMG | 7g",
      "shops": [
-      "rise-baxter",
       "rise-willmar"
      ]
     },
@@ -7638,7 +7588,6 @@
      "name": "Bubba Fett",
      "shops": [
       "leafline-labs-st-cloud",
-      "rise-baxter",
       "rise-willmar"
      ]
     },
@@ -7679,7 +7628,6 @@
      "shops": [
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
-      "rise-baxter",
       "rise-willmar"
      ]
     },
@@ -7710,7 +7658,6 @@
      "name": "Animal Face",
      "shops": [
       "leafline-labs-st-paul",
-      "rise-baxter",
       "rise-mankato",
       "rise-new-hope",
       "rise-willmar"
@@ -7735,7 +7682,6 @@
     {
      "name": "Apex Orange | 14g",
      "shops": [
-      "rise-baxter",
       "rise-willmar"
      ]
     },
@@ -7768,12 +7714,6 @@
    },
    "absorbed": [
     {
-     "name": "Apex Orange",
-     "shops": [
-      "rise-baxter"
-     ]
-    },
-    {
      "name": "Apex Orange | 3.5g",
      "shops": [
       "bloom-wellness-dispensary-st-paul"
@@ -7795,7 +7735,6 @@
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "leafline-labs-st-paul",
-      "rise-baxter",
       "rise-mankato",
       "rise-willmar"
      ]
@@ -7850,7 +7789,7 @@
      "name": "Graham Cracker",
      "shops": [
       "leafline-labs-st-cloud",
-      "rise-baxter",
+      "rise-mankato",
       "rise-willmar"
      ]
     }
@@ -7876,7 +7815,6 @@
      "name": "Graham Cracker",
      "shops": [
       "leafline-labs-st-cloud",
-      "rise-baxter",
       "rise-willmar"
      ]
     }
@@ -7894,7 +7832,6 @@
      "name": "Granny Candy",
      "shops": [
       "leafline-labs-st-cloud",
-      "rise-baxter",
       "rise-mankato",
       "rise-willmar"
      ]
@@ -8044,12 +7981,11 @@
     {
      "name": "Velvet Glove | 3.5g",
      "shops": [
-      "leafline-labs-st-cloud",
-      "rise-baxter"
+      "leafline-labs-st-cloud"
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 6
   },
   {
    "key": "rythm|flower|28g|apex orange",
@@ -8061,18 +7997,17 @@
     {
      "name": "Apex Orange | 28g",
      "shops": [
-      "rise-baxter",
       "rise-willmar"
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 6
   },
   {
    "key": "rythm|flower|14g|candy granny",
    "kept": {
     "name": "Granny Candy",
-    "shops_before": 7
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -8088,23 +8023,7 @@
      ]
     }
    ],
-   "shops_after": 9
-  },
-  {
-   "key": "rythm|flower|14g|velcroz",
-   "kept": {
-    "name": "Velcroz",
-    "shops_before": 6
-   },
-   "absorbed": [
-    {
-     "name": "Velcroz | 14g",
-     "shops": [
-      "rise-baxter"
-     ]
-    }
-   ],
-   "shops_after": 7
+   "shops_after": 8
   },
   {
    "key": "good green|flower|14g|delight jack",
@@ -8156,12 +8075,11 @@
     {
      "name": "Matchbox Farms | Terpi Hut Chunky Hybrid Flower | 3.5g",
      "shops": [
-      "mnloon",
-      "mnloon-1"
+      "mnloon"
      ]
     }
    ],
-   "shops_after": 5
+   "shops_after": 4
   },
   {
    "key": "oma|cartridge|1g|bacio distillate gelato",
@@ -8222,6 +8140,22 @@
      "name": "Purple Starfruit | 3.5g Flower",
      "shops": [
       "dinky-dope-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "campfire cannabis|pre-roll|1g|soap",
+   "kept": {
+    "name": "Soap 1g Pre-roll",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Soap Preroll 1g - Campfire Cannabis",
+     "shops": [
+      "flame-flora"
      ]
     }
    ],
@@ -8458,38 +8392,6 @@
    "shops_after": 2
   },
   {
-   "key": "grasslandz|edible|100mg|pineapple sour",
-   "kept": {
-    "name": "Sour Pineapple Gummies 100mg - Grasslandz",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Grasslandz Sour Pineapple Gummies - 100mg THC",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "grasslandz|edible|100mg|raspberry",
-   "kept": {
-    "name": "Raspberry Gummies 100mg - Grasslandz",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Grasslandz Raspberry Gummies - 100mg THC",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "grasslandz|pre-roll|2g|2 ember infused pk tropical",
    "kept": {
     "name": "Tropical Ember 1g Infused Pre-Rolls - 2pk (Hybrid) by Grasslandz",
@@ -8498,22 +8400,6 @@
    "absorbed": [
     {
      "name": "Grasslandz Infused Preroll - Tropical Ember - 2pk (Hybrid) | 2g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "grasslandz|cartridge|1g|banana kush",
-   "kept": {
-    "name": "Banana Kush Cart - Grasslandz",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Grasslandz CART - Banana Kush (Indica) | 1g",
      "shops": [
       "island-pezi"
      ]
@@ -8538,6 +8424,22 @@
    "shops_after": 2
   },
   {
+   "key": "grasslandz|edible|100mg|pineapple sour",
+   "kept": {
+    "name": "Sour Pineapple Gummies 100mg - Grasslandz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Grasslandz Sour Pineapple Gummies - 100mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "nebula|cartridge|1g|disposable jelly strawberry",
    "kept": {
     "name": "Strawberry Jelly Disposable 1g - Nebula",
@@ -8546,6 +8448,38 @@
    "absorbed": [
     {
      "name": "Nebula Disposable Vape - Strawberry Jelly (Indica) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "grasslandz|cartridge|1g|banana kush",
+   "kept": {
+    "name": "Banana Kush Cart - Grasslandz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Grasslandz CART - Banana Kush (Indica) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "grasslandz|edible|100mg|raspberry",
+   "kept": {
+    "name": "Raspberry Gummies 100mg - Grasslandz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Grasslandz Raspberry Gummies - 100mg THC",
      "shops": [
       "island-pezi"
      ]
