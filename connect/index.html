@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#062c29">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://dashboard.twincitycannabis.com; base-uri 'none'; form-action 'self'">
+  <title>Connect your menu | Twin City Cannabis</title>
+  <link rel="icon" href="/img/twin-city-cannabis-logo-64.png">
+  <link rel="stylesheet" href="connect.css?v=f99806ca">
+  <script defer src="connect.js?v=11592421"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/twin-city-cannabis-logo-96.png" alt="" width="38" height="38">Twin City<span>Cannabis</span></a>
+      <a class="help" id="help" href="/#for-dispensaries-claim">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        Email Josh
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="kicker">For Minnesota dispensaries</p>
+      <h1>Connect your menu<span>.</span></h1>
+      <p class="intro-text">Keep prices current on Twin City Cannabis using the menu you already manage.</p>
+      <div class="art" aria-hidden="true"></div>
+    </section>
+    <section class="panel" aria-label="Menu connection">
+      <p id="loading" role="status">Finding your shop…</p>
+      <noscript>Turn on JavaScript or reply to Josh with your shop name, location and public menu link.</noscript>
+      <form id="picker" action="/connect/" method="get" hidden>
+        <h2>Find your shop</h2>
+        <p id="picker-note">Choose the location whose menu you manage.</p>
+        <label for="shop">Dispensary</label>
+        <select name="shop" id="shop" required><option value="">Choose a location</option></select>
+        <button class="primary" id="choose" disabled>Continue</button>
+        <p class="hint">Can’t find your shop? Reply to Josh with its name, street address and public menu link.</p>
+      </form>
+      <div id="location" hidden>
+        <div class="shop-top">
+          <span class="kicker">Your location</span>
+          <a href="/connect/" class="switch">Change shop</a>
+        </div>
+        <h2 id="shop-name"></h2>
+        <p id="address"></p>
+      </div>
+      <form id="request" hidden method="post" action="/connect/" autocomplete="on">
+        <fieldset id="fields">
+          <legend class="sr">Menu details</legend>
+          <div id="identity" class="field" hidden>
+            <label for="trading-name">What name should we display?</label>
+            <p class="hint">The listing says Chaska Creek Cannabis and the menu says Rogue Gardener. Please confirm the name for this address.</p>
+            <input id="trading-name" maxlength="120" autocomplete="organization" disabled>
+          </div>
+          <div class="modes" role="group" aria-label="How would you like to share your menu?">
+            <button type="button" id="current" aria-pressed="true">Use this menu</button>
+            <button type="button" id="new-link" aria-pressed="false">New link</button>
+            <button type="button" id="upload" aria-pressed="false">CSV file</button>
+            <button type="button" id="provider" aria-pressed="false">Sync help</button>
+          </div>
+          <div id="current-panel" class="choice">
+            <a id="source" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+              <span id="source-text"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+            </a>
+            <p class="hint" id="source-hint">Check that this is the public menu for this location.</p>
+          </div>
+          <div id="new-link-panel" class="choice" hidden>
+            <label for="url">Public pickup menu link</label>
+            <input type="url" id="url" maxlength="600" placeholder="https://yourshop.com/menu" inputmode="url" autocomplete="off" spellcheck="false" disabled>
+            <p class="hint">Paste the page customers see. Leave out logins and private links.</p>
+          </div>
+          <div id="upload-panel" class="choice" hidden>
+            <label for="csv">Menu CSV file</label>
+            <input id="csv" type="file" accept=".csv,text/csv" disabled>
+            <p class="hint">Up to 1 MB. Include product, size and regular price. Leave out customer and order data. <a href="/menu-template.csv" download>Download template</a></p>
+          </div>
+          <div id="provider-panel" class="choice" hidden>
+            <label for="provider-name">Who runs your online menu?</label>
+            <input id="provider-name" maxlength="100" placeholder="Your provider or “not sure”" disabled>
+            <p class="hint">Josh will follow up about automatic updates or an export. No passwords, API keys or account access needed.</p>
+          </div>
+          <div class="pair">
+            <label>Your name<input id="name" autocomplete="name" maxlength="100" required></label>
+            <label>Work email<input id="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required></label>
+          </div>
+          <details id="extras"><summary>Specials or notes <span>(optional)</span></summary>
+            <label for="notes" class="sr">Specials or notes</label>
+            <textarea id="notes" rows="3" maxlength="600" placeholder="Weekly specials, dates, exclusions or tax details"></textarea>
+            <p class="hint">We’ll check details with you before listing a special. Please leave out private information.</p>
+          </details>
+          <label class="confirm"><input id="consent" type="checkbox" required><span id="permission"></span></label>
+          <button type="submit" class="primary" id="submit">Confirm menu</button>
+        </fieldset>
+        <p id="error" role="alert" hidden></p>
+        <p class="fine" id="review">We review your request before updating prices. You can ask us to stop at any time.</p>
+      </form>
+      <div id="receipt" tabindex="-1" role="status" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.4 3.5L17 9"/></svg>
+        <h2>Thanks, we got it.</h2>
+        <p id="next"></p>
+        <a id="listing">View your listing</a>
+      </div>
+      <footer><a id="dashboard" hidden>Shop dashboard</a><a href="/privacy/">Privacy</a></footer>
+    </section>
+  </main>
+</body>
+</html>
