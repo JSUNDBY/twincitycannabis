@@ -157,7 +157,7 @@ nav {
   height: 100%;
   gap: 23px;
 }
-nav button {
+nav :is(button, .review-nav) {
   height: 100%;
   position: relative;
   gap: 8px;
@@ -166,7 +166,7 @@ nav button {
   color: #b9cec5;
   white-space: nowrap;
 }
-nav button:hover,
+nav :is(button, .review-nav):hover,
 nav button[aria-current] {
   color: white;
 }
@@ -876,7 +876,7 @@ summary + * {
     height: 49px;
     margin-top: 6px;
   }
-  nav button {
+  nav :is(button, .review-nav) {
     font-size: 14px;
     gap: 6px;
   }
@@ -1025,7 +1025,7 @@ summary + * {
   nav {
     gap: 5px;
   }
-  nav button {
+  nav :is(button, .review-nav) {
     font-size: 13px;
   }
   .card {
@@ -1362,4 +1362,18 @@ h1 {
   #gate {
     display: none;
   }
+}
+
+.review-nav {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+@media (min-width: 721px) and (max-width: 940px), (max-width: 480px) {
+  nav { gap: 6px; }
+  nav button svg { display: none; }
+}
+@media (max-width: 360px) {
+  nav :is(button, .review-nav) { font-size: 12px; gap: 3px; }
+  .review-nav svg { width: 12px; }
 }

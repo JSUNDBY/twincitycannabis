@@ -1032,7 +1032,10 @@ ${items.map(p => {
 </table>`;
   }).join('\n');
 
-  const reviewsHtml = reviews.length ? `
+  const reviewsHtml = d.google?.reviews_url ? `
+<h2>Google reviews</h2>
+<p><a href="${esc(d.google.reviews_url)}" rel="nofollow noopener noreferrer" target="_blank">Read reviews for ${esc(d.name)} on Google</a></p>
+` : reviews.length ? `
 <h2>What customers say on Google</h2>
 ${reviews.slice(0, 5).map(r => `
 <div class="review">

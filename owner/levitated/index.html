@@ -11,8 +11,14 @@
     <title>Levitated Dispensaries • Minneapolis market report</title>
     <link rel="icon" href="/assets/brands/levitated-mark.svg" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="stylesheet" href="report.css?v=1" />
-    <script src="report.js?v=1" defer></script>
+    <!-- Opt in before the first render, just as the owner dashboard does. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    <link rel="stylesheet" href="report.css?v=6e45b721" />
+    <script src="report.js?v=b41cda21" defer></script>
   </head>
   <body>
     <header>

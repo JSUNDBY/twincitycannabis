@@ -19,6 +19,11 @@ import re
 import sys
 from pathlib import Path
 
+if __package__:
+    from .review_links import REVIEW_LINKS
+else:
+    from review_links import REVIEW_LINKS
+
 DATA_JS = Path(__file__).parent.parent / "js" / "data.js"
 PLACES_CACHE = Path(__file__).parent / "data" / "google_places.json"
 WEBSITE_OVERRIDES = PLACES_CACHE.with_name("website_overrides.json")
@@ -106,6 +111,16 @@ def merge():
 
     for entry in entries:
         tcc_id = get_id(entry)
+        review_link = REVIEW_LINKS.get(tcc_id)
+        if review_link and not cache.get(tcc_id, {}).get("details"):
+            # Even a missing refresh must not leave yesterday's review text in the catalog.
+            # Keep the generated aggregate fields if present; drop unknown review formats.
+            def link_only(match):
+                fields = re.match(r"rating: [\d.]+, review_count: \d+, maps_url: '(?:[^'\\]|\\.)*', ", match[1])
+                prefix = fields[0] if fields else ""
+                return f"        google: {{ {prefix}reviews_url: '{_esc(review_link)}', reviews: [] }}{match[2]}"
+
+            entry = re.sub(r"^        google: \{ (.*) \}(,?)$", link_only, entry, flags=re.MULTILINE)
         if not tcc_id or tcc_id not in cache:
             new_entries.append(entry)
             skipped += 1
@@ -128,7 +143,7 @@ def merge():
         rating = details.get("rating", 0)
         review_count = details.get("review_count", 0)
         maps_url = details.get("google_maps_uri", "")
-        reviews = details.get("reviews", [])
+        reviews = [] if review_link else details.get("reviews", [])
         hours_text = format_hours(details.get("hours", {}))
 
         # Replace website (only if Google has one). String patterns are quote-aware:
@@ -171,12 +186,13 @@ def merge():
                 )
             reviews_js = "[" + ", ".join(review_objs) + "]"
 
+        link_js = f"reviews_url: '{_esc(review_link)}', " if review_link else ""
         google_js = (
             "{ "
             f"rating: {rating or 0}, "
             f"review_count: {review_count or 0}, "
             f"maps_url: '{_esc(maps_url)}', "
-            f"reviews: {reviews_js}"
+            f"{link_js}reviews: {reviews_js}"
             " }"
         )
 
@@ -205,7 +221,10 @@ def merge():
             )
 
         # Inject google field — insert before the closing brace of the entry
-        if 'google:' not in entry:
+        if review_link and 'google:' in entry:
+            entry = re.sub(r"^        google: .*?(,?)$", lambda m: "        google: " + google_js + m[1],
+                           entry, count=1, flags=re.MULTILINE)
+        elif 'google:' not in entry:
             # Find the last field and append google after it
             # Strategy: replace the closing "    }" with google field then close
             entry = re.sub(
@@ -228,7 +247,7 @@ def merge():
     # Now also generate TCC.reviews from Google data — replaces seeded fakes
     review_lines = []
     for tcc_id, entry in cache.items():
-        if entry.get("suppressed"):
+        if tcc_id in REVIEW_LINKS or entry.get("suppressed"):
             continue
         details = entry.get("details") or {}
         for r in details.get("reviews", []):

@@ -19,6 +19,11 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+if __package__:
+    from .review_links import REVIEW_LINKS, omit_linked_reviews
+else:
+    from review_links import REVIEW_LINKS, omit_linked_reviews
+
 API_KEY = os.environ.get("GOOGLE_PLACES_API_KEY", "")
 DATA_DIR = Path(__file__).parent / "data"
 PLACES_CACHE = DATA_DIR / "google_places.json"
@@ -86,7 +91,7 @@ def find_place_id(name, address=""):
     return result["places"][0]
 
 
-def fetch_place_details(place_id):
+def fetch_place_details(place_id, *, include_reviews=True):
     """Fetch full details for a Place ID: website, rating, count, reviews, hours."""
     fields = [
         "id",
@@ -96,11 +101,12 @@ def fetch_place_details(place_id):
         "nationalPhoneNumber",
         "rating",
         "userRatingCount",
-        "reviews",
         "regularOpeningHours",
         "currentOpeningHours",
         "googleMapsUri",
     ]
+    if include_reviews:
+        fields.append("reviews")
     headers = {
         "X-Goog-Api-Key": API_KEY,
         "X-Goog-FieldMask": ",".join(fields),
@@ -115,6 +121,8 @@ def load_cache():
 
 
 def save_cache(cache):
+    # Also clear older copies on discovery, partial and failed refreshes.
+    omit_linked_reviews(cache)
     PLACES_CACHE.write_text(json.dumps(cache, indent=2))
 
 
@@ -206,7 +214,7 @@ def fetch_all_details(force=False):
             continue
 
         print(f"  {tcc_id:<45}", end=" ", flush=True)
-        details = fetch_place_details(place_id)
+        details = fetch_place_details(place_id, include_reviews=tcc_id not in REVIEW_LINKS)
         if not details:
             print("FAILED")
             failed += 1
@@ -228,7 +236,7 @@ def fetch_all_details(force=False):
                     "text": (r.get("text", {}) or {}).get("text", "")[:500],
                     "relative_time": r.get("relativePublishTimeDescription", ""),
                 }
-                for r in (details.get("reviews", []) or [])[:5]
+                for r in (details.get("reviews", []) or [])[:5] if tcc_id not in REVIEW_LINKS
             ],
             "fetched_at": time.strftime("%Y-%m-%d"),
         }

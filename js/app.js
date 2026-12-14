@@ -339,6 +339,15 @@
         return `https://www.google.com/maps/search/?api=1&query=${query}`;
     }
 
+    function linkedReviews(d) {
+        const url = d.google?.reviews_url;
+        if (!/^https:\/\/search\.google\.com\/local\/reviews\?placeid=[A-Za-z0-9_-]+$/.test(url || '')) return '';
+        return `<div class="reviews-google-header" style="flex-wrap:wrap;gap:1rem">
+            <span class="text-secondary text-sm">Choose “Highest rating” or “Newest” on Google to sort the reviews.</span>
+            <a class="btn btn-sm btn-secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Read Google reviews</a>
+        </div>`;
+    }
+
     function isOfficialWebsite(d) {
         if (!d) return false;
         return !!(d.website && !d.website.includes('weedmaps.com'));
@@ -2304,7 +2313,7 @@
         document.getElementById('detail-review-count').textContent =
             totalCount ? `(${totalCount.toLocaleString()})` : '';
 
-        document.getElementById('detail-reviews').innerHTML = reviews.length ? `
+        document.getElementById('detail-reviews').innerHTML = linkedReviews(d) || (reviews.length ? `
             <div class="reviews-google-header">
                 <div class="google-rating-badge">
                     <span class="stars">${'&#9733;'.repeat(Math.floor(d.google?.rating || 0))}${'&#9734;'.repeat(5 - Math.floor(d.google?.rating || 0))}</span>
@@ -2323,7 +2332,7 @@
                     <div class="review-text">${esc(r.text)}</div>
                 </div>
             `).join('')}
-        ` : '<div class="empty-state"><div class="empty-state-desc">No reviews yet</div></div>';
+        ` : '<div class="empty-state"><div class="empty-state-desc">No reviews yet</div></div>');
 
         // Deals
         activeDealsShop=id;
@@ -3266,7 +3275,7 @@
         const reviews = gReviews.length ? gReviews : TCC.getReviewsForDispensary(d.id);
         const gCount = (d.google && d.google.review_count) || d.review_count || 0;
         document.getElementById('dash-review-count').textContent = gCount ? `${gCount.toLocaleString()} on Google${d.google && d.google.rating ? ` · ${d.google.rating}★` : ''}` : '';
-        document.getElementById('dash-reviews').innerHTML = reviews.length ? reviews.map(r => `
+        document.getElementById('dash-reviews').innerHTML = linkedReviews(d) || (reviews.length ? reviews.map(r => `
             <div class="review-item">
                 <div class="review-header">
                     <span class="review-author">${esc(r.author)}</span>
@@ -3275,7 +3284,7 @@
                 <div class="review-stars">${'&#9733;'.repeat(r.rating)}${'&#9734;'.repeat(5 - r.rating)}</div>
                 <div class="review-text">${esc(r.text)}</div>
             </div>
-        `).join('') : '<p class="text-secondary text-sm">No Google reviews on file for this listing yet. They appear here after the next Google refresh.</p>';
+        `).join('') : '<p class="text-secondary text-sm">No Google reviews on file for this listing yet. They appear here after the next Google refresh.</p>');
 
         // Competitor Intel (real data, blurred for demo)
         const compContainer = document.getElementById('dash-competitors');

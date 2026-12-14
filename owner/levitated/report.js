@@ -3,6 +3,7 @@ const $ = (id) => document.getElementById(id);
 const api = 'https://dashboard.twincitycannabis.com';
 const shop = 'levitated-cannabis';
 const dashboard = '/#dashboard/' + shop;
+const reviewURL = 'https://search.google.com/local/reviews?placeid=ChIJ7xWN5Bkp9ocRttnHmfjemM8';
 const maps = 'https://maps.google.com/?cid=14958951321624369590';
 const key = 'tcc-owner-token';
 function session() {
@@ -101,8 +102,6 @@ function mount(d) {
   const checked = when(d.source.observedAt);
   const lastGood = Date.parse(d.source.observedAt);
   const fresh = () => d.source.state === 'fresh' && Date.now() - lastGood < 11 * 3600000;
-  const reviewsLink =
-    '<a class="btn light" href="' + maps + '" target="_blank" rel="noopener noreferrer">Open Google Maps</a>';
   $('dated').textContent = new Date(lastGood).toLocaleDateString('en-US', {
     timeZone: 'America/Chicago',
     month: 'short',
@@ -137,6 +136,32 @@ function mount(d) {
     '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
     icons[key] +
     '"/></svg>';
+  const reviewsLink = (label, css) =>
+    '<a class="' + css + '" data-review-link href="' + reviewURL +
+    '" target="_blank" rel="noopener noreferrer" aria-label="' + label + ' (opens Google separately)">' +
+    label + icon('out', 15) + '</a>';
+  $('nav').insertAdjacentHTML('beforeend', reviewsLink('Reviews', 'review-nav'));
+  // Keep the report visible on desktop. The ordinary anchor still works with popup
+  // blockers, modifier keys, small screens and browsers without a separate window.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-review-link]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || !matchMedia('(min-width: 1100px) and (pointer: fine)').matches) return;
+    const width = Math.min(610, Math.floor(innerWidth * 0.45));
+    const height = Math.min(850, Math.max(420, innerHeight - 50));
+    const left = Math.round(screenX + outerWidth - width - 16);
+    const top = Math.round(screenY + 24);
+    let reader;
+    try {
+      reader = window.open('about:blank', '_blank', `popup,width=${width},height=${height},left=${left},top=${top}`);
+      if (!reader || reader.closed) return;
+      reader.opener = null;
+      reader.location.replace(reviewURL);
+      event.preventDefault();
+    } catch {
+      reader?.close();
+    }
+  });
   document
     .querySelectorAll('[data-i]')
     .forEach((el) => (el.outerHTML = icon(el.dataset.i, el.dataset.i === 'lock' ? 13 : 17)));
@@ -238,8 +263,9 @@ function mount(d) {
     return (
       '<div class="two more"><section class="card"><div class="titleRow"><h2>Listing activity</h2><span class="pill">7 days</span></div><div id="activity" aria-live="polite">' +
       activityHtml() +
-      '</div></section><section class="card stack"><h2>Google reviews</h2><p class="muted">Open Levitated on Google Maps and select Reviews. Sign in with your business account to reply.</p><div class="ctas">' +
-      reviewsLink +
+      '</div></section><section class="card stack"><h2>Google reviews</h2><p class="muted">Read feedback for the Hiawatha Avenue shop. Choose <strong>Highest rating</strong> on Google for top reviews or <strong>Newest</strong> for recent feedback.</p><div class="ctas">' +
+      reviewsLink('Read Google reviews', 'btn') +
+      '<a class="textlink" href="' + maps + '" target="_blank" rel="noopener noreferrer">View on Maps</a>' +
       '</div></section></div>'
     );
   }
