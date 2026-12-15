@@ -39,6 +39,23 @@ class NoticeTests(unittest.TestCase):
         self.run_git.assert_called_once_with(["git", "add", "--", "brands/old/index.html"],
                                              cwd=self.root, check=True)
 
+    def test_connect_survives_cleanup_alongside_stale_product(self):
+        connect = self.root / "connect"
+        connect.mkdir()
+        for filename in ("index.html", "connect.js", "connect.css"):
+            (connect / filename).write_text("keep")
+        stale = self.root / "products/gone"
+        stale.mkdir(parents=True)
+        (stale / "index.html").write_text("obsolete")
+        # Simulate untracked files so the pruner actually removes the orphan.
+        self.run_git.return_value.returncode = 1
+        with patch("sys.argv", ["prune_orphans.py", "--apply"]):
+            prune.main()
+        self.assertFalse(stale.exists())
+        self.assertTrue(connect.is_dir(), "cleanup deleted the Connect page")
+        self.assertEqual(sorted(p.name for p in connect.iterdir()),
+                         ["connect.css", "connect.js", "index.html"])
+
     def test_stale_prices_and_symlinks_get_no_exception(self):
         self.old.write_text("Old product prices")
         self.assertNotIn("brands/old", prune.retired_pages())

@@ -379,6 +379,15 @@ fi
 #      aborts without deleting anything if the sitemap looks broken.
 python3 scripts/prune_orphans.py --apply
 
+# Invitations point to a hand-built page that is deliberately outside the sitemap.
+# Stop before publishing if cleanup breaks any of its required files.
+for asset in connect/index.html connect/connect.js connect/connect.css; do
+    if [ ! -s "$asset" ]; then
+        echo "Publish stopped. Missing or empty owner invitation file $asset" >&2
+        exit 1
+    fi
+done
+
 # 9. Git commit and push. The sitemap is the manifest: stage every page the
 #    build just declared in it, so no generated surface (compare/, cheapest-
 #    {category}-{city}, strain-city, calculators, market-insights, ...) is

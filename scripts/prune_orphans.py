@@ -46,6 +46,7 @@ IGNORE_TOP = {
 # lists in the sitemap. They would otherwise look like orphans and get deleted.
 # Add any future hand-built page (game, landing page, easter egg) here.
 KEEP_PAGES = {
+    "connect",           # noindex owner invitations also need their adjacent JS and CSS
     "owner/levitated",  # owner sign-in shell, intentionally absent from the sitemap
     "munchie-madness",   # interactive "Munchie Madness" game
     "cloud-nine",        # hand-built landing page, linked from the homepage

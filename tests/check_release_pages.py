@@ -18,9 +18,15 @@ asset_versions = {name: sha256((ROOT / name).read_bytes()).hexdigest()[:8]
                   for name in ("css/styles.css", "consent.js")}
 errors = []
 structured = 0
-handwritten = {'/cloud-nine/', '/munchie-madness/', '/owner/levitated/'}
+handwritten = {'/cloud-nine/', '/munchie-madness/', '/owner/levitated/', '/connect/'}
 assert '/owner/levitated/' not in paths
 assert 'noindex,nofollow' in (ROOT / 'owner/levitated/index.html').read_text()
+assert '/connect/' not in paths
+connect = (ROOT / 'connect/index.html').read_text()
+assert 'noindex,nofollow' in connect
+for asset in ('connect.css', 'connect.js'):
+    data = (ROOT / 'connect' / asset).read_bytes()
+    assert data and f'"{asset}?v={sha256(data).hexdigest()[:8]}"' in connect, f'Invalid Connect asset {asset}'
 for route in sorted(paths | retired | handwritten):
     page = ROOT / route.strip('/') / 'index.html'
     if not page.is_file():
