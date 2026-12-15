@@ -1,6 +1,6 @@
 {
- "merged_groups": 375,
- "absorbed": 788,
+ "merged_groups": 376,
+ "absorbed": 791,
  "groups": [
   {
    "key": "tasty gems|cartridge|0.5g|maui wowie",
@@ -495,6 +495,28 @@
      "name": "AK-47 | AIO | 1g",
      "shops": [
       "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "carpe diem|tincture|1000mg|gel muscle on relief",
+   "kept": {
+    "name": "Relief Muscle & Joint CBD Gel Roll-On 1000 mg",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Relief Muscle & Joint CBD Gel Roll-On 1000 mg",
+     "shops": [
+      "fort-road-cannabis-llc"
+     ]
+    },
+    {
+     "name": "Relief Muscle & Joint CBD Gel Roll-On 1000mg - Carpe Diem",
+     "shops": [
+      "flame-flora"
      ]
     }
    ],
@@ -2930,13 +2952,12 @@
      "name": "Chem n' Cookies | 3.5g",
      "shops": [
       "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
       "rise-baxter",
       "rise-willmar"
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 6
   },
   {
    "key": "rythm|flower|7g|1 runtz",
@@ -2997,6 +3018,7 @@
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "rise-baxter",
+      "rise-new-hope",
       "rise-willmar"
      ]
     },
@@ -3585,8 +3607,7 @@
     {
      "name": "Jack's Delight",
      "shops": [
-      "leafline-labs-st-paul",
-      "rise-new-hope"
+      "leafline-labs-st-paul"
      ]
     },
     {
@@ -3595,6 +3616,7 @@
       "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "rise-mankato",
+      "rise-new-hope",
       "rise-willmar"
      ]
     },
@@ -3808,8 +3830,8 @@
   {
    "key": "good green|flower|7g|chem cookies n",
    "kept": {
-    "name": "Chem n' Cookies | 7g",
-    "shops_before": 4
+    "name": "Chem n' Cookies",
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -3819,12 +3841,11 @@
      ]
     },
     {
-     "name": "Chem n' Cookies",
+     "name": "Chem n' Cookies | 7g",
      "shops": [
-      "leafline-labs-eagan",
-      "rise-brooklyn-park",
-      "rise-mankato",
-      "rise-new-hope"
+      "leafline-labs-st-cloud",
+      "rise-baxter",
+      "rise-willmar"
      ]
     },
     {
@@ -3910,7 +3931,6 @@
      "shops": [
       "leafline-labs-st-cloud",
       "rise-baxter",
-      "rise-mankato",
       "rise-willmar"
      ]
     },
@@ -4073,7 +4093,7 @@
    "key": "rythm|flower|7g|animal scout",
    "kept": {
     "name": "Animal Scout",
-    "shops_before": 15
+    "shops_before": 16
    },
    "absorbed": [
     {
@@ -4107,7 +4127,7 @@
      ]
     }
    ],
-   "shops_after": 19
+   "shops_after": 20
   },
   {
    "key": "granny's|edible|50mg|dill pickle pretzels",
@@ -5339,7 +5359,8 @@
       "leafline-labs-eagan",
       "leafline-labs-st-paul",
       "minnesota-medical-solutions-rochester",
-      "rise-baxter"
+      "rise-baxter",
+      "rise-new-hope"
      ]
     },
     {
@@ -6079,6 +6100,28 @@
    "shops_after": 3
   },
   {
+   "key": "campfire cannabis|pre-roll|1g|soap",
+   "kept": {
+    "name": "1G Preroll Campfire Cannabis Soap",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Soap 1g Pre-roll",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    },
+    {
+     "name": "Soap Preroll 1g - Campfire Cannabis",
+     "shops": [
+      "flame-flora"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
    "key": "gigli|beverage|10mg|blood margarita orange",
    "kept": {
     "name": "Blood Orange Margarita | 10mg THC",
@@ -6223,6 +6266,22 @@
    "shops_after": 2
   },
   {
+   "key": "carpe diem|tincture|500mg|butter peanut pet tincture",
+   "kept": {
+    "name": "PET | Peanut Butter Tincture | 500MG CBD",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Peanut Butter Pet Tincture 500mg CBD - Carpe Diem",
+     "shops": [
+      "flame-flora"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "legacy cannabis|flower|3.5g|blue limeade",
    "kept": {
     "name": "Blue Limeade (H)",
@@ -6230,7 +6289,7 @@
    },
    "absorbed": [
     {
-     "name": "Legacy Cannabis | Blue Limeade | Flower Pre-Packed | 3.5g",
+     "name": "Legacy Cannabis | Blue Limeade | Flower | Pre-Packed | 3.5g",
      "shops": [
       "hopkis-dispensary"
      ]
@@ -6323,7 +6382,8 @@
       "green-goods-blaine",
       "green-goods-duluth",
       "minnesota-medical-solutions",
-      "minnesota-medical-solutions-bloomington"
+      "minnesota-medical-solutions-bloomington",
+      "rise-new-hope"
      ]
     },
     {
@@ -6739,13 +6799,12 @@
     {
      "name": "Garlic Budder",
      "shops": [
-      "green-goods-blaine",
       "green-goods-burnsville",
       "green-goods-woodbury"
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 7
   },
   {
    "key": "simple|flower|14g|pave",
@@ -6773,12 +6832,11 @@
     {
      "name": "Rain Drops",
      "shops": [
-      "green-goods-blaine",
       "minnesota-medical-solutions-rochester"
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 7
   },
   {
    "key": "simple|flower|14g|4 citrus rotten",
@@ -6998,13 +7056,12 @@
      "name": "A\u00e7ai Sherbert",
      "shops": [
       "green-goods-duluth",
-      "leafline-labs-st-cloud",
       "rise-baxter",
       "rise-willmar"
      ]
     }
    ],
-   "shops_after": 9
+   "shops_after": 8
   },
   {
    "key": "simple|flower|28g|blue dream",
@@ -7042,7 +7099,7 @@
    "key": "simple|flower|14g|gmo punch",
    "kept": {
     "name": "GMO Punch",
-    "shops_before": 4
+    "shops_before": 3
    },
    "absorbed": [
     {
@@ -7053,7 +7110,7 @@
      ]
     }
    ],
-   "shops_after": 6
+   "shops_after": 5
   },
   {
    "key": "simple|flower|14g|cough minnesota",
@@ -7113,12 +7170,11 @@
     {
      "name": "Wedding Cake Kush Mints",
      "shops": [
-      "green-goods-blaine",
-      "green-goods-duluth"
+      "green-goods-blaine"
      ]
     }
    ],
-   "shops_after": 4
+   "shops_after": 3
   },
   {
    "key": "vireo|flower|7g|blizzard sonic super",
@@ -7254,7 +7310,6 @@
     {
      "name": "OMG",
      "shops": [
-      "leafline-labs-eagan",
       "leafline-labs-st-cloud",
       "minnesota-medical-solutions-moorhead",
       "rise-baxter",
@@ -7665,7 +7720,6 @@
      "shops": [
       "leafline-labs-st-cloud",
       "rise-baxter",
-      "rise-mankato",
       "rise-willmar"
      ]
     }
@@ -7926,7 +7980,7 @@
    "key": "good green|flower|14g|delight jack",
    "kept": {
     "name": "Jack's Delight | 14g",
-    "shops_before": 5
+    "shops_before": 6
    },
    "absorbed": [
     {
@@ -7960,7 +8014,7 @@
      ]
     }
    ],
-   "shops_after": 9
+   "shops_after": 10
   },
   {
    "key": "good green|flower|28g|omg",
@@ -7972,11 +8026,12 @@
     {
      "name": "OMG | 28g",
      "shops": [
-      "leafline-labs-eagan"
+      "rise-baxter",
+      "rise-willmar"
      ]
     }
    ],
-   "shops_after": 3
+   "shops_after": 4
   },
   {
    "key": "matchbox farms|flower|3.5g|chunky hut terpi",
@@ -8054,22 +8109,6 @@
      "name": "Purple Starfruit | 3.5g Flower",
      "shops": [
       "dinky-dope-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "campfire cannabis|pre-roll|1g|soap",
-   "kept": {
-    "name": "Soap 1g Pre-roll",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Soap Preroll 1g - Campfire Cannabis",
-     "shops": [
-      "flame-flora"
      ]
     }
    ],
@@ -8258,22 +8297,6 @@
    "shops_after": 2
   },
   {
-   "key": "nebula|cartridge|1g|disposable galaxy guava",
-   "kept": {
-    "name": "Guava Galaxy Disposable 1g - Nebula",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Nebula Disposable Vape - Guava Galaxy (Hybrid) | 1g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "granny's|edible|50mg|honey mustard pretzels",
    "kept": {
     "name": "Honey Mustard Pretzels 50mg - Granny's",
@@ -8282,6 +8305,38 @@
    "absorbed": [
     {
      "name": "Granny's Honey Mustard Pretzels - 50mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "nebula|cartridge|1g|disposable pop rocket",
+   "kept": {
+    "name": "Rocket Pop Disposable by Nebula",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Nebula Disposable Vape - Rocket Pop (Indica) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "nebula|cartridge|1g|disposable jelly strawberry",
+   "kept": {
+    "name": "Strawberry Jelly Disposable 1g - Nebula",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Nebula Disposable Vape - Strawberry Jelly (Indica) | 1g",
      "shops": [
       "island-pezi"
      ]
@@ -8322,6 +8377,22 @@
    "shops_after": 2
   },
   {
+   "key": "grasslandz|edible|100mg|raspberry",
+   "kept": {
+    "name": "Raspberry Gummies 100mg - Grasslandz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Grasslandz Raspberry Gummies - 100mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "grasslandz|cartridge|1g|banana kush",
    "kept": {
     "name": "Banana Kush Cart - Grasslandz",
@@ -8346,54 +8417,6 @@
    "absorbed": [
     {
      "name": "Grasslandz Infused Preroll - Tropical Ember - 2pk (Hybrid) | 2g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "nebula|cartridge|1g|disposable pop rocket",
-   "kept": {
-    "name": "Rocket Pop Disposable by Nebula",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Nebula Disposable Vape - Rocket Pop (Indica) | 1g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "grasslandz|edible|100mg|raspberry",
-   "kept": {
-    "name": "Raspberry Gummies 100mg - Grasslandz",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Grasslandz Raspberry Gummies - 100mg THC",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "nebula|cartridge|1g|disposable jelly strawberry",
-   "kept": {
-    "name": "Strawberry Jelly Disposable 1g - Nebula",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Nebula Disposable Vape - Strawberry Jelly (Indica) | 1g",
      "shops": [
       "island-pezi"
      ]
