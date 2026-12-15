@@ -2194,7 +2194,7 @@ TCC.dispensaries = [
     },
     {
         id: 'chaska-creek-cannabis',
-        name: 'Chaska Creek Cannabis',
+        name: 'Rogue Gardener',
         tagline: 'Licensed cannabis dispensary in Chaska',
         address: '722 N Chestnut Street, Chaska, MN 55318',
         neighborhood: 'Chaska',
@@ -2212,7 +2212,7 @@ TCC.dispensaries = [
         verified: true,
         features: ["Microbusiness", "Newly licensed"],
         gradient: 'linear-gradient(135deg, #0f766e, #5eead4)',
-        initial: 'CC',
+        initial: 'RG',
         img: null,
         google: { rating: 4.9, review_count: 12, maps_url: 'https://maps.google.com/?cid=10562749113067330888&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA', reviews: [{author: 'Kier Kenealy', rating: 5, text: 'Really cute place :) reliable flower and nice customer service. I like the gnome theme 😋 got several discounts for things (first time shopper, Sunday special, out of towner discount, etc) and there\'s a loyalty program. Worth the drive 👌', time: '5 months ago'}, {author: 'Shannon', rating: 5, text: 'Customer service here is fantastic and the product has always been great! They often have deals and a customer loyalty program that adds up pretty quickly', time: 'a month ago'}, {author: 'Samantha Stauffer', rating: 5, text: 'Super cute store, really helpful and knowledgeable staff. And the products are fresher than what you can get at the big 🍃  stores these days!', time: 'a month ago'}, {author: 'Liza Brenton', rating: 5, text: 'Literally will never go anywhere else these people are THE BEST. Love them. Absolutely the best dispensary in the area/state. 10 stars if i could!!', time: '3 months ago'}, {author: 'didyouknow Beansmakeutoot', rating: 4, text: 'Good selection, friendly staff & a nice interior! The bud ain\'t bad at all. My only issue is the joints I bought had no pictures of what they looked like outside the container online when I made the purchase & all 10 of my mini joints are rolled pretty loose 😅 so loose one fell apart in container and spilled all over. Despite only being around 16%, these tiny joints do give a nice high, just a lit', time: 'a month ago'}] }
     },

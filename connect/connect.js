@@ -78,9 +78,6 @@
     $('help').href = 'mailto:hello@twincitycannabis.com?subject=' + encodeURIComponent('Menu for ' + shop.name + ' in ' + address.addressLocality);
     $('dashboard').href = '/#dashboard/' + slug;
     $('listing').href = path;
-    $('identity').hidden = slug !== 'chaska-creek-cannabis';
-    $('trading-name').disabled = $('identity').hidden;
-    $('trading-name').required = !$('identity').hidden;
 
     source = publicLink(doc.querySelector('.tcc-store-menu__action')?.getAttribute('href'));
     // A marketplace URL is not a store feed. Ask for an alternative or a provider introduction.
@@ -135,7 +132,7 @@
 
   form.addEventListener('input', event => {
     event.target.setCustomValidity?.('');
-    if (['url', 'csv', 'trading-name', 'provider-name'].includes(event.target.id)) $('consent').checked = false;
+    if (['url', 'csv', 'provider-name'].includes(event.target.id)) $('consent').checked = false;
   });
 
   function invalid(input, hint) {
@@ -161,7 +158,6 @@
     const notes = [
       'Connect your menu • ' + $('submit').textContent + ' • review before publishing',
       $('address').textContent,
-      !$('identity').hidden && 'Requested store name: ' + $('trading-name').value.trim(),
       mode === 'provider' && 'Menu provider: ' + $('provider-name').value.trim(),
       ['current', 'new-link'].includes(mode) && 'Public menu URL: ' + url,
       $('permission').textContent,

@@ -157,6 +157,8 @@ async function check(page, worker) {
   const edited = 'https://menu.example.invalid/chaska';
   await go(chaska);
   await visible('#request');
+  assert.equal(await read('#shop-name'), 'Rogue Gardener');
+  assert.equal(await page.$('#trading-name'), null);
   assert.equal(await page.$eval('#email', el => el.value), '');
   assert.equal(await checked(), false);
   await fillContact();
@@ -166,24 +168,14 @@ async function check(page, worker) {
   await visible('#url');
   await page.type('#url', 'https://login:password@example.invalid/');
   await page.click('#consent');
-  await page.type('#trading-name', 'Test');
-  await page.click('#consent');
   await page.click('#submit');
   assert.equal(await page.$eval('#url', el => el.validity.customError), true);
   assert.equal(posts.length, 2);
-  await page.$eval('#trading-name', el => { el.value = ''; });
   await page.$eval('#url', el => { el.value = ''; });
   await page.type('#url', edited);
   await page.click('#consent');
-  assert.equal(await page.$eval('#trading-name', el => el.validity.valueMissing), true);
-  await page.click('#submit');
-  await page.waitForNetworkIdle({ idleTime: 100 });
-  assert.equal(posts.length, 2);
-  await page.type('#trading-name', 'Sample trading name');
-  assert.equal(await checked(), false);
-  await page.click('#consent');
   await submit();
-  const lead = verifyLead(chaska, true, edited, 'Sample trading name');
+  const lead = verifyLead(chaska, true, edited);
   assert.ok(!lead.message.includes(menus.get(existing).url));
 
   await go(uploadShop);
