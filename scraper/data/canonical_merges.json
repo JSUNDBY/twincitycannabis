@@ -1,6 +1,6 @@
 {
- "merged_groups": 398,
- "absorbed": 819,
+ "merged_groups": 399,
+ "absorbed": 820,
  "groups": [
   {
    "key": "tasty gems|cartridge|0.5g|maui wowie",
@@ -491,6 +491,28 @@
      "name": "AK-47 | AIO | 1g",
      "shops": [
       "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "carpe diem|tincture|1000mg|gel muscle on relief",
+   "kept": {
+    "name": "Relief Muscle & Joint CBD Gel Roll-On 1000 mg",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Relief Muscle & Joint CBD Gel Roll-On 1000 mg",
+     "shops": [
+      "fort-road-cannabis-llc"
+     ]
+    },
+    {
+     "name": "Relief Muscle & Joint CBD Gel Roll-On 1000mg - Carpe Diem",
+     "shops": [
+      "flame-flora"
      ]
     }
    ],
@@ -1950,28 +1972,6 @@
    "shops_after": 2
   },
   {
-   "key": "campfire cannabis|flower|7g|mac stomper",
-   "kept": {
-    "name": "Campfire Cannabis MAC Stomper 7g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Campfire Cannabis MAC Stomper 7g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "MAC Stomper | 7g",
-     "shops": [
-      "dinky-dope-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "northpark|cartridge|1g|1 all ct express in ix mixed one pineapple",
    "kept": {
     "name": "All In One Vape-IX | Northpark | Mixed Pineapple Express | 1 ct | 1g",
@@ -2730,22 +2730,6 @@
    "shops_after": 8
   },
   {
-   "key": "campfire cannabis|pre-roll|1g|1 ct mac stomper",
-   "kept": {
-    "name": "Mac Stomper | 1g Pre Roll | 1 ct",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Campfire Cannabis MAC Stomper Preroll 1g 1 ct",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "minny grown|cartridge|1g|47 ak",
    "kept": {
     "name": "AK-47",
@@ -2779,6 +2763,22 @@
     }
    ],
    "shops_after": 12
+  },
+  {
+   "key": "campfire cannabis|pre-roll|1g|1 ct mac stomper",
+   "kept": {
+    "name": "Mac Stomper | 1g Pre Roll | 1 ct",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Campfire Cannabis MAC Stomper Preroll 1g 1 ct",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "avio supply co.|pre-roll|1g|infused rainbow run",
@@ -2925,22 +2925,6 @@
    "shops_after": 2
   },
   {
-   "key": "moonlight|flower|3.5g|energy fresh lemon vibey",
-   "kept": {
-    "name": "Vibey Energy 1/8 - Lemon Fresh",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Lemon Fresh | 3.5G | Sativa Vibey Energy",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "good green|flower|3.5g|evercrisp",
    "kept": {
     "name": "Evercrisp",
@@ -2998,6 +2982,22 @@
     }
    ],
    "shops_after": 19
+  },
+  {
+   "key": "moonlight|flower|3.5g|energy fresh lemon vibey",
+   "kept": {
+    "name": "Vibey Energy 1/8 - Lemon Fresh",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Lemon Fresh | 3.5G | Sativa Vibey Energy",
+     "shops": [
+      "flipside-dispensary-and-music"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "minny grown|cartridge|1g|510 blue dream",
@@ -3072,6 +3072,46 @@
    "shops_after": 6
   },
   {
+   "key": "rythm|flower|7g|1 runtz",
+   "kept": {
+    "name": "Runtz S1",
+    "shops_before": 9
+   },
+   "absorbed": [
+    {
+     "name": "Runtz S1 | 7G Popcorn | Hybrid",
+     "shops": [
+      "flipside-dispensary-and-music"
+     ]
+    },
+    {
+     "name": "Runtz S1",
+     "shops": [
+      "leafline-labs-eagan",
+      "leafline-labs-st-cloud",
+      "leafline-labs-st-paul",
+      "rise-baxter",
+      "rise-mankato",
+      "rise-new-hope",
+      "rise-willmar"
+     ]
+    },
+    {
+     "name": "Runtz S1 | 7g",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    },
+    {
+     "name": "RYTHM | Runtz S1 Hybrid Flower | 7g",
+     "shops": [
+      "mnloon"
+     ]
+    }
+   ],
+   "shops_after": 12
+  },
+  {
    "key": "rythm|flower|7g|durban z",
    "kept": {
     "name": "Durban Z",
@@ -3116,46 +3156,6 @@
     }
    ],
    "shops_after": 20
-  },
-  {
-   "key": "rythm|flower|7g|1 runtz",
-   "kept": {
-    "name": "Runtz S1",
-    "shops_before": 9
-   },
-   "absorbed": [
-    {
-     "name": "Runtz S1 | 7G Popcorn | Hybrid",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    },
-    {
-     "name": "Runtz S1",
-     "shops": [
-      "leafline-labs-eagan",
-      "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-new-hope",
-      "rise-willmar"
-     ]
-    },
-    {
-     "name": "Runtz S1 | 7g",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    },
-    {
-     "name": "RYTHM | Runtz S1 Hybrid Flower | 7g",
-     "shops": [
-      "mnloon"
-     ]
-    }
-   ],
-   "shops_after": 12
   },
   {
    "key": "good green|flower|3.5g|delight jack",
@@ -3223,6 +3223,22 @@
    "shops_after": 2
   },
   {
+   "key": "grasslandz|cartridge|1g|disposable dream peaches",
+   "kept": {
+    "name": "Peaches and Dream 1g Disposable",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Grasslandz Disposable Vape - Peaches & Dream (Sativa) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "unbound|pre-roll|1g|orangade",
    "kept": {
     "name": "Orangade 1g Pre-Roll",
@@ -3249,22 +3265,6 @@
     }
    ],
    "shops_after": 4
-  },
-  {
-   "key": "grasslandz|cartridge|1g|disposable dream peaches",
-   "kept": {
-    "name": "Peaches and Dream 1g Disposable",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Grasslandz Disposable Vape - Peaches & Dream (Sativa) | 1g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "lake leaf|pre-roll|1g|breath god",
@@ -4613,6 +4613,28 @@
    "shops_after": 6
   },
   {
+   "key": "float cannabis co.|flower|3.5g|donut pineapple",
+   "kept": {
+    "name": "Pineapple Donut",
+    "shops_before": 7
+   },
+   "absorbed": [
+    {
+     "name": "Pineapple Donut | 3.5g  |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Pineapple Donut | 3.5g",
+     "shops": [
+      "bloom-wellness-dispensary-st-paul"
+     ]
+    }
+   ],
+   "shops_after": 9
+  },
+  {
    "key": "campfire cannabis|flower|3.5g|mac stomper",
    "kept": {
     "name": "Mac Stomper - 3.5g",
@@ -4682,26 +4704,26 @@
    "shops_after": 8
   },
   {
-   "key": "float cannabis co.|flower|3.5g|donut pineapple",
+   "key": "flor|pre-roll|1g|garlic jam",
    "kept": {
-    "name": "Pineapple Donut",
-    "shops_before": 7
+    "name": "Flor | Garlic Jam | 1g Preroll | Indica",
+    "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Pineapple Donut | 3.5g  |",
+     "name": "Garlic Jam 1G Pre-Roll by Flor",
      "shops": [
-      "voyager-cannabis-co"
+      "flame-flora"
      ]
     },
     {
-     "name": "Pineapple Donut | 3.5g",
+     "name": "Garlic Jam | 1g",
      "shops": [
-      "bloom-wellness-dispensary-st-paul"
+      "the-flower-shop-mn-llc"
      ]
     }
    ],
-   "shops_after": 9
+   "shops_after": 3
   },
   {
    "key": "unbound|cartridge|1g|haze strawberry",
@@ -4730,28 +4752,6 @@
     }
    ],
    "shops_after": 10
-  },
-  {
-   "key": "flor|pre-roll|1g|garlic jam",
-   "kept": {
-    "name": "Flor | Garlic Jam | 1g Preroll | Indica",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Garlic Jam 1G Pre-Roll by Flor",
-     "shops": [
-      "flame-flora"
-     ]
-    },
-    {
-     "name": "Garlic Jam | 1g",
-     "shops": [
-      "the-flower-shop-mn-llc"
-     ]
-    }
-   ],
-   "shops_after": 3
   },
   {
    "key": "minny grown|cartridge|1g|disposable maui wowie",
@@ -4854,22 +4854,6 @@
    "shops_after": 4
   },
   {
-   "key": "minny grown|cartridge|1g|blue disposable dream",
-   "kept": {
-    "name": "Minny Grown | Blue Dream | Sativa | 1g Disposable Vape",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Minny Grown Blue Dream Disposable | 1g",
-     "shops": [
-      "holy-smokes-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "blncd|beverage|10mg|bee knees mocktail pear prickly",
    "kept": {
     "name": "BLNCD | Prickly Pear Bee's Knees | 10mg THC Mocktail | Sativa",
@@ -4890,6 +4874,22 @@
     }
    ],
    "shops_after": 3
+  },
+  {
+   "key": "minny grown|cartridge|1g|blue disposable dream",
+   "kept": {
+    "name": "Minny Grown | Blue Dream | Sativa | 1g Disposable Vape",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Minny Grown Blue Dream Disposable | 1g",
+     "shops": [
+      "holy-smokes-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "unbound|flower|3.5g|angry apples",
@@ -6605,6 +6605,22 @@
      "name": "Looner - Professor Pepper - 10mg THC - 12oz | 0.01g",
      "shops": [
       "off-the-path-cannabis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "carpe diem|tincture|500mg|butter peanut pet tincture",
+   "kept": {
+    "name": "PET | Peanut Butter Tincture | 500MG CBD",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Peanut Butter Pet Tincture 500mg CBD - Carpe Diem",
+     "shops": [
+      "flame-flora"
      ]
     }
    ],
@@ -8372,7 +8388,7 @@
    "key": "rythm|flower|14g|velcroz",
    "kept": {
     "name": "Velcroz",
-    "shops_before": 6
+    "shops_before": 5
    },
    "absorbed": [
     {
@@ -8382,7 +8398,7 @@
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 6
   },
   {
    "key": "matchbox farms|flower|3.5g|chunky hut terpi",
@@ -8718,22 +8734,6 @@
    "shops_after": 2
   },
   {
-   "key": "nebula|cartridge|1g|disposable pop rocket",
-   "kept": {
-    "name": "Rocket Pop Disposable by Nebula",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Nebula Disposable Vape - Rocket Pop (Indica) | 1g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "grasslandz|pre-roll|2g|2 ember infused pk tropical",
    "kept": {
     "name": "Tropical Ember 1g Infused Pre-Rolls - 2pk (Hybrid) by Grasslandz",
@@ -8742,22 +8742,6 @@
    "absorbed": [
     {
      "name": "Grasslandz Infused Preroll - Tropical Ember - 2pk (Hybrid) | 2g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "nebula|cartridge|1g|disposable jelly strawberry",
-   "kept": {
-    "name": "Strawberry Jelly Disposable 1g - Nebula",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Nebula Disposable Vape - Strawberry Jelly (Indica) | 1g",
      "shops": [
       "island-pezi"
      ]
@@ -8830,14 +8814,30 @@
    "shops_after": 2
   },
   {
-   "key": "foundry nation|beverage|20mg|blue dream soda",
+   "key": "nebula|cartridge|1g|disposable pop rocket",
    "kept": {
-    "name": "Foundry Nation - 20mg THC Soda - Blue Dream - 12oz | 0.02g",
+    "name": "Rocket Pop Disposable by Nebula",
     "shops_before": 1
    },
    "absorbed": [
     {
-     "name": "Foundry THC Soda - Blue Dream 20mg - Sativa",
+     "name": "Nebula Disposable Vape - Rocket Pop (Indica) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "nebula|cartridge|1g|disposable jelly strawberry",
+   "kept": {
+    "name": "Strawberry Jelly Disposable 1g - Nebula",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Nebula Disposable Vape - Strawberry Jelly (Indica) | 1g",
      "shops": [
       "island-pezi"
      ]
@@ -8854,6 +8854,22 @@
    "absorbed": [
     {
      "name": "Off The Path - White Chocolate Bar - 150mg THC",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "foundry nation|beverage|20mg|blue dream soda",
+   "kept": {
+    "name": "Foundry Nation - 20mg THC Soda - Blue Dream - 12oz | 0.02g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Foundry THC Soda - Blue Dream 20mg - Sativa",
      "shops": [
       "island-pezi"
      ]
