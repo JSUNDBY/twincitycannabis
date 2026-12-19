@@ -1,6 +1,6 @@
 {
  "merged_groups": 399,
- "absorbed": 823,
+ "absorbed": 824,
  "groups": [
   {
    "key": "tasty gems|cartridge|0.5g|maui wowie",
@@ -1590,6 +1590,28 @@
      "name": "Minny Grown Granddaddy Purple Disposable | 1g",
      "shops": [
       "holy-smokes-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "dope|concentrate|1g|1 ct d dew farms frisian ix live ope resin spangled star",
+   "kept": {
+    "name": "Live Resin-IX | d'Ope Cannabis x Star Spangled Farms | Frisian Dew | 1g | 1 ct",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Live Resin-IX | d'Ope Cannabis x Star Spangled Farms | Frisian Dew | 1g | 1 ct",
+     "shops": [
+      "bloomn"
+     ]
+    },
+    {
+     "name": "Live Resin-IX | d'Ope Cannabis x Star Spangled Farms | Frisian Dew 1 ct | 1g",
+     "shops": [
+      "hopkis-dispensary"
      ]
     }
    ],
@@ -4819,22 +4841,6 @@
    "shops_after": 2
   },
   {
-   "key": "minny grown|cartridge|1g|disposable kush og",
-   "kept": {
-    "name": "Minny Grown | OG Kush | Hybrid | 1g Disposable Vape",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Minny Grown OG Kush Disposable | 1g",
-     "shops": [
-      "holy-smokes-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "unbound|cartridge|1g|zelato",
    "kept": {
     "name": "Zelato",
@@ -4873,6 +4879,22 @@
     }
    ],
    "shops_after": 12
+  },
+  {
+   "key": "minny grown|cartridge|1g|disposable kush og",
+   "kept": {
+    "name": "Minny Grown | OG Kush | Hybrid | 1g Disposable Vape",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Minny Grown OG Kush Disposable | 1g",
+     "shops": [
+      "holy-smokes-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "unbound|cartridge|1g|maui wowie",
@@ -6956,28 +6978,6 @@
    "shops_after": 12
   },
   {
-   "key": "boundary waters|cartridge|0.5g|blue raspberry rush",
-   "kept": {
-    "name": "Blue Raspberry Rush [500mg]",
-    "shops_before": 7
-   },
-   "absorbed": [
-    {
-     "name": "Blue Raspberry Rush [500mg]",
-     "shops": [
-      "green-goods-blaine",
-      "green-goods-burnsville",
-      "green-goods-duluth",
-      "green-goods-woodbury",
-      "minnesota-medical-solutions-bloomington",
-      "minnesota-medical-solutions-moorhead",
-      "minnesota-medical-solutions-rochester"
-     ]
-    }
-   ],
-   "shops_after": 8
-  },
-  {
    "key": "boundary waters|cartridge|0.5g|rainbow sherbert",
    "kept": {
     "name": "Rainbow Sherbert [500mg]",
@@ -8911,22 +8911,6 @@
    "shops_after": 2
   },
   {
-   "key": "foundry nation|beverage|20mg|blue dream soda",
-   "kept": {
-    "name": "Foundry Nation - 20mg THC Soda - Blue Dream - 12oz | 0.02g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Foundry THC Soda - Blue Dream 20mg - Sativa",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "off the path|edible|150mg|bar chocolate dark espresso",
    "kept": {
     "name": "Off The Path - Espresso Dark Chocolate Bar - 150mg THC | .15g",
@@ -8967,6 +8951,22 @@
    "absorbed": [
     {
      "name": "Foundry THC Soda - Granddaddy Purple 20mg - Indica",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "foundry nation|beverage|20mg|blue dream soda",
+   "kept": {
+    "name": "Foundry Nation - 20mg THC Soda - Blue Dream - 12oz | 0.02g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Foundry THC Soda - Blue Dream 20mg - Sativa",
      "shops": [
       "island-pezi"
      ]
