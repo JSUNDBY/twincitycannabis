@@ -1,6 +1,6 @@
 {
- "merged_groups": 383,
- "absorbed": 789,
+ "merged_groups": 384,
+ "absorbed": 791,
  "groups": [
   {
    "key": "stigma|beverage|10mg|club soda",
@@ -2785,22 +2785,6 @@
    "shops_after": 19
   },
   {
-   "key": "minny grown|cartridge|1g|510 lights northern",
-   "kept": {
-    "name": "Northern Lights 1g 510 Cartridge",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Minny Grown | Vape | 510 Cart | Northern Lights | 1g",
-     "shops": [
-      "hopkis-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "good green|flower|3.5g|evercrisp",
    "kept": {
     "name": "Evercrisp",
@@ -2858,6 +2842,22 @@
     }
    ],
    "shops_after": 17
+  },
+  {
+   "key": "minny grown|cartridge|1g|510 lights northern",
+   "kept": {
+    "name": "Northern Lights 1g 510 Cartridge",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Minny Grown | Vape | 510 Cart | Northern Lights | 1g",
+     "shops": [
+      "hopkis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "moonlight|flower|3.5g|energy fresh lemon vibey",
@@ -3034,6 +3034,46 @@
    "shops_after": 20
   },
   {
+   "key": "rythm|flower|7g|1 runtz",
+   "kept": {
+    "name": "Runtz S1",
+    "shops_before": 9
+   },
+   "absorbed": [
+    {
+     "name": "Runtz S1 | 7G Popcorn | Hybrid",
+     "shops": [
+      "flipside-dispensary-and-music"
+     ]
+    },
+    {
+     "name": "Runtz S1",
+     "shops": [
+      "leafline-labs-eagan",
+      "leafline-labs-st-cloud",
+      "leafline-labs-st-paul",
+      "rise-baxter",
+      "rise-mankato",
+      "rise-new-hope",
+      "rise-willmar"
+     ]
+    },
+    {
+     "name": "Runtz S1 | 7g",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    },
+    {
+     "name": "RYTHM | Runtz S1 Hybrid Flower | 7g",
+     "shops": [
+      "mnloon"
+     ]
+    }
+   ],
+   "shops_after": 12
+  },
+  {
    "key": "good green|flower|3.5g|delight jack",
    "kept": {
     "name": "Jack's Delight | 3.5g",
@@ -3082,46 +3122,6 @@
     }
    ],
    "shops_after": 16
-  },
-  {
-   "key": "rythm|flower|7g|1 runtz",
-   "kept": {
-    "name": "Runtz S1",
-    "shops_before": 9
-   },
-   "absorbed": [
-    {
-     "name": "Runtz S1 | 7G Popcorn | Hybrid",
-     "shops": [
-      "flipside-dispensary-and-music"
-     ]
-    },
-    {
-     "name": "Runtz S1",
-     "shops": [
-      "leafline-labs-eagan",
-      "leafline-labs-st-cloud",
-      "leafline-labs-st-paul",
-      "rise-baxter",
-      "rise-mankato",
-      "rise-new-hope",
-      "rise-willmar"
-     ]
-    },
-    {
-     "name": "Runtz S1 | 7g",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    },
-    {
-     "name": "RYTHM | Runtz S1 Hybrid Flower | 7g",
-     "shops": [
-      "mnloon"
-     ]
-    }
-   ],
-   "shops_after": 12
   },
   {
    "key": "unbound|pre-roll|1g|orangade",
@@ -4081,7 +4081,7 @@
    "key": "rythm|flower|7g|animal scout",
    "kept": {
     "name": "Animal Scout",
-    "shops_before": 12
+    "shops_before": 11
    },
    "absorbed": [
     {
@@ -4110,7 +4110,7 @@
      ]
     }
    ],
-   "shops_after": 15
+   "shops_after": 14
   },
   {
    "key": "verist fields|flower|3.5g|jesus platinum",
@@ -4474,29 +4474,6 @@
    "shops_after": 9
   },
   {
-   "key": "campfire cannabis|flower|3.5g|mac stomper",
-   "kept": {
-    "name": "Mac Stomper - 3.5g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Mac Stomper | 3.5g |",
-     "shops": [
-      "voyager-cannabis-co"
-     ]
-    },
-    {
-     "name": "Mac Stomper | 3.5g Flower",
-     "shops": [
-      "lake-leaf-cultivation-1",
-      "lake-leaf-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 5
-  },
-  {
    "key": "verist fields|flower|3.5g|frost valley",
    "kept": {
     "name": "Verist Fields | Valley Frost Hybrid Flower | 3.5g",
@@ -4541,6 +4518,29 @@
     }
    ],
    "shops_after": 8
+  },
+  {
+   "key": "campfire cannabis|flower|3.5g|mac stomper",
+   "kept": {
+    "name": "Mac Stomper - 3.5g",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Mac Stomper | 3.5g |",
+     "shops": [
+      "voyager-cannabis-co"
+     ]
+    },
+    {
+     "name": "Mac Stomper | 3.5g Flower",
+     "shops": [
+      "lake-leaf-cultivation-1",
+      "lake-leaf-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 5
   },
   {
    "key": "unbound|cartridge|1g|haze strawberry",
@@ -5162,13 +5162,19 @@
      ]
     },
     {
+     "name": "Cap Junky 3.5g - Campfire Cannabis",
+     "shops": [
+      "flame-flora"
+     ]
+    },
+    {
      "name": "CAP JUNKY (Pre-packed) | 3.5g",
      "shops": [
       "the-flower-shop-mn-llc"
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 8
   },
   {
    "key": "campfire cannabis|flower|3.5g|canyon grape zkittlez",
@@ -5426,7 +5432,7 @@
    "key": "rythm|flower|3.5g|brownie scout",
    "kept": {
     "name": "Brownie Scout",
-    "shops_before": 12
+    "shops_before": 11
    },
    "absorbed": [
     {
@@ -5466,7 +5472,7 @@
      ]
     }
    ],
-   "shops_after": 16
+   "shops_after": 15
   },
   {
    "key": "rythm|flower|7g|brownie scout",
@@ -6350,6 +6356,22 @@
    "shops_after": 2
   },
   {
+   "key": "carpe diem|tincture|500mg|butter peanut pet tincture",
+   "kept": {
+    "name": "PET | Peanut Butter Tincture | 500MG CBD",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Peanut Butter Pet Tincture 500mg CBD - Carpe Diem",
+     "shops": [
+      "flame-flora"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "minny grown|cartridge|1g|kush og",
    "kept": {
     "name": "OG Kush",
@@ -6676,12 +6698,11 @@
     {
      "name": "Blue Dream",
      "shops": [
-      "green-goods-burnsville",
       "minnesota-medical-solutions"
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 7
   },
   {
    "key": "simple|flower|14g|dream durban",
@@ -6794,19 +6815,18 @@
     {
      "name": "A\u00e7ai Sherbert",
      "shops": [
-      "green-goods-blaine",
       "green-goods-burnsville",
       "minnesota-medical-solutions"
      ]
     }
    ],
-   "shops_after": 8
+   "shops_after": 7
   },
   {
    "key": "vireo|flower|7g|cream fried ice",
    "kept": {
     "name": "Fried Ice Cream",
-    "shops_before": 6
+    "shops_before": 7
    },
    "absorbed": [
     {
@@ -6816,7 +6836,7 @@
      ]
     }
    ],
-   "shops_after": 7
+   "shops_after": 8
   },
   {
    "key": "vireo|flower|7g|15 hellcat",
@@ -8165,6 +8185,22 @@
    "shops_after": 2
   },
   {
+   "key": "d'ope cannabis|cartridge|1g|47 acapulco ak crack disposable gold green live resin",
+   "kept": {
+    "name": "Acapulco Gold x AK47 x Green Crack Live Resin Disposable 1g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "ACAPULCO GOLD x GREEN CRACK x AK47 LIVE RESIN DISPOSABLE - D'OPE CANNABIS | 1g",
+     "shops": [
+      "altitude-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "senorita|beverage|10mg|grapefruit paloma",
    "kept": {
     "name": "Grapefruit THC Paloma 10mg",
@@ -8223,22 +8259,6 @@
     }
    ],
    "shops_after": 3
-  },
-  {
-   "key": "d'ope cannabis|cartridge|1g|47 acapulco ak crack disposable gold green live resin",
-   "kept": {
-    "name": "Acapulco Gold x AK47 x Green Crack Live Resin Disposable 1g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "ACAPULCO GOLD x GREEN CRACK x AK47 LIVE RESIN DISPOSABLE - D'OPE CANNABIS | 1g",
-     "shops": [
-      "altitude-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "hiza|beverage|10mg|infused kush orange pineapple terps",
@@ -8369,22 +8389,6 @@
      "name": "Looner - Sweet Orange - 10mg THC - 12oz | 0.01g",
      "shops": [
       "off-the-path-cannabis-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
-   "key": "nebula|cartridge|1g|disposable jelly strawberry",
-   "kept": {
-    "name": "Strawberry Jelly Disposable 1g - Nebula",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Nebula Disposable Vape - Strawberry Jelly (Indica) | 1g",
-     "shops": [
-      "island-pezi"
      ]
     }
    ],
@@ -8527,6 +8531,22 @@
    "absorbed": [
     {
      "name": "Nebula Disposable Vape - Rocket Pop (Indica) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "nebula|cartridge|1g|disposable jelly strawberry",
+   "kept": {
+    "name": "Strawberry Jelly Disposable 1g - Nebula",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Nebula Disposable Vape - Strawberry Jelly (Indica) | 1g",
      "shops": [
       "island-pezi"
      ]
