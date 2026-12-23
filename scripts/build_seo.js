@@ -602,6 +602,7 @@ ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s).replac
   .nearby-menus{margin:.8rem 0 1.25rem}
   .nearby-menus .card .title{margin:.25rem 0 .6rem}
   .shop-owner{border-radius:12px;margin:1.1rem 0 1.6rem;padding:.9rem 1.1rem;color:var(--text-secondary)}
+  .shop-owner-actions{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
   .shop-owner a{font-weight:600}
   .menu-scroll{overflow-x:auto}
   @media(max-width:600px){.menu-availability{padding:1rem}.menu-actions{width:100%}.shop-link{justify-content:center}.nearby-menus{gap:.5rem;grid-template-columns:minmax(0,1fr)}.nearby-menus .card{padding:.75rem 1rem}.nearby-menus .card .title{margin:.16rem 0}.shop-owner{gap:.4rem}.shop-owner a{padding:.45rem 0}}` : ''}
@@ -1085,7 +1086,10 @@ ${nearby.map(({ o, miles }) => `<a class="card" data-action="nearby_menu" href="
 </div>` : !menu ? '<p><a href="/dispensaries/">Browse Minnesota dispensaries and available menus →</a></p>' : ''}
 <aside class="shop-owner">
   <span><strong>Run ${esc(d.name)}?</strong> Confirm your details or share a menu.</span>
-  <a data-action="claim_start" href="/#dashboard/${esc(d.id)}">Claim or manage listing →</a>
+  <div class="shop-owner-actions">
+    <a href="/connect/?shop=${encodeURIComponent(d.id)}">Connect your menu →</a>
+    <a data-action="claim_start" href="/#dashboard/${esc(d.id)}">Claim or manage listing →</a>
+  </div>
 </aside>
 
 ${(() => {

@@ -182,6 +182,7 @@
   .nearby-menus{margin:.8rem 0 1.25rem}
   .nearby-menus .card .title{margin:.25rem 0 .6rem}
   .shop-owner{border-radius:12px;margin:1.1rem 0 1.6rem;padding:.9rem 1.1rem;color:var(--text-secondary)}
+  .shop-owner-actions{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
   .shop-owner a{font-weight:600}
   .menu-scroll{overflow-x:auto}
   @media(max-width:600px){.menu-availability{padding:1rem}.menu-actions{width:100%}.shop-link{justify-content:center}.nearby-menus{gap:.5rem;grid-template-columns:minmax(0,1fr)}.nearby-menus .card{padding:.75rem 1rem}.nearby-menus .card .title{margin:.16rem 0}.shop-owner{gap:.4rem}.shop-owner a{padding:.45rem 0}}
@@ -256,7 +257,10 @@
 
 <aside class="shop-owner">
   <span><strong>Run Island Peži?</strong> Confirm your details or share a menu.</span>
-  <a data-action="claim_start" href="/#dashboard/island-pezi">Claim or manage listing →</a>
+  <div class="shop-owner-actions">
+    <a href="/connect/?shop=island-pezi">Connect your menu →</a>
+    <a data-action="claim_start" href="/#dashboard/island-pezi">Claim or manage listing →</a>
+  </div>
 </aside>
 
 <p style="font-size:.92rem;color:var(--text-muted,#8b909a);margin:.6rem 0 1.2rem">Also nearby: <a href="/dispensaries/green-canopy-inc/">Green Canopy Craft Dispensary</a> (23 mi · eighths ~$50) · <a href="/dispensaries/green-goods-woodbury/">Green Goods Woodbury</a> (26 mi · eighths ~$50) · <a href="/dispensaries/my-dealer-bayport/">My Dealer</a> (27 mi · eighths ~$50)</p>

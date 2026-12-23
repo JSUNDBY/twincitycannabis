@@ -61,7 +61,7 @@ for route in sorted(paths | retired | handwritten):
         if link.netloc != 'twincitycannabis.com':
             continue
         target = unquote(link.path).rstrip('/') + '/'
-        if target in paths or target in ('/cloud-nine/', '/munchie-madness/'):
+        if target in paths or target in ('/cloud-nine/', '/munchie-madness/', '/connect/'):
             continue
         if (ROOT / target.strip('/')).is_file():
             continue
