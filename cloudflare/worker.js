@@ -2192,36 +2192,68 @@ async function handleJobAlertSignup(request, env, cors) {
   const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', ...cors } });
   let body;
   try { body = await request.json(); } catch { return json(400, { ok: false }); }
-  const email = String(body.email || '').trim().toLowerCase().slice(0, 200);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(400, { ok: false, message: 'Enter a valid email address.' });
+  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+  if (email.length > 200 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(400, { ok: false, message: 'Enter a valid email address.' });
   if (body.adult !== true) return json(400, { ok: false, message: 'Job alerts are for adults 21 and older.' });
-  // Checked before the smoke branch, so the smoke test fails while the Kit
-  // key is missing (2026-10-27: it passed for a day with no key set).
-  if (!env.KIT_API_KEY) return json(500, { ok: false, message: 'Signups are down for a moment. Try again later.' });
-  if (email === SMOKE_EMAIL) {
-    await env.TCC_OVERRIDES.put('smoke:contact:jobalert', new Date().toISOString());
-    return json(200, { ok: true, smoke: true });
-  }
-  // Five signups per IP per hour: each one costs three Kit API calls, and the
-  // same key carries the claim-lead mirror.
+  const apiKey = env.TCC_JOBS_KIT_KEY;
+  if (!apiKey) return json(500, { ok: false, message: 'Signups are down for a moment. Try again later.' });
+
+  // Smoke requests also call Kit and share the public form's rate limit.
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const rlKey = 'rl:jobalert:' + ip;
   const tries = parseInt((await env.TCC_OVERRIDES.get(rlKey)) || '0', 10);
   if (tries >= 5) return json(429, { ok: false, message: 'Too many signups from this connection. Try again in an hour.' });
   await env.TCC_OVERRIDES.put(rlKey, String(tries + 1), { expirationTtl: 3600 });
-  const headers = { 'X-Kit-Api-Key': env.KIT_API_KEY, 'Content-Type': 'application/json' };
+
+  const kit = 'https://api.kit.com/v4';
+  const authHeaders = { 'X-Kit-Api-Key': apiKey };
+  const writeHeaders = { ...authHeaders, 'Content-Type': 'application/json' };
+  const tagsUrl = new URL(kit + '/tags');
+  tagsUrl.searchParams.set('per_page', '500');
+  const seenCursors = new Set();
+  let step = 'read jobs tag';
   try {
-    // Kit returns the existing tag when one with this name already exists.
-    const tag = await (await fetch('https://api.kit.com/v4/tags', { method: 'POST', headers, body: JSON.stringify({ name: 'tcc-jobs' }) })).json();
-    const tagId = tag && tag.tag && tag.tag.id;
-    if (!tagId) throw new Error('no tag id');
-    const sub = await fetch('https://api.kit.com/v4/subscribers', { method: 'POST', headers,
+    let tagId;
+    while (!tagId) {
+      const response = await fetch(tagsUrl, { method: 'GET', headers: authHeaders, redirect: 'manual' });
+      if (!response.ok) throw new Error();
+      const { tags, pagination } = await response.json();
+      if (!Array.isArray(tags)) throw new Error();
+      const tag = tags.find((item) => item?.name === 'tcc-jobs');
+      if (tag) {
+        if (!Number.isSafeInteger(tag.id) || tag.id < 1) throw new Error();
+        tagId = tag.id;
+        break;
+      }
+      const next = pagination?.end_cursor;
+      if (!pagination?.has_next_page || typeof next !== 'string' || !next || seenCursors.has(next)) throw new Error();
+      seenCursors.add(next);
+      tagsUrl.searchParams.set('after', next);
+    }
+
+    if (email === SMOKE_EMAIL) {
+      step = 'record jobs smoke result';
+      await env.TCC_OVERRIDES.put('smoke:contact:jobalert', new Date().toISOString());
+      return json(200, { ok: true, smoke: true, kit_verified: true });
+    }
+
+    // Kit upserts by email. Use its write response ID without a subscriber
+    // lookup, and leave existing names, fields, and subscription state alone.
+    step = 'upsert subscriber';
+    const sub = await fetch(kit + '/subscribers', { method: 'POST', headers: writeHeaders, redirect: 'manual',
       body: JSON.stringify({ email_address: email }) });
-    if (!sub.ok) throw new Error('subscriber ' + sub.status);
-    const t = await fetch(`https://api.kit.com/v4/tags/${tagId}/subscribers`, { method: 'POST', headers, body: JSON.stringify({ email_address: email }) });
-    if (!t.ok) throw new Error('tag ' + t.status);
-  } catch (e) {
-    console.error('job alert signup failed:', e);
+    if (!sub.ok) throw new Error();
+    const { subscriber } = await sub.json();
+    if (!Number.isSafeInteger(subscriber?.id) || subscriber.id < 1) throw new Error();
+
+    // This endpoint returns success both for a new and an existing tag.
+    step = 'apply jobs tag';
+    const tagged = await fetch(kit + '/tags/' + tagId + '/subscribers/' + subscriber.id, {
+      method: 'POST', headers: writeHeaders, redirect: 'manual', body: '{}'
+    });
+    if (!tagged.ok) throw new Error();
+  } catch {
+    console.error('job alert signup failed:', step);
     return json(500, { ok: false, message: 'That did not go through. Try again in a minute.' });
   }
   return json(200, { ok: true });
