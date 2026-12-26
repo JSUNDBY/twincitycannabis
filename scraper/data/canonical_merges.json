@@ -1,6 +1,6 @@
 {
  "merged_groups": 392,
- "absorbed": 766,
+ "absorbed": 765,
  "groups": [
   {
    "key": "stigma|beverage|10mg|club soda",
@@ -3910,40 +3910,6 @@
    "shops_after": 5
   },
   {
-   "key": "campfire cannabis|flower|3.5g|club fight",
-   "kept": {
-    "name": "Fight Club | 3.5g",
-    "shops_before": 2
-   },
-   "absorbed": [
-    {
-     "name": "Campfire Cannabis Fight Club 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Fight Club - 3.5g",
-     "shops": [
-      "wildflower-5"
-     ]
-    },
-    {
-     "name": "FIGHT CLUB (Pre-packed) | 3.5g",
-     "shops": [
-      "the-flower-shop-mn-llc"
-     ]
-    },
-    {
-     "name": "Fight Club | 3.5g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 6
-  },
-  {
    "key": "tasty gems|edible|100mg|berry blue sapphire",
    "kept": {
     "name": "Tasty Gems Blue Sapphire Berry Gummy 10mg THC (10 pack)",
@@ -3994,6 +3960,40 @@
    "shops_after": 6
   },
   {
+   "key": "campfire cannabis|flower|3.5g|club fight",
+   "kept": {
+    "name": "Fight Club | 3.5g",
+    "shops_before": 2
+   },
+   "absorbed": [
+    {
+     "name": "Campfire Cannabis Fight Club 3.5g",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Fight Club - 3.5g",
+     "shops": [
+      "wildflower-5"
+     ]
+    },
+    {
+     "name": "FIGHT CLUB (Pre-packed) | 3.5g",
+     "shops": [
+      "the-flower-shop-mn-llc"
+     ]
+    },
+    {
+     "name": "Fight Club | 3.5g",
+     "shops": [
+      "sweet-leaves"
+     ]
+    }
+   ],
+   "shops_after": 6
+  },
+  {
    "key": "campfire cannabis|flower|3.5g|burger donny",
    "kept": {
     "name": "Donny Burger - 3.5g",
@@ -4032,6 +4032,29 @@
    "shops_after": 2
   },
   {
+   "key": "campfire cannabis|flower|3.5g|barnyard high test",
+   "kept": {
+    "name": "Barnyard High Test | 3.5g",
+    "shops_before": 3
+   },
+   "absorbed": [
+    {
+     "name": "Campfire Cannabis Barnyard High Test 3.5g",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Barnyard High Test - 3.5g",
+     "shops": [
+      "wildflower-5",
+      "wildflower-north-loop-1"
+     ]
+    }
+   ],
+   "shops_after": 6
+  },
+  {
    "key": "campfire cannabis|flower|3.5g|runtz",
    "kept": {
     "name": "Campfire Cannabis Runtz 3.5g",
@@ -4058,29 +4081,6 @@
     }
    ],
    "shops_after": 4
-  },
-  {
-   "key": "campfire cannabis|flower|3.5g|barnyard high test",
-   "kept": {
-    "name": "Barnyard High Test | 3.5g",
-    "shops_before": 3
-   },
-   "absorbed": [
-    {
-     "name": "Campfire Cannabis Barnyard High Test 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Barnyard High Test - 3.5g",
-     "shops": [
-      "wildflower-5",
-      "wildflower-north-loop-1"
-     ]
-    }
-   ],
-   "shops_after": 6
   },
   {
    "key": "unbound|flower|3.5g|fanta hawaiian",
@@ -4207,36 +4207,6 @@
    "shops_after": 12
   },
   {
-   "key": "rythm|flower|3.5g|durban z",
-   "kept": {
-    "name": "Durban Z",
-    "shops_before": 7
-   },
-   "absorbed": [
-    {
-     "name": "Rythm Durban Z 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Durban Z",
-     "shops": [
-      "leafline-labs-st-cloud",
-      "rise-baxter",
-      "rise-willmar"
-     ]
-    },
-    {
-     "name": "Durban Z | 3.5g",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    }
-   ],
-   "shops_after": 9
-  },
-  {
    "key": "granny's|edible|50mg|dill pickle pretzels",
    "kept": {
     "name": "Granny's Pretzels - Dill Pickle [50pk] (50mg)",
@@ -4336,6 +4306,36 @@
     }
    ],
    "shops_after": 19
+  },
+  {
+   "key": "rythm|flower|3.5g|durban z",
+   "kept": {
+    "name": "Durban Z",
+    "shops_before": 7
+   },
+   "absorbed": [
+    {
+     "name": "Rythm Durban Z 3.5g",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Durban Z",
+     "shops": [
+      "leafline-labs-st-cloud",
+      "rise-baxter",
+      "rise-willmar"
+     ]
+    },
+    {
+     "name": "Durban Z | 3.5g",
+     "shops": [
+      "my-dealer-bayport"
+     ]
+    }
+   ],
+   "shops_after": 9
   },
   {
    "key": "verist fields|flower|3.5g|jesus platinum",
@@ -6538,34 +6538,6 @@
    "shops_after": 2
   },
   {
-   "key": "campfire cannabis|pre-roll|1g|soap",
-   "kept": {
-    "name": "1G Preroll Campfire Cannabis Soap",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Soap 1g Pre-roll",
-     "shops": [
-      "my-dealer-bayport"
-     ]
-    },
-    {
-     "name": "Soap Preroll 1g - Campfire Cannabis",
-     "shops": [
-      "flame-flora"
-     ]
-    },
-    {
-     "name": "SOAP | 1g",
-     "shops": [
-      "the-flower-shop-mn-llc"
-     ]
-    }
-   ],
-   "shops_after": 4
-  },
-  {
    "key": "d'ope cannabis|edible|200mg|bar cherry chocolate covered",
    "kept": {
     "name": "Chocolate Covered Cherry 200mg Chocolate Bar - D'ope Cannabis",
@@ -8158,6 +8130,28 @@
     }
    ],
    "shops_after": 2
+  },
+  {
+   "key": "campfire cannabis|pre-roll|1g|soap",
+   "kept": {
+    "name": "Soap 1g Pre-roll",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Soap Preroll 1g - Campfire Cannabis",
+     "shops": [
+      "flame-flora"
+     ]
+    },
+    {
+     "name": "SOAP | 1g",
+     "shops": [
+      "the-flower-shop-mn-llc"
+     ]
+    }
+   ],
+   "shops_after": 3
   },
   {
    "key": "d'ope cannabis|cartridge|1g|47 acapulco ak crack disposable gold green live resin",
