@@ -2528,22 +2528,6 @@
    "shops_after": 19
   },
   {
-   "key": "d'ope|concentrate|1g|47 acapulco ak crack gold green live resin",
-   "kept": {
-    "name": "Acapulco Gold x AK47 x Green Crack | 1g Live Resin | d'Ope",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "D'ope Live Resin- Acapulco Gold \u00d7 AK-47 \u00d7 Green Crack",
-     "shops": [
-      "northern-crown-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "rythm|flower|3.5g|apex orange",
    "kept": {
     "name": "Apex Orange",
@@ -2577,6 +2561,22 @@
     }
    ],
    "shops_after": 14
+  },
+  {
+   "key": "d'ope|concentrate|1g|47 acapulco ak crack gold green live resin",
+   "kept": {
+    "name": "Acapulco Gold x AK47 x Green Crack | 1g Live Resin | d'Ope",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "D'ope Live Resin- Acapulco Gold \u00d7 AK-47 \u00d7 Green Crack",
+     "shops": [
+      "northern-crown-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "avio supply co.|pre-roll|1g|auto infused pilot",
@@ -2688,6 +2688,40 @@
    "shops_after": 18
   },
   {
+   "key": "legacy cannabis|flower|3.5g|blue nerdz",
+   "kept": {
+    "name": "Legacy Cannabis- Blue Nerdz 3.5g",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Blue Nerdz 1/8",
+     "shops": [
+      "twin-cities-high-llc"
+     ]
+    },
+    {
+     "name": "Blue Nerdz (H)",
+     "shops": [
+      "highrx"
+     ]
+    },
+    {
+     "name": "Blue Nerdz | 3.5g",
+     "shops": [
+      "dinky-dope-dispensary"
+     ]
+    },
+    {
+     "name": "Legacy Cannabis | Blue Nerdz | Flower | Pre-Packed | 3.5g",
+     "shops": [
+      "hopkis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 5
+  },
+  {
    "key": "rythm|flower|3.5g|brownie scout",
    "kept": {
     "name": "Brownie Scout",
@@ -2736,40 +2770,6 @@
     }
    ],
    "shops_after": 20
-  },
-  {
-   "key": "legacy cannabis|flower|3.5g|blue nerdz",
-   "kept": {
-    "name": "Legacy Cannabis- Blue Nerdz 3.5g",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Blue Nerdz 1/8",
-     "shops": [
-      "twin-cities-high-llc"
-     ]
-    },
-    {
-     "name": "Blue Nerdz (H)",
-     "shops": [
-      "highrx"
-     ]
-    },
-    {
-     "name": "Blue Nerdz | 3.5g",
-     "shops": [
-      "dinky-dope-dispensary"
-     ]
-    },
-    {
-     "name": "Legacy Cannabis | Blue Nerdz | Flower | Pre-Packed | 3.5g",
-     "shops": [
-      "hopkis-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 5
   },
   {
    "key": "legacy cannabis|flower|3.5g|blue limeade",
@@ -3004,6 +3004,7 @@
     {
      "name": "Jack's Delight | 3.5g",
      "shops": [
+      "leafline-labs-eagan",
       "leafline-labs-st-cloud"
      ]
     },
@@ -3569,6 +3570,29 @@
    "shops_after": 4
   },
   {
+   "key": "campfire cannabis|flower|3.5g|barnyard high test",
+   "kept": {
+    "name": "Barnyard High Test | 3.5g",
+    "shops_before": 3
+   },
+   "absorbed": [
+    {
+     "name": "Campfire Cannabis Barnyard High Test 3.5g",
+     "shops": [
+      "levitated-cannabis"
+     ]
+    },
+    {
+     "name": "Barnyard High Test - 3.5g",
+     "shops": [
+      "wildflower-5",
+      "wildflower-north-loop-1"
+     ]
+    }
+   ],
+   "shops_after": 6
+  },
+  {
    "key": "campfire cannabis|flower|3.5g|runtz",
    "kept": {
     "name": "Campfire Cannabis Runtz 3.5g",
@@ -3595,29 +3619,6 @@
     }
    ],
    "shops_after": 4
-  },
-  {
-   "key": "campfire cannabis|flower|3.5g|barnyard high test",
-   "kept": {
-    "name": "Barnyard High Test | 3.5g",
-    "shops_before": 3
-   },
-   "absorbed": [
-    {
-     "name": "Campfire Cannabis Barnyard High Test 3.5g",
-     "shops": [
-      "levitated-cannabis"
-     ]
-    },
-    {
-     "name": "Barnyard High Test - 3.5g",
-     "shops": [
-      "wildflower-5",
-      "wildflower-north-loop-1"
-     ]
-    }
-   ],
-   "shops_after": 6
   },
   {
    "key": "tasty gems|edible|100mg|cherry garnet twist",
@@ -6803,14 +6804,13 @@
    "key": "simple|flower|14g|drops rain",
    "kept": {
     "name": "Rain Drops",
-    "shops_before": 3
+    "shops_before": 4
    },
    "absorbed": [
     {
      "name": "Rain Drops | 14g",
      "shops": [
       "green-goods-duluth",
-      "minnesota-medical-solutions-bloomington",
       "minnesota-medical-solutions-moorhead"
      ]
     }
@@ -8125,22 +8125,6 @@
    "shops_after": 2
   },
   {
-   "key": "grasslandz|cartridge|1g|berry white",
-   "kept": {
-    "name": "Berry White 1g Cartridge - Grasslandz",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Grasslandz CART - Berry White (Hybrid) | 1g",
-     "shops": [
-      "island-pezi"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "grasslandz|cartridge|1g|banana kush",
    "kept": {
     "name": "Banana Kush Cart - Grasslandz",
@@ -8149,6 +8133,22 @@
    "absorbed": [
     {
      "name": "Grasslandz CART - Banana Kush (Indica) | 1g",
+     "shops": [
+      "island-pezi"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
+   "key": "grasslandz|cartridge|1g|berry white",
+   "kept": {
+    "name": "Berry White 1g Cartridge - Grasslandz",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Grasslandz CART - Berry White (Hybrid) | 1g",
      "shops": [
       "island-pezi"
      ]
