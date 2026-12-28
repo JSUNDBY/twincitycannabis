@@ -2239,4 +2239,124 @@ module.exports = [
       { href: '/blog/st-cloud-dispensaries-minnesota/', label: 'St. Cloud guide' },
     ],
   },
+  {
+    slug: 'west-metro-dispensaries-minnesota',
+    title: 'Hopkins, Golden Valley, New Hope and Chaska: where the eighth stops mattering',
+    dek: 'Five priced menus in one loop of the west metro, and three of them sit within a dollar of the state median eighth. Everything that actually separates these shops is on the other shelves.',
+    date: '2027-01-18',
+    updated: '2027-01-18',
+    category: 'Buying smart',
+    read: 4,
+    claims: [
+      ['New Hope eighths sit no higher than a dollar over the state median', 'eighth:rise-new-hope', '<=', 51],
+      ['Hopkins Dispensary eighths sit no higher than a dollar over the state median', 'eighth:hopkis-dispensary', '<=', 51],
+      ['Chaska eighths sit within two dollars of the state median', 'eighth:higher-place', '<=', 52],
+      ['Lake Daze eighths run above the state median', 'eighth:lake-daze', '>', 'stateEighth'],
+      ['Golden Valley eighths run above the state median', 'eighth:twin-cities-high-llc', '>', 'stateEighth'],
+      ['Hopkins Dispensary quarters cost more per gram than its eighths', 'pergram:hopkis-dispensary:7', '>', 'pergram:hopkis-dispensary:3.5'],
+      ['Hopkins Dispensary quarters cost more per gram than its half ounces', 'pergram:hopkis-dispensary:7', '>', 'pergram:hopkis-dispensary:14'],
+      ['Hopkins Dispensary quarters cost more per gram than its ounces', 'pergram:hopkis-dispensary:7', '>', 'pergram:hopkis-dispensary:28'],
+      ['Hopkins Dispensary quarters are no better per gram than single grams', 'pergram:hopkis-dispensary:7', '>=', 'pergram:hopkis-dispensary:1'],
+      ['New Hope quarters beat eighths per gram', 'pergram:rise-new-hope:7', '<', 'pergram:rise-new-hope:3.5'],
+      ['New Hope half ounces beat quarters per gram', 'pergram:rise-new-hope:14', '<', 'pergram:rise-new-hope:7'],
+      ['New Hope ounces beat half ounces per gram', 'pergram:rise-new-hope:28', '<', 'pergram:rise-new-hope:14'],
+      ['Chaska cartridges run below the state median', 'cat:higher-place:cartridge', '<', 'stateCat:cartridge'],
+      ['New Hope cartridges run above the state median', 'cat:rise-new-hope:cartridge', '>', 'stateCat:cartridge'],
+      ['Golden Valley cartridges run above Hopkins Dispensary', 'cat:twin-cities-high-llc:cartridge', '>', 'cat:hopkis-dispensary:cartridge'],
+      ['New Hope has a deep cartridge bench', 'catN:rise-new-hope:cartridge', '>=', 60],
+      ['Lake Daze has almost no priced cartridges', 'catN:lake-daze:cartridge', '<=', 2],
+      ['Chaska pre-rolls run below the state median', 'cat:higher-place:pre-roll', '<', 'stateCat:pre-roll'],
+      ['Golden Valley pre-rolls run above Chaska', 'cat:twin-cities-high-llc:pre-roll', '>', 'cat:higher-place:pre-roll'],
+      ['Golden Valley pre-rolls run above the state median', 'cat:twin-cities-high-llc:pre-roll', '>', 'stateCat:pre-roll'],
+      ['Chaska concentrates run below the state median', 'cat:higher-place:concentrate', '<', 'stateCat:concentrate'],
+      ['New Hope concentrates run above Chaska', 'cat:rise-new-hope:concentrate', '>', 'cat:higher-place:concentrate'],
+      ['Chaska drinks run below the state median', 'cat:higher-place:beverage', '<', 'stateCat:beverage'],
+      ['Chaska has the deepest drinks cooler we can price here', 'catN:higher-place:beverage', '>', 'catN:lake-daze:beverage'],
+      ['Lake Daze edibles run below the state median', 'cat:lake-daze:edible', '<', 'stateCat:edible'],
+      ['Lake Daze has a deep edible shelf', 'catN:lake-daze:edible', '>=', 40],
+      ['New Hope edibles run above the state median', 'cat:rise-new-hope:edible', '>', 'stateCat:edible'],
+      ['Hopkins Dispensary edible prices are too thin to lean on', 'catN:hopkis-dispensary:edible', '<=', 15],
+      ['New Hope has the most priced listings on this loop', 'listings:rise-new-hope', '>', 'listings:higher-place'],
+    ],
+    body: `
+<p>Five dispensaries sit inside one easy loop of the west metro. Two in Hopkins, one in Golden Valley, one in New Hope, one down in Chaska. All five have a menu we can price this week, which is rarer than it sounds out here. And the thing worth knowing before you pick one is that the number most people shop on, the price of an eighth, barely separates them at all. Three of the five land within a dollar of the statewide median. Everything that actually distinguishes these stores is on the shelves nobody compares.</p>
+
+<h2>The eighth tells you almost nothing here</h2>
+<ul>
+  <li>Hopkins Dispensary in <a href="/hopkins-cannabis-dispensaries/">Hopkins</a> runs {{eighth:hopkis-dispensary|$50}}.</li>
+  <li>RISE in <a href="/new-hope-cannabis-dispensaries/">New Hope</a> runs {{eighth:rise-new-hope|$50}}.</li>
+  <li>higherplace in <a href="/chaska-cannabis-dispensaries/">Chaska</a> runs {{eighth:higher-place|$51.06}}.</li>
+  <li>Lake Daze in Hopkins runs {{eighth:lake-daze|$54}}.</li>
+  <li>Twin Cities High in <a href="/golden-valley-cannabis-dispensaries/">Golden Valley</a> runs {{eighth:twin-cities-high-llc|$60}}.</li>
+</ul>
+<p>The statewide median rounds to {{stateEighth|$50}}. So the first three are sitting right on the state number, and the two above it are asking a premium for the same package size. That is a real spread if eighths are all you buy, but it is also the smallest spread in this whole guide. Pick your shop on the eighth alone and you are making the decision on the one shelf where these five stores mostly agree.</p>
+
+<h2>Buying up a size does not always save you money</h2>
+<p>Here is the finding that surprised us. At Hopkins Dispensary, the quarter is the worst flower buy on the menu. An eighth works out to {{pergram:hopkis-dispensary:3.5|$14.29}} a gram. The quarter, at {{size:hopkis-dispensary:7|$112.06}}, works out to {{pergram:hopkis-dispensary:7|$16.01}} a gram. That is more per gram than the eighth, and it is no better than buying single grams at {{pergram:hopkis-dispensary:1|$16.01}} apiece. The menu only starts rewarding you at the half ounce, {{pergram:hopkis-dispensary:14|$13.59}} a gram, and the ounce, {{pergram:hopkis-dispensary:28|$11.61}}.</p>
+<p>RISE in New Hope does it the way you expect. Every step up lowers the price per gram: {{pergram:rise-new-hope:3.5|$14.29}} at an eighth, {{pergram:rise-new-hope:7|$11.43}} at a quarter, {{pergram:rise-new-hope:14|$10.71}} at a half ounce, {{pergram:rise-new-hope:28|$9.82}} at an ounce. Same starting eighth as Hopkins Dispensary, completely different ladder above it.</p>
+<p>The lesson is not "Hopkins Dispensary is expensive." It is that the bigger jar is a habit, not a rule, and on some Minnesota menus the habit costs you money. Do the division at the counter. Total price divided by grams, every time. Our <a href="/blog/how-to-save-money-minnesota-dispensaries/">guide to saving money at Minnesota dispensaries</a> covers the rest of that arithmetic, and the <a href="/cheapest-flower-hopkins/">Hopkins flower listings</a> carry the current numbers.</p>
+
+<h2>Chaska quietly wins most of the store</h2>
+<p>higherplace does not have the cheapest eighth on this loop, and it wins almost everything else. Cartridges run {{cat:higher-place:cartridge|$60.79}} against a statewide {{stateCat:cartridge|$62.83}}, and it is the only shop here under that line. RISE sits at {{cat:rise-new-hope:cartridge|$68}}, Hopkins Dispensary at {{cat:hopkis-dispensary:cartridge|$73}}, Twin Cities High at {{cat:twin-cities-high-llc:cartridge|$75}}. Check the oil weight before you celebrate any of those, because a half gram and a full gram sit side by side on nearly every cart menu in the state. The <a href="/blog/vape-cartridges-minnesota/">cartridge guide</a> covers what is really on the label, and the <a href="/cheapest-cartridge-chaska/">Chaska cartridge listings</a> show the package sizes together.</p>
+<p>Pre-rolls are the widest gap in this guide. higherplace runs {{cat:higher-place:pre-roll|$15.40}}, under the statewide {{stateCat:pre-roll|$16.99}}. Twin Cities High runs {{cat:twin-cities-high-llc:pre-roll|$35}}. Roll count and total pack weight explain some of that and not all of it. Concentrates go the same direction, {{cat:higher-place:concentrate|$52.68}} in Chaska against {{cat:rise-new-hope:concentrate|$80}} in New Hope and a statewide {{stateCat:concentrate|$70}}. The drinks cooler, too: {{cat:higher-place:beverage|$5.67}} across {{catN:higher-place:beverage|17}} priced listings, the deepest cooler we can price on this loop.</p>
+
+<h2>What each shop is actually for</h2>
+<p>Lake Daze is the edible stop. {{catN:lake-daze:edible|67}} priced gummy listings with a median of {{cat:lake-daze:edible|$18}}, under the statewide {{stateCat:edible|$23}}, and it carries the highest Google rating of the five. It also has almost no cartridges we can price, so do not drive there for oil.</p>
+<p>RISE is the deep bench. {{listings:rise-new-hope|339}} priced listings, {{catN:rise-new-hope:cartridge|102}} of them cartridges, and the only complete flower ladder in the group. It pays for that range on the small stuff: edibles run {{cat:rise-new-hope:edible|$25}}, over the state line.</p>
+<p>Hopkins Dispensary reads cheap on edibles at {{cat:hopkis-dispensary:edible|$5.50}}, but that median sits on only {{catN:hopkis-dispensary:edible|10}} listings that run from a few dollars to fifty, so it is a hint rather than a promise. We publish it with the sample size attached for exactly that reason.</p>
+
+<h2>How to actually use this</h2>
+<p>Let the shelf you buy most pick the store. Carts, pre-rolls, concentrates or drinks, drive to Chaska. Edibles, Lake Daze in Hopkins. Flower in any real volume, RISE in New Hope, and check the <a href="/cheapest-flower-new-hope/">New Hope flower listings</a> first. Buying eighths and nothing else, go to whichever of the five is closest, because on that shelf you are splitting hairs. Anything running a promotion shows up on <a href="/weed-deals-twin-cities/">Twin Cities weed deals</a>, the statewide baseline behind every number here lives on <a href="/minnesota-cannabis-prices/">Minnesota price medians</a>, and the <a href="/blog/north-metro-dispensaries-minnesota/">north metro guide</a> covers the next loop over.</p>
+`,
+    related: [
+      { href: '/hopkins-cannabis-dispensaries/', label: 'Hopkins dispensaries' },
+      { href: '/chaska-cannabis-dispensaries/', label: 'Chaska dispensaries' },
+      { href: '/new-hope-cannabis-dispensaries/', label: 'New Hope dispensaries' },
+      { href: '/cheapest-cartridge-chaska/', label: 'Cheapest carts in Chaska' },
+    ],
+  },
+
+  {
+    slug: 'cannabis-migraines-minnesota',
+    title: 'Cannabis and migraines: what Minnesotans actually report',
+    dek: 'Migraine is one of the most common reasons people walk into a dispensary here. Here is what tends to get reached for, what to stay realistic about, and the mistake that makes it worse.',
+    date: '2027-01-25',
+    updated: '2027-01-25',
+    category: 'Wellness',
+    read: 6,
+    body: `
+<p>Ask a budtender what people come in asking about and migraine lands near the top of the list, right behind sleep and anxiety. That makes sense. Migraine is common, the good prescription options do not work for everyone, and a lot of Minnesotans had already tried cannabis for it before the shops were legal. What follows is the honest version: what people report, what the realistic expectation is, and the one habit that reliably makes migraine worse.</p>
+
+<h2>Two different jobs, and they need different products</h2>
+<p>People use cannabis for migraine in two completely different ways, and mixing them up is most of why a first attempt disappoints.</p>
+<p>The first job is <strong>the attack itself</strong>, when it has already started. That is an emergency, and emergencies need something fast. Inhaled cannabis, flower or a cartridge, arrives in minutes, which is why it is what most people reach for mid-attack. An edible that takes two hours to show up is the wrong tool for a headache that is peaking in twenty minutes.</p>
+<p>The second job is <strong>the background</strong>: the frequency, the prodrome, the neck and shoulder tension that a lot of people recognize as a warning. That is where low steady doses and longer formats make more sense, which usually means a <a href="/blog/cannabis-tinctures-minnesota/">tincture</a> or a low-dose edible rather than something you smoke during a workday. Our <a href="/blog/microdosing-cannabis-minnesota/">microdosing guide</a> gets into what a barely-there dose is actually for.</p>
+
+<h2>Why less is genuinely more here</h2>
+<p>This is the part that gets people. With most symptoms, taking more is at worst wasteful. With head pain it can backfire. Large THC doses can bring on nausea, disorientation and a pounding, pressurized feeling that is very hard to tell apart from the migraine you were trying to treat. Plenty of people describe taking too much during an attack and ending up with a worse evening than if they had done nothing.</p>
+<p>So the practical advice runs opposite to instinct: use the smallest amount that does something, and stop there. If you are inhaling, that is one or two inhales, then wait ten minutes before deciding. If you are eating something, that is 2.5mg, and the full two hour wait from our <a href="/blog/edibles-dosing-guide-minnesota/">edibles dosing guide</a> with no stacking. Chasing relief with a bigger dose is how a bad migraine becomes a bad migraine plus <a href="/blog/greening-out-minnesota/">greening out</a>.</p>
+
+<h2>What people reach for</h2>
+<ul>
+  <li><strong>Something balanced rather than the strongest thing in the case.</strong> A lot of people managing head pain prefer a product with CBD in it alongside the THC, because CBD tends to soften the head change. The <a href="/blog/cbd-vs-thc-minnesota/">CBD and THC guide</a> explains the difference properly.</li>
+  <li><strong>A low-THC, fast format.</strong> For the attack, something you can take a very small amount of and stop. That is easier with flower or a cart than with a gummy you have already swallowed.</li>
+  <li><strong>A dark room and water anyway.</strong> Nobody reports cannabis replacing the basics. It tends to sit alongside them.</li>
+</ul>
+<p>Skip the high-THC arms race entirely. The number on the label is a lab figure, not a measure of how well something will work, and for this in particular the strongest jar in the case is rarely the right one. We wrote about <a href="/blog/thc-percentage-myth-minnesota/">why THC percentage is not potency</a> because it is the single most expensive misunderstanding on a dispensary menu.</p>
+
+<h2>The rebound problem, said plainly</h2>
+<p>Anyone who gets migraines has heard of medication overuse headache: treat too often with the same thing and the headaches get more frequent, not less. There is no good reason to assume cannabis is exempt from that pattern, and some people who use it daily for migraine describe exactly that drift. If you are reaching for it most days, that is worth raising with a doctor, and a <a href="/blog/tolerance-break-minnesota/">tolerance break</a> is worth knowing how to do before you need one.</p>
+
+<h2>The honest part</h2>
+<p>Migraine research on cannabis is thin and a lot of what exists is survey data, which means we are mostly describing what people say rather than what has been proven. Some people find it genuinely changes a bad day. Some find it does nothing. Some find it makes the nausea worse. All three are normal outcomes and you will not know which one you are until you try it carefully, at a small dose, on a day when you have nowhere to be.</p>
+<p>Migraine is also a real neurological condition that deserves a real doctor, especially if yours are new, changing, or coming with symptoms you have not had before. Cannabis is not a substitute for that conversation, and it can interact with medication you are already taking. Bring it up rather than working around it.</p>
+<p>If you do want to try something, start with a low-dose product and a shop you can ask questions at. Compare what is on the shelves on our <a href="/products/">product pages</a>, find the shops near you on the <a href="/dispensaries/">Minnesota dispensary list</a>, and check <a href="/weed-deals-twin-cities/">current deals</a> before you pay full price to find out whether it helps.</p>
+`,
+    related: [
+      { href: '/blog/cannabis-for-pain-minnesota/', label: 'Cannabis for pain' },
+      { href: '/blog/microdosing-cannabis-minnesota/', label: 'Microdosing cannabis' },
+      { href: '/blog/cbd-vs-thc-minnesota/', label: 'CBD vs THC' },
+      { href: '/blog/edibles-dosing-guide-minnesota/', label: 'Edibles dosing guide' },
+    ],
+  },
 ];
