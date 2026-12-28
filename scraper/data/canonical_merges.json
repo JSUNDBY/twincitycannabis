@@ -2459,6 +2459,22 @@
    "shops_after": 19
   },
   {
+   "key": "d'ope|concentrate|1g|47 acapulco ak crack gold green live resin",
+   "kept": {
+    "name": "Acapulco Gold x AK47 x Green Crack | 1g Live Resin | d'Ope",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "D'ope Live Resin- Acapulco Gold \u00d7 AK-47 \u00d7 Green Crack",
+     "shops": [
+      "northern-crown-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 2
+  },
+  {
    "key": "rythm|flower|3.5g|apex orange",
    "kept": {
     "name": "Apex Orange",
@@ -2493,22 +2509,6 @@
     }
    ],
    "shops_after": 12
-  },
-  {
-   "key": "d'ope|concentrate|1g|47 acapulco ak crack gold green live resin",
-   "kept": {
-    "name": "Acapulco Gold x AK47 x Green Crack | 1g Live Resin | d'Ope",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "D'ope Live Resin- Acapulco Gold \u00d7 AK-47 \u00d7 Green Crack",
-     "shops": [
-      "northern-crown-cannabis"
-     ]
-    }
-   ],
-   "shops_after": 2
   },
   {
    "key": "avio supply co.|pre-roll|1g|auto infused pilot",
@@ -2580,6 +2580,34 @@
    "shops_after": 18
   },
   {
+   "key": "legacy cannabis|flower|3.5g|blue nerdz",
+   "kept": {
+    "name": "Blue Nerdz (H)",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "Blue Nerdz 1/8",
+     "shops": [
+      "twin-cities-high-llc"
+     ]
+    },
+    {
+     "name": "Blue Nerdz | 3.5g",
+     "shops": [
+      "dinky-dope-dispensary"
+     ]
+    },
+    {
+     "name": "Legacy Cannabis | Blue Nerdz | Flower | Pre-Packed | 3.5g",
+     "shops": [
+      "hopkis-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 4
+  },
+  {
    "key": "rythm|flower|3.5g|animal scout",
    "kept": {
     "name": "Animal Scout",
@@ -2617,34 +2645,6 @@
     }
    ],
    "shops_after": 18
-  },
-  {
-   "key": "legacy cannabis|flower|3.5g|blue nerdz",
-   "kept": {
-    "name": "Blue Nerdz (H)",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "Blue Nerdz 1/8",
-     "shops": [
-      "twin-cities-high-llc"
-     ]
-    },
-    {
-     "name": "Blue Nerdz | 3.5g",
-     "shops": [
-      "dinky-dope-dispensary"
-     ]
-    },
-    {
-     "name": "Legacy Cannabis | Blue Nerdz | Flower | Pre-Packed | 3.5g",
-     "shops": [
-      "hopkis-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 4
   },
   {
    "key": "rythm|flower|3.5g|brownie scout",
@@ -3092,22 +3092,6 @@
    "shops_after": 2
   },
   {
-   "key": "unbound|pre-roll|0.5g|2 5 mac pk v",
-   "kept": {
-    "name": "MAC V2 | 0.5g | 5pk | Unbound |",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "MAC V2 5pk (0.5g each)",
-     "shops": [
-      "dinky-dope-dispensary"
-     ]
-    }
-   ],
-   "shops_after": 2
-  },
-  {
    "key": "&shine|cartridge|1g|express pineapple",
    "kept": {
     "name": "Pineapple Express | 1g",
@@ -3139,6 +3123,22 @@
     }
    ],
    "shops_after": 9
+  },
+  {
+   "key": "unbound|pre-roll|0.5g|2 5 mac pk v",
+   "kept": {
+    "name": "MAC V2 | 0.5g | 5pk | Unbound |",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "MAC V2 5pk (0.5g each)",
+     "shops": [
+      "dinky-dope-dispensary"
+     ]
+    }
+   ],
+   "shops_after": 2
   },
   {
    "key": "good green|flower|3.5g|beaver cookies",
@@ -4429,28 +4429,6 @@
    "shops_after": 2
   },
   {
-   "key": "unbound|flower|3.5g|angry apples",
-   "kept": {
-    "name": "Unbound | Angry Apples | 3.5g Flower | Hybrid",
-    "shops_before": 1
-   },
-   "absorbed": [
-    {
-     "name": "ANGRY APPLES (Bulk) | 3.5g",
-     "shops": [
-      "the-flower-shop-mn-llc"
-     ]
-    },
-    {
-     "name": "Angry Apples | 3.5g",
-     "shops": [
-      "sweet-leaves"
-     ]
-    }
-   ],
-   "shops_after": 3
-  },
-  {
    "key": "minny grown|flower|3.5g|citronella",
    "kept": {
     "name": "Minny Grown | Citronella | 3.5g Flower | Sativa",
@@ -4467,6 +4445,28 @@
      "name": "Minny Grown Citronella | 3.5g",
      "shops": [
       "holy-smokes-cannabis"
+     ]
+    }
+   ],
+   "shops_after": 3
+  },
+  {
+   "key": "unbound|flower|3.5g|angry apples",
+   "kept": {
+    "name": "Unbound | Angry Apples | 3.5g Flower | Hybrid",
+    "shops_before": 1
+   },
+   "absorbed": [
+    {
+     "name": "ANGRY APPLES (Bulk) | 3.5g",
+     "shops": [
+      "the-flower-shop-mn-llc"
+     ]
+    },
+    {
+     "name": "Angry Apples | 3.5g",
+     "shops": [
+      "sweet-leaves"
      ]
     }
    ],
