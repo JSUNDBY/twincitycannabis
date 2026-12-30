@@ -5783,52 +5783,59 @@ ${top.map((r, i) => `<tr><td>${i + 1}</td><td><a href="${productHref(r.p)}">${es
 };
 
 // ---------- NEW ARRIVALS PAGE (2026-09-02) ----------
-// Shops onboarded in the late-Aug platform expansion — their entire menus
-// read as "new" in the history, so they're excluded from arrival detection.
-const RECENTLY_ONBOARDED = new Set([
-  ...RISE_IDS, ...GG_IDS, 'legit-cannabis', 'levitated-cannabis',
-  'hempire-llc', 'off-the-path-cannabis-dispensary', 'high-10-dispensary', 'la-canna',
-  'island-pezi', 'the-lakes-dispensary', 'the-flower-shop-mn-llc', 'altitude-dispensary',
-  'higher-place', 'twin-cities-high-llc', 'flipside-dispensary-and-music', 'green-leaf-depot',
-  'green-apple-cannabis', 'black-bear-weed-dispensary-winona', 'coastless',
-  // Onboarded Sept 2026. Their whole menu reads as new the day we start
-  // reading it, which is not the same as new to the market. A product they
-  // share with an established shop still qualifies.
-  'flame-flora', 'mn-thc-co-1', 'mn-thc-co-2', 'winona-dispensary',
-  'great-cannabis-llc', 'irie-cannabis-dispensary',
-]);
+// First-seen dates come from scripts/build_first_seen.py, which rebuilds them
+// from the per-shop snapshot archive every cycle. That script already leaves
+// out feeds we only just started reading, so no shop list is kept here.
+// Until 2026-12-30 the dates came from the Weedmaps-only price history. That
+// feed emptied on 2026-11-14 and the dates aged out of every window without
+// an error, so this loader refuses a file whose newest observation is old.
+const FIRST_SEEN = (() => {
+  const file = path.join(ROOT, 'scraper/data/first_seen.json');
+  let data;
+  try { data = JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch { console.log('first_seen.json missing or unreadable — no new-arrival dates'); return {}; }
+  const age = (Date.parse(today) - Date.parse(data.as_of)) / 864e5;
+  if (!(age <= 3)) {
+    console.log(`first_seen.json is stale (as of ${data.as_of}) — no new-arrival dates`);
+    return {};
+  }
+  return data.names || {};
+})();
+const firstSeenOf = (p) => FIRST_SEEN[(p.name || '').trim().toLowerCase()];
+const shopCount = (p) => Object.values(p.prices || {}).filter(v => v > 0).length;
+const ARRIVALS_PAGE_ROWS = 100;
 
 const buildNewArrivalsPage = () => {
-  const trendsPath = path.join(ROOT, 'scraper/data/price_trends.json');
-  if (!fs.existsSync(trendsPath)) return null;
-  let firstSeen;
-  try { firstSeen=JSON.parse(fs.readFileSync(trendsPath,'utf8')).first_seen || {}; }
-  catch { return null; }
   const cutoff = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
 
-  const arrivals = TCC.products
-    .filter(p => isRealCannabisProduct(p))
+  const allArrivals = TCC.products
+    .filter(p => isRealCannabisProduct(p) && isCurrentRetail(p))
     .map(p => {
-      const fs2 = firstSeen[(p.name || '').trim().toLowerCase()];
+      const fs2 = firstSeenOf(p);
       if (!fs2 || fs2 < cutoff) return null;
       const shops = Object.entries(p.prices || {}).filter(([, v]) => v > 0);
       if (!shops.length) return null;
-      // Products only sold at recently-onboarded shops aren't market-new —
-      // we just started seeing that shop's whole menu.
-      if (shops.every(([id]) => RECENTLY_ONBOARDED.has(id))) return null;
       shops.sort((a, b) => a[1] - b[1]);
-      return { p, first: fs2, loId: shops[0][0], lo: shops[0][1] };
+      return { p, first: fs2, loId: shops[0][0], lo: shops[0][1], n: shops.length };
     })
     .filter(Boolean)
-    .sort((a, b) => b.first.localeCompare(a.first))
-    .slice(0, 40);
+    // Newest first; within a day, the most widely carried first.
+    .sort((a, b) => b.first.localeCompare(a.first) || b.n - a.n || a.p.name.localeCompare(b.p.name));
+  // One shop adding a shelf can post a hundred listings in a day, so the
+  // page takes at most five per shop per day. The Browse sort has them all.
+  const perShopDay = new Map();
+  const arrivals = allArrivals.filter(r => {
+    const k = r.first + '|' + r.loId;
+    perShopDay.set(k, (perShopDay.get(k) || 0) + 1);
+    return perShopDay.get(k) <= 5;
+  }).slice(0, ARRIVALS_PAGE_ROWS);
 
   if (arrivals.length < 5) return null;
   const shopName = (id) => (TCC.dispensaries.find(x => x.id === id) || {}).name || id;
   const catName = (id) => (TCC.categories.find(c => c.id === id) || {}).name || id;
 
   const title = 'New Cannabis Products in Minnesota — Recent Menu Additions';
-  const description = `${arrivals.length} products first seen on tracked Minnesota menus in the last two weeks. ${latestCheck}`;
+  const description = `${allArrivals.length} products first seen on tracked Minnesota menus in the last two weeks. ${latestCheck}`;
   const canonical = `${SITE}/new-cannabis-minnesota/`;
   const schema = [{
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: canonical, description, dateModified: today,
@@ -5837,14 +5844,15 @@ const buildNewArrivalsPage = () => {
   return headOpen({ title, description, canonical, schema }) + `
 <div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / New Arrivals</div>
 <h1>New on Minnesota menus</h1>
-<p><strong>${latestCheck}</strong> We first saw these ${arrivals.length} products on tracked menus in the last two weeks. A first appearance here can come after a product reaches stores.</p>
+<p><strong>${latestCheck}</strong> We first saw ${allArrivals.length} products on tracked menus in the last two weeks${allArrivals.length > arrivals.length ? `. These are ${arrivals.length} of the most recent, up to five per shop per day` : ''}. A first appearance here can come after a product reaches stores, and a new size or a renamed listing counts as a first appearance.</p>
+<p><a class="cta" href="/#compare/new">Browse all new arrivals, newest first →</a></p>
 <table>
 <thead><tr><th>First seen</th><th>Product</th><th>Brand</th><th>Category</th><th style="text-align:right">Price</th><th>Where</th></tr></thead>
 <tbody>
 ${arrivals.map(r => `<tr><td>${r.first.slice(5)}</td><td><a href="${productHref(r.p)}">${esc(market.displayName(r.p).slice(0, 55))}</a></td><td>${esc(r.p.brand || '')}</td><td>${esc(catName(r.p.category))}</td><td style="text-align:right" class="price">$${r.lo.toFixed(2)}</td><td><a href="/dispensaries/${esc(r.loId)}/">${esc(shopName(r.loId))}</a></td></tr>`).join('\n')}
 </tbody>
 </table>
-<p style="max-width:62ch;margin-top:1.5rem">We exclude recently added menus until we have enough history for comparison.</p>
+<p style="max-width:62ch;margin-top:1.5rem">We date a product only when its name has not appeared on any tracked menu before, and only at a shop whose menu we have read for at least two weeks. Menus we added recently are left out until then.</p>
 <p style="margin-top:2rem"><a class="cta" href="/weed-deals-twin-cities/">Recorded price drops →</a> &nbsp; <a class="cta" href="/strongest-cannabis-minnesota/">Highest listed flower THC →</a></p>
 ` + footer;
 };
@@ -6194,31 +6202,18 @@ for (const marker of ['LAST_UPDATED_HERO', 'LAST_UPDATED_FOOTER']) {
 // ---------- "Newest first" sort data (2026-09-21) ----------
 // Sam Wagner at Irie asked for a way to sort by what just hit the market.
 // The date lives in the price history, which the browser never loads, so the
-// build hands the page a small map of genuinely-new products: first seen in
-// the last 30 days, and NOT sold only at a shop we just started reading (that
-// shop's whole menu looks new on day one). Same rule as /new-cannabis-minnesota/.
+// build hands the page a small map of products first seen in the last 30
+// days. Same dates and same rule as /new-cannabis-minnesota/ (FIRST_SEEN).
 (() => {
   // The generated homepage is also the next build's input. Drop *every*
   // prior first-seen map, including legacy builds that appended one per run.
   indexHtml = indexHtml.replace(/<script>window\.TCC_NEW=[^\r\n]*?;<\/script>\r?\n?/g, '');
-  const trendsPath = path.join(ROOT, 'scraper/data/price_trends.json');
-  if (!fs.existsSync(trendsPath)) {
-    console.log('price_trends.json missing — no "newest" sort data injected');
-    return;
-  }
-  let firstSeen = {};
-  try { firstSeen = JSON.parse(fs.readFileSync(trendsPath, 'utf8')).first_seen || {}; }
-  catch (e) { console.log('price_trends.json unreadable — no "newest" sort data'); return; }
   const cutoff = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
   const map = {};
   for (const p of TCC.products) {
-    const key = (p.name || '').trim().toLowerCase();
-    const seen = firstSeen[key];
-    if (!seen || seen < cutoff) continue;
-    const shops = Object.entries(p.prices || {}).filter(([, v]) => v > 0);
-    if (!shops.length) continue;
-    if (shops.every(([id]) => RECENTLY_ONBOARDED.has(id))) continue;
-    map[key] = seen;
+    const seen = firstSeenOf(p);
+    if (!seen || seen < cutoff || !shopCount(p)) continue;
+    map[(p.name || '').trim().toLowerCase()] = seen;
   }
   const tag = '<script>window.TCC_NEW=' + JSON.stringify(map).replace(/</g, '\\u003c') + ';</script>\n';
   indexHtml = indexHtml.replace('</body>', () => tag + '</body>');
@@ -6292,24 +6287,21 @@ console.log(`Injected live counts: ${liveDispCount} dispensaries, ${liveProdLabe
 // Fresh arrivals + today's strongest, baked into the tcc-board-data script
 // tag; app.js renders and rotates them (deals join client-side).
 try {
-  const trendsPathB = path.join(ROOT, 'scraper/data/price_trends.json');
-  const firstSeenB = fs.existsSync(trendsPathB)
-    ? (JSON.parse(fs.readFileSync(trendsPathB, 'utf8')).first_seen || {}) : {};
   const cutoffB = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
   const shopNameB = (id) => (TCC.dispensaries.find(x => x.id === id) || {}).name || id;
-  const arrivalsB = TCC.products
-    .filter(p => isRealCannabisProduct(p))
+  const allArrivalsB = TCC.products
+    .filter(p => isRealCannabisProduct(p) && isCurrentRetail(p))
     .map(p => {
-      const seen = firstSeenB[(p.name || '').trim().toLowerCase()];
+      const seen = firstSeenOf(p);
       if (!seen || seen < cutoffB) return null;
       const shops = Object.entries(p.prices || {}).filter(([, v]) => v > 0);
-      if (!shops.length || shops.every(([id]) => RECENTLY_ONBOARDED.has(id))) return null;
+      if (!shops.length) return null;
       shops.sort((a, b) => a[1] - b[1]);
-      return { name: esc(market.displayName(p).slice(0, 46)), price: shops[0][1].toFixed(0), shop: shops[0][0], shopName: esc(shopNameB(shops[0][0])), first: seen };
+      return { name: esc(market.displayName(p).slice(0, 46)), price: shops[0][1].toFixed(0), shop: shops[0][0], shopName: esc(shopNameB(shops[0][0])), first: seen, n: shops.length };
     })
     .filter(Boolean)
-    .sort((a, b) => b.first.localeCompare(a.first))
-    .slice(0, 6);
+    .sort((a, b) => b.first.localeCompare(a.first) || b.n - a.n);
+  const arrivalsB = allArrivalsB.slice(0, 6);
   let strongestB = null;
   TCC.products.forEach(p => {
     if (p.category !== 'flower') return;
@@ -6323,7 +6315,7 @@ try {
       strongestB = { thc, brand: esc((p.brand || 'House').replace(/[-\s]*[\d.]+\s*g\b/ig, '').trim()), price: Math.min(...lows).toFixed(0) };
     }
   });
-  const boardJson = JSON.stringify({ arrivals: arrivalsB, strongest: strongestB });
+  const boardJson = JSON.stringify({ arrivals: arrivalsB, arrivalsTotal: allArrivalsB.length, strongest: strongestB }).replace(/</g, '\\u003c');
   indexHtml = indexHtml.replace(/(<script id="tcc-board-data" type="application\/json">)[\s\S]*?(<\/script>)/, `$1${boardJson}$2`);
   console.log(`Board data: ${arrivalsB.length} arrivals${strongestB ? `, strongest ${strongestB.thc}%` : ''}`);
 } catch (e) {

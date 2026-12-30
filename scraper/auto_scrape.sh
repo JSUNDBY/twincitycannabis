@@ -285,6 +285,25 @@ else
     python3 scripts/snapshot_market.py || echo "Snapshot failed (non-fatal)"
 fi
 
+# 7.945. First-seen dates for /new-cannabis-minnesota/ and the "Newest" sort,
+#        rebuilt from the snapshot archive plus this cycle's feeds. Non-fatal:
+#        the build falls back to the no-arrivals page when the file is stale.
+#        It alerts once a day, because the last time these dates stalled
+#        (2026-11-14, Weedmaps feed went empty) nothing failed and the sort
+#        quietly left the menu a month later.
+FIRST_SEEN_OUT=$(python3 scripts/build_first_seen.py --live 2>&1) || {
+    echo "$FIRST_SEEN_OUT"
+    STAMP=/tmp/tcc-first-seen-stalled
+    if [ ! -f "$STAMP" ] || [ -n "$(find "$STAMP" -mmin +1380 2>/dev/null)" ]; then
+        _tcc_alert "New-arrival dates stalled, so the New Arrivals page and the Newest sort will go empty:
+$(echo "$FIRST_SEEN_OUT" | tail -5)
+Check that scripts/snapshot_market.py is still writing scraper/data/snapshots and that the platform feeds are not empty. Run: python3 scripts/build_first_seen.py --live"
+        touch "$STAMP"
+    fi
+    FIRST_SEEN_OUT=""
+}
+[ -n "$FIRST_SEEN_OUT" ] && echo "$FIRST_SEEN_OUT" || true
+
 # 7.95. Generate the real price-drop deals feed from priceHistory (no fakes).
 "$NODE_BIN" scraper/generate_deals.js
 
@@ -409,6 +428,7 @@ git add js/data.js index.html sitemap.xml store-prices.json \
 # Written only by the 23:00 cycle, so they are absent the rest of the day.
 # `git add` on a missing path exits 128 and set -e would kill the publish.
 for optional in scraper/data/menu_probe.json scraper/data/snapshots \
+                scraper/data/first_seen.json \
                 status.json scraper/data/menu_observed.json; do
     [ -e "$optional" ] && git add "$optional" || true
 done

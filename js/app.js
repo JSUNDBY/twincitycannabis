@@ -626,6 +626,23 @@
                     // seen" price so the drop banner only surfaces NEW movement.
                     Watchlist.markSeen(lowestSavedPrice);
                     renderWatchlistBanner();
+                } else if (parts[1] === 'new') {
+                    // #compare/new — every category, newest first. Linked from
+                    // /new-cannabis-minnesota/ and the Browse "New arrivals" pill.
+                    Browse.watchlistOnly = false;
+                    Browse.category = 'all';
+                    Browse.query = '';
+                    Browse.page = 1;
+                    if (hasNewArrivals()) Browse.sort = 'newest';
+                    renderCompare();
+                    setTimeout(() => {
+                        const sel = document.getElementById('browse-sort');
+                        if (sel) sel.value = Browse.sort;
+                        const cat = document.getElementById('browse-category');
+                        if (cat) cat.value = 'all';
+                        const input = document.getElementById('browse-search-input');
+                        if (input) input.value = '';
+                    }, 0);
                 } else if (parts[1]) {
                     Browse.watchlistOnly = false;
                     renderCompare(parts[1]);
@@ -3623,6 +3640,19 @@
         watchlistOnly: false,  // Phase 5: filter to saved-only products
     };
 
+    // Build-injected first-seen dates (scripts/build_first_seen.py): products
+    // first seen on a tracked menu in the last 30 days, keyed by lowercase name.
+    const hasNewArrivals = () => Object.keys(window.TCC_NEW || {}).length > 0;
+    const firstSeenOn = (p) => (window.TCC_NEW || {})[(p.name || '').trim().toLowerCase()] || '';
+    function newArrivalTag(p) {
+        const seen = firstSeenOn(p);
+        if (!seen) return '';
+        const when = new Date(seen + 'T12:00:00');
+        if (Date.now() - when.getTime() > 14 * 864e5) return '';
+        const label = when.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        return `<span class="tag tag-sm" style="background:rgba(34,197,94,0.12);color:var(--green)" title="First seen on a tracked menu ${label}">New · ${label}</span>`;
+    }
+
     // Categories shown in the browse UI (excludes accessories/apparel/seeds/etc.)
     const BROWSE_CATEGORIES = ['flower', 'edible', 'cartridge', 'pre-roll', 'beverage', 'tincture', 'topical', 'concentrate'];
 
@@ -3719,8 +3749,7 @@
                 // Build-injected map of products first seen in the last 30
                 // days, market-new only (see build_seo.js). Anything without a
                 // date is older than the window and sorts after.
-                const seen = window.TCC_NEW || {};
-                const when = (p) => seen[(p.name || '').trim().toLowerCase()] || '';
+                const when = firstSeenOn;
                 list.sort((a, b) => {
                     const da = when(a), db = when(b);
                     if (da && db && da !== db) return db.localeCompare(da);
@@ -4062,7 +4091,18 @@
                 const col = STRAIN_COLORS[s.id];
                 const style = on && col ? ` style="background:${col}26;color:${col};border-color:${col}"` : '';
                 return `<button class="browse-pill ${on ? 'active' : ''}" data-strain="${s.id}"${style}>${s.name}</button>`;
-            }).join('');
+            }).join('')
+            + (hasNewArrivals()
+                ? '<span style="width:1px;background:var(--border);margin:0 0.35rem;align-self:stretch"></span>'
+                  + `<button class="browse-pill ${Browse.sort === 'newest' ? 'active' : ''}" data-new aria-pressed="${Browse.sort === 'newest'}" title="Sort by the date we first saw each product on a tracked menu">New arrivals</button>`
+                : '');
+        pillsContainer.querySelector('.browse-pill[data-new]')?.addEventListener('click', () => {
+            Browse.sort = Browse.sort === 'newest' ? 'popular' : 'newest';
+            Browse.page = 1;
+            const sel = document.getElementById('browse-sort');
+            if (sel) sel.value = Browse.sort;
+            renderCompareDefault();
+        });
         pillsContainer.querySelectorAll('.browse-pill[data-cat]').forEach(btn => {
             btn.addEventListener('click', () => {
                 Browse.category = btn.dataset.cat;
@@ -4101,7 +4141,7 @@
     }
 
     function bindBrowseControls() {
-        if (!Object.keys(window.TCC_NEW || {}).length) {
+        if (!hasNewArrivals()) {
             document.querySelector('#browse-sort option[value="newest"]')?.remove();
         }
         const searchInput = document.getElementById('browse-search-input');
@@ -4724,6 +4764,7 @@
                         ${p.thc && !p.mg ? `<span class="tag tag-sm" style="background:rgba(251,191,36,0.1);color:#fbbf24">THC ${esc(p.thc)}</span>` : ''}
                         ${strainBadge(p) || strainTag}
                         ${numDisps > 1 ? `<span class="tag tag-sm tag-blue">${numDisps} dispensaries</span>` : ''}
+                        ${newArrivalTag(p)}
                         ${priceTrendTag(p)}
                     </div>
                 </div>
@@ -6151,6 +6192,9 @@
             var shop = TCC.dispensaries.find(function (x) { return x.id === d.dispensaryId; });
             items.push({ tag: 'drop', cls: 'drop', html: '<a href="#deals/price-drop">' + String(d.title).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</a> — <s>$' + d.originalPrice + '</s> <span class="price">$' + d.salePrice + '</span>' + (shop ? ' · ' + shop.name : '') });
         });
+    if ((data.arrivals || []).length && data.arrivalsTotal > data.arrivals.length) {
+        items.push({ tag: 'new', cls: 'new', html: '<a href="/new-cannabis-minnesota/">See all ' + Number(data.arrivalsTotal) + ' new arrivals from the last two weeks</a>' });
+    }
     if (data.strongest) {
         items.push({ tag: 'record', cls: 'rec', html: '<a href="/strongest-cannabis-minnesota/">Strongest flower today: ' + data.strongest.thc + '% THC (' + data.strongest.brand + ')</a> — <span class="price">$' + data.strongest.price + '</span>' });
     }
